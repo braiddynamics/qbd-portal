@@ -432,176 +432,212 @@ This table defines the standard notation used throughout the Quantum Braid Dynam
 | $\beta_H$ | Thermal instability threshold | [§18.2.5](/monograph/stage/worldsheets/18.2/#18.2.5) |
 | $\Gamma_{\mathrm{int}}$ | Internal momentum lattice | [§18.4.1](/monograph/stage/worldsheets/18.4/#18.4.1) |
 | $Y_{\mathrm{SM}}$ | Hypercharge generator | [§18.5.3.1](/monograph/stage/worldsheets/18.5/#18.5.3.1) |
+| $G_{\mathrm{vac}}, G_{\mathrm{nuc}}, G_1$ | Pre-geometric tree vacuum, post-tunneling seeded graph, and first-rewrite output | [§19.1.1](/monograph/output/inflation/19.1/#19.1.1) |
 | $k, b$ | Root coordination number ($k=3$) and internal branching factor ($b=2$) | [§19.1.1](/monograph/output/inflation/19.1/#19.1.1) |
-| $\rho_3$ | Directed 3-cycle intensive density in pre-geometric vacuum ($=0$) | [§19.1.1](/monograph/output/inflation/19.1/#19.1.1) |
-| $d_S, d_H$ | Spectral and Hausdorff dimensions of emergent spatial slice ($1 \to 4$) | [§19.1.1](/monograph/output/inflation/19.1/#19.1.1) |
-| $P_{\text{alignment}}$ | Directed out-degree slot alignment probability ($=2^{-6}=0.015625$) | [§19.1.3](/monograph/output/inflation/19.1/#19.1.3) |
-| $N_{\text{active-precursors}}$ | Active directed 2-path precursor abundance ($=2N$) | [§19.1.4](/monograph/output/inflation/19.1/#19.1.4) |
-| $\mathcal{P}$ | Topological parity projection operator breaking bipartite stasis | [§19.1.5](/monograph/output/inflation/19.1/#19.1.5) |
-| $J_{\text{in}}$ | Spontaneous loop nucleation current ($=N/32$) | [§19.1.7](/monograph/output/inflation/19.1/#19.1.7) |
-| $N_3(t)$ | Directed 3-cycle count (emergent macroscopic spatial 3-volume) | [§19.2.1](/monograph/output/inflation/19.2/#19.2.1) |
-| $a(t)$ | Emergent cosmic scale factor ($a(t) \propto N_3(t)^{1/3}$) | [§19.2.1](/monograph/output/inflation/19.2/#19.2.1) |
+| $C(G), \rho_3$ | Active directed 3-cycle count modulo cyclic rotation and intensive density $C(G)/N$ | [§19.1.1](/monograph/output/inflation/19.1/#19.1.1) |
+| $\mathcal{P}$ | Depth parity operator with eigenvalues $(-1)^{d(v)} \in \{+1, -1\}$ | [§19.1.3](/monograph/output/inflation/19.1/#19.1.3) |
+| $N_{\text{active-precursors}}, M$ | Size of an inclusion-maximal edge-disjoint family of outward 2-path precursors | [§19.1.5](/monograph/output/inflation/19.1/#19.1.5) |
+| $P_{\text{alignment}}$ | Alignment probability for six independent fair decisions ($p=1/64$) | [§19.1.6](/monograph/output/inflation/19.1/#19.1.6) |
+| $J_{\text{in}}$ | Expected marks per independent round ($Mp$) | [§19.1.6.1](/monograph/output/inflation/19.1/#19.1.6.1) |
+| $N_3(t), a(t), V_0$ | Active 3-cycle count $C(t)$, emergent cosmic scale factor ($a \propto C^{1/3}$), and reference volume | [§19.2.1](/monograph/output/inflation/19.2/#19.2.1) |
+| $b, \gamma$ | Packing length and dimensionless packing factor in the volume law $b=\gamma^{1/3}\ell_0$ | [§19.2.1](/monograph/output/inflation/19.2/#19.2.1) |
 | $H(t)$ | Emergent Hubble expansion parameter ($H(t) \equiv \dot{a}(t)/a(t)$) | [§19.2.2](/monograph/output/inflation/19.2/#19.2.2) |
-| $d(u,v)$ | Reconstructed physical distance between graph vertices | [§19.2.3](/monograph/output/inflation/19.2/#19.2.3) |
-| $L(t)$ | Macroscopic hypersurface geodesic separation | [§19.2.4](/monograph/output/inflation/19.2/#19.2.4) |
-| $\rho(t)$ | Intensive 3-cycle density ($N_3(t)/\lvert V(t) \rvert$) | [§19.3.1](/monograph/output/inflation/19.3/#19.3.1) |
-| $\rho_0$ | Frictionless cycle growth threshold density ($> 1/18 \approx 0.0556$) | [§19.3.2](/monograph/output/inflation/19.3/#19.3.2) |
-| $B(v, R)$ | Topological ball of radius $R$ at vertex $v$ | [§19.3.4](/monograph/output/inflation/19.3/#19.3.4) |
-| $\Delta_{G_n}$ | Discrete graph Laplacian converging to manifold Laplacian $\Delta_g$ | [§19.3.6](/monograph/output/inflation/19.3/#19.3.6) |
-| $\varepsilon$ | First inflationary slow-roll parameter ($-\dot{H}/H^2 \approx 0.0125$) | [§19.4.1](/monograph/output/inflation/19.4/#19.4.1) |
-| $\eta(\rho)$ | Second inflationary slow-roll parameter ($-\alpha_{\mathrm{sr}} F'(\rho)/H(\rho) \approx 0.0050$) | [§19.4.4](/monograph/output/inflation/19.4/#19.4.4) |
-| $n_s$ | Primordial scalar spectral index ($= 1 - 2\varepsilon - 2\eta \approx 0.965$) | [§19.4.1](/monograph/output/inflation/19.4/#19.4.1) |
-| $P_{\mathcal{R}}(k)$ | Primordial curvature perturbation power spectrum amplitude at horizon exit | [§19.4.1](/monograph/output/inflation/19.4/#19.4.1) |
-| $D_{\text{noise}}(\rho)$ | Steric-damped stochastic update noise diffusion coefficient | [§19.4.3.1](/monograph/output/inflation/19.4/#19.4.3.1) |
-| $\sigma_0^2$ | Bare quantum rewrite fluctuation amplitude | [§19.4.3.1](/monograph/output/inflation/19.4/#19.4.3.1) |
-| $\Omega_k(t)$ | Macroscopic spatial curvature density parameter ($\Omega_k(t) = \Omega_{k,0} e^{Jt}$) | [§19.5.1](/monograph/output/inflation/19.5/#19.5.1) |
-| $G_{uv}(s)$ | Relational causal propagator resolvent ($\propto 2^{-d(u,v)}$) | [§19.5.5](/monograph/output/inflation/19.5/#19.5.5) |
-| $T_{\text{rh}}$ | Primordial reheating temperature generated by topological defect annihilation ($\approx 1.2 \times 10^{15}\text{ GeV}$) | [§20.1.1](/monograph/output/nucleosynthesis/20.1/#20.1.1) |
-| $\eta_{fr}$ | Golden-ratio reheating energy conversion efficiency ($\phi^{-1} \approx 0.618034$) | [§20.1.1](/monograph/output/nucleosynthesis/20.1/#20.1.1) |
-| $C_{relax}$ | Steric density relaxation rate constant ($9\mu e^{-6\mu\rho^*} \approx 8.2706\text{ s}^{-1}$) | [§20.1.2.1](/monograph/output/nucleosynthesis/20.1/#20.1.2.1) |
-| $R_N(t)$ | Volumetric topological defect nucleation rate ($\Gamma_{RH}(\rho(t)-\rho^*)^2$) | [§20.1.3](/monograph/output/nucleosynthesis/20.1/#20.1.3) |
-| $\Gamma_{RH}$ | Topological defect nucleation rate coefficient ($\approx 8.2706 \times 10^{16}\text{ s}^{-1}$) | [§20.1.3](/monograph/output/nucleosynthesis/20.1/#20.1.3) |
-| $P(C)$ | Boltzmann creation probability for braid defect of crossing complexity $C$ | [§20.1.4](/monograph/output/nucleosynthesis/20.1/#20.1.4) |
-| $Y_{B-L}$ | Primordial lepton-minus-baryon asymmetry yield prior to sphaleron redistribution | [§20.2.1](/monograph/output/nucleosynthesis/20.2/#20.2.1) |
-| $w_{top}$ | Signed topological braid writhe winding integer ($w_{top} \in \mathbb{Z}$) | [§20.2.2](/monograph/output/nucleosynthesis/20.2/#20.2.2) |
-| $\epsilon_{CP}$ | Majorana defect decay CP-violation asymmetry parameter ($\approx 2.429 \times 10^{-6}$) | [§20.2.3](/monograph/output/nucleosynthesis/20.2/#20.2.3) |
-| $C_{sph}$ | Electroweak sphaleron $B/(B-L)$ chemical conversion factor ($=28/79 \approx 0.3544$) | [§20.2.4](/monograph/output/nucleosynthesis/20.2/#20.2.4) |
-| $W_{twist}(u)$ | Total crossing writhe invariant of valence quark braid ($W_{twist}(u)=+2, W_{twist}(d)=-1$) | [§20.3.1](/monograph/output/nucleosynthesis/20.3/#20.3.1) |
-| $N_{shared}$ | Constructive shared boundary cycle count between parallel quark twists | [§20.3.1](/monograph/output/nucleosynthesis/20.3/#20.3.1) |
-| $\Delta m_{np}$ | Neutron-proton rest mass difference ($= 1.2930\text{ MeV}$) | [§20.3.2](/monograph/output/nucleosynthesis/20.3/#20.3.2) |
-| $\kappa_{\text{top}}$ | Topological mass splitting energy scale ($= 0.6843\text{ MeV}$) | [§20.3.2](/monograph/output/nucleosynthesis/20.3/#20.3.2) |
-| $\Delta m_{\text{top}}$ | Topological mass defect contribution ($=+2.0530\text{ MeV}$) | [§20.3.2](/monograph/output/nucleosynthesis/20.3/#20.3.2) |
-| $\Delta m_{\text{EM}}$ | Hadronic electromagnetic Coulomb self-energy contribution ($-0.7600\text{ MeV}$) | [§20.3.2](/monograph/output/nucleosynthesis/20.3/#20.3.2) |
-| $C_{uud}$ | Effective composite crossing complexity of the proton ($=1$) | [§20.3.3](/monograph/output/nucleosynthesis/20.3/#20.3.3) |
-| $Y_p$ | Primordial Helium-4 mass fraction abundance ($\approx 0.248$) | [§20.4.1](/monograph/output/nucleosynthesis/20.4/#20.4.1) |
-| $\tau_n$ | Free neutron decay lifetime ($= 879.4\text{ s}$) | [§20.4.1](/monograph/output/nucleosynthesis/20.4/#20.4.1) |
-| $T_f$ | Weak interaction freeze-out temperature ($\approx 0.8135\text{ MeV}$) | [§20.4.2](/monograph/output/nucleosynthesis/20.4/#20.4.2) |
-| $(n_n/n_p)_0$ | Primordial neutron-to-proton freeze-out ratio ($\approx 0.2040$) | [§20.4.3](/monograph/output/nucleosynthesis/20.4/#20.4.3) |
-| $X_n(0)$ | Initial freeze-out free neutron fractional abundance ($\approx 0.1695$) | [§20.4.3.1](/monograph/output/nucleosynthesis/20.4/#20.4.3.1) |
-| $B_d$ | Deuteron nuclear binding energy ($= 2.2246\text{ MeV}$) | [§20.4.4](/monograph/output/nucleosynthesis/20.4/#20.4.4) |
-| $T_{BBN}$ | Deuterium bottleneck breakthrough temperature ($\approx 0.0767\text{ MeV}$) | [§20.4.4](/monograph/output/nucleosynthesis/20.4/#20.4.4) |
-| $f_{survival}$ | Free neutron survival fraction across weak freeze-out to BBN ($\approx 0.6461$) | [§20.4.5.1](/monograph/output/nucleosynthesis/20.4/#20.4.5.1) |
-| $z_*$ | Last Scattering Surface photon decoupling redshift ($\approx 1090$) | [§21.1.1](/monograph/output/web/21.1/#21.1.1) |
-| $\Gamma_{\mathcal{R}}$ | Microscopic photon-plasma local rewrite scattering frequency | [§21.1.2](/monograph/output/web/21.1/#21.1.2) |
-| $\mu_\gamma$ | Relativistic photon ensemble chemical potential ($\equiv 0$) | [§21.1.2](/monograph/output/web/21.1/#21.1.2) |
-| $T_{\text{rec}}$ | Hydrogen recombination temperature threshold ($\approx 0.30\text{ eV}$) | [§21.1.3](/monograph/output/web/21.1/#21.1.3) |
-| $x_e$ | Fractional free electron ionization abundance ($n_e / n_H$) | [§21.1.3](/monograph/output/web/21.1/#21.1.3) |
-| $\alpha_B$ | Case-B hydrogen recombination rate coefficient | [§21.1.3.1](/monograph/output/web/21.1/#21.1.3.1) |
-| $z_{\text{rec}}$ | Peak hydrogen recombination redshift ($= 1275.45$) | [§21.1.3.1](/monograph/output/web/21.1/#21.1.3.1) |
-| $\Phi_c(x)$ | Discrete gravitational potential sourced by 3-cycle overdensity | [§21.1.4](/monograph/output/web/21.1/#21.1.4) |
-| $\frac{\delta T}{T}$ | Sachs-Wolfe gravitational potential temperature anisotropy ($\frac{1}{3}\Phi_c/c^2$) | [§21.1.4](/monograph/output/web/21.1/#21.1.4) |
-| $g(z)$ | Photon decoupling visibility function ($\frac{d\tau}{dz}e^{-\tau(z)}$) | [§21.1.5](/monograph/output/web/21.1/#21.1.5) |
-| $\tau(z)$ | Thomson scattering optical depth from observer to redshift $z$ | [§21.1.5](/monograph/output/web/21.1/#21.1.5) |
-| $C_\ell$ | CMB angular power spectrum multipole expansion coefficients | [§21.2.1](/monograph/output/web/21.2/#21.2.1) |
-| $\ell_*$ | Fundamental acoustic multipole spacing ($= 302.28$) | [§21.2.1](/monograph/output/web/21.2/#21.2.1) |
-| $c_s(\eta)$ | Relativistic baryon-photon plasma adiabatic sound speed | [§21.2.2](/monograph/output/web/21.2/#21.2.2) |
-| $r_s(z_*)$ | Comoving sound horizon scale at photon decoupling ($= 144.42 \pm 0.26\text{ Mpc}$) | [§21.2.3](/monograph/output/web/21.2/#21.2.3) |
-| $\Omega_\Lambda$ | Dark energy cosmological constant density parameter | [§21.2.3.1](/monograph/output/web/21.2/#21.2.3.1) |
-| $\Omega_m$ | Total non-relativistic matter cosmic density parameter | [§21.2.3.1](/monograph/output/web/21.2/#21.2.3.1) |
-| $\theta_*$ | Angular scale subtended by sound horizon at decoupling ($\approx 0.5955^\circ$) | [§21.2.4](/monograph/output/web/21.2/#21.2.4) |
-| $k_D$ | Silk photon diffusion damping wavenumber ($\approx 0.1007\text{ Mpc}^{-1}$) | [§21.2.5](/monograph/output/web/21.2/#21.2.5) |
-| $T(k)$ | Linear matter density transfer function | [§21.3.1](/monograph/output/web/21.3/#21.3.1) |
-| $M_J$ | Baryonic Jeans gravitational collapse mass threshold | [§21.3.4](/monograph/output/web/21.3/#21.3.4) |
-| $\mathcal{D}_{ij}(\mathbf{q})$ | Discrete Zel'dovich tidal deformation tensor ($\partial^2\Phi_0/\partial q_i\partial q_j$) | [§21.4.1](/monograph/output/web/21.4/#21.4.1) |
-| $\lambda_1 > \lambda_2 > \lambda_3$ | Ordered tidal deformation tensor principal eigenvalues | [§21.4.4](/monograph/output/web/21.4/#21.4.4) |
-| $\mathcal{Q}_{\mathcal{D}}$ | Buchert cosmic void-wall kinematic backreaction invariant | [§21.5.1](/monograph/output/web/21.5/#21.5.1) |
-| $P(k, z)$ | Evolved linear matter power spectrum at redshift $z$ | [§21.6.1](/monograph/output/web/21.6/#21.6.1) |
-| $r_{\text{BAO}}$ | Baryon Acoustic Oscillation standard ruler scale ($101.72 \pm 0.30 h^{-1}\text{ Mpc}$) | [§21.6.3](/monograph/output/web/21.6/#21.6.3) |
-| $\sigma_8$ | Linear matter fluctuation amplitude within $8 h^{-1}\text{ Mpc}$ spheres ($= 0.811$) | [§21.6.3.1](/monograph/output/web/21.6/#21.6.3.1) |
-| $\Omega_{DM}/\Omega_B$ | Dark-to-baryonic cosmic mass density ratio ($\approx 5.36$) | [§22.1](/monograph/output/relics/22.1/#22.1) |
-| $n_{B_4}/n_B$ | Primordial freeze-out 4-strand defect-to-baryon number ratio ($1.000$) | [§22.1.1](/monograph/output/relics/22.1/#22.1.1) |
-| $\Omega_{\text{DM}}$ | Cold dark matter cosmic density parameter | [§22.1.1](/monograph/output/relics/22.1/#22.1.1) |
-| $B_4$ | Four-strand braid group topological dark relic sector | [§22.1.2](/monograph/output/relics/22.1/#22.1.2) |
-| $\beta_4$ | Gauge-sterile 4-strand topological dark matter braid defect | [§22.1.2](/monograph/output/relics/22.1/#22.1.2) |
-| $H_1(G \setminus K, \mathbb{Z})$ | First graph complement homology group protecting 4-strand relic stability | [§22.1.2.1](/monograph/output/relics/22.1/#22.1.2.1) |
-| $\hat{T}^a$ | Standard Model gauge generator annihilating sterile 4-strand relic states | [§22.1.3](/monograph/output/relics/22.1/#22.1.3) |
-| $m_{B_4}$ | Ground-state rest mass of 4-strand dark relic ($= 5.0265\text{ GeV}$) | [§22.1.4](/monograph/output/relics/22.1/#22.1.4) |
-| $\kappa_H$ | Hadronic / crystallization scale mass quantum ($\approx 314.159\text{ MeV}$) | [§22.1.4](/monograph/output/relics/22.1/#22.1.4) |
-| $C[\beta_4]$ | Crossing complexity of minimal 4-strand defect ($=16$) | [§22.1.4](/monograph/output/relics/22.1/#22.1.4) |
-| $n_{B_4}$ | Volumetric number density of 4-strand dark relics | [§22.1.5](/monograph/output/relics/22.1/#22.1.5) |
-| $\xi(t_{\text{cryst}})$ | Kibble-Zurek topological correlation length at crystallization freeze-out | [§22.1.5](/monograph/output/relics/22.1/#22.1.5) |
-| $\rho_{vac}$ | Holographic vacuum energy density ($\approx 10^{-122} \rho_{Pl}$) | [§22.2.1](/monograph/output/relics/22.2/#22.2.1) |
-| $P_{vac}$ | Master Equation vacuum negative isotropic pressure ($-\rho_{vac} c^2$) | [§22.2.1](/monograph/output/relics/22.2/#22.2.1) |
-| $w$ | Dark energy equation of state parameter ($= -1.000$) | [§22.2.1](/monograph/output/relics/22.2/#22.2.1) |
-| $L_{IR}$ | Cosmological holographic infrared horizon radius ($c H_0^{-1}$) | [§22.2.1](/monograph/output/relics/22.2/#22.2.1) |
-| $J_+$ | Equilibrium unpinned 3-cycle creation current density ($\approx 0.0256\text{ cycles/tick/node}$) | [§22.2.2](/monograph/output/relics/22.2/#22.2.2) |
-| $\sigma_{\text{geom}}$ | Atmospheric hadronic-scale geometric contact cross section ($\approx 30\text{ mb}$) | [§22.3.1](/monograph/output/relics/22.3/#22.3.1) |
-| $\lambda_{\text{CMB}}$ | Relic mean free path through CMB photon bath ($\to \infty$) | [§22.3.1](/monograph/output/relics/22.3/#22.3.1) |
-| $\sigma_{\text{SI}}$ | Spin-independent dark matter-nucleon scattering cross section | [§22.3.6.2](/monograph/output/relics/22.3/#22.3.6.2) |
-| $t_{\text{sat}}$ | Master Equation attractor saturation timescale ($\approx 13.8\text{ Gyr}$) | [§22.4.3](/monograph/output/relics/22.4/#22.4.3) |
-| $\Delta \ln a$ | Cosmic coincidence window expansion duration ($= 1.535$ $e$-folds) | [§22.4.4](/monograph/output/relics/22.4/#22.4.4) |
-| $\mathcal{C}_{\text{core}}$ | Saturated graph core induced subgraph at extreme compression | [§23.1.1](/monograph/output/extremes/23.1/#23.1.1) |
-| $\rho_{\text{crit}}$ | Critical incompressible 3-cycle packing density ($1/(6\mu_0) \approx 0.4178$) | [§23.1.1](/monograph/output/extremes/23.1/#23.1.1) |
-| $V_{\text{core}}$ | Asymptotic saturated core spatial volume lower bound | [§23.1.2](/monograph/output/extremes/23.1/#23.1.2) |
-| $P_{\text{acc}}(v)$ | Steric exponentially suppressed rewrite acceptance probability | [§23.1.3](/monograph/output/extremes/23.1/#23.1.3) |
-| $R(v)$ | Bounded discrete scalar curvature ($R(v) \le 6/\ell_0^2$) | [§23.1.6](/monograph/output/extremes/23.1/#23.1.6) |
-| $N(r)$ | Emergent gravitational lapse function in regular black hole core | [§23.1.7](/monograph/output/extremes/23.1/#23.1.7) |
-| $R_{\text{core}}$ | Minimum quantum core radius of non-singular regular black holes | [§23.1.8.1](/monograph/output/extremes/23.1/#23.1.8.1) |
-| $\mathcal{H}_{\text{desync}}$ | Causal desynchronization horizon boundary ($N(x)=0$) | [§23.2.1](/monograph/output/extremes/23.2/#23.2.1) |
-| $S(\mathcal{H})$ | Horizon boundary entropy ($S/k_B=A(\mathcal H)/(4\ell_P^2)$) | [§23.2.2](/monograph/output/extremes/23.2/#23.2.2) |
-| $\Delta\tau_{\text{cycle}}(r)$ | Proper-time error-correction syndrome extraction latency | [§23.2.4](/monograph/output/extremes/23.2/#23.2.4) |
-| $\hat{\mathcal{E}}_{\text{Hawking}}$ | Boundary swap Hawking evaporation unitary transition operator | [§23.3.1](/monograph/output/extremes/23.3/#23.3.1) |
-| $t_{\text{Page}}$ | Unitary quantum island entanglement turnover Page time ($\approx 0.5679 t_{\text{evap}}$) | [§23.3.2](/monograph/output/extremes/23.3/#23.3.2) |
-| $\Gamma_{\text{emit}}(\omega)$ | Discrete path-sum Hawking instanton emission rate | [§23.3.3](/monograph/output/extremes/23.3/#23.3.3) |
-| $\mathcal{M}_{\text{deg}}$ | Degenerate tripartite braid media codespace lattice | [§23.4.1](/monograph/output/extremes/23.4/#23.4.1) |
-| $M_{\text{TOV}}$ | Relativistic tripartite maximum neutron star mass threshold ($\approx 2.14 M_\odot$) | [§23.4.2](/monograph/output/extremes/23.4/#23.4.2) |
-| $P_{\text{deg}}$ | Relativistic fermionic braid degeneracy pressure | [§23.4.3](/monograph/output/extremes/23.4/#23.4.3) |
-| $\Psi_{\text{cond}}$ | Macroscopic Cooper braid stabilizer condensate state | [§23.5.1](/monograph/output/extremes/23.5/#23.5.1) |
-| $\rho_{\text{DC}}$ | Macroscopic DC electrical resistivity ($= 0$) | [§23.5.2](/monograph/output/extremes/23.5/#23.5.2) |
-| $p_{\text{th}}$ | 3D stabilizer percolation fault-tolerance threshold ($\approx 0.104$) | [§23.5.5](/monograph/output/extremes/23.5/#23.5.5) |
-| $\mathcal{G}_{\text{SC}}$ | Superconducting graph discrete $U(1)$ gauge invariance group | [§23.6.1](/monograph/output/extremes/23.6/#23.6.1) |
-| $\lambda_L$ | London magnetic screening penetration depth ($\approx 21.69\text{ nm}$) | [§23.6.2](/monograph/output/extremes/23.6/#23.6.2) |
-| $\Phi_0$ | Fundamental homological magnetic fluxoid quantum ($h/(2e)$) | [§23.6.5](/monograph/output/extremes/23.6/#23.6.5) |
-| $\hat{H}_{\text{Ryd}}$ | Driven-dissipative Rydberg blockade Hamiltonian | [§24.1.1](/monograph/conclusion/universality/24.1/#24.1.1) |
-| $R_b$ | Rydberg blockade exclusion radius | [§24.1.1](/monograph/conclusion/universality/24.1/#24.1.1) |
-| $R_{\text{fac}}$ | Rydberg facilitation resonance radius | [§24.1.1](/monograph/conclusion/universality/24.1/#24.1.1) |
-| $\rho_{\text{Ryd}}^*$ | Synthetic quasi-stationary vacuum density ($\approx 0.037061$) | [§24.1.2](/monograph/conclusion/universality/24.1/#24.1.2) |
-| $S_v, S_p$ | Trivalent stabilizer vertex divergence and plaquette flux checks | [§24.2.1](/monograph/conclusion/universality/24.2/#24.2.1) |
-| $\hat{U}_{\text{synd}}$ | Transpiled trivalent stabilizer syndrome extraction operator | [§24.2.1](/monograph/conclusion/universality/24.2/#24.2.1) |
-| $\Delta t_{\text{circ}}$ | Minimal trivalent syndrome extraction circuit depth ($4\tau_{\text{gate}}$) | [§24.2.1](/monograph/conclusion/universality/24.2/#24.2.1) |
-| $\epsilon_L$ | Logical qubit error rate per syndrome extraction cycle | [§24.2.2](/monograph/conclusion/universality/24.2/#24.2.2) |
-| $\hat{\Phi}(L, t)$ | Discrete metric optical phase shift operator | [§24.3.1](/monograph/conclusion/universality/24.3/#24.3.1) |
-| $S_h(f)$ | Holographic strain cross-power spectral density | [§24.3.1](/monograph/conclusion/universality/24.3/#24.3.1) |
-| $\Diamond_x$ | Spacetime causal diamond of cavity optical path | [§24.3.3](/monograph/conclusion/universality/24.3/#24.3.3) |
-| $\lvert \Psi_{\text{bif}} \rangle$ | Geodesically bifurcated center-of-mass spatial superposition | [§24.4.1](/monograph/conclusion/universality/24.4/#24.4.1) |
-| $\mathcal{F}_{\text{graph}}$ | Inner product overlap of disjointly deformed graph states | [§24.4.1](/monograph/conclusion/universality/24.4/#24.4.1) |
-| $\Gamma_{\text{dec}}$ | Discrete lapse desynchronization decoherence rate | [§24.4.2](/monograph/conclusion/universality/24.4/#24.4.2) |
-| $E_\Delta$ | Relational gravitational self-energy difference | [§24.4.3](/monograph/conclusion/universality/24.4/#24.4.3) |
-| $\mathcal{H}_{\text{phys}}$ | Gauge-invariant physical state space of ribbon networks | [§25.1.1](/monograph/conclusion/derivations/25.1/#25.1.1) |
-| $\hat{P}_v$ | Local Haar compact Lie group averaging projector | [§25.1.2](/monograph/conclusion/derivations/25.1/#25.1.2) |
-| $\mathcal{P}_{\text{gauge}}$ | Global compact Lie group averaging projector | [§25.1.3](/monograph/conclusion/derivations/25.1/#25.1.3) |
-| $\hat{\mathbf{E}}_e^2$ | Non-Abelian electric Casimir operator | [§25.1.4](/monograph/conclusion/derivations/25.1/#25.1.4) |
-| $\lvert \Omega \rangle$ | Non-degenerate gauge-invariant vacuum state | [§25.1.5](/monograph/conclusion/derivations/25.1/#25.1.5) |
-| $\Delta_{\text{YM}}$ | Non-perturbative Yang-Mills topological mass gap | [§25.2.1](/monograph/conclusion/derivations/25.2/#25.2.1) |
-| $C(K)$ | Knot minimal crossing number invariant | [§25.2.2](/monograph/conclusion/derivations/25.2/#25.2.2) |
-| $\mathcal{E}(c)$ | Minimal elastic Casimir deformation energy bound ($\ge \kappa\hbar c/\ell_0$) | [§25.2.3](/monograph/conclusion/derivations/25.2/#25.2.3) |
-| $\kappa_{\text{eff}}$ | Effective multi-crossing ribbon Casimir modulus | [§25.2.4](/monograph/conclusion/derivations/25.2/#25.2.4) |
-| $\Delta_{\text{pl}}$ | Planar plaquette flux spectral gap | [§25.2.5](/monograph/conclusion/derivations/25.2/#25.2.5) |
-| $\Lambda_{\text{YM}}$ | Dynamically transmuted non-perturbative hadronic scale | [§25.3.1](/monograph/conclusion/derivations/25.3/#25.3.1) |
-| $\mathcal{D}_b$ | Real-space causal poset block-decimation operator | [§25.3.2](/monograph/conclusion/derivations/25.3/#25.3.2) |
-| $a_r(\beta)$ | Normalized character expansion ratio | [§25.3.3](/monograph/conclusion/derivations/25.3/#25.3.3) |
-| $\beta_0$ | One-loop non-Abelian Callan-Symanzik beta function coefficient | [§25.3.4](/monograph/conclusion/derivations/25.3/#25.3.4) |
-| $\mathcal{W}(R, T)$ | Rectangular non-Abelian Wilson loop operator | [§25.4.1](/monograph/conclusion/derivations/25.4/#25.4.1) |
-| $\sigma_0$ | Bare lattice quark confinement string tension | [§25.4.2](/monograph/conclusion/derivations/25.4/#25.4.2) |
-| $\sigma_{\text{phys}}$ | Renormalized physical quark confinement string tension | [§25.4.4](/monograph/conclusion/derivations/25.4/#25.4.4) |
-| $\hat{R}_{\text{snap}}$ | Dynamical ribbon bisection string-breaking rewrite operator | [§25.4.5](/monograph/conclusion/derivations/25.4/#25.4.5) |
-| $R_c$ | Meson pair crossover saturation distance ($\approx 1.2\text{ fm}$) | [§25.4.6](/monograph/conclusion/derivations/25.4/#25.4.6) |
-| $\mathcal{A}(\Sigma_+)$ | Causal poset antichain observable algebra | [§25.5.2](/monograph/conclusion/derivations/25.5/#25.5.2) |
-| $\Theta$ | Causal poset wedge reflection time-involution operator | [§25.5.3](/monograph/conclusion/derivations/25.5/#25.5.3) |
-| $\hat{T}$ | Discrete causal poset transfer matrix operator | [§25.5.4](/monograph/conclusion/derivations/25.5/#25.5.4) |
-| $R_{\text{gap}}$ | Dimensionless gap-to-string tension scaling ratio ($3\sqrt{\kappa}$) | [§25.6.1](/monograph/conclusion/derivations/25.6/#25.6.1) |
-| $\mathcal{G}$ | Universal relational causal graph substrate | [§26.1.1](/monograph/conclusion/synthesis/26.1/#26.1.1) |
-| $\operatorname{Aut}(\mathcal{G})$ | Automorphism group of the relational causal network | [§26.1.2](/monograph/conclusion/synthesis/26.1/#26.1.2) |
-| $\hat{P}_{\mathcal{S}}$ | Comonadic stabilizer projection operator | [§26.1.3](/monograph/conclusion/synthesis/26.1/#26.1.3) |
-| $\mathcal{H}_{\text{univ}}$ | Universal state space of the causal network | [§26.1.3](/monograph/conclusion/synthesis/26.1/#26.1.3) |
-| $\Delta S_{\text{rel}}$ | Relational entropy generated by discrete lapse desynchronization | [§26.1.4](/monograph/conclusion/synthesis/26.1/#26.1.4) |
-| $b_1(\mathcal{G})$ | First Betti number of causal graph cycle homology | [§26.1.5](/monograph/conclusion/synthesis/26.1/#26.1.5) |
-| $\hat{\mathcal{I}}$ | Global cycle-inversion duality operator | [§26.1.5](/monograph/conclusion/synthesis/26.1/#26.1.5) |
-| $R_{\min}$ | Minimum spatial scale under cycle-basis inversion ($\approx \ell_0$) | [§26.1.5](/monograph/conclusion/synthesis/26.1/#26.1.5) |
-| $\Sigma_{\text{QES}}$ | Cosmological quantum extremal surface | [§26.1.5](/monograph/conclusion/synthesis/26.1/#26.1.5) |
-| $S_{\text{vac}}$ | Ground-state vacuum code entropy per erased link ($=\ln 2$) | [§26.1.5](/monograph/conclusion/synthesis/26.1/#26.1.5) |
-| $C_{\mu\nu\rho\sigma}$ | Conformal Weyl curvature tensor | [§26.1.5](/monograph/conclusion/synthesis/26.1/#26.1.5) |
-| $T^\mu_\mu$ | Trace of the energy-momentum tensor in conformal epoch | [§26.1.5](/monograph/conclusion/synthesis/26.1/#26.1.5) |
-| $p_{\text{eff}}$ | Effective error rate per graph rewrite step | [§26.2.2](/monograph/conclusion/synthesis/26.2/#26.2.2) |
-| $\mathcal{O}$ | Embedded localized braided observer subsystem | [§26.3](/monograph/conclusion/synthesis/26.3/#26.3) |
-| $\hat{\mathcal{W}}_{\text{loop}}$ | Self-observing participatory cosmic closure operator | [§26.3](/monograph/conclusion/synthesis/26.3/#26.3) |
+| $L(u,v), D(u,v)$ | Uniform-ruler physical distance $b(C/N)^{1/3}D(u,v)$ and undirected hop distance | [§19.2.5](/monograph/output/inflation/19.2/#19.2.5) |
+| $L(t)$ | Intrinsic geodesic distance between fixed comoving endpoints ($L(t)=a(t)d_{\bar{g}}(u,v)$) | [§19.2.7](/monograph/output/inflation/19.2/#19.2.7) |
+| $d_S, d_H$ | Spectral and Hausdorff dimensions under the joint continuum comparison hypotheses | [§19.3.1](/monograph/output/inflation/19.3/#19.3.1) |
+| $B_4(v, R)$ | Spacetime ball of radius $R$ in the spatial-shell and time-layer product metric | [§19.3.2](/monograph/output/inflation/19.3/#19.3.2) |
+| $\Delta_{G_n}$ | Consistently weighted nonnegative graph Laplacian at comparison mesh $\ell_n$ | [§19.3.3](/monograph/output/inflation/19.3/#19.3.3) |
+| $A_j, \rho_2$ | Event that all rewrites through tick $j$ pass AEC and limiting second-rewrite density ($\approx 0.85595$) | [§19.4.1](/monograph/output/inflation/19.4/#19.4.1) |
+| $\rho_0$ | Initial intensive density in the frictionless scalar comparison model (threshold $1/18$) | [§19.4.8](/monograph/output/inflation/19.4/#19.4.8) |
+| $\rho(t)$ | Intensive 3-cycle density ($C(t)/N(t)$ for the selected region population) | [§19.4.9](/monograph/output/inflation/19.4/#19.4.9) |
+| $K_L, K_B$ | Conditional variance coefficients for leaf-group ($\approx 0.27001$) and deep interior (upper bound coefficient $\approx 0.03752$) averages | [§19.5.1](/monograph/output/inflation/19.5/#19.5.1) |
+| $G_{vw}$ | Entry of the finite undirected Bethe comparison resolvent $(4I-A)^{-1}$ | [§19.5.5](/monograph/output/inflation/19.5/#19.5.5) |
+| $\lambda_1$ | Smallest positive normalized Laplacian eigenvalue on the finite Bethe tree | [§19.5.6](/monograph/output/inflation/19.5/#19.5.6) |
+| $\Gamma(\rho), \gamma_0, \eta_0$ | Excess-stress fresh-vertex nucleation rate $\gamma_0(\rho-\rho^*)_+^2 e^{-c\rho}$, prefactor, and bottleneck gap | [§19.6.1](/monograph/output/inflation/19.6/#19.6.1) |
+| $R_2(\rho), \rho_t, R_{2,\min}$ | Overdense balance ratio, unique bottleneck density ($\approx 0.154514$), and minimum value ($\approx 5.099726$) | [§19.6.1](/monograph/output/inflation/19.6/#19.6.1) |
+| $H_s(\rho), N_L$ | Drift-time Hubble rate $[F(\rho)+\Gamma(\rho)]/(3\rho)$ and constant drift-to-proper lapse $\mathrm{d}t/\mathrm{d}s$ | [§19.6.1](/monograph/output/inflation/19.6/#19.6.1) |
+| $\varepsilon_1, \varepsilon_2, n_s, r$ | First and second Hubble-flow parameters, scalar spectral index, and tensor-to-scalar ratio | [§19.6.1](/monograph/output/inflation/19.6/#19.6.1) |
+| $\mathcal{P}_{\mathcal{R}}(k), A_s$ | Horizon-exit scalar curvature power spectrum and Planck pivot amplitude ($2.10 \times 10^{-9}$) | [§19.6.1](/monograph/output/inflation/19.6/#19.6.1) |
+| $\rho_{\mathrm{up}}, \rho_{\mathrm{exit}}$ | Upper positive-$\varepsilon_1$ plateau boundary ($\approx 0.179978$) and graceful-exit density ($\approx 0.140717$) | [§19.6.4](/monograph/output/inflation/19.6/#19.6.4) |
+| $\alpha_s$ | Scalar spectral running $\mathrm{d}n_s/\mathrm{d}\ln k$ at horizon exit | [§19.6.5](/monograph/output/inflation/19.6/#19.6.5) |
+| $K, \Omega_k(t)$ | Constant FLRW spatial curvature parameter and relative curvature fraction $-K/(aH)^2$ | [§19.7.1](/monograph/output/inflation/19.7/#19.7.1) |
+| $\rho^*, J, \delta\rho$ | Unique positive density attractor ($\approx 0.037061$), net-flux Jacobian $F'(\rho^*) \approx -0.332922$, and linear displacement | [§19.7.3](/monograph/output/inflation/19.7/#19.7.3) |
+| $\rho_m, h_m, T_{\mathrm{RH}}$ | Smooth $\varepsilon_1 = 2$ radiation-join density ($\approx 0.137404$), join drift Hubble rate, and full-thermalization temperature | [§19.7.4](/monograph/output/inflation/19.7/#19.7.4) |
+| $\Gamma_{\mathrm{req}}(s)$ | Required radiation-era vertex-insertion rate $3\rho h(s) - F(\rho)$ sustaining $a \propto t^{1/2}$ | [§19.7.4](/monograph/output/inflation/19.7/#19.7.4) |
+| $T_{\mathrm{RH}}, \omega_0$ | Post-inflationary reheating temperature ($\approx 1.6075 \times 10^{15}\,\mathrm{GeV}$) and locked drift clock $N_L^{-1} = 3.557 \times 10^{14}\,\mathrm{GeV}$ | [§20.1.1](/monograph/output/nucleosynthesis/20.1/#20.1.1) |
+| $\rho_{\mathrm{exit}}, H_{\mathrm{exit}}$ | Locked Chapter 19 graceful-exit density ($0.140717$) and physical exit Hubble rate ($4.297 \times 10^{12}\,\mathrm{GeV}$) | [§20.1.1](/monograph/output/nucleosynthesis/20.1/#20.1.1) |
+| $\rho_{\mathrm{ex}}, \rho_{\mathrm{rad}}, u_{\mathrm{rad}}$ | Excess cycle energy density, radiation energy density, and normalized radiation fraction $\rho_{\mathrm{rad}}/\rho_{\mathrm{end}}$ | [§20.1.1](/monograph/output/nucleosynthesis/20.1/#20.1.1) |
+| $F(\rho), \rho^*$ | Canonical Master Equation flux and equilibrium attractor ($\approx 0.037061$, with Jacobian $J \approx -0.332922$) | [§20.1.2](/monograph/output/nucleosynthesis/20.1/#20.1.2) |
+| $H_s^{\mathrm{FRW}}, \Delta N$ | Drift-time Friedmann expansion rate and e-folds elapsed during reheating ($\Delta N_{\mathrm{peak}} \approx 0.08907$) | [§20.1.3](/monograph/output/nucleosynthesis/20.1/#20.1.3) |
+| $g_*$ | Effective relativistic degrees of freedom ($106.75, 17.25, 10.75, 3.363$) | [§20.1.5](/monograph/output/nucleosynthesis/20.1/#20.1.5) |
+| $M_1, M_2, M_3$ | Three-generation heavy Majorana masses ($7.018 \times 10^{10}$, $3.0 \times 10^{14}$, $2.36 \times 10^{16}\,\mathrm{GeV}$) | [§20.2.1](/monograph/output/nucleosynthesis/20.2/#20.2.1) |
+| $\eta_B, Y_{B-L}$ | Cosmic baryon-to-photon ratio ($6.12 \times 10^{-10}$) and conserved $B - L$ yield per entropy | [§20.2.1](/monograph/output/nucleosynthesis/20.2/#20.2.1) |
+| $\chi(\beta), W_\pm$ | Cyclic $\mathbb{Z}_3$ braid character and folded half-segment writhes ($\pm 1$, giving $\delta = 2\pi/3$) | [§20.2.2](/monograph/output/nucleosynthesis/20.2/#20.2.2) |
+| $m_1, m_2, m_3, \sum m_\nu$ | Normal-ordered active neutrino masses ($1.284, 8.709, 49.544\,\mathrm{meV}$) and cosmological sum ($0.0595\,\mathrm{eV}$) | [§20.2.3](/monograph/output/nucleosynthesis/20.2/#20.2.3) |
+| $v_{\mathrm{EW}}, Y$ | Electroweak scale ($174.104\,\mathrm{GeV}$) and Casas-Ibarra Yukawa matrix | [§20.2.3](/monograph/output/nucleosynthesis/20.2/#20.2.3) |
+| $N_f, N_H$ | Fermion families ($3$) and Higgs doublets ($1$, fixing $C_{\mathrm{sph}} = 28/79$) | [§20.2.4](/monograph/output/nucleosynthesis/20.2/#20.2.4) |
+| $z, K, D(z), W(z), I(K)$ | Inverse temperature $M_1/T$, washout parameter $\tilde m_1/m_*$, decay/washout rates, and dynamic efficiency integral | [§20.2.5](/monograph/output/nucleosynthesis/20.2/#20.2.5) |
+| $M_0, M_s, \Delta M$ | Light/strange constituent quark masses ($260, 450\,\mathrm{MeV}$) and RG-matched splitting $M_d - M_u = 3.30\,\mathrm{MeV}$ | [§20.3.1](/monograph/output/nucleosynthesis/20.3/#20.3.1) |
+| $E_{\mathrm{hyp}}, A, m^{\mathrm{EM}}$ | Color-hyperfine interaction energy, $\Delta - N$ calibrated coupling, and electromagnetic self-energy shift | [§20.3.1](/monograph/output/nucleosynthesis/20.3/#20.3.1) |
+| $C_{\mathrm{pair}}$ | Double-twist pair-credit functional falsified on the $\Xi^- - \Xi^0$ octet doublet ($\Delta C = -1$) | [§20.3.3](/monograph/output/nucleosynthesis/20.3/#20.3.3) |
+| $\Delta E_{\mathrm{strong}}$ | Linearized strong isodoublet mass splitting obeying the exact Coleman-Glashow identity | [§20.3.4](/monograph/output/nucleosynthesis/20.3/#20.3.4) |
+| $Y_n, Y_p, Y_d, Y_t, Y_{{}^3\mathrm{He}}, Y_\alpha$ | Six nuclear mass-number fractions obeying exact baryon conservation $\sum A_i Y_i = 1$ | [§20.4.1](/monograph/output/nucleosynthesis/20.4/#20.4.1) |
+| $Y_p, \mathrm{D/H}, \tau_n$ | Primordial Helium-4 mass fraction ($0.24184$), trace deuterium ratio ($3.3642 \times 10^{-5}$), and neutron lifetime ($879.4\,\mathrm{s}$) | [§20.4.1](/monograph/output/nucleosynthesis/20.4/#20.4.1) |
+| $s_{\mathrm{fac}}(T_\gamma), \eta(T_\gamma), u$ | Exact $e^+e^-$ entropy factor, conserved baryon dilution $\eta_{\mathrm{late}}\,s_{\mathrm{fac}}(T_\gamma)$, and log-temperature $u = \ln(1\,\mathrm{MeV}/T_\gamma)$ | [§20.4.2](/monograph/output/nucleosynthesis/20.4/#20.4.2) |
+| $\Gamma_{np}, \Gamma_{pn}, J_0$ | Overflow-safe Born-level weak interconversion rates and dimensionless beta-decay phase-space constant | [§20.4.3](/monograph/output/nucleosynthesis/20.4/#20.4.3) |
+| $T_{\mathrm{peak}}(d)$ | Kinetic deuterium-peak temperature ($0.0718\,\mathrm{MeV}$, where $Y_d/Y_n = 0.0613$ at peak $Y_d$) | [§20.4.5](/monograph/output/nucleosynthesis/20.4/#20.4.5) |
+| $B_4$ | Four-strand Artin braid group | [§21.1.1](/monograph/output/relics/21.1/#21.1.1) |
+| $\kappa_B$ | Hadronic crossing energy unit $m_p/3 = 312.757\,\mathrm{MeV}$ | [§21.1.1](/monograph/output/relics/21.1/#21.1.1) |
+| $m_{B_4}$ | Rest mass of the selected four-strand dark relic, $\frac{16}{3}m_p = 5.004118\,\mathrm{GeV}$ | [§21.1.1](/monograph/output/relics/21.1/#21.1.1) |
+| $Y_+$ | Dark relic number yield per unit entropy | [§21.1.1](/monograph/output/relics/21.1/#21.1.1) |
+| $Y_-$ | Anti-relic number yield per unit entropy | [§21.1.1](/monograph/output/relics/21.1/#21.1.1) |
+| $y_\infty$ | Limiting late-time minority anti-relic yield $Y_-(\infty)$ | [§21.1.1](/monograph/output/relics/21.1/#21.1.1) |
+| $\Omega_c$ | Cold dark matter cosmic density parameter | [§21.1.1](/monograph/output/relics/21.1/#21.1.1) |
+| $\Omega_b$ | Baryon cosmic density parameter | [§21.1.1](/monograph/output/relics/21.1/#21.1.1) |
+| $D_k$ | Alternating four-strand closure $\widehat{\beta^k}$ with $c(D_k) = 4k$ for $k \ge 2$ | [§21.1.2](/monograph/output/relics/21.1/#21.1.2) |
+| $\operatorname{br}(D_4)$ | Exact braid index ($4$) of the selected four-strand dark relic | [§21.1.2](/monograph/output/relics/21.1/#21.1.2) |
+| $P_3$ | Orthogonal projection onto the three-strand Standard Model sector | [§21.1.3](/monograph/output/relics/21.1/#21.1.3) |
+| $P_4$ | Orthogonal projection onto the four-strand dark relic sector | [§21.1.3](/monograph/output/relics/21.1/#21.1.3) |
+| $\mu_4$ | Extended sphaleron dark-sector chemical potential ($\frac{33}{7}\mu_Q$) | [§21.1.5](/monograph/output/relics/21.1/#21.1.5) |
+| $c_4$ | Number of relativistic Weyl-equivalent dark degrees of freedom ($1, 2, 3$) | [§21.1.5](/monograph/output/relics/21.1/#21.1.5) |
+| $\sigma/m_{B_4}$ | Dark self-scattering cross-section per unit mass ($\le 2.194 \times 10^{-3}\,\mathrm{cm}^2/\mathrm{g}$) | [§21.1.7](/monograph/output/relics/21.1/#21.1.7) |
+| $\Lambda_{\mathrm{eff}}$ | Global unimodular cosmological integration constant ($\partial_\nu\Lambda_{\mathrm{eff}} = 0$) | [§21.2.1](/monograph/output/relics/21.2/#21.2.1) |
+| $\rho_\Lambda$ | Macroscopic dark-energy density ($2.521 \times 10^{-47}\,\mathrm{GeV}^4$) | [§21.2.1](/monograph/output/relics/21.2/#21.2.1) |
+| $N_f^{\max}$ | de Sitter horizon binary-plaquette capacity ($4.768 \times 10^{122}$) | [§21.2.1](/monograph/output/relics/21.2/#21.2.1) |
+| $\mathcal{V}_4$ | Past causal spacetime four-volume ($\sim H_0^{-4}$) in unimodular fluctuation scaling | [§21.2.6](/monograph/output/relics/21.2/#21.2.6) |
+| $t_{\mathrm{acc}}$ | Cosmic time at onset of accelerated expansion ($\ddot a = 0$) | [§21.3.1](/monograph/output/relics/21.3/#21.3.1) |
+| $t_{\mathrm{eq}}$ | Cosmic time of matter-vacuum equality ($\Omega_m = \Omega_\Lambda$) | [§21.3.1](/monograph/output/relics/21.3/#21.3.1) |
+| $x_e$ | Free-electron fraction $n_e/n_H$ during cosmological recombination | [§22.1.1](/monograph/output/web/22.1/#22.1.1) |
+| $\sigma_T$ | Thomson scattering cross-section | [§22.1.1](/monograph/output/web/22.1/#22.1.1) |
+| $\tau(z)$ | Thomson optical depth integrated from redshift $0$ to $z$ | [§22.1.1](/monograph/output/web/22.1/#22.1.1) |
+| $g_z$ | Recombination visibility density with respect to redshift | [§22.1.1](/monograph/output/web/22.1/#22.1.1) |
+| $T_m$ | Kinetic temperature of matter in the recombination plasma | [§22.1.5](/monograph/output/web/22.1/#22.1.5) |
+| $r_s$ | Comoving sound horizon at photon decoupling | [§22.2.1](/monograph/output/web/22.2/#22.2.1) |
+| $D_M$ | Transverse comoving distance to last scattering $z_*$ | [§22.2.1](/monograph/output/web/22.2/#22.2.1) |
+| $\theta_*$ | Angular sound horizon scale $r_s(z_*)/D_M$ in radians | [§22.2.1](/monograph/output/web/22.2/#22.2.1) |
+| $\ell_*$ | Acoustic phase spacing $\pi/\theta_*$ | [§22.2.1](/monograph/output/web/22.2/#22.2.1) |
+| $\mathcal{D}_{\mathrm{vis}}(k)$ | Visibility-averaged Silk damping transfer over the Peebles profile | [§22.2.1](/monograph/output/web/22.2/#22.2.1) |
+| $C_\ell$ | Angular CMB temperature power at multipole $\ell$ | [§22.2.1](/monograph/output/web/22.2/#22.2.1) |
+| $\Theta_0$ | Photon temperature monopole perturbation ($\delta_\gamma/4$) | [§22.2.2](/monograph/output/web/22.2/#22.2.2) |
+| $r_D$ | Comoving Silk photon diffusion length | [§22.2.7](/monograph/output/web/22.2/#22.2.7) |
+| $\ell_{D,\mathrm{eff}}$ | Effective visibility-averaged damping multipole ($1636.9$ Linked) | [§22.2.7.1](/monograph/output/web/22.2/#22.2.7.1) |
+| $D_\ell$ | Projected CMB angular power $\ell(\ell + 1)C_\ell T_0^2/(2\pi)$ in $\mu\mathrm{K}^2$ | [§22.2.8.1](/monograph/output/web/22.2/#22.2.8.1) |
+| $\delta_c$ | Cold dark matter linear density contrast | [§22.3.1](/monograph/output/web/22.3/#22.3.1) |
+| $\delta_b$ | Baryon linear density contrast | [§22.3.1](/monograph/output/web/22.3/#22.3.1) |
+| $M_J$ | Physical baryonic Jeans mass | [§22.3.5](/monograph/output/web/22.3/#22.3.5) |
+| $P_m(k,a)$ | Linear matter power spectrum in $\mathrm{Mpc}^3$ | [§22.4.1](/monograph/output/web/22.4/#22.4.1) |
+| $\sigma_s^2$ | Variance of smoothed density contrast and tidal Hessian trace | [§22.4.1](/monograph/output/web/22.4/#22.4.1) |
+| $z_d$ | Redshift at unit baryon drag depth | [§22.4.3](/monograph/output/web/22.4/#22.4.3) |
+| $\sigma_8$ | Linear rms matter fluctuation on $8\,h^{-1}\mathrm{Mpc}$ spheres | [§22.4.5](/monograph/output/web/22.4/#22.4.5) |
+| $\mathcal{D}_{ij}$ | Reference tidal Hessian with Fourier components $\hat k_i\hat k_j\delta_s$ | [§22.4.9](/monograph/output/web/22.4/#22.4.9) |
+| $r_{\mathrm{BAO}}$ | Real-space baryon acoustic oscillation peak scale | [§22.4.10.1](/monograph/output/web/22.4/#22.4.10.1) |
+| $\mathbf{q}$ | Comoving Lagrangian mass label carried by a particle trajectory | [§23.1.1](/monograph/output/structure/23.1/#23.1.1) |
+| $\mathbf{X}$ | Comoving Eulerian position $\mathbf{q} - D(t)\nabla\phi$ in the Zel'dovich map | [§23.1.1](/monograph/output/structure/23.1/#23.1.1) |
+| $C_f$ | Cumulative collapse rank (principal directions reaching zero stretch by $D_f$) | [§23.1.1](/monograph/output/structure/23.1/#23.1.1) |
+| $p(\lambda)$ | Doroshkevich joint probability density of ordered Gaussian tidal eigenvalues | [§23.1.3](/monograph/output/structure/23.1/#23.1.3) |
+| $\rho_{\mathrm{phys}}$ | Physical mass density summed over all regular inverse multistream branches | [§23.1.5](/monograph/output/structure/23.1/#23.1.5) |
+| $\mathbf{u}$ | Mass-weighted multistream velocity $\mathbf{j}/\rho$ | [§23.2.1](/monograph/output/structure/23.2/#23.2.1) |
+| $\rho_{\mathrm{cap}}$ | Joint cell-average mass density capacity ceiling | [§23.2.6](/monograph/output/structure/23.2/#23.2.6) |
+| $F_{ij}$ | Feasible mass transfer sent from source cell $i$ to destination cell $j$ | [§23.2.7](/monograph/output/structure/23.2/#23.2.7) |
+| $\delta_{\mathrm{shell}}$ | Density contrast of the compensating overdense void ridge | [§23.3.1](/monograph/output/structure/23.3/#23.3.1) |
+| $\mathcal{E}$ | Regional Master Equation cycle-drift remainder under expansion | [§23.3.2](/monograph/output/structure/23.3/#23.3.2) |
+| $\tau_{\mathrm{relax}}$ | Linear Master Equation relaxation time in drift units | [§23.3.3.1](/monograph/output/structure/23.3/#23.3.3.1) |
+| $a_{\mathcal{D}}$ | Volume-averaged Buchert scale factor of comoving domain | [§23.4.1](/monograph/output/structure/23.4/#23.4.1) |
+| $\mathcal{Q}_{\mathcal{D}}$ | Buchert kinematic backreaction $\frac{2}{3}\operatorname{Var}_{\mathcal{D}}(\theta) - 2\langle\sigma^2\rangle$ | [§23.4.1](/monograph/output/structure/23.4/#23.4.1) |
+| $H_{\mathcal{D}}$ | Domain-averaged Hubble expansion rate $\dot a_{\mathcal{D}}/a_{\mathcal{D}}$ | [§23.4.2](/monograph/output/structure/23.4/#23.4.2) |
+| $\Omega_{\mathcal{Q}}$ | Dimensionless kinematic backreaction fraction $\mathcal{Q}_{\mathcal{D}}/(6H_{\mathcal{D}}^2)$ | [§23.4.7](/monograph/output/structure/23.4/#23.4.7) |
+| $q_{\mathcal{D}}$ | Domain-averaged cosmological deceleration parameter | [§23.4.7](/monograph/output/structure/23.4/#23.4.7) |
+| $\gamma_4$ | Lorentz factor of an ultra-high-energy four-strand dark relic | [§23.5.2.1](/monograph/output/structure/23.5/#23.5.2.1) |
+| $E_{\rm GZK}$ | Greisen-Zatsepin-Kuzmin reference energy ($50\,\mathrm{EeV}$) | [§23.5.9.1](/monograph/output/structure/23.5/#23.5.9.1) |
+| $\omega_0^2$ | Lowest squared radial pulsation frequency in asymptotic time | [§24.1.1](/monograph/output/extremes/24.1/#24.1.1) |
+| $R_{\mathrm{phys}}$ | Physical stellar radius at zero surface pressure | [§24.1.1](/monograph/output/extremes/24.1/#24.1.1) |
+| $\Gamma_1$ | Cold adiabatic logarithmic pressure derivative of the stellar fluid | [§24.1.2](/monograph/output/extremes/24.1/#24.1.2) |
+| $u_c$ | Central pressure-to-energy ratio $K\rho_c/c^2$ | [§24.1.3](/monograph/output/extremes/24.1/#24.1.3) |
+| $\lambda_{\mathrm{rad}}$ | Dimensionless squared radial pulsation eigenvalue $\omega^2 R_{\mathrm{phys}}^2/c^2$ | [§24.1.4.1](/monograph/output/extremes/24.1/#24.1.4.1) |
+| $M_\odot$ | Solar mass unit for compact-star benchmarks | [§24.1.6.2](/monograph/output/extremes/24.1/#24.1.6.2) |
+| $\epsilon_d$ | Conserved interior dust energy density during spherical collapse | [§24.2.1](/monograph/output/extremes/24.2/#24.2.1) |
+| $x_{\min}$ | Dimensionless inner turning radius $R_{\min}/R_c$ of a nonsingular core bounce | [§24.2.1](/monograph/output/extremes/24.2/#24.2.1) |
+| $K(e)$ | Ollivier-Ricci discrete curvature of a causal graph edge | [§24.2.4](/monograph/output/extremes/24.2/#24.2.4) |
+| $r_H$ | Outer Killing horizon areal radius of the regular exterior | [§24.3.1](/monograph/output/extremes/24.3/#24.3.1) |
+| $A_H$ | Geometric outer horizon area $4\pi r_H^2$ | [§24.3.1](/monograph/output/extremes/24.3/#24.3.1) |
+| $M_e$ | Extremal threshold mass admitting a degenerate double horizon | [§24.3.1](/monograph/output/extremes/24.3/#24.3.1) |
+| $a_f$ | Horizon area per binary plaquette face | [§24.3.1](/monograph/output/extremes/24.3/#24.3.1) |
+| $\Delta t_L$ | Stationary coordinate latency across the regular horizon shell | [§24.3.4](/monograph/output/extremes/24.3/#24.3.4) |
+| $T_+$ | Surface-gravity temperature of the outer regular horizon | [§24.4.1](/monograph/output/extremes/24.4/#24.4.1) |
+| $t_{\mathrm{evap}}$ | Finite Schwarzschild evaporation lifetime comparison scale | [§24.4.3.1](/monograph/output/extremes/24.4/#24.4.3.1) |
+| $x_{\mathrm{cross}}$ | Normalized horizon area fraction at the Page-branch crossing | [§24.4.4](/monograph/output/extremes/24.4/#24.4.4) |
+| $\omega_{BFA}$ | Joint output state of the flagged moving-cut recovery relay | [§24.5.1](/monograph/output/extremes/24.5/#24.5.1) |
+| $h_2$ | Binary Shannon entropy in bits | [§24.5.4](/monograph/output/extremes/24.5/#24.5.4) |
+| $\kappa_A$ | Magnetic plaquette energy coefficient of the gauged Villain lattice | [§25.1.1](/monograph/output/condensates/25.1/#25.1.1) |
+| $\lambda_L$ | London magnetic penetration depth of the paired condensate | [§25.1.1](/monograph/output/condensates/25.1/#25.1.1) |
+| $\eta_L$ | Dimensionless lattice-to-London ratio $a/\lambda_L$ | [§25.1.1](/monograph/output/condensates/25.1/#25.1.1) |
+| $B_j^{\mathrm{half}}$ | Bounded half-space Meissner screening field profile | [§25.1.1](/monograph/output/condensates/25.1/#25.1.1) |
+| $B_j^{\mathrm{slab}}$ | Finite-slab Meissner screening field profile | [§25.1.1](/monograph/output/condensates/25.1/#25.1.1) |
+| $\Phi_0$ | Superconducting magnetic flux quantum $h/(2e)$ | [§25.1.1](/monograph/output/condensates/25.1/#25.1.1) |
+| $W_{\mathrm{pair}}$ | Total braid writhe of a paired fermion condensate carrier | [§25.1.2.1](/monograph/output/condensates/25.1/#25.1.2.1) |
+| $A_\ell$ | Dimensionless noncompact gauge field on an oriented lattice link | [§25.1.3](/monograph/output/condensates/25.1/#25.1.3) |
+| $\mu_{\rm em}$ | Magnetic permeability in the London screening calibration | [§25.1.3.1](/monograph/output/condensates/25.1/#25.1.3.1) |
+| $I_\ell$ | Oriented link supercurrent $a^2 j_\ell$ through a dual face | [§25.1.5.1](/monograph/output/condensates/25.1/#25.1.5.1) |
+| $m^*$ | Effective Cooper-pair mass ($2m_e$) | [§25.1.6.2](/monograph/output/condensates/25.1/#25.1.6.2) |
+| $\varepsilon_v$ | Yukawa energy lower bound per unit squared integer vorticity | [§25.2.1](/monograph/output/condensates/25.2/#25.2.1) |
+| $\mathcal{C}_o$ | Occupied dual vortex cluster anchored at dual vertex $o$ | [§25.2.1](/monograph/output/condensates/25.2/#25.2.1) |
+| $H_m(A)$ | Gauge-fixed Villain energy at fixed integer winding field $m$ | [§25.2.2.1](/monograph/output/condensates/25.2/#25.2.2.1) |
+| $M_{SS}$ | Principal block of the inverse Yukawa Green matrix on edge set $S$ | [§25.2.3](/monograph/output/condensates/25.2/#25.2.3) |
+| $a_{\mathrm{lat}}$ | Physical cubic lattice spacing of the condensate specimen | [§25.3.1](/monograph/output/condensates/25.3/#25.3.1) |
+| $X_t$ | Integrated phase-slip sheet count under current-biased dynamics | [§25.3.1](/monograph/output/condensates/25.3/#25.3.1) |
+| $\rho_{\mathrm{slip}}$ | Linear phase-slip resistivity contribution $R L_y L_z / L_x$ | [§25.3.1](/monograph/output/condensates/25.3/#25.3.1) |
+| $D_{j_*}$ | Equilibrium rate-weighted squared corrected slip increment | [§25.3.4](/monograph/output/condensates/25.3/#25.3.4) |
+| $C_b$ | Uniform resistivity bound prefactor $3\sqrt{8}\,K_b^2$ | [§25.3.5](/monograph/output/condensates/25.3/#25.3.5) |
+| $\hat{H}_{\text{Ryd}}$ | Driven-dissipative Rydberg blockade Hamiltonian | [§26.1.1](/monograph/conclusion/universality/26.1/#26.1.1) |
+| $R_b$ | Rydberg blockade exclusion radius | [§26.1.1](/monograph/conclusion/universality/26.1/#26.1.1) |
+| $R_{\text{fac}}$ | Rydberg facilitation resonance radius | [§26.1.1](/monograph/conclusion/universality/26.1/#26.1.1) |
+| $\rho_{\text{Ryd}}^*$ | Synthetic quasi-stationary vacuum density ($\approx 0.037061$) | [§26.1.2](/monograph/conclusion/universality/26.1/#26.1.2) |
+| $S_v, S_p$ | Trivalent stabilizer vertex divergence and plaquette flux checks | [§26.2.1](/monograph/conclusion/universality/26.2/#26.2.1) |
+| $\hat{U}_{\text{synd}}$ | Transpiled trivalent stabilizer syndrome extraction operator | [§26.2.1](/monograph/conclusion/universality/26.2/#26.2.1) |
+| $\Delta t_{\text{circ}}$ | Minimal trivalent syndrome extraction circuit depth ($4\tau_{\text{gate}}$) | [§26.2.1](/monograph/conclusion/universality/26.2/#26.2.1) |
+| $\epsilon_L$ | Logical qubit error rate per syndrome extraction cycle | [§26.2.2](/monograph/conclusion/universality/26.2/#26.2.2) |
+| $\hat{\Phi}(L, t)$ | Discrete metric optical phase shift operator | [§26.3.1](/monograph/conclusion/universality/26.3/#26.3.1) |
+| $S_h(f)$ | Holographic strain cross-power spectral density | [§26.3.1](/monograph/conclusion/universality/26.3/#26.3.1) |
+| $\Diamond_x$ | Spacetime causal diamond of cavity optical path | [§26.3.3](/monograph/conclusion/universality/26.3/#26.3.3) |
+| $\lvert \Psi_{\text{bif}} \rangle$ | Geodesically bifurcated center-of-mass spatial superposition | [§26.4.1](/monograph/conclusion/universality/26.4/#26.4.1) |
+| $\mathcal{F}_{\text{graph}}$ | Inner product overlap of disjointly deformed graph states | [§26.4.1](/monograph/conclusion/universality/26.4/#26.4.1) |
+| $\Gamma_{\text{dec}}$ | Discrete lapse desynchronization decoherence rate | [§26.4.2](/monograph/conclusion/universality/26.4/#26.4.2) |
+| $E_\Delta$ | Relational gravitational self-energy difference | [§26.4.3](/monograph/conclusion/universality/26.4/#26.4.3) |
+| $\mathcal{H}_{\text{phys}}$ | Gauge-invariant physical state space of ribbon networks | [§27.1.1](/monograph/conclusion/derivations/27.1/#27.1.1) |
+| $\hat{P}_v$ | Local Haar compact Lie group averaging projector | [§27.1.2](/monograph/conclusion/derivations/27.1/#27.1.2) |
+| $\mathcal{P}_{\text{gauge}}$ | Global compact Lie group averaging projector | [§27.1.3](/monograph/conclusion/derivations/27.1/#27.1.3) |
+| $\hat{\mathbf{E}}_e^2$ | Non-Abelian electric Casimir operator | [§27.1.4](/monograph/conclusion/derivations/27.1/#27.1.4) |
+| $\lvert \Omega \rangle$ | Non-degenerate gauge-invariant vacuum state | [§27.1.5](/monograph/conclusion/derivations/27.1/#27.1.5) |
+| $\Delta_{\text{YM}}$ | Non-perturbative Yang-Mills topological mass gap | [§27.2.1](/monograph/conclusion/derivations/27.2/#27.2.1) |
+| $C(K)$ | Knot minimal crossing number invariant | [§27.2.2](/monograph/conclusion/derivations/27.2/#27.2.2) |
+| $\mathcal{E}(c)$ | Minimal elastic Casimir deformation energy bound ($\ge \kappa\hbar c/\ell_0$) | [§27.2.3](/monograph/conclusion/derivations/27.2/#27.2.3) |
+| $\kappa_{\text{eff}}$ | Effective multi-crossing ribbon Casimir modulus | [§27.2.4](/monograph/conclusion/derivations/27.2/#27.2.4) |
+| $\Delta_{\text{pl}}$ | Planar plaquette flux spectral gap | [§27.2.5](/monograph/conclusion/derivations/27.2/#27.2.5) |
+| $\Lambda_{\text{YM}}$ | Dynamically transmuted non-perturbative hadronic scale | [§27.3.1](/monograph/conclusion/derivations/27.3/#27.3.1) |
+| $\mathcal{D}_b$ | Real-space causal poset block-decimation operator | [§27.3.2](/monograph/conclusion/derivations/27.3/#27.3.2) |
+| $a_r(\beta)$ | Normalized character expansion ratio | [§27.3.3](/monograph/conclusion/derivations/27.3/#27.3.3) |
+| $\beta_0$ | One-loop non-Abelian Callan-Symanzik beta function coefficient | [§27.3.4](/monograph/conclusion/derivations/27.3/#27.3.4) |
+| $\mathcal{W}(R, T)$ | Rectangular non-Abelian Wilson loop operator | [§27.4.1](/monograph/conclusion/derivations/27.4/#27.4.1) |
+| $\sigma_0$ | Bare lattice quark confinement string tension | [§27.4.2](/monograph/conclusion/derivations/27.4/#27.4.2) |
+| $\sigma_{\text{phys}}$ | Renormalized physical quark confinement string tension | [§27.4.4](/monograph/conclusion/derivations/27.4/#27.4.4) |
+| $\hat{R}_{\text{snap}}$ | Dynamical ribbon bisection string-breaking rewrite operator | [§27.4.5](/monograph/conclusion/derivations/27.4/#27.4.5) |
+| $R_c$ | Meson pair crossover saturation distance ($\approx 1.2\text{ fm}$) | [§27.4.6](/monograph/conclusion/derivations/27.4/#27.4.6) |
+| $\mathcal{A}(\Sigma_+)$ | Causal poset antichain observable algebra | [§27.5.2](/monograph/conclusion/derivations/27.5/#27.5.2) |
+| $\Theta$ | Causal poset wedge reflection time-involution operator | [§27.5.3](/monograph/conclusion/derivations/27.5/#27.5.3) |
+| $\hat{T}$ | Discrete causal poset transfer matrix operator | [§27.5.4](/monograph/conclusion/derivations/27.5/#27.5.4) |
+| $R_{\text{gap}}$ | Dimensionless gap-to-string tension scaling ratio ($3\sqrt{\kappa}$) | [§27.6.1](/monograph/conclusion/derivations/27.6/#27.6.1) |
+| $\mathcal{G}$ | Universal relational causal graph substrate | [§28.1.1](/monograph/conclusion/synthesis/28.1/#28.1.1) |
+| $\operatorname{Aut}(\mathcal{G})$ | Automorphism group of the relational causal network | [§28.1.2](/monograph/conclusion/synthesis/28.1/#28.1.2) |
+| $\hat{P}_{\mathcal{S}}$ | Comonadic stabilizer projection operator | [§28.1.3](/monograph/conclusion/synthesis/28.1/#28.1.3) |
+| $\mathcal{H}_{\text{univ}}$ | Universal state space of the causal network | [§28.1.3](/monograph/conclusion/synthesis/28.1/#28.1.3) |
+| $\Delta S_{\text{rel}}$ | Relational entropy generated by discrete lapse desynchronization | [§28.1.4](/monograph/conclusion/synthesis/28.1/#28.1.4) |
+| $b_1(\mathcal{G})$ | First Betti number of causal graph cycle homology | [§28.1.5](/monograph/conclusion/synthesis/28.1/#28.1.5) |
+| $\hat{\mathcal{I}}$ | Global cycle-inversion duality operator | [§28.1.5](/monograph/conclusion/synthesis/28.1/#28.1.5) |
+| $R_{\min}$ | Minimum spatial scale under cycle-basis inversion ($\approx \ell_0$) | [§28.1.5](/monograph/conclusion/synthesis/28.1/#28.1.5) |
+| $\Sigma_{\text{QES}}$ | Cosmological quantum extremal surface | [§28.1.5](/monograph/conclusion/synthesis/28.1/#28.1.5) |
+| $S_{\text{vac}}$ | Ground-state vacuum code entropy per erased link ($=\ln 2$) | [§28.1.5](/monograph/conclusion/synthesis/28.1/#28.1.5) |
+| $C_{\mu\nu\rho\sigma}$ | Conformal Weyl curvature tensor | [§28.1.5](/monograph/conclusion/synthesis/28.1/#28.1.5) |
+| $T^\mu_\mu$ | Trace of the energy-momentum tensor in conformal epoch | [§28.1.5](/monograph/conclusion/synthesis/28.1/#28.1.5) |
+| $p_{\text{eff}}$ | Effective error rate per graph rewrite step | [§28.2.2](/monograph/conclusion/synthesis/28.2/#28.2.2) |
+| $\mathcal{O}$ | Embedded localized braided observer subsystem | [§28.3](/monograph/conclusion/synthesis/28.3/#28.3) |
+| $\hat{\mathcal{W}}_{\text{loop}}$ | Self-observing participatory cosmic closure operator | [§28.3](/monograph/conclusion/synthesis/28.3/#28.3) |

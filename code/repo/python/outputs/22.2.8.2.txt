@@ -1,0 +1,18 @@
+------------------------------------------------------------------------------
+§22.2.8.2 Visibility-Averaged Silk Damping and Line-of-Sight CMB Peaks
+------------------------------------------------------------------------------
+REF   : wb=0.02237, wc=0.12000, Yp=0.24800, n_s=0.965000
+  z_* = 1089.750, D_M = 13894.09 Mpc, Nyquist = 4.52 samples/osc
+  Peak-only r_D = 7.1234 Mpc (ell_D = 1950.5, exp = 2.0)
+  Visibility-averaged D_vis: ell_D,eff = 1633.7, alpha_eff = 1.411
+  Peaks: ell_1=220 (6322.2), ell_2=530 (2762.6), ell_3=810 (2661.2) uK^2
+  Ratios: H1/H2 = 2.288, H1/H3 = 2.376, reio-damped D_220 = 5675.0 uK^2
+Linked: wb=0.02233, wc=0.11910, Yp=0.24184, n_s=0.965292
+  z_* = 1089.500, D_M = 13930.68 Mpc, Nyquist = 4.51 samples/osc
+  Peak-only r_D = 7.1266 Mpc (ell_D = 1954.8, exp = 2.0)
+  Visibility-averaged D_vis: ell_D,eff = 1636.9, alpha_eff = 1.410
+  Peaks: ell_1=220 (6342.6), ell_2=530 (2777.2), ell_3=810 (2670.1) uK^2
+  Ratios: H1/H2 = 2.284, H1/H3 = 2.375, reio-damped D_220 = 5693.3 uK^2
+------------------------------------------------------------------------------
+status: pass
+------------------------------------------------------------------------------

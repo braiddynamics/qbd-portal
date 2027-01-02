@@ -1,0 +1,11 @@
+ID   tau500   integral   tau=1     no offset   z-mode    eta-mode   rate=1
+REF 0.056449 0.945115 1086.05905 1090.96791 1079.37258 1089.69592  903.66255
+  max |dz|: refinement 1.964e-05, start 3.059e-08
+  integral error 4.849e-09, rate/H at 1050, 900: 7.982213 0.945614
+L01 0.056449 0.945115 1086.09142 1091.00103 1079.39713 1089.72494  903.68150
+  max |dz|: refinement 1.128e-05, start 2.564e-08
+  integral error 4.847e-09, rate/H at 1050, 900: 7.978782 0.945344
+L10 0.056451 0.945113 1085.63646 1090.53618 1079.05129 1089.34036  903.40920
+  max |dz|: refinement 1.914e-05, start 1.176e-08
+  integral error 4.879e-09, rate/H at 1050, 900: 8.026784 0.949245
+status: pass

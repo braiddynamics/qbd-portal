@@ -1,0 +1,11 @@
+3-gen masses (meV): m1=1.284, m2=8.709, m3=49.544, sum=0.0595 eV
+Perturbative ceiling (|Y|<=1): M2 <= 6.1182e+14 GeV
+
+Strong-washout attractor sweep:
+K=10.19: I(zero)=1.33480e-04, I(th)=1.33525e-04 (kappa_f=0.03085), eps_req=1.8368e-06, M1_min=2.1743e+10 GeV
+K=14.00: I(zero)=8.94022e-05, I(th)=8.94027e-05 (kappa_f=0.02066), eps_req=2.7434e-06, M1_min=3.2473e+10 GeV
+K=20.00: I(zero)=5.77658e-05, I(th)=5.77658e-05 (kappa_f=0.01335), eps_req=4.2458e-06, M1_min=5.0258e+10 GeV
+
+Casas-Ibarra benchmark (M1=7.0176e+10 GeV, M2=3.0e+14 GeV):
+theta = 0.236713 + -0.264307i   K = 14.0000   arg[(Y^dag Y)_12^2]/pi = 0.666667
+max|Y_ij| = 0.70600 (< 1)   eps1 = 2.74337e-06   eta_B = 6.120000e-10

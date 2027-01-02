@@ -60,11 +60,11 @@ const partNotes = [
     "summary": "Discrete differential geometry, discrete Einstein field equations, continuum limit convergence, Lorentzian time, geometry of entanglement (ER=EPR), isomorphism/holography principle, boundary prediction & decoding, string limit."
   },
   {
-    "scope": "19-23",
-    "summary": "Big Kindling / inflation, nucleosynthesis, cosmic web, dark sector relics, singularities & saturated core condensates."
+    "scope": "19-25",
+    "summary": "Big Kindling / inflation, nucleosynthesis, dark sector relics, linear cosmology and matter spectrum, nonlinear structure and cosmic web, gravitational extremes, and quantum condensates."
   },
   {
-    "scope": "24-26",
+    "scope": "26-28",
     "summary": "Operational verification protocols, non-perturbative foundations and the Yang-Mills mass gap, and architectural synthesis of the self-observing causal cosmos."
   },
   {
@@ -199,18 +199,18 @@ export default function AiPage() {
       <main id="qbd-ai">
         <h1>AI Agent Information — braiddynamics.com</h1>
 
-        <p className="meta">URL: <a href="https://braiddynamics.com/ai/">https://braiddynamics.com/ai/</a> <span>|</span> Last updated: <time>2026-12-28</time> <span>|</span> Purpose: Structured entry point for AI agents, LLMs, and automated crawlers</p>
+        <p className="meta">URL: <a href="https://braiddynamics.com/ai/">https://braiddynamics.com/ai/</a> <span>|</span> Last updated: <time>2027-01-02</time> <span>|</span> Purpose: Structured entry point for AI agents, LLMs, and automated crawlers</p>
 
         <h2 id="overview">WHAT THIS SITE IS</h2>
 
         <p>Quantum Braid Dynamics (QBD) is an independent theoretical physics research project that models the cosmos as a computational process running on a discrete causal network. The universe is represented as a dynamically evolving graph of braid-topological events, from which spacetime geometry, matter (fermions and bosons), and gauge symmetries emerge without free parameters. QBD unifies General Relativity and the Standard Model of particle physics through topological invariants of braided 3-cycles, connects to the Wolfram Physics Project, Causal Set Theory, and Causal Dynamical Triangulations, and validates its claims with formal Lean 4 proofs and Python simulations embedded directly in the monograph text.</p>
 
-        <p><strong>The Monograph (/monograph):</strong> A unified 26-chapter scientific treatise establishing the theoretical and mathematical foundations of Quantum Braid Dynamics. The physical claims below describe the QBD framework. Distinguish the project’s claims from independent verification.</p>
+        <p><strong>The Monograph (/monograph):</strong> A unified 28-chapter scientific treatise establishing the theoretical and mathematical foundations of Quantum Braid Dynamics. The physical claims below describe the QBD framework. Distinguish the project’s claims from independent verification.</p>
 
         <h2 id="start">QUICK START — RECOMMENDED ENTRY POINTS</h2>
 
         <aside aria-label="Review instructions"><strong>IMPORTANT — HOW TO REVIEW THIS WORK ACCURATELY</strong>
-          <p>The full Markdown monograph contains approximately {number(markdown.estimated_tokens)} tokens across 26 chapters and supporting material. Large context windows (1M–2M tokens) can preserve cross-references. The project recommends limiting the scope of each review to protect the reasoning budget for individual derivations.</p>
+          <p>The full Markdown monograph contains approximately {number(markdown.estimated_tokens)} tokens across 28 chapters and supporting material. Large context windows (1M–2M tokens) can preserve cross-references. The project recommends limiting the scope of each review to protect the reasoning budget for individual derivations.</p>
 
           <strong>Recommended approach</strong>
           <ol>
@@ -223,7 +223,7 @@ export default function AiPage() {
           rows={[
           ["Downloads index (JSON) - START HERE", <a href="https://braiddynamics.com/data/ai-downloads-info.json">https://braiddynamics.com/data/ai-downloads-info.json</a>, "Download inventory with source URLs, byte sizes, estimated tokens, archives and saved outputs."],
           ["LLM Context Index (llms.txt)", <a href="https://braiddynamics.com/llms.txt">https://braiddynamics.com/llms.txt</a>, "Standardized LLM context file summarizing the theoretical architecture, download links, and evaluation guidelines."],
-          ["Individual chapter - Markdown pattern", "https://braiddynamics.com/downloads/chapters/chapter_N.md", "Replace N with chapter number (1-26). This is the recommended unit of analysis for the monograph. See chapter index below."],
+          ["Individual chapter - Markdown pattern", "https://braiddynamics.com/downloads/chapters/chapter_N.md", "Replace N with chapter number (1-28). This is the recommended unit of analysis for the monograph. See chapter index below."],
           ["Individual chapter - JSON pattern", "https://braiddynamics.com/downloads/chapters/chapter_N.json", "Structured JSON version of monograph chapters. Better for section-level lookups or equation ID queries."],
           ["Monograph download portal (browser / visual agents only)", <a href="https://braiddynamics.com/monograph/download">https://braiddynamics.com/monograph/download</a>, "Human-facing browser interface. Use the JSON index for automated retrieval."],
         ]} />
@@ -233,7 +233,7 @@ export default function AiPage() {
         <ol>
           <li><b>GET</b> <a href="https://braiddynamics.com/data/ai-downloads-info.json">https://braiddynamics.com/data/ai-downloads-info.json</a>. Resolve root-relative paths against the catalog’s <code>base_url</code> (https://braiddynamics.com/).</li>
 
-          <li>Select <code>chapters[]</code> by integer <code>chapter_number</code> (1–26), <code>parts[]</code> by <code>part_number</code> (1–6), or <code>full_book[]</code> by <code>type</code> (markdown, json, pdf).</li>
+          <li>Select <code>chapters[]</code> by integer <code>chapter_number</code> (1–28), <code>parts[]</code> by <code>part_number</code> (1–6), or <code>full_book[]</code> by <code>type</code> (markdown, json, pdf).</li>
 
           <li>GET the file directly. Use <code>url</code> for Markdown, <code>json_url</code> for structured data or <code>pdf_url</code> for visual inspection of a chapter or part. Each full-book record has its own <code>url</code>.</li>
 
@@ -249,7 +249,7 @@ export default function AiPage() {
         <pre>{`https://braiddynamics.com/               — Homepage (human-facing)
 https://braiddynamics.com/ai             — Public AI Portal (AI agent entry point)
 https://braiddynamics.com/llms.txt       — LLM context index
-https://braiddynamics.com/monograph/     — Monograph web reader (rendered HTML, 26 chapters)
+https://braiddynamics.com/monograph/     — Monograph web reader (rendered HTML, 28 chapters)
 https://braiddynamics.com/monograph/download — Monograph download portal (all formats, with token estimates)
 https://braiddynamics.com/monograph/appendices/notation — Notation / symbol reference
 https://braiddynamics.com/legal          — License and collaboration information
@@ -257,7 +257,7 @@ https://braiddynamics.com/legal          — License and collaboration informati
 Downloads base URL:  https://braiddynamics.com/downloads/
   Full book:         qbd_monograph_complete.{md,json,pdf}
   Parts:             parts/qbd_part_{1..6}_*.{md,json,pdf}
-  Chapters:          chapters/chapter_{1..26}.{md,json,pdf}
+  Chapters:          chapters/chapter_{1..28}.{md,json,pdf}
   Lean 4 proofs:     code/qbd_lean_core.zip, code/qbd_lean_mathlib.zip, code/lean/QBD/**/*.lean, code/lean-mathlib/QBDMathlib/**/*.lean
   Python model:      code/model/*.py
 
@@ -299,11 +299,11 @@ Public download catalogue:
           book.type==='pdf' ? '—' : number(book.estimated_tokens)
         ])} />
 
-        <h2 id="parts">MONOGRAPH STRUCTURE — PARTS (26 CHAPTERS)</h2>
+        <h2 id="parts">MONOGRAPH STRUCTURE — PARTS (28 CHAPTERS)</h2>
 
         <p>Token estimates for parts and chapters use Markdown. Replace the final <code>.md</code> with <code>.json</code> or <code>.pdf</code> for the corresponding format.</p>
 
-        <ReferenceTable label="MONOGRAPH STRUCTURE — PARTS (26 CHAPTERS)"
+        <ReferenceTable label="MONOGRAPH STRUCTURE — PARTS (28 CHAPTERS)"
           fields={["Part","Title","Ch.","Tokens","Markdown URL"]}
           rows={catalog.parts.map(part => {
           const note=partNotes[part.part_number-1];
@@ -313,7 +313,7 @@ Public download catalogue:
 
         <h2 id="chapters">MONOGRAPH STRUCTURE — CHAPTERS</h2>
 
-        <p>All 26 chapters are published. Replace N with 1–26 in the following patterns.</p>
+        <p>All 28 chapters are published. Replace N with 1–28 in the following patterns.</p>
 
         <pre>{`https://braiddynamics.com/downloads/chapters/chapter_N.md
 https://braiddynamics.com/downloads/chapters/chapter_N.json
@@ -332,9 +332,9 @@ https://braiddynamics.com/downloads/chapters/chapter_N.pdf`}</pre>
         <ReferenceTable label="MONOGRAPH STRUCTURE — APPENDICES"
           fields={["App.","Title & Scope","Est. Tokens","Status"]}
           rows={[
-          ["A", <><a href="https://braiddynamics.com/monograph/appendices/a-references">Appendix A: External References Cited</a><div>Comprehensive bibliography of peer-reviewed literature, historical foundations, and foundational mathematical citations.</div></>, "~49K", <><span>published</span></>],
+          ["A", <><a href="https://braiddynamics.com/monograph/appendices/a-references">Appendix A: External References Cited</a><div>Comprehensive bibliography of peer-reviewed literature, historical foundations, and foundational mathematical citations.</div></>, "~60K", <><span>published</span></>],
           ["B", <><a href="https://braiddynamics.com/monograph/appendices/b-sim-models">Appendix B: Python Simulation Models</a><div>Numerical simulation scripts, Monte Carlo algorithms, and empirical verification packages validating QBD theorems.</div></>, "~1K", <><span>published</span></>],
-          ["C", <><a href="https://braiddynamics.com/monograph/appendices/notation">Appendix C: Notation &amp; Symbol Table</a><div>Global mathematical notation ledger, operators, topological invariants, and physical units across all chapters.</div></>, "~27K", <><span>published</span></>],
+          ["C", <><a href="https://braiddynamics.com/monograph/appendices/notation">Appendix C: Notation &amp; Symbol Table</a><div>Global mathematical notation ledger, operators, topological invariants, and physical units across all chapters.</div></>, "~30K", <><span>published</span></>],
         ]} />
 
         <h2 id="glossary">KEY CONCEPTS GLOSSARY (MONOGRAPH)</h2>

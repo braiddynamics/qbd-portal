@@ -1,0 +1,6 @@
+§23.2.9.2 1D Vlasov-Poisson Sheet Binding and Caustic Density Cap
+M | N | zeld_min/L | vp_min/L | core_vp | core_zeld | P_core/(LH)^2
+400 | 4000 | -0.56173 | -0.02536 | 0.5900 | 0.0650 | 0.016736
+800 | 8000 | -0.56174 | -0.02604 | 0.5900 | 0.0625 | 0.016507
+caustic_cap=2.677e-22 g/cm^3 rho_Pl=5.155e+93 g/cm^3 decades=115.28
+status: pass

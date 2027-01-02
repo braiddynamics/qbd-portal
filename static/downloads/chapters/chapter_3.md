@@ -14,15 +14,15 @@ We face the immediate challenge of assembling the pre-geometric substrate into a
 
 By systematically eliminating these pathologies, we are left with a singular solution: a finite rooted tree. In this structure, causality flows unidirectionally from a single root, ensuring that every event has a defined ancestry and that influence propagates outward without ever circling back to negate itself. Within this stipulated initial-state class, we compare finite configurations by employing a scoring function to weigh the symmetry of the graph against its entropy, searching for a "flat" vacuum that contains the maximum potential for structure without favoring any specific direction. This search leads us to the regular Bethe fragment, a structure where every internal node branches with identical degree. The branching law fixes a unique regular Bethe fragment at each depth. At every size, the trivalent bulk has exactly two fewer vertices than the leaf boundary.
 
-A critical dynamical obstacle confronts us in this perfect vacuum: the strict bipartition of the Bethe lattice prevents the formation of the odd-length cycles necessary for geometry. The system is effectively frozen in a crystalline stasis, unable to initiate the topological rewrites that drive evolution. We model the solution as a non-perturbative tunneling event, a symmetry-breaking fluctuation that introduces a single edge violating the parity constraints. This spark creates the first compliant site, allowing the rewrite rule to take hold and nucleate the phase transition from a tree to a geometric graph, with a subsequent diagonal occupancy embedding supplying algebraic diagnostics.
+A critical physical threshold confronts us in this pristine vacuum: the strict bipartition of the Bethe fragment leaves the initial universe completely empty of odd-length cycles, withholding the triangles required to assemble spatial geometry. A symmetric tree holds latent open two-paths, yet preserving its full automorphism symmetry keeps the substrate uniform and prevents any isolated geometric patch from emerging on its own. We resolve this threshold by modeling the onset of geometry as a localized symmetry-breaking seed event that injects a single parity-crossing return edge into the lattice. This spark creates the first directed triangle and opens new cross-branch rewrite sites with positive survival probability, allowing the rewrite rule to take hold and nucleate local geometric structure, while a diagonal occupancy embedding equips the resulting configurations with exact algebraic diagnostics.
 
 :::tip[Preconditions and Goals]
 
 * Narrow candidates to the Bethe tree via cycle, connectivity, and sparsity exclusions.
 * Confirm optimality through entropy score over enumerations and depth scaling.
-* Show parallel updates preserve the automorphism group only on all compliant sites.
-* Verify ignition via symmetry-breaking tunnel that nucleates a site and starts the reaction.
-* Link graph to error-correcting code with commuting stabilizers and non-trivial codespace.
+* Show parallel updates preserve the automorphism group on unions of candidate orbits.
+* Verify ignition via a symmetry-breaking seed that nucleates a triangle and opens cross-branch sites.
+* Link graph configurations to a diagonal occupancy embedding with commuting projectors and triad syndromes.
 :::
 
 ---
@@ -48,7 +48,7 @@ The derivation of the vacuum structure relies upon the following established def
 2.  **The History Mapping ($H$):** A function $H: E \to \mathbb{N}_0$ assigning a strictly immutable creation timestamp to every edge, enforcing the chronological order of creation.
 3.  **Fundamental Graph Structures:**
       * **Directed Acyclic Graph (DAG):** A graph containing no **Cycle** <Ref id="1.2.6" label="§1.2.6" />.
-      * **Bipartite Graph:** A graph where vertices define two disjoint sets ($V_A, V_B$) with edges strictly connecting $V_A$ to $V_B$ fundamental graph structures definition.
+      * **Bipartite Graph:** A graph where vertices partition into two disjoint sets ($V_A, V_B$) with edges strictly connecting $V_A$ to $V_B$.
       * **The 2-Path:** A simple directed path of length 2 ($v \to w \to u$), serving as the minimal unit of **2-Path** <Ref id="1.2.5" label="§1.2.5" />.
 4.  **Axiom 1 (Causal Primitive):** The directed edge $u \to v$ is strictly irreflexive and asymmetric, satisfying the **Directed Causal Link** <Ref id="2.1.1" label="§2.1.1" />.
 5.  **Axiom 2 (Geometric Primitive):** Valid physical geometry forms exclusively via the closure of directed 3-cycles, satisfying **Geometric Constructibility** <Ref id="2.3.1" label="§2.3.1" />.
@@ -69,7 +69,8 @@ The logical depth $d(v)$ is the shortest root-path length. Once uniqueness of ro
 **Lean 4 (`QBD.Ch03.Defs`):**
 
 ```lean
-/-- §3.1.2. An initial rooted digraph with bounded branching and reachability, and a unique parent wherever one exists. -/
+/-- §3.1.2. An initial rooted digraph with bounded branching and reachability,
+and a unique parent wherever one exists. -/
 structure VacuumTopology (N : Nat) where
   E : FinDiGraph N
   r : Fin N
@@ -115,32 +116,31 @@ The argument proceeds by exclusion, sequentially eliminating alternative graph c
 │   ├── 3.1.4.2 Validation: Lean 4 Core
 │   └── 3.1.4.3 Commentary: Problem of Infinity
 │
-├── 3.1.5 Lemma: Exclusion of Reflexivity and Reciprocity
-│   ├── 3.1.5.1 Proof: Exclusion of Reflexivity and Reciprocity
+├── 3.1.5 Lemma: Exclusion of Cyclic Paths
+│   ├── 3.1.5.1 Proof: Exclusion of Cyclic Paths
 │   ├── 3.1.5.2 Validation: Lean 4 Core
-│   └── 3.1.5.3 Commentary: Mirror and the Echo
+│   └── 3.1.5.3 Commentary: Infinite Staircase
 │
-├── 3.1.6 Lemma: Exclusion of Cyclic Paths
-│   ├── 3.1.6.1 Proof: Exclusion of Cyclic Paths
+├── 3.1.6 Lemma: Exclusion of Reflexivity and Reciprocity
+│   ├── 3.1.6.1 Proof: Exclusion of Reflexivity and Reciprocity
 │   ├── 3.1.6.2 Validation: Lean 4 Core
-│   └── 3.1.6.3 Commentary: Infinite Staircase
+│   └── 3.1.6.3 Commentary: Mirror and the Echo
 │
-├── 3.1.7 Lemma: Global Acyclicity
-│   ├── 3.1.7.1 Proof: Global Acyclicity
-│   ├── 3.1.7.2 Calculation: DAG Verification
+├── 3.1.7 Lemma: Global Connectivity
+│   ├── 3.1.7.1 Proof: Global Connectivity
+│   ├── 3.1.7.2 Calculation: Connectivity Counterexample
 │   ├── 3.1.7.3 Validation: Lean 4 Core
-│   └── 3.1.7.4 Commentary: River of Time
+│   └── 3.1.7.4 Commentary: Unity of the Vacuum
 │
-├── 3.1.8 Lemma: Global Connectivity
-│   ├── 3.1.8.1 Proof: Global Connectivity
-│   ├── 3.1.8.2 Calculation: Connectivity Counterexample
-│   ├── 3.1.8.3 Validation: Lean 4 Core
-│   └── 3.1.8.4 Commentary: Unity of the Vacuum
+├── 3.1.8 Lemma: Path Uniqueness and Sparsity
+│   ├── 3.1.8.1 Proof: Path Uniqueness and Sparsity
+│   ├── 3.1.8.2 Validation: Lean 4 Core
+│   └── 3.1.8.3 Commentary: Efficiency of the Tree
 │
-├── 3.1.9 Lemma: Path Uniqueness and Sparsity
-│   ├── 3.1.9.1 Proof: Path Uniqueness and Sparsity
+├── 3.1.9 Lemma: Global Acyclicity
+│   ├── 3.1.9.1 Proof: Global Acyclicity
 │   ├── 3.1.9.2 Validation: Lean 4 Core
-│   └── 3.1.9.3 Commentary: Efficiency of the Tree
+│   └── 3.1.9.3 Commentary: River of Time
 │
 ├── 3.1.10 Lemma: Depth-Parity Bipartition
 │   ├── 3.1.10.1 Proof: Depth-Parity Bipartition
@@ -153,8 +153,9 @@ The argument proceeds by exclusion, sequentially eliminating alternative graph c
 │   └── 3.1.11.3 Commentary: Impossibility of Accidental Geometry
 │
 └── 3.1.12 Proof: Vacuum Structure
-    ├── 3.1.12.1 Validation: Lean 4 Core
-    └── 3.1.12.2 Diagram: Bipartite Vacuum Structure
+    ├── 3.1.12.1 Example: Vacuum Premise Failure Modes
+    ├── 3.1.12.2 Validation: Lean 4 Core
+    └── 3.1.12.3 Diagram: Bipartite Vacuum Structure
 ```
 
 ### 3.1.3.2 Diagram: Topology of Genesis {#3.1.3.2}
@@ -246,7 +247,11 @@ Type-theoretic certification of the vertex-count positivity and finite branching
 3.  **Scope Boundary:** Finiteness of the ambient vertex set and horizon depth are supplied by the vacuum topology structure. Continuum thermodynamic limits remain outside this finite combinatorial check.
 
 ```lean
-import QBD.Ch03.Defs
+module
+
+public import QBD.Ch03.Defs
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -345,120 +350,14 @@ This estimate concerns the initialized substrate. It does not impose a fixed upp
 
 ---
 
-### 3.1.5 Lemma: Exclusion of Reflexivity and Reciprocity {#3.1.5}
-
-:::info[**Exclusion of Self-Loops and Reciprocal Pairs from the Initial State**]
-:::
-
-Let the initial state $G_0$ be established under temporal finitude, where the **Pathology of Self-Loops** <Ref id="2.2.2" label="§2.2.2" /> is topologically impossible. Furthermore, reciprocal edge pairs forming a 2-cycle are strictly excluded by the **Directed Causal Link** <Ref id="2.1.1" label="§2.1.1" />.
-
-### 3.1.5.1 Proof: Exclusion of Reflexivity and Reciprocity {#3.1.5.1}
-
-:::tip[**Topological Analysis of Irreflexivity via Asymmetry Constraints**]
-:::
-
-**I. Link Conditions on the Initial Edge Set**
-
-Let $E_0$ satisfy the causal primitive (**Directed Causal Link** <Ref id="2.1.1" label="§2.1.1" />). Its two relevant formulas are
-
-$$
-\forall x\in V_0,\ (x,x)\notin E_0,\qquad
-\forall x,y\in V_0,\ (x,y)\in E_0\Rightarrow(y,x)\notin E_0.
-$$
-
-**II. Length-One Witness**
-
-Suppose a length-one cycle exists at $v$. Its sole edge is $(v,v)$ (**Pathology of Self-Loops** <Ref id="2.2.2" label="§2.2.2" />), so
-
-$$
-(v,v)\in E_0\quad\land\quad(v,v)\notin E_0.
-$$
-
-The contradiction excludes every self-loop, independently of any rule for paths of length two or more.
-
-**III. Length-Two Witness**
-
-Suppose a length-two cycle has distinct vertices $u,v$. Its two edges are
-
-$$
-e_1=(u,v)\in E_0,\qquad e_2=(v,u)\in E_0.
-$$
-
-Applying asymmetry to $e_1$ yields $(v,u)\notin E_0$, contradicting $e_2\in E_0$. Therefore
-
-$$
-\boxed{\{v:(v,v)\in E_0\}=\varnothing,\qquad
-\{(u,v):(u,v),(v,u)\in E_0\}=\varnothing.}
-$$
-
-This is exactly the stated exclusion of cycles of lengths one and two (**Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.5" label="§3.1.5" />).
-
-Q.E.D.
-
-### 3.1.5.2 Type-Theoretic Validation via Lean 4 Core {#3.1.5.2}
-
-:::note[**Lean 4 Encoding of Exclusion of Reflexivity and Reciprocity via Non-Reconvergence**]
-:::
-
-Type-theoretic certification of the self-loop and reciprocal-pair exclusions established in **Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.5" label="§3.1.5" /> proceeds via the following verification strategy:
-
-1.  **Model:** Rooted vacuum topologies with root zero-indegree, unique-parent non-reconvergence, and directed causal link predicates represent initial edge orientation.
-2.  **Certified Claims:** The module certifies exclusion of self-loops, exclusion of reciprocal edge pairs, and full satisfaction of directed-link constraints in **Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.5.1" label="§3.1.5.1" />.
-3.  **Scope Boundary:** Exclusion follows directly from the rooted non-reconvergent initial topology. Subsequent dynamical chord insertions are governed separately by the transition axioms.
-
-```lean
-import QBD.Ch03.L3_1_6_ExclusionOfCyclicPaths
-
-namespace QBD.Ch03.VacuumTopology
-
-universe u
-
-variable {N : Nat} (G : VacuumTopology N)
-
-theorem no_self_loop (v : Fin N) : ¬ G.D v v := by
-  intro loop
-  exact G.no_directed_cycle v (.cons loop (.nil v)) (Nat.zero_lt_succ 0)
-
-theorem no_reciprocal (x y : Fin N) (forward : G.D x y) : ¬ G.D y x := by
-  intro backward
-  exact G.no_directed_cycle x (.cons forward (.cons backward (.nil x))) (Nat.zero_lt_succ 1)
-
-theorem vacuum_directed_causal_link : Ch02.DirectedCausalLink G.D :=
-  fun x y edge => ⟨fun equal => G.no_self_loop x (equal ▸ edge), G.no_reciprocal x y edge⟩
-
-end QBD.Ch03.VacuumTopology
-
-#print axioms QBD.Ch03.VacuumTopology.no_self_loop
-#print axioms QBD.Ch03.VacuumTopology.no_reciprocal
-#print axioms QBD.Ch03.VacuumTopology.vacuum_directed_causal_link
-```
-
-**Verification Summary:**
-
-The machine-checked proofs establish that the rooted non-reconvergent vacuum topology admits neither self-loops nor reciprocal directed pairs, thereby satisfying directed-link constraints automatically. Post-initial dynamical edits remain outside this static topology check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the exclusion claims of **Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.5" label="§3.1.5" />.
-
-### 3.1.5.3 Commentary: Mirror and the Echo {#3.1.5.3}
-
-:::info[**Rejection of Instantaneous Causality dictated by the Thermodynamic Arrow**]
-:::
-
-The **Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.5" label="§3.1.5" /> systematically eliminates the two most trivial forms of causal paradox: the "Mirror" (Self-Loop) and the "Echo" (Reciprocity). These illegal structures represent fundamental failures of the underlying causal mechanism to propagate physical information forward in logical time. Unlike a valid causal event which acts as a bridge between distinct states, these pathologies attempt to create information *ex nihilo* or maintain it in a static loop, which contradicts the core principle that causality must be productive and directional.
-
-* A **Self-Loop** ($v \to v$) represents an event that acts as its own cause. In a computational context, this creates a catastrophic deadlock: the event waits for its own output before it can begin. It is a process that consumes logical computational resources without generating any net change in the state of the system, effectively stalling the expansion of the causal manifold.
-* A **Reciprocal Pair** ($u \leftrightarrow v$) represents two events that simultaneously cause each other. If $u$ triggers $v$ and $v$ triggers $u$, there is no distinct temporal ordering between them. This creates a "Simultaneity Singularity" where $t(u) = t(v)$, collapsing the distinction between cause and effect and rendering the logical depth function ill-defined.
-
-By strictly forbidding these structures, we enforce the **Thermodynamic Arrow** even at the microscopic scale. Information must always flow from a distinct *sender* to a distinct *receiver*, traversing a non-zero distance in the causal graph. It can never flow back to the source instantly, ensuring that every interaction drives the system forward and prevents the emergence of stagnant, non-computable configurations.
-
----
-
-### 3.1.6 Lemma: Exclusion of Cyclic Paths {#3.1.6}
+### 3.1.5 Lemma: Exclusion of Cyclic Paths {#3.1.5}
 
 :::info[**Prohibition of Directed Cycles via Root Entry and the Indegree Bound**]
 :::
 
 Let every vertex be reachable from an indegree-zero root and let every non-root vertex have indegree at most one (**Vacuum Topology** <Ref id="3.1.2" label="§3.1.2" />). Then $G_0$ contains no directed cycle.
 
-### 3.1.6.1 Proof: Exclusion of Cyclic Paths {#3.1.6.1}
+### 3.1.5.1 Proof: Exclusion of Cyclic Paths {#3.1.5.1}
 
 :::tip[**Cycle Exclusion via the First Entry of a Root Path**]
 :::
@@ -486,23 +385,27 @@ $$
 2\le d_{\mathrm{in}}(z)\le1,
 $$
 
-a contradiction. No directed cycle exists (**Exclusion of Cyclic Paths** <Ref id="3.1.6" label="§3.1.6" />).
+a contradiction. No directed cycle exists (**Exclusion of Cyclic Paths** <Ref id="3.1.5" label="§3.1.5" />).
 
 Q.E.D.
 
-### 3.1.6.2 Type-Theoretic Validation via Lean 4 Core {#3.1.6.2}
+### 3.1.5.2 Type-Theoretic Validation via Lean 4 Core {#3.1.5.2}
 
 :::note[**Lean 4 Encoding of Exclusion of Cyclic Paths via Unique-Parent Descent**]
 :::
 
-Type-theoretic certification of the exclusion of directed cycles established in **Exclusion of Cyclic Paths** <Ref id="3.1.6" label="§3.1.6" /> proceeds via the following verification strategy:
+Type-theoretic certification of the exclusion of directed cycles established in **Exclusion of Cyclic Paths** <Ref id="3.1.5" label="§3.1.5" /> proceeds via the following verification strategy:
 
 1.  **Model:** Rooted vacuum topologies, directed walks, and closed positive-length directed cycles represent cyclic path exclusion.
-2.  **Certified Claims:** The module certifies that no positive-length directed cycle exists anywhere in the initial vacuum topology in **Exclusion of Cyclic Paths** <Ref id="3.1.6.1" label="§3.1.6.1" />.
+2.  **Certified Claims:** The module certifies that no positive-length directed cycle exists anywhere in the initial vacuum topology in **Exclusion of Cyclic Paths** <Ref id="3.1.5.1" label="§3.1.5.1" />.
 3.  **Scope Boundary:** Acyclicity applies to the initial rooted vacuum topology prior to geometric chord accretion. Spatial triangles formed during subsequent evolution are governed separately.
 
 ```lean
-import QBD.Ch03.Defs
+module
+
+public import QBD.Ch03.Defs
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -544,9 +447,9 @@ end QBD.Ch03.VacuumTopology
 
 **Verification Summary:**
 
-The machine-checked proof confirms that unique-parent non-reconvergence and root reachability rule out every positive-length directed cycle in the initial vacuum topology. Dynamical spatial cycles created after initialization remain outside this static check. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the acyclicity claim of **Exclusion of Cyclic Paths** <Ref id="3.1.6" label="§3.1.6" />.
+The machine-checked proof confirms that unique-parent non-reconvergence and root reachability rule out every positive-length directed cycle in the initial vacuum topology. Dynamical spatial cycles created after initialization remain outside this static check. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the acyclicity claim of **Exclusion of Cyclic Paths** <Ref id="3.1.5" label="§3.1.5" />.
 
-### 3.1.6.3 Commentary: Infinite Staircase {#3.1.6.3}
+### 3.1.5.3 Commentary: Infinite Staircase {#3.1.5.3}
 
 :::info[**Visual Representation of the Timestamp Paradox within Closed Loops**]
 :::
@@ -557,153 +460,73 @@ The argument does not infer spatial acyclicity from equal initial height labels.
 
 ---
 
-### 3.1.7 Lemma: Global Acyclicity {#3.1.7}
+### 3.1.6 Lemma: Exclusion of Reflexivity and Reciprocity {#3.1.6}
 
-:::info[**Global Directed Acyclicity via Global Acyclicity**]
+:::info[**Exclusion of Self-Loops and Reciprocal Pairs from the Initial State**]
 :::
 
-Let $G_0$ denote the initial state. Then $G_0$ constitutes a **Directed Acyclic Graph (DAG)** <Ref id="1.2.1" label="§1.2.1" />, and the formation of any closed path is excluded as the strict monotonicity of the vertex depth function along all directed edges implies that the depth value strictly increases indefinitely within a finite set of integers.
+Let the initial state $G_0$ be established under temporal finitude, where the **Pathology of Self-Loops** <Ref id="2.2.2" label="§2.2.2" /> is topologically impossible. Furthermore, reciprocal edge pairs forming a 2-cycle are strictly excluded by the **Directed Causal Link** <Ref id="2.1.1" label="§2.1.1" />.
 
-### 3.1.7.1 Proof: Global Acyclicity {#3.1.7.1}
+### 3.1.6.1 Proof: Exclusion of Reflexivity and Reciprocity {#3.1.6.1}
 
-:::tip[**Derivation of Acyclicity from Depth Monotonicity**]
+:::tip[**Topological Analysis of Irreflexivity via Asymmetry Constraints**]
 :::
 
-**I. Initial Acyclicity Inputs**
+**I. Link Conditions on the Initial Edge Set**
 
-The preceding short-cycle exclusion supplies no cycles of lengths one and two (**Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.5" label="§3.1.5" />). The root-entry argument excludes directed cycles of lengths at least three (**Exclusion of Cyclic Paths** <Ref id="3.1.6" label="§3.1.6" />). Since every positive integer length lies in one of these classes,
-
-$$
-\operatorname{Cycles}(G_0)
-=\mathcal C_1(G_0)\cup\mathcal C_2(G_0)
- \cup\bigcup_{k\ge3}\mathcal C_k(G_0)=\varnothing.
-$$
-
-This establishes the DAG classification from those inputs; the depth function is constructed after this step.
-
-**II. Existence of a Finite Depth**
-
-Let $|V_0|=N<\infty$ be the stated finite initial graph (**Existence and Finiteness** <Ref id="3.1.4" label="§3.1.4" />). For a directed walk $(x_0,\ldots,x_m)$ with a repeated vertex, the finite set
-$J=\{(i,j):0\le i<j\le m,\ x_i=x_j\}$ is nonempty. A pair $(i,j)\in J$ of minimum $j-i$ gives a closed subwalk $(x_i,\ldots,x_j)$. If $x_r=x_s$ for $i\le r<s<j$, then $(r,s)\in J$ and $0<s-r<j-i$, contradicting minimality. Thus the subwalk has distinct vertices before the closing endpoint and is a directed cycle. Thus acyclicity implies that every directed walk is simple and has at most $N-1$ edges.
-
-For $v\in V_0$, the set of directed path lengths ending at $v$ is nonempty because it contains the trivial path, and it is a subset of $\{0,1,\ldots,N-1\}$. Define
+Let $E_0$ satisfy the causal primitive (**Directed Causal Link** <Ref id="2.1.1" label="§2.1.1" />). Its two relevant formulas are
 
 $$
-d(v)=\max\{\ell(p):p\text{ is a directed path ending at }v\}.
+\forall x\in V_0,\ (x,x)\notin E_0,\qquad
+\forall x,y\in V_0,\ (x,y)\in E_0\Rightarrow(y,x)\notin E_0.
 $$
 
-Then $0\le d(v)\le N-1$. A path attaining the maximum begins at a source: otherwise an incoming edge to its first vertex could extend it, without repetition by acyclicity, contradicting maximality.
+**II. Length-One Witness**
 
-**III. Depth Increment on an Edge**
-
-Let $(u,v)\in E_0$ and choose a maximal path $p$ ending at $u$. The vertex $v$ cannot already lie on $p$, because the subpath from $v$ to $u$ followed by $(u,v)$ would be a directed cycle. Hence adjoining $(u,v)$ gives a path ending at $v$ of length $d(u)+1$. Therefore
+Suppose a length-one cycle exists at $v$. Its sole edge is $(v,v)$ (**Pathology of Self-Loops** <Ref id="2.2.2" label="§2.2.2" />), so
 
 $$
-d(v)\ge d(u)+1>d(u).
+(v,v)\in E_0\quad\land\quad(v,v)\notin E_0.
 $$
 
-**IV. Quantified Cycle Contradiction**
+The contradiction excludes every self-loop, independently of any rule for paths of length two or more.
 
-A hypothetical directed cycle $v_0\to v_1\to\cdots\to v_{m-1}\to v_0$ would give, with indices modulo $m$,
+**III. Length-Two Witness**
 
-$$
-\sum_{j=0}^{m-1}d(v_{j+1})
-\ge\sum_{j=0}^{m-1}(d(v_j)+1)
-=\sum_{j=0}^{m-1}d(v_j)+m.
-$$
-
-The two sums of depth values on the left and right have the same terms. Subtraction gives $0\ge m$, contradicting $m\ge1$. Thus the finite depth provides the asserted certificate:
+Suppose a length-two cycle has distinct vertices $u,v$. Its two edges are
 
 $$
-\boxed{0\le d(v)\le N-1,\qquad
-(u,v)\in E_0\Rightarrow d(v)\ge d(u)+1,\qquad
-G_0\text{ is a DAG}.}
+e_1=(u,v)\in E_0,\qquad e_2=(v,u)\in E_0.
 $$
+
+Applying asymmetry to $e_1$ yields $(v,u)\notin E_0$, contradicting $e_2\in E_0$. Therefore
+
+$$
+\boxed{\{v:(v,v)\in E_0\}=\varnothing,\qquad
+\{(u,v):(u,v),(v,u)\in E_0\}=\varnothing.}
+$$
+
+This is exactly the stated exclusion of cycles of lengths one and two (**Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.6" label="§3.1.6" />).
 
 Q.E.D.
 
-### 3.1.7.2 Calculation: DAG Verification {#3.1.7.2}
+### 3.1.6.2 Type-Theoretic Validation via Lean 4 Core {#3.1.6.2}
 
-:::note[**Computational Verification of Acyclicity through Small Bethe Fragments using NetworkX Simulation**]
+:::note[**Lean 4 Encoding of Exclusion of Reflexivity and Reciprocity via Non-Reconvergence**]
 :::
 
-Algorithmic verification of the global causal consistency established by **Global Acyclicity** <Ref id="3.1.7.1" label="§3.1.7.1" /> is based on the following protocols:
+Type-theoretic certification of the self-loop and reciprocal-pair exclusions established in **Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.6" label="§3.1.6" /> proceeds via the following verification strategy:
 
-1.  **Construction:** The algorithm initializes a directed graph structure and iteratively constructs a "Bethe Fragment" with coordination number $k=3$ and depth 2. The logic enforces strict directionality by creating edges solely from parent nodes in layer $d$ to child nodes in layer $d+1$.
-2.  **Topological Sort:** The protocol utilizes the `networkx.is_directed_acyclic_graph` check to perform a depth-first search traversal. This procedure tests for the presence of back-edges that would indicate closed topological loops.
-3.  **Sparsity Check:** The metric computes the total vertex count $|V|$ and edge count $|E|$ to verify the Tree Condition $|E| = |V| - 1$. This arithmetic check confirms that the graph remains minimally connected, satisfying the **Vacuum Topology** <Ref id="3.1.2" label="§3.1.2" />.
-
-```python
-import networkx as nx
-
-def build_bethe_fragment(depth, k):
-    """
-    Constructs a directed Bethe lattice fragment.
-    Edges point from root (past) to leaves (future).
-    """
-    G = nx.DiGraph()
-    root = 0
-    G.add_node(root, layer=0)
-   
-    current_layer = [root]
-    next_node_id = 1
-   
-    for d in range(depth):
-        next_layer = []
-        for parent in current_layer:
-            # Root splits into k, others split into k-1 (one parent, k-1 children)
-            num_children = k if parent == root else k - 1
-           
-            for _ in range(num_children):
-                child = next_node_id
-                G.add_node(child, layer=d+1)
-                G.add_edge(parent, child)
-               
-                next_layer.append(child)
-                next_node_id += 1
-        current_layer = next_layer
-    return G
-
-# --- Execution ---
-G_vacuum = build_bethe_fragment(depth=2, k=3)
-
-# Topological Checks
-is_dag = nx.is_directed_acyclic_graph(G_vacuum)
-node_count = G_vacuum.number_of_nodes()
-edge_count = G_vacuum.number_of_edges()
-
-# Tree Property Check: E = V - 1 for connected components
-is_tree_sparsity = (edge_count == node_count - 1)
-
-print(f"Graph Structure: {node_count} nodes, {edge_count} edges")
-print(f"Is Directed Acyclic Graph (DAG): {is_dag}")
-print(f"Sparsity Check (E=V-1): {is_tree_sparsity}")
-```
-
-**Simulation Results:**
-
-```text
-Graph Structure: 10 nodes, 9 edges
-Is Directed Acyclic Graph (DAG): True
-Sparsity Check (E=V-1): True
-```
-
-**Conclusion:**
-The boolean output `True` confirms that the Bethe Fragment construction produces a valid Directed Acyclic Graph (DAG). The absence of cycles verifies that the **Logical Depth** function acts as a monotonic clock, ensuring that causal influence propagates strictly from the root to the leaves without closed timelike curves. Furthermore, the edge count corresponds exactly to $|V| - 1$ (9 edges for 10 nodes), satisfying the sparsity condition. These results verify that the recursive construction method yields a structure compliant with the global acyclicity constraint.
-
-### 3.1.7.3 Type-Theoretic Validation via Lean 4 Core {#3.1.7.3}
-
-:::note[**Lean 4 Encoding of Global Acyclicity via Root-Path Depth Increments**]
-:::
-
-Type-theoretic certification of the depth grading and global acyclicity established in **Global Acyclicity** <Ref id="3.1.7" label="§3.1.7" /> proceeds via the following verification strategy:
-
-1.  **Model:** Rooted vacuum topologies, shortest root-path depths, directed walk length increments, and directed acyclic graph predicates represent global acyclicity.
-2.  **Certified Claims:** The module certifies horizon depth bounds, zero root depth, exact unit depth increments across directed edges and walks, and the global directed-acyclic-graph property in **Global Acyclicity** <Ref id="3.1.7.1" label="§3.1.7.1" />.
-3.  **Scope Boundary:** The depth grading characterizes the initial rooted vacuum snapshot. Non-tree DAGs with multiple parents are excluded by the non-reconvergence premise.
+1.  **Model:** Rooted vacuum topologies with root zero-indegree, unique-parent non-reconvergence, and directed causal link predicates represent initial edge orientation.
+2.  **Certified Claims:** The module certifies exclusion of self-loops, exclusion of reciprocal edge pairs, and full satisfaction of directed-link constraints in **Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.6.1" label="§3.1.6.1" />.
+3.  **Scope Boundary:** Exclusion follows directly from the rooted non-reconvergent initial topology. Subsequent dynamical chord insertions are governed separately by the transition axioms.
 
 ```lean
-import QBD.Ch03.L3_1_9_PathUniquenessAndSparsity
+module
+
+public import QBD.Ch03.L3_1_5_ExclusionOfCyclicPaths
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -711,75 +534,50 @@ universe u
 
 variable {N : Nat} (G : VacuumTopology N)
 
--- Finite bounds on logical depth.
-/-- Every vertex has a depth between zero and the maximum simple-path length. -/
-theorem depth_bounds (v : Fin N) : 0 ≤ G.depth v ∧ G.depth v ≤ N - 1 :=
-  ⟨Nat.zero_le _, (G.all_directed_walks_simple_and_bounded (G.rootPath v)).2⟩
+theorem no_self_loop (v : Fin N) : ¬ G.D v v := by
+  intro loop
+  exact G.no_directed_cycle v (.cons loop (.nil v)) (Nat.zero_lt_succ 0)
 
--- The root is at depth zero.
-/-- The trivial walk is the unique walk from the root to itself. -/
-theorem depth_root : G.depth G.r = 0 := by
-  exact (G.root_path_length_eq_depth (Walk.nil G.r)).symm
+theorem no_reciprocal (x y : Fin N) (forward : G.D x y) : ¬ G.D y x := by
+  intro backward
+  exact G.no_directed_cycle x (.cons forward (.cons backward (.nil x))) (Nat.zero_lt_succ 1)
 
--- A directed edge adds one to the depth.
-/-- Extending the root path to the parent gives the unique root path to the child. -/
-theorem depth_step {x y : Fin N} (h : G.D x y) : G.depth y = G.depth x + 1 := by
-  exact (G.root_path_length_eq_depth ((G.rootPath x).snoc h)).symm.trans
-    (Walk.length_snoc (G := G.directed) (G.rootPath x) h)
-
--- Strict edge monotonicity.
-/-- Along each directed edge the logical depth strictly increases. -/
-theorem depth_lt_of_edge {x y : Fin N} (h : G.D x y) : G.depth x < G.depth y := by
-  rw [G.depth_step h]
-  exact Nat.lt_succ_self _
-
--- Global depth certificate (§3.1.7).
-/-- A directed walk increases logical depth by exactly its edge count. -/
-theorem depth_along_walk {x y : Fin N} (p : Walk G.directed x y) :
-    G.depth y = G.depth x + p.length := by
-  induction p with
-  | nil => rfl
-  | cons step rest ih =>
-    rw [ih, G.depth_step step, Walk.length]
-    omega
-
-theorem vacuum_dag : G.directed.DAG :=
-  (show StrictCausalMonotonicity G.D G.depth from fun _ _ edge => G.depth_lt_of_edge edge).dag
+theorem vacuum_directed_causal_link : Ch02.DirectedCausalLink G.D :=
+  fun x y edge => ⟨fun equal => G.no_self_loop x (equal ▸ edge), G.no_reciprocal x y edge⟩
 
 end QBD.Ch03.VacuumTopology
 
-#print axioms QBD.Ch03.VacuumTopology.depth_bounds
-#print axioms QBD.Ch03.VacuumTopology.depth_root
-#print axioms QBD.Ch03.VacuumTopology.depth_step
-#print axioms QBD.Ch03.VacuumTopology.depth_along_walk
-#print axioms QBD.Ch03.VacuumTopology.vacuum_dag
+#print axioms QBD.Ch03.VacuumTopology.no_self_loop
+#print axioms QBD.Ch03.VacuumTopology.no_reciprocal
+#print axioms QBD.Ch03.VacuumTopology.vacuum_directed_causal_link
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs confirm that root-path depth vanishes at the root, increases by exactly one across every directed edge, and renders the initial vacuum topology a globally acyclic directed graph. Subsequent dynamical updates remain outside this static topology certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the global acyclicity claims of **Global Acyclicity** <Ref id="3.1.7" label="§3.1.7" />.
+The machine-checked proofs establish that the rooted non-reconvergent vacuum topology admits neither self-loops nor reciprocal directed pairs, thereby satisfying directed-link constraints automatically. Post-initial dynamical edits remain outside this static topology check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the exclusion claims of **Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.6" label="§3.1.6" />.
 
-### 3.1.7.4 Commentary: River of Time {#3.1.7.4}
+### 3.1.6.3 Commentary: Mirror and the Echo {#3.1.6.3}
 
-:::info[**Enforcement of Absolute Temporal Flow arising from Global Acyclicity**]
+:::info[**Rejection of Instantaneous Causality dictated by the Thermodynamic Arrow**]
 :::
 
-Synthesizing the systematic exclusions of self-loops, reciprocal pairs, and macro-cycles establishes the global topological property of acyclicity across the pre-geometric substrate. This constraint guarantees that the causal graph functions strictly as a Directed Acyclic Graph (DAG). Within a DAG structure, information flow is absolute and irreversible: any signal propagating downstream along directed edges can never return to its originating vertex, ensuring that local updates advance relentlessly toward the current temporal frontier.
+The **Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.6" label="§3.1.6" /> systematically eliminates the two most trivial forms of causal paradox: the "Mirror" (Self-Loop) and the "Echo" (Reciprocity). These illegal structures represent fundamental failures of the underlying causal mechanism to propagate physical information forward in logical time. Unlike a valid causal event which acts as a bridge between distinct states, these pathologies attempt to create information *ex nihilo* or maintain it in a static loop, which contradicts the core principle that causality must be productive and directional.
 
-This global acyclicity provides the structural mechanism for the absolute directionality of time. In the absence of a DAG topology, temporal progress could swirl into local recirculating eddies, trapping physical processes within infinite recurrence loops. The vacuum architecture guarantees from its inception that the universe behaves as a directed river flowing continuously from its pre-geometric source, rather than a closed whirlpool that traps causal information in static equilibrium.
+* A **Self-Loop** ($v \to v$) represents an event that acts as its own cause. In a computational context, this creates a catastrophic deadlock: the event waits for its own output before it can begin. It is a process that consumes logical computational resources without generating any net change in the state of the system, effectively stalling the expansion of the causal manifold.
+* A **Reciprocal Pair** ($u \leftrightarrow v$) represents two events that simultaneously cause each other. If $u$ triggers $v$ and $v$ triggers $u$, there is no distinct temporal ordering between them. This creates a "Simultaneity Singularity" where $t(u) = t(v)$, collapsing the distinction between cause and effect and rendering the logical depth function ill-defined.
 
-The depth certificate uses acyclicity supplied by the preceding exclusions and then constructs a bounded rank on the finite initial graph. It does not assume that a longest-path depth in an arbitrary cyclic graph automatically has the edge-increment property. The earlier finiteness and timestamp-to-acyclicity arguments remain dependencies of the physical initial-state conclusion; a correct conditional depth calculation does not independently establish those premises.
+By strictly forbidding these structures, we enforce the **Thermodynamic Arrow** even at the microscopic scale. Information must always flow from a distinct *sender* to a distinct *receiver*, traversing a non-zero distance in the causal graph. It can never flow back to the source instantly, ensuring that every interaction drives the system forward and prevents the emergence of stagnant, non-computable configurations.
 
 ---
 
-### 3.1.8 Lemma: Global Connectivity {#3.1.8}
+### 3.1.7 Lemma: Global Connectivity {#3.1.7}
 
 :::info[**Requirement of Weak Connectivity via the Vacuum Graph**]
 :::
 
 Let every vertex of $G_0$ be reachable from the designated root (**Vacuum Topology** <Ref id="3.1.2" label="§3.1.2" />). Then the underlying undirected graph is connected.
 
-### 3.1.8.1 Proof: Global Connectivity {#3.1.8.1}
+### 3.1.7.1 Proof: Global Connectivity {#3.1.7.1}
 
 :::tip[**Derivation of Connectivity from Causal Unity and Symmetry Constraints**]
 :::
@@ -802,16 +600,16 @@ The joined walk has finite length $\ell(p)+\ell(q)$. If a vertex repeats, deleti
 
 **III. Connectivity**
 
-Every pair $u,v$ is joined by an undirected path. Thus $G_0$ is weakly connected (**Global Connectivity** <Ref id="3.1.8" label="§3.1.8" />).
+Every pair $u,v$ is joined by an undirected path. Thus $G_0$ is weakly connected (**Global Connectivity** <Ref id="3.1.7" label="§3.1.7" />).
 
 Q.E.D.
 
-### 3.1.8.2 Calculation: Connectivity Counterexample {#3.1.8.2}
+### 3.1.7.2 Calculation: Connectivity Counterexample {#3.1.7.2}
 
 :::note[**Automorphism Order and Orbit Splitting via Bridge Coupling of Disjoint Stars**]
 :::
 
-Quantitative comparison of permutation symmetry before and after coupling disjoint components alongside **Global Connectivity** <Ref id="3.1.8.1" label="§3.1.8.1" /> is based on the following protocols:
+Quantitative comparison of permutation symmetry before and after coupling disjoint components alongside **Global Connectivity** <Ref id="3.1.7.1" label="§3.1.7.1" /> is based on the following protocols:
 
 1.  **Disconnected Topology:** The simulation instantiates a graph `G_disc` comprising two disjoint star subgraphs ($N=4$ each), with edges $0 \to \{1, 2, 3\}$ and $4 \to \{5, 6, 7\}$, representing two causally isolated components.
 2.  **Connected Topology:** A second graph `G_conn` is derived from `G_disc` by introducing a single bridge edge $(3, 4)$ connecting leaf $3$ of the first star to center $4$ of the second star, establishing a directed causal link between the two components.
@@ -860,21 +658,25 @@ Symmetry Reduction Factor: 6.0x
 ```
 
 **Conclusion:**
-The disconnected graph exhibits $3! \times 3! \times 2 = 72$ automorphisms, arising from permuting leaves within each star together with swapping the two isomorphic components. Introducing the asymmetric bridge $(3, 4)$ fixes leaf $3$, distinguishes centers $0$ and $4$ by their indegree and outdegree roles, and leaves only $2! \times 3! = 12$ automorphisms ($2!$ permutations on $\{1, 2\}$ and $3!$ on $\{5, 6, 7\}$), a $6.0\times$ reduction. Crucially, this coupling splits the vertex automorphism orbits from two orbits of sizes $[2, 6]$ (orbit-partition Shannon entropy $H_S \approx 0.8113$ bits) into five orbits of sizes $[1, 1, 1, 2, 3]$ ($H_S \approx 2.1556$ bits): coupling increases orbit-partition diversity while lowering $|\operatorname{Aut}(G)|$. Larger $|\operatorname{Aut}(G)|$ therefore cannot by itself enforce connectedness; connectivity in **Global Connectivity** <Ref id="3.1.8" label="§3.1.8" /> follows directly from the root-reachability premise of **Vacuum Topology** <Ref id="3.1.2" label="§3.1.2" />. By contrast, positive $\log_2|\operatorname{Aut}(G)|$ weighting in **Structural Optimality Metric** <Ref id="3.2.10" label="§3.2.10" /> evaluates candidates only after connectedness and coordination filters restrict the tree class. The numerical results validate the derivation in the Proof.
+The disconnected graph exhibits $3! \times 3! \times 2 = 72$ automorphisms, arising from permuting leaves within each star together with swapping the two isomorphic components. Introducing the asymmetric bridge $(3, 4)$ fixes leaf $3$, distinguishes centers $0$ and $4$ by their indegree and outdegree roles, and leaves only $2! \times 3! = 12$ automorphisms ($2!$ permutations on $\{1, 2\}$ and $3!$ on $\{5, 6, 7\}$), a $6.0\times$ reduction. Crucially, this coupling splits the vertex automorphism orbits from two orbits of sizes $[2, 6]$ (orbit-partition Shannon entropy $H_S \approx 0.8113$ bits) into five orbits of sizes $[1, 1, 1, 2, 3]$ ($H_S \approx 2.1556$ bits): coupling increases orbit-partition diversity while lowering $|\operatorname{Aut}(G)|$. Larger $|\operatorname{Aut}(G)|$ therefore cannot by itself enforce connectedness; connectivity in **Global Connectivity** <Ref id="3.1.7" label="§3.1.7" /> follows directly from the root-reachability premise of **Vacuum Topology** <Ref id="3.1.2" label="§3.1.2" />. By contrast, positive $\log_2|\operatorname{Aut}(G)|$ weighting in **Structural Optimality Metric** <Ref id="3.2.10" label="§3.2.10" /> evaluates candidates only after connectedness and coordination filters restrict the tree class. The numerical results validate the derivation in the Proof.
 
-### 3.1.8.3 Type-Theoretic Validation via Lean 4 Core {#3.1.8.3}
+### 3.1.7.3 Type-Theoretic Validation via Lean 4 Core {#3.1.7.3}
 
 :::note[**Lean 4 Encoding of Global Connectivity via Rooted Undirected Walks**]
 :::
 
-Type-theoretic certification of the global weak connectivity established in **Global Connectivity** <Ref id="3.1.8" label="§3.1.8" /> proceeds via the following verification strategy:
+Type-theoretic certification of the global weak connectivity established in **Global Connectivity** <Ref id="3.1.7" label="§3.1.7" /> proceeds via the following verification strategy:
 
 1.  **Model:** Rooted vacuum topologies, symmetrized undirected adjacency relations, and concatenated undirected walks through the root represent global connectivity.
-2.  **Certified Claims:** The module certifies that every ordered pair of vertices in the vacuum topology is joined by an undirected walk through the root in **Global Connectivity** <Ref id="3.1.8.1" label="§3.1.8.1" />.
+2.  **Certified Claims:** The module certifies that every ordered pair of vertices in the vacuum topology is joined by an undirected walk through the root in **Global Connectivity** <Ref id="3.1.7.1" label="§3.1.7.1" />.
 3.  **Scope Boundary:** Weak connectivity follows from universal directed reachability from the root. Disconnected multi-component graphs lie outside the vacuum topology axioms.
 
 ```lean
-import QBD.Ch03.Defs
+module
+
+public import QBD.Ch03.Defs
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -882,7 +684,7 @@ universe u
 
 variable {N : Nat} (G : VacuumTopology N)
 
--- Weak connectivity (§3.1.8).
+-- Weak connectivity (§3.1.7).
 /-- Reverse the root path to the first vertex, append the root path to the
 second vertex, and erase loops to obtain a simple undirected path. -/
 theorem weakly_connected (x y : Fin N) : ∃ p : Walk G.undirected x y, p.vertices.Nodup := by
@@ -900,9 +702,9 @@ end QBD.Ch03.VacuumTopology
 
 **Verification Summary:**
 
-The machine-checked proof establishes that every pair of vertices in the initial vacuum topology is connected by an undirected walk passing through the root, certifying global weak connectivity. Multi-component initial states remain outside the vacuum topology assumptions. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the connectivity claim of **Global Connectivity** <Ref id="3.1.8" label="§3.1.8" />.
+The machine-checked proof establishes that every pair of vertices in the initial vacuum topology is connected by an undirected walk passing through the root, certifying global weak connectivity. Multi-component initial states remain outside the vacuum topology assumptions. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the connectivity claim of **Global Connectivity** <Ref id="3.1.7" label="§3.1.7" />.
 
-### 3.1.8.4 Commentary: Unity of the Vacuum {#3.1.8.4}
+### 3.1.7.4 Commentary: Unity of the Vacuum {#3.1.7.4}
 
 :::info[**Rejection of Disconnected Initial States due to Thermodynamic Principles**]
 :::
@@ -913,14 +715,14 @@ It would be stronger to require a directed path between every ordered pair of ve
 
 ---
 
-### 3.1.9 Lemma: Path Uniqueness and Sparsity {#3.1.9}
+### 3.1.8 Lemma: Path Uniqueness and Sparsity {#3.1.8}
 
 :::info[**Exclusion of Redundant Causal Paths from Derivation of Exact Tree Sparsity**]
 :::
 
 Let $G_0$ be finite, root-reachable and non-reconvergent with indegree-zero root (**Vacuum Topology** <Ref id="3.1.2" label="§3.1.2" />). Then every non-root vertex has indegree one and $|E_0|=|V_0|-1$.
 
-### 3.1.9.1 Proof: Path Uniqueness and Sparsity {#3.1.9.1}
+### 3.1.8.1 Proof: Path Uniqueness and Sparsity {#3.1.8.1}
 
 :::tip[**Derivation of the Exact Edge Count Constraint via Prohibition of Parallel Paths**]
 :::
@@ -947,23 +749,27 @@ Finiteness is available from the finite-level bound (**Existence and Finiteness*
 
 **III. Tree Characterization**
 
-The underlying graph is connected (**Global Connectivity** <Ref id="3.1.8" label="§3.1.8" />) and has $N-1$ edges on $N$ vertices. A connected graph has a spanning tree with $N-1$ edges. Its edge set is contained in the graph's edge set and has equal finite cardinality, so the two sets coincide. Thus the underlying graph is a tree, and root reachability fixes its outward orientation (**Path Uniqueness and Sparsity** <Ref id="3.1.9" label="§3.1.9" />).
+The underlying graph is connected (**Global Connectivity** <Ref id="3.1.7" label="§3.1.7" />) and has $N-1$ edges on $N$ vertices. A connected graph has a spanning tree with $N-1$ edges. Its edge set is contained in the graph's edge set and has equal finite cardinality, so the two sets coincide. Thus the underlying graph is a tree, and root reachability fixes its outward orientation (**Path Uniqueness and Sparsity** <Ref id="3.1.8" label="§3.1.8" />).
 
 Q.E.D.
 
-### 3.1.9.2 Type-Theoretic Validation via Lean 4 Core {#3.1.9.2}
+### 3.1.8.2 Type-Theoretic Validation via Lean 4 Core {#3.1.8.2}
 
 :::note[**Lean 4 Encoding of Path Uniqueness and Sparsity via Unique Root Paths and Edge Counting**]
 :::
 
-Type-theoretic certification of the unique root paths and tree edge count established in **Path Uniqueness and Sparsity** <Ref id="3.1.9" label="§3.1.9" /> proceeds via the following verification strategy:
+Type-theoretic certification of the unique root paths and tree edge count established in **Path Uniqueness and Sparsity** <Ref id="3.1.8" label="§3.1.8" /> proceeds via the following verification strategy:
 
 1.  **Model:** Rooted vacuum topologies, simple bounded walks, vertex indegree sums, and total active edge counts represent tree uniqueness and sparsity.
-2.  **Certified Claims:** The module certifies simplicity of bounded walks, uniqueness of directed root paths, exact zero-or-one indegrees for root and non-root vertices, and the tree edge count $|E_0| = |V_0| - 1$ in **Path Uniqueness and Sparsity** <Ref id="3.1.9.1" label="§3.1.9.1" />.
+2.  **Certified Claims:** The module certifies simplicity of bounded walks, uniqueness of directed root paths, exact zero-or-one indegrees for root and non-root vertices, and the tree edge count $|E_0| = |V_0| - 1$ in **Path Uniqueness and Sparsity** <Ref id="3.1.8.1" label="§3.1.8.1" />.
 3.  **Scope Boundary:** Sparsity characterizes the initial rooted tree topology. Edge accretion during geometrogenesis increases the edge count above the tree baseline.
 
 ```lean
-import QBD.Ch03.L3_1_6_ExclusionOfCyclicPaths
+module
+
+public import QBD.Ch03.L3_1_5_ExclusionOfCyclicPaths
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -1045,7 +851,7 @@ theorem edges_nodup : G.edges.Nodup := by
     obtain ⟨b, _, rfl⟩ := List.mem_map.mp hf
     exact h (congrArg Prod.snd eq)
 
--- Indegree classification (§3.1.9).
+-- Indegree classification (§3.1.8).
 /-- The root has no incoming edges. Each other vertex has exactly one, given
 by the last edge of its root path and the non-reconvergence premise. -/
 theorem nonroot_indegree_one :
@@ -1075,7 +881,7 @@ theorem sum_indicator {V : Type u} (p : V → Bool) (xs : List V) :
     simp only [List.map_cons, List.sum_cons, ih, List.countP_cons]
     exact Nat.add_comm _ _
 
--- Exact tree sparsity (§3.1.9).
+-- Exact tree sparsity (§3.1.8).
 /-- Grouping edges by target counts each edge once. Every vertex contributes one
 incoming edge except the root, so the indegree sum is the vertex count minus one. -/
 theorem tree_edge_count :
@@ -1109,9 +915,9 @@ end QBD.Ch03.VacuumTopology
 
 **Verification Summary:**
 
-The machine-checked proofs establish that every vertex admits a unique directed path from the root, that non-root indegrees equal one while root indegree is zero, and that total edge cardinality equals vertex count minus one. Dynamical edge accretion remains outside this initial-tree certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the uniqueness and sparsity claims of **Path Uniqueness and Sparsity** <Ref id="3.1.9" label="§3.1.9" />.
+The machine-checked proofs establish that every vertex admits a unique directed path from the root, that non-root indegrees equal one while root indegree is zero, and that total edge cardinality equals vertex count minus one. Dynamical edge accretion remains outside this initial-tree certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the uniqueness and sparsity claims of **Path Uniqueness and Sparsity** <Ref id="3.1.8" label="§3.1.8" />.
 
-### 3.1.9.3 Commentary: Efficiency of the Tree {#3.1.9.3}
+### 3.1.8.3 Commentary: Efficiency of the Tree {#3.1.8.3}
 
 :::info[**Maximization of Rewrite Potential achieved by the Elimination of Transitive Redundancy**]
 :::
@@ -1119,6 +925,156 @@ The machine-checked proofs establish that every vertex admits a unique directed 
 The edge count is obtained by summing incoming degrees. Root reachability ensures that every non-root vertex has at least one incoming edge, and non-reconvergence limits that number to one. The root contributes zero. Every edge contributes exactly once to this sum at its target, giving the exact finite identity rather than an asymptotic sparsity estimate or a heuristic preference for minimal wiring.
 
 This identity describes the initial tree class. It does not assert that the active graph keeps the same edge count after a geometric chord is added. A chord can create an additional incoming incidence and a spatial cycle without deleting an earlier historical occurrence. The distinction permits later calculations to use the initial count as a reference while separately accounting for added and removed active edges under the stochastic scheduler.
+
+---
+
+### 3.1.9 Lemma: Global Acyclicity {#3.1.9}
+
+:::info[**Global Directed Acyclicity via Global Acyclicity**]
+:::
+
+Let $G_0$ denote the initial state. Then $G_0$ constitutes a **Directed Acyclic Graph (DAG)** <Ref id="1.2.1" label="§1.2.1" />, and the formation of any closed path is excluded as the strict monotonicity of the vertex depth function along all directed edges implies that the depth value strictly increases indefinitely within a finite set of integers.
+
+### 3.1.9.1 Proof: Global Acyclicity {#3.1.9.1}
+
+:::tip[**Derivation of Acyclicity from Depth Monotonicity**]
+:::
+
+**I. Initial Acyclicity Inputs**
+
+The preceding short-cycle exclusion supplies no cycles of lengths one and two (**Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.6" label="§3.1.6" />). The root-entry argument excludes directed cycles of lengths at least three (**Exclusion of Cyclic Paths** <Ref id="3.1.5" label="§3.1.5" />). Since every positive integer length lies in one of these classes,
+
+$$
+\operatorname{Cycles}(G_0)
+=\mathcal C_1(G_0)\cup\mathcal C_2(G_0)
+ \cup\bigcup_{k\ge3}\mathcal C_k(G_0)=\varnothing.
+$$
+
+This establishes the DAG classification from those inputs; the depth function is constructed after this step.
+
+**II. Existence of a Finite Depth**
+
+Let $|V_0|=N<\infty$ be the stated finite initial graph (**Existence and Finiteness** <Ref id="3.1.4" label="§3.1.4" />). For a directed walk $(x_0,\ldots,x_m)$ with a repeated vertex, the finite set
+$J=\{(i,j):0\le i<j\le m,\ x_i=x_j\}$ is nonempty. A pair $(i,j)\in J$ of minimum $j-i$ gives a closed subwalk $(x_i,\ldots,x_j)$. If $x_r=x_s$ for $i\le r<s<j$, then $(r,s)\in J$ and $0<s-r<j-i$, contradicting minimality. Thus the subwalk has distinct vertices before the closing endpoint and is a directed cycle. Thus acyclicity implies that every directed walk is simple and has at most $N-1$ edges.
+
+For $v\in V_0$, the set of directed path lengths ending at $v$ is nonempty because it contains the trivial path, and it is a subset of $\{0,1,\ldots,N-1\}$. Define
+
+$$
+d(v)=\max\{\ell(p):p\text{ is a directed path ending at }v\}.
+$$
+
+Then $0\le d(v)\le N-1$. A path attaining the maximum begins at a source: otherwise an incoming edge to its first vertex could extend it, without repetition by acyclicity, contradicting maximality.
+
+**III. Depth Increment on an Edge**
+
+Let $(u,v)\in E_0$ and choose a maximal path $p$ ending at $u$. The vertex $v$ cannot already lie on $p$, because the subpath from $v$ to $u$ followed by $(u,v)$ would be a directed cycle. Hence adjoining $(u,v)$ gives a path ending at $v$ of length $d(u)+1$. Therefore
+
+$$
+d(v)\ge d(u)+1>d(u).
+$$
+
+**IV. Quantified Cycle Contradiction**
+
+A hypothetical directed cycle $v_0\to v_1\to\cdots\to v_{m-1}\to v_0$ would give, with indices modulo $m$,
+
+$$
+\sum_{j=0}^{m-1}d(v_{j+1})
+\ge\sum_{j=0}^{m-1}(d(v_j)+1)
+=\sum_{j=0}^{m-1}d(v_j)+m.
+$$
+
+The two sums of depth values on the left and right have the same terms. Subtraction gives $0\ge m$, contradicting $m\ge1$. Thus the finite depth provides the asserted certificate:
+
+$$
+\boxed{0\le d(v)\le N-1,\qquad
+(u,v)\in E_0\Rightarrow d(v)\ge d(u)+1,\qquad
+G_0\text{ is a DAG}.}
+$$
+
+Q.E.D.
+
+### 3.1.9.2 Type-Theoretic Validation via Lean 4 Core {#3.1.9.2}
+
+:::note[**Lean 4 Encoding of Global Acyclicity via Root-Path Depth Increments**]
+:::
+
+Type-theoretic certification of the depth grading and global acyclicity established in **Global Acyclicity** <Ref id="3.1.9" label="§3.1.9" /> proceeds via the following verification strategy:
+
+1.  **Model:** Rooted vacuum topologies, shortest root-path depths, directed walk length increments, and directed acyclic graph predicates represent global acyclicity.
+2.  **Certified Claims:** The module certifies horizon depth bounds, zero root depth, exact unit depth increments across directed edges and walks, and the global directed-acyclic-graph property in **Global Acyclicity** <Ref id="3.1.9.1" label="§3.1.9.1" />.
+3.  **Scope Boundary:** The depth grading characterizes the initial rooted vacuum snapshot. Non-tree DAGs with multiple parents are excluded by the non-reconvergence premise.
+
+```lean
+module
+
+public import QBD.Ch03.L3_1_8_PathUniquenessAndSparsity
+
+@[expose] public section
+
+namespace QBD.Ch03.VacuumTopology
+
+universe u
+
+variable {N : Nat} (G : VacuumTopology N)
+
+-- Finite bounds on logical depth.
+/-- Every vertex has a depth between zero and the maximum simple-path length. -/
+theorem depth_bounds (v : Fin N) : 0 ≤ G.depth v ∧ G.depth v ≤ N - 1 :=
+  ⟨Nat.zero_le _, (G.all_directed_walks_simple_and_bounded (G.rootPath v)).2⟩
+
+-- The root is at depth zero.
+/-- The trivial walk is the unique walk from the root to itself. -/
+theorem depth_root : G.depth G.r = 0 := by
+  exact (G.root_path_length_eq_depth (Walk.nil G.r)).symm
+
+-- A directed edge adds one to the depth.
+/-- Extending the root path to the parent gives the unique root path to the child. -/
+theorem depth_step {x y : Fin N} (h : G.D x y) : G.depth y = G.depth x + 1 := by
+  exact (G.root_path_length_eq_depth ((G.rootPath x).snoc h)).symm.trans
+    (Walk.length_snoc (G := G.directed) (G.rootPath x) h)
+
+-- Strict edge monotonicity.
+/-- Along each directed edge the logical depth strictly increases. -/
+theorem depth_lt_of_edge {x y : Fin N} (h : G.D x y) : G.depth x < G.depth y := by
+  rw [G.depth_step h]
+  exact Nat.lt_succ_self _
+
+-- Global depth certificate (§3.1.9).
+/-- A directed walk increases logical depth by exactly its edge count. -/
+theorem depth_along_walk {x y : Fin N} (p : Walk G.directed x y) :
+    G.depth y = G.depth x + p.length := by
+  induction p with
+  | nil => rfl
+  | cons step rest ih =>
+    rw [ih, G.depth_step step, Walk.length]
+    omega
+
+theorem vacuum_dag : G.directed.DAG :=
+  (show StrictCausalMonotonicity G.D G.depth from fun _ _ edge => G.depth_lt_of_edge edge).dag
+
+end QBD.Ch03.VacuumTopology
+
+#print axioms QBD.Ch03.VacuumTopology.depth_bounds
+#print axioms QBD.Ch03.VacuumTopology.depth_root
+#print axioms QBD.Ch03.VacuumTopology.depth_step
+#print axioms QBD.Ch03.VacuumTopology.depth_along_walk
+#print axioms QBD.Ch03.VacuumTopology.vacuum_dag
+```
+
+**Verification Summary:**
+
+The machine-checked proofs confirm that root-path depth vanishes at the root, increases by exactly one across every directed edge, and renders the initial vacuum topology a globally acyclic directed graph. Subsequent dynamical updates remain outside this static topology certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the global acyclicity claims of **Global Acyclicity** <Ref id="3.1.9" label="§3.1.9" />.
+
+### 3.1.9.3 Commentary: River of Time {#3.1.9.3}
+
+:::info[**Enforcement of Absolute Temporal Flow arising from Global Acyclicity**]
+:::
+
+Synthesizing the systematic exclusions of self-loops, reciprocal pairs, and macro-cycles establishes the global topological property of acyclicity across the pre-geometric substrate. This constraint guarantees that the causal graph functions strictly as a Directed Acyclic Graph (DAG). Within a DAG structure, information flow is absolute and irreversible: any signal propagating downstream along directed edges can never return to its originating vertex, ensuring that local updates advance relentlessly toward the current temporal frontier.
+
+This global acyclicity provides the structural mechanism for the absolute directionality of time. In the absence of a DAG topology, temporal progress could swirl into local recirculating eddies, trapping physical processes within infinite recurrence loops. The vacuum architecture guarantees from its inception that the universe behaves as a directed river flowing continuously from its pre-geometric source, rather than a closed whirlpool that traps causal information in static equilibrium.
+
+The depth certificate uses acyclicity supplied by the preceding exclusions and then constructs a bounded rank on the finite initial graph. It does not assume that a longest-path depth in an arbitrary cyclic graph automatically has the edge-increment property. The earlier finiteness and timestamp-to-acyclicity arguments remain dependencies of the physical initial-state conclusion; a correct conditional depth calculation does not independently establish those premises.
 
 ---
 
@@ -1187,7 +1143,11 @@ Type-theoretic certification of the depth-parity bipartition established in **De
 3.  **Scope Boundary:** Bipartition holds for the initial tree vacuum. Adding a same-parity chord breaks bipartition and is analyzed in the ignition section.
 
 ```lean
-import QBD.Ch03.L3_1_7_GlobalAcyclicity
+module
+
+public import QBD.Ch03.L3_1_9_GlobalAcyclicity
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -1319,7 +1279,11 @@ Type-theoretic certification of the exclusion of odd cycles and triangles establ
 3.  **Scope Boundary:** Exclusion applies strictly to the unperturbed bipartite vacuum. Geometric triangles emerge only after symmetry-breaking topological tunneling.
 
 ```lean
-import QBD.Ch03.L3_1_10_DepthParityBipartition
+module
+
+public import QBD.Ch03.L3_1_10_DepthParityBipartition
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -1409,13 +1373,13 @@ This fundamental topological restriction confirms that spatial geometry does not
 
 **I. Finite Initial Domain**
 
-The initial-state premises give $|V_0|\le\sum_{j=0}^{D}B^j$ (**Existence and Finiteness** <Ref id="3.1.4" label="§3.1.4" />). The edge relation is irreflexive and asymmetric (**Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.5" label="§3.1.5" />).
+The initial-state premises give $|V_0|\le\sum_{j=0}^{D}B^j$ (**Existence and Finiteness** <Ref id="3.1.4" label="§3.1.4" />). The edge relation is irreflexive and asymmetric (**Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.6" label="§3.1.6" />).
 
-Root reachability and non-reconvergence exclude directed cycles (**Exclusion of Cyclic Paths** <Ref id="3.1.6" label="§3.1.6" />). The depth function supplies the global acyclicity certificate (**Global Acyclicity** <Ref id="3.1.7" label="§3.1.7" />).
+Root reachability and non-reconvergence exclude directed cycles (**Exclusion of Cyclic Paths** <Ref id="3.1.5" label="§3.1.5" />). The depth function supplies the global acyclicity certificate (**Global Acyclicity** <Ref id="3.1.9" label="§3.1.9" />).
 
 **II. Connected Sparse Orientation**
 
-Root reachability gives weak connectivity (**Global Connectivity** <Ref id="3.1.8" label="§3.1.8" />). The indegree sum gives $d_{\mathrm{in}}(r)=0$, $d_{\mathrm{in}}(v)=1$ for $v\ne r$, and $|E_0|=|V_0|-1$ (**Path Uniqueness and Sparsity** <Ref id="3.1.9" label="§3.1.9" />). A connected graph with this edge count is a tree, so its root-to-vertex paths are unique.
+Root reachability gives weak connectivity (**Global Connectivity** <Ref id="3.1.7" label="§3.1.7" />). The indegree sum gives $d_{\mathrm{in}}(r)=0$, $d_{\mathrm{in}}(v)=1$ for $v\ne r$, and $|E_0|=|V_0|-1$ (**Path Uniqueness and Sparsity** <Ref id="3.1.8" label="§3.1.8" />). A connected graph with this edge count is a tree, so its root-to-vertex paths are unique.
 
 **III. Parity and Conclusion**
 
@@ -1423,7 +1387,44 @@ Each edge increases the unique root-path depth by one, so its endpoints have opp
 
 Q.E.D.
 
-### 3.1.12.1 Type-Theoretic Validation via Lean 4 Core {#3.1.12.1}
+### 3.1.12.1 Example: Vacuum Premise Failure Modes {#3.1.12.1}
+
+:::tip[**Stress-Testing the Rooted-Tree Invariants Under Single-Premise Violations**]
+:::
+
+**I. Valid Asymmetric Rooted Tree ($N = 6$, $B = 2$, $D = 2$)**
+
+Consider the non-regular rooted digraph $G_{\mathrm{tree}}$ on vertices $V = \{r, a, b, c, d, e\}$ with directed edges $E = \{(r,a), (r,b), (a,c), (a,d), (b,e)\}$. Every vertex is reachable from $r$ within depth $D = 2$, outdegrees obey $d_{\mathrm{out}} \le 2$, $d_{\mathrm{in}}(r) = 0$, and every non-root vertex has $d_{\mathrm{in}}(v) = 1$, satisfying all four initial-state premises (**Vacuum Topology** <Ref id="3.1.2" label="§3.1.2" />).
+
+| Vertex $v$ | Indegree $d_{\mathrm{in}}(v)$ | Outdegree $d_{\mathrm{out}}(v)$ | Unique Depth $d(v)$ | Parity Class |
+| --- | :---: | :---: | :---: | :---: |
+| $r$ | $0$ | $2$ | $0$ | $V_{\mathrm{even}}$ |
+| $a, b$ | $1, 1$ | $2, 1$ | $1, 1$ | $V_{\mathrm{odd}}$ |
+| $c, d, e$ | $1, 1, 1$ | $0, 0, 0$ | $2, 2, 2$ | $V_{\mathrm{even}}$ |
+
+Summing indegrees gives $\lvert E \rvert = 0 + 5 = 5 = \lvert V \rvert - 1$, every edge crosses between $V_{\mathrm{even}} = \{r, c, d, e\}$ and $V_{\mathrm{odd}} = \{a, b\}$, and no odd cycle exists. Uniform branching is unnecessary for the rooted-tree characterization (**Vacuum Structure** <Ref id="3.1.3" label="§3.1.3" />).
+
+**II. Dropping Non-Reconvergence (Four-Vertex Diamond DAG)**
+
+Remove non-reconvergence while preserving $d_{\mathrm{in}}(r) = 0$, $B = 2$, and $D = 2$ on the diamond graph $G_{\diamond}$ with $V = \{r, a, b, c\}$ and $E = \{(r,a), (r,b), (a,c), (b,c)\}$. The graph remains finite, acyclic, and depth-bipartite with $V_{\mathrm{even}} = \{r, c\}$ and $V_{\mathrm{odd}} = \{a, b\}$.
+
+$$
+d_{\mathrm{in}}(c) = 2 > 1, \qquad \lvert E(G_{\diamond}) \rvert = 4 \neq \lvert V(G_{\diamond}) \rvert - 1 = 3.
+$$
+
+Reconvergence at $c$ creates two distinct root paths ($r \to a \to c$ and $r \to b \to c$) and an undirected four-cycle $(r, a, c, b, r)$, directly violating unique ancestry and tree sparsity (**Path Uniqueness and Sparsity** <Ref id="3.1.8" label="§3.1.8" />).
+
+**III. Dropping Root Zero-Indegree (Feedback Three-Cycle)**
+
+Restore non-reconvergence ($d_{\mathrm{in}}(v) = 1$ for every vertex) on $V = \{r, a, c\}$ with $E = \{(r,a), (a,c), (c,r)\}$, dropping only the root condition $d_{\mathrm{in}}(r) = 0$. Every vertex remains reachable from $r$ within $D = 2$ with $B = 1$, yet the feedback edge $(c,r)$ collapses every tree invariant simultaneously:
+
+$$
+\lvert E \rvert = 3 \neq \lvert V \rvert - 1 = 2, \qquad d(r) < d(a) < d(c) < d(r) \implies \text{contradiction}.
+$$
+
+A global depth grading cannot exist, the graph contains an odd directed three-cycle, and bipartition fails (**Exclusion of Odd Cycles** <Ref id="3.1.11" label="§3.1.11" />). Non-reconvergence and root zero-indegree therefore act as independent, irreplaceable structural pillars of the initial vacuum class.
+
+### 3.1.12.2 Type-Theoretic Validation via Lean 4 Core {#3.1.12.2}
 
 :::note[**Lean 4 Encoding of Vacuum Structure via Modular Rooted-Tree Assembly**]
 :::
@@ -1435,15 +1436,19 @@ Type-theoretic certification of the full rooted-tree characterization establishe
 3.  **Scope Boundary:** The assembly certifies all structural invariants of the initial rooted vacuum topology. Post-initial dynamical chord accretion is analyzed in subsequent sections.
 
 ```lean
-import QBD.Ch03.L3_1_4_ExistenceAndFiniteness
-import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
-import QBD.Ch03.L3_1_6_ExclusionOfCyclicPaths
-import QBD.Ch03.L3_1_7_GlobalAcyclicity
-import QBD.Ch03.L3_1_8_GlobalConnectivity
-import QBD.Ch03.L3_1_9_PathUniquenessAndSparsity
-import QBD.Ch03.L3_1_10_DepthParityBipartition
-import QBD.Ch03.L3_1_11_ExclusionOfOddCycles
-import QBD.Ch03.L3_2_3_ExclusionOfCyclicTopologies
+module
+
+public import QBD.Ch03.L3_1_4_ExistenceAndFiniteness
+public import QBD.Ch03.L3_1_6_ExclusionOfReflexivityAndReciprocity
+public import QBD.Ch03.L3_1_5_ExclusionOfCyclicPaths
+public import QBD.Ch03.L3_1_9_GlobalAcyclicity
+public import QBD.Ch03.L3_1_7_GlobalConnectivity
+public import QBD.Ch03.L3_1_8_PathUniquenessAndSparsity
+public import QBD.Ch03.L3_1_10_DepthParityBipartition
+public import QBD.Ch03.L3_1_11_ExclusionOfOddCycles
+public import QBD.Ch03.L3_2_3_ExclusionOfCyclicTopologies
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -1504,7 +1509,7 @@ end QBD.Ch03.VacuumTopology
 
 The machine-checked proof unifies all eight per-lemma certificates into a single closed theorem confirming that every initial vacuum topology is a finite, acyclic, weakly connected, sparse, bipartite rooted tree free of odd cycles. Dynamical evolution from this vacuum remains outside this static assembly. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the logical synthesis of **Vacuum Structure** <Ref id="3.1.12" label="§3.1.12" />.
 
-### 3.1.12.2 Diagram: Bipartite Vacuum Structure {#3.1.12.2}
+### 3.1.12.3 Diagram: Bipartite Vacuum Structure {#3.1.12.3}
 
 :::note[**Visualization of the Depth-Parity Stratification through the Vacuum**]
 :::
@@ -1537,9 +1542,9 @@ The machine-checked proof unifies all eight per-lemma certificates into a single
 :::note[**Vacuum is a Finite Rooted Tree**]
 :::
 
-Together, the foundational constraints execute a sequential topological compression of the initial substrate under the four independent premises of **Vacuum Topology** <Ref id="3.1.2" label="§3.1.2" />. Vertex-cardinality closure in **Existence and Finiteness** <Ref id="3.1.4" label="§3.1.4" /> anchors a finite domain on which explicit bans prune self-loops and reciprocal two-cycles (**Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.5" label="§3.1.5" />). Iterated closure extends that exclusion across arbitrary path lengths into the strict partial order of **Global Acyclicity** <Ref id="3.1.7" label="§3.1.7" />.
+Together, the foundational constraints execute a sequential topological compression of the initial substrate under the four independent premises of **Vacuum Topology** <Ref id="3.1.2" label="§3.1.2" />. Vertex-cardinality closure in **Existence and Finiteness** <Ref id="3.1.4" label="§3.1.4" /> anchors a finite domain on which explicit bans prune self-loops and reciprocal two-cycles (**Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.6" label="§3.1.6" />). Iterated closure extends that exclusion across arbitrary path lengths into the strict partial order of **Global Acyclicity** <Ref id="3.1.9" label="§3.1.9" />.
 
-Pairing that global DAG ordering with root reachability (**Global Connectivity** <Ref id="3.1.8" label="§3.1.8" />) and spanning-edge economy (**Path Uniqueness and Sparsity** <Ref id="3.1.9" label="§3.1.9" />) locks the initial configuration into the canonical outward rooted tree. Within that tree, shell bipartition (**Depth-Parity Bipartition** <Ref id="3.1.10" label="§3.1.10" />) and parity obstruction (**Exclusion of Odd Cycles** <Ref id="3.1.11" label="§3.1.11" />) jointly perform a dual architectural role: they certify an unperturbed triangle-free state prior to dynamical updates while equipping every vertex with a well-defined depth parity that later governs cross-branch closure.
+Pairing that global DAG ordering with root reachability (**Global Connectivity** <Ref id="3.1.7" label="§3.1.7" />) and spanning-edge economy (**Path Uniqueness and Sparsity** <Ref id="3.1.8" label="§3.1.8" />) locks the initial configuration into the canonical outward rooted tree. Within that tree, shell bipartition (**Depth-Parity Bipartition** <Ref id="3.1.10" label="§3.1.10" />) and parity obstruction (**Exclusion of Odd Cycles** <Ref id="3.1.11" label="§3.1.11" />) jointly perform a dual architectural role: they certify an unperturbed triangle-free state prior to dynamical updates while equipping every vertex with a well-defined depth parity that later governs cross-branch closure.
 
 What remains invariant under tree constraints alone defines the input contract for optimal lattice selection: spanning economy guarantees $|E_0| = |V_0| - 1$ equally for unbranched chains, high-degree hubs, and regular trees. Selecting a uniform pre-geometric lattice from this combinatorial class therefore shifts from global connectivity premises to internal coordination constraints and variational comparison in **Regular Bethe Fragment** <Ref id="3.2.1" label="§3.2.1" /> and **Optimal Vacuum** <Ref id="3.2.2" label="§3.2.2" />.
 
@@ -1551,7 +1556,7 @@ The identification of a tree-like vacuum creates an immediate selection problem 
 
 Adopting an irregular or skewed tree introduces structural anisotropy at the most fundamental level and creates a universe where the fundamental constants of interaction vary arbitrarily depending on one's location in the graph. Such a lack of uniformity implies that the local density of rewrite sites would fluctuate wildly across the manifold and creates a pre-patterned background that violates the requirement of background independence. A vacuum that distinguishes between different locations before matter even exists constitutes a specific complex state that demands its own explanation and traps the theory in a cycle of infinite regression where the initial conditions are as complex as the phenomena they are meant to explain.
 
-We solve this optimization problem by imposing a condition based on the maximization of automorphism symmetry and relational entropy which forces the vacuum to converge uniquely upon the Regular Bethe Fragment.  By demanding that every internal node replicates the exact same branching logic with a fixed degree, we ensure that the universe begins in a state of maximal indistinguishability where every point is geometrically equivalent to every other point in the graph. This choice provides the most fertile ground for geometrogenesis and ensures that the laws of physics emerge uniformly across the entire manifold.
+We solve this finite selection problem by imposing internal degree regularity and evaluating a weighted score that balances global automorphism symmetry against orbit-partition entropy, singling out the Regular Bethe Fragment within the ten-vertex trivalent tree class. By demanding that every internal node replicates the exact same branching logic with a fixed coordination number, we ensure that the vacuum begins with uniform internal coordination and shell-wise automorphism transitivity. This choice provides a symmetric, reproducible baseline for subsequent geometrogenesis.
 
 ---
 
@@ -1602,7 +1607,7 @@ structure RegularBetheFragment {N : Nat} (G : VacuumTopology N) (d : Nat) : Prop
    PROPERTIES:
    1. Regularity: The root has 3 children. Other internal nodes have 2.
    2. Symmetry:   Looking down from R, Branch A looks identical to Branch B.
-   3. Entropy:    Positions are indistinguishable (Maximal Relational Entropy).
+   3. Orbits:     Automorphisms act transitively on each depth shell (3 orbits: [1, 3, 6]).
 ```
 
 ### 3.2.1.2 Commentary: Regular Bethe Fragment {#3.2.1.2}
@@ -1610,7 +1615,7 @@ structure RegularBetheFragment {N : Nat} (G : VacuumTopology N) (d : Nat) : Prop
 :::info[**Epistemological Significance of Bethe Regularity in Vacuum Initialization via Relational Uniformity**]
 :::
 
-The selection of the Regular Bethe Fragment as the vacuum state $G_0$ resolves the initial condition problem by establishing a pre-geometric substrate of maximal relational indistinguishability. By enforcing a uniform coordination number $k_{deg}$ across all internal vertices, the structure remains completely uniform away from the finite boundary layer, thereby maximizing global automorphism symmetry and relational uniformity <Cite id="A.146" label="(Woess, 2000)" />. This uniform architecture ensures that the vacuum strictly avoids localized anomalies or preferred regions that would otherwise violate background independence.
+The selection of the Regular Bethe Fragment as the vacuum state $G_0$ resolves the initial condition problem by establishing a pre-geometric substrate of maximal relational indistinguishability. By enforcing a uniform coordination number $k_{deg}$ across all internal vertices, the structure remains completely uniform away from the finite boundary layer, thereby maximizing global automorphism symmetry and relational uniformity <Cite id="A.192" label="(Woess, 2000)" />. This uniform architecture ensures that the vacuum strictly avoids localized anomalies or preferred regions that would otherwise violate background independence.
 
 Furthermore, we maximize the geometric potential of this pre-geometric state by providing the highest possible density of compliant 2-path rewrite sites per vertex. By balancing this maximal branching density with the demand for structural indistinguishability among internal vertices, the Regular Bethe Fragment serves as the unique, optimal substrate permitted by the axioms for the subsequent dynamical evolution of geometry and physics.
 
@@ -1660,9 +1665,8 @@ The proof proceeds by exclusion, sequentially eliminating suboptimal topologies 
 │
 ├── 3.2.8 Lemma: Degree Regularity
 │   ├── 3.2.8.1 Proof: Degree Regularity
-│   ├── 3.2.8.2 Calculation: Entropy Comparison
-│   ├── 3.2.8.3 Validation: Lean 4 Core
-│   └── 3.2.8.4 Commentary: Democracy of the Vacuum
+│   ├── 3.2.8.2 Validation: Lean 4 Core
+│   └── 3.2.8.3 Commentary: Democracy of the Vacuum
 │
 ├── 3.2.9 Lemma: Orbit Transitivity
 │   ├── 3.2.9.1 Proof: Orbit Transitivity
@@ -1676,10 +1680,8 @@ The proof proceeds by exclusion, sequentially eliminating suboptimal topologies 
 │
 ├── 3.2.11 Lemma: Quantitative Supremacy
 │   ├── 3.2.11.1 Proof: Quantitative Supremacy
-│   ├── 3.2.11.2 Calculation: Small N Census
-│   ├── 3.2.11.3 Calculation: Large Depth Scaling
-│   ├── 3.2.11.4 Validation: Lean 4 Core
-│   └── 3.2.11.5 Commentary: Quantitative Bounds
+│   ├── 3.2.11.2 Validation: Lean 4 Core
+│   └── 3.2.11.3 Commentary: Quantitative Bounds
 │
 ├── 3.2.12 Corollary: The Simplicial Manifold Condition
 │
@@ -1695,13 +1697,13 @@ The proof proceeds by exclusion, sequentially eliminating suboptimal topologies 
 │
 ├── 3.2.15 Lemma: Full Triangle Incidence Check
 │   ├── 3.2.15.1 Proof: Full Triangle Incidence Check
-│   ├── 3.2.15.2 Calculation: Interacting Chord Face Counts
-│   ├── 3.2.15.3 Validation: Lean 4 Core
-│   └── 3.2.15.4 Commentary: Choice of Face Set and Check Stage
+│   ├── 3.2.15.2 Validation: Lean 4 Core
+│   └── 3.2.15.3 Commentary: Choice of Face Set and Check Stage
 │
 └── 3.2.16 Proof: Optimal Vacuum
-    ├── 3.2.16.1 Validation: Lean 4 Core
-    └── 3.2.16.2 Validation: Lean 4 and Mathlib
+    ├── 3.2.16.1 Example: Minimal Scale and Depth-Invariant Scaling
+    ├── 3.2.16.2 Validation: Lean 4 Core
+    └── 3.2.16.3 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -1720,7 +1722,7 @@ Let the initial candidate satisfy the root-reachability and non-reconvergence pr
 
 **I. Counting the Initial Edges**
 
-Let $r$ be the designated root and $N=|V_0|$. The horizon gives finiteness and every vertex is reachable from $r$ (**Existence and Finiteness** <Ref id="3.1.4" label="§3.1.4" />) (**Global Connectivity** <Ref id="3.1.8" label="§3.1.8" />). The root has indegree zero and every other vertex has indegree one (**Path Uniqueness and Sparsity** <Ref id="3.1.9" label="§3.1.9" />). Counting each edge once at its head gives
+Let $r$ be the designated root and $N=|V_0|$. The horizon gives finiteness and every vertex is reachable from $r$ (**Existence and Finiteness** <Ref id="3.1.4" label="§3.1.4" />) (**Global Connectivity** <Ref id="3.1.7" label="§3.1.7" />). The root has indegree zero and every other vertex has indegree one (**Path Uniqueness and Sparsity** <Ref id="3.1.8" label="§3.1.8" />). Counting each edge once at its head gives
 
 $$
 |E_0|=\sum_{v\in V_0}\deg^-(v)
@@ -1756,8 +1758,12 @@ Type-theoretic certification of the undirected simple-cycle exclusion establishe
 3.  **Scope Boundary:** The certificate establishes tree acyclicity of the initial vacuum topology. Dynamical spatial loops introduced after initialization remain outside this static filter.
 
 ```lean
-import QBD.Ch03.L3_1_7_GlobalAcyclicity
-import QBD.Ch03.L3_1_8_GlobalConnectivity
+module
+
+public import QBD.Ch03.L3_1_9_GlobalAcyclicity
+public import QBD.Ch03.L3_1_7_GlobalConnectivity
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -1901,7 +1907,11 @@ Type-theoretic certification of the short-range loop exclusion established in **
 3.  **Scope Boundary:** Exclusion covers length-one and length-two loops under local directed-link constraints. Longer cycles are excluded separately by the tree-topology conditions.
 
 ```lean
-import QBD.Ch03.Defs
+module
+
+public import QBD.Ch03.Defs
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -1955,7 +1965,7 @@ Suppose a vertex $v$ lies in a weak component not containing $r$. Then no undire
 
 **II. Root-Reachability Contradiction**
 
-The initial-state premise supplies a directed path $r\leadsto v$. Forgetting its orientation supplies an undirected path, contradicting the component assumption (**Global Connectivity** <Ref id="3.1.8" label="§3.1.8" />).
+The initial-state premise supplies a directed path $r\leadsto v$. Forgetting its orientation supplies an undirected path, contradicting the component assumption (**Global Connectivity** <Ref id="3.1.7" label="§3.1.7" />).
 
 **III. Conclusion**
 
@@ -1975,7 +1985,11 @@ Type-theoretic certification of the single-component connectivity established in
 3.  **Scope Boundary:** Connectedness follows from universal root reachability. Cosmological interpretations of disconnected sectors remain outside this combinatorial check.
 
 ```lean
-import QBD.Ch03.L3_1_8_GlobalConnectivity
+module
+
+public import QBD.Ch03.L3_1_7_GlobalConnectivity
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -2053,7 +2067,11 @@ Type-theoretic certification of the exact tree edge count and excess-edge reconv
 3.  **Scope Boundary:** Reconvergence forcing holds for arbitrary finite directed graphs exceeding the tree edge count. Dynamic chord insertions after vacuum initialization remain outside this static sparsity module.
 
 ```lean
-import QBD.Ch03.L3_1_9_PathUniquenessAndSparsity
+module
+
+public import QBD.Ch03.L3_1_8_PathUniquenessAndSparsity
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -2165,8 +2183,12 @@ Type-theoretic certification of the site-maximality and two-path uniqueness clai
 3.  **Scope Boundary:** Site maximality applies to candidate two-paths on the initial tree vacuum. Conflict resolution among simultaneously selected sites is handled in the parallelism section.
 
 ```lean
-import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
-import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+module
+
+public import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
+public import QBD.Ch03.L3_1_6_ExclusionOfReflexivityAndReciprocity
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -2337,84 +2359,7 @@ For any two internal vertices $v,w$, $k_v=\bar k=k_w$. Thus outgoing internal de
 
 Q.E.D.
 
-### 3.2.8.2 Calculation: Entropy Comparison {#3.2.8.2}
-
-:::note[**Computational Comparison of Orbit Entropy between Star via Bethe Graphs using Spectral Analysis**]
-:::
-
-Numerical investigation of the entropic properties of regular versus irregular structures established by **Degree Regularity** <Ref id="3.2.8.1" label="§3.2.8.1" /> is based on the following protocols:
-
-1.  **Structural Initialization:** The simulation defines two distinct topologies of size $N=10$: a Star Graph (representing maximum centralization and irregularity) and a **Regular Bethe Fragment** <Ref id="3.2.1" label="§3.2.1" /> (representing maximum branching uniformity and regularity).
-2.  **Orbit Decomposition:** The algorithm identifies the full automorphism group for each graph and partitions the vertex set into equivalence partitions (orbits). Two vertices belong to the same orbit if a symmetry operation maps one to the other.
-3.  **Entropic Calculation:** The protocol computes the Shannon entropy of the orbit distribution via $S = -\sum p_i \log_2 p_i$, where $p_i$ is the fractional size of orbit $i$. This metric quantifies the indistinguishability of observer positions within the graph structure.
-
-```python
-import networkx as nx
-import numpy as np
-from collections import defaultdict
-import math
-
-def calculate_orbit_entropy(G):
-    """
-    Computes the Shannon entropy of the automorphism orbit distribution.
-    Higher entropy -> More uniform/indistinguishable vertices.
-    """
-    matcher = nx.isomorphism.GraphMatcher(G, G)
-    autos = list(matcher.isomorphisms_iter())
-    N = G.number_of_nodes()
-    
-    # Identify orbits
-    node_orbits = defaultdict(set)
-    processed = set()
-    
-    orbits = []
-    for v in G.nodes():
-        if v in processed: continue
-        
-        # Find all nodes u such that f(v) = u for some automorphism f
-        orbit_members = {mapping[v] for mapping in autos}
-        orbits.append(len(orbit_members))
-        processed.update(orbit_members)
-        
-    # Calculate Entropy
-    # P(Orbit) = Size(Orbit) / N
-    probs = np.array(orbits) / N
-    entropy = -np.sum(probs * np.log2(probs))
-    
-    return len(autos), entropy
-
-# 1. Star Graph (N=10)
-G_star = nx.star_graph(9) # Center 0, 9 leaves
-
-# 2. Bethe Fragment (N=10)
-# Root 0 -> 1,2,3, 1->4,5, 2->6,7, 3->8,9
-G_bethe = nx.Graph()
-G_bethe.add_edges_from([(0,1), (0,2), (0,3)])
-G_bethe.add_edges_from([(1,4), (1,5), (2,6), (2,7), (3,8), (3,9)])
-
-# --- Execution ---
-aut_star, hs_star = calculate_orbit_entropy(G_star)
-aut_bethe, hs_bethe = calculate_orbit_entropy(G_bethe)
-
-print(f"{'Structure':<15} | {'|Aut|':<10} | {'Orbit Entropy':<15}")
-print("-" * 45)
-print(f"{'Star (Irreg)':<15} | {aut_star:<10} | {hs_star:.4f}")
-print(f"{'Bethe (Reg)':<15} | {aut_bethe:<10} | {hs_bethe:.4f}")
-```
-
-**Simulation Results:**
-
-```text
-Structure       | |Aut|      | Orbit Entropy  
----------------------------------------------
-Star (Irreg)    | 362880     | 0.4690         
-Bethe (Reg)     | 48         | 1.2955    
-```
-
-**Conclusion:**
-The Star graph exhibits an automorphism group size of $362,880$ with an orbit entropy of $0.4690$. The Bethe fragment exhibits a group size of $48$ with an orbit entropy of $1.2955$. The data demonstrates that the Regular Bethe Fragment possesses a higher orbit entropy. The star has orbit sizes $1,9$, and the Bethe fragment has orbit sizes $1,3,6$. Splitting the mass $9/10$ into $3/10$ and $6/10$ adds $-\tfrac3{10}\log_2(1/3)-\tfrac6{10}\log_2(2/3)>0$ to the entropy of the orbit label. This metric quantifies the "relational uniformity" of the orbit-size distribution. The higher entropy indicates a more even distribution of vertices across orbit classes in the regular structure.
-
-### 3.2.8.3 Type-Theoretic Validation via Lean 4 Core {#3.2.8.3}
+### 3.2.8.2 Type-Theoretic Validation via Lean 4 Core {#3.2.8.2}
 
 :::note[**Lean 4 Encoding of Degree Regularity via Exact Zero-Variance Equivalence**]
 :::
@@ -2426,7 +2371,11 @@ Type-theoretic certification of the bidirectional zero-variance regularity crite
 3.  **Scope Boundary:** The certificate verifies the exact discrete algebraic zero-variance equivalence for internal vacuum degrees. Real-valued Shannon degree-entropy maximization remains outside this Core module.
 
 ```lean
-import QBD.Ch03.Defs
+module
+
+public import QBD.Ch03.Defs
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -2535,7 +2484,7 @@ end QBD.Ch03
 
 The machine-checked proofs establish the exact bidirectional equivalence between constant degree and zero squared deviation from the mean, instantiated directly on internal vertices of a vacuum topology. Continuous entropy-maximization derivations remain outside this discrete algebraic check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the regularity claims of **Degree Regularity** <Ref id="3.2.8" label="§3.2.8" />.
 
-### 3.2.8.4 Commentary: Democracy of the Vacuum {#3.2.8.4}
+### 3.2.8.3 Commentary: Democracy of the Vacuum {#3.2.8.3}
 
 :::info[**Requirement of Isotropic Physical Laws based on Structural Regularity in the Causal Substrate**]
 :::
@@ -2603,7 +2552,11 @@ Type-theoretic certification of the automorphism orbit transitivity established 
 3.  **Scope Boundary:** Transitivity holds on equal-depth shells of regular Bethe fragments. Irregular branching trees break shell-wise orbit transitivity.
 
 ```lean
-import QBD.Ch03.L3_1_7_GlobalAcyclicity
+module
+
+public import QBD.Ch03.L3_1_9_GlobalAcyclicity
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -2774,7 +2727,7 @@ theorem orbit_transitivity_of_coordinates {N depth : Nat} {G : VacuumTopology N}
   · simp only [perm, coordinates.root, root]
     exact (congrArg coordinates.vertex coordinates.root).symm.trans (coordinates.left_inverse G.r)
 
-private theorem child_level {a b : BetheAddress} (h : a.Child b) : b.level = a.level + 1 := by
+theorem child_level {a b : BetheAddress} (h : a.Child b) : b.level = a.level + 1 := by
   cases a <;> cases b <;> simp only [BetheAddress.Child] at h
   · subst_vars; rfl
   · obtain ⟨_, bit, rfl⟩ := h
@@ -2789,11 +2742,11 @@ private theorem parent_address {b : BetheAddress} (positive : 0 < b.level) : ∃
     · obtain ⟨initial, ending⟩ := List.getLast?_eq_some_iff.mp (List.getLast?_eq_some_getLast empty)
       exact ⟨.branch sector initial, rfl, _, ending⟩
 
-private def childIndex (bit : Bool) : Nat := if bit then 1 else 0
+def childIndex (bit : Bool) : Nat := if bit then 1 else 0
 
 private theorem child_index_bound (bit : Bool) : childIndex bit < 2 := by cases bit <;> decide
 
-private def nthChild {N : Nat} (G : VacuumTopology N) (v : Fin N) (i : Nat) : Fin N :=
+def nthChild {N : Nat} (G : VacuumTopology N) (v : Fin N) (i : Nat) : Fin N :=
   (G.children v)[i]?.getD G.r
 
 private theorem nth_child_edge {N : Nat} (G : VacuumTopology N) (v : Fin N) {i : Nat}
@@ -2815,11 +2768,11 @@ private theorem nth_child_inj {N : Nat} (G : VacuumTopology N) (v : Fin N) {i j 
   exact (List.nodup_iff_eq_of_getElem_eq.mp distinct) i j hi hj (by
     simpa only [nthChild, List.getElem?_eq_getElem hi, List.getElem?_eq_getElem hj, Option.getD_some] using equal)
 
-private def followWord {N : Nat} (G : VacuumTopology N) : Fin N → List Bool → Fin N
+def followWord {N : Nat} (G : VacuumTopology N) : Fin N → List Bool → Fin N
   | v, [] => v
   | v, bit :: tail => followWord G (nthChild G v (childIndex bit)) tail
 
-private def evaluateAddress {N : Nat} (G : VacuumTopology N) : BetheAddress → Fin N
+def evaluateAddress {N : Nat} (G : VacuumTopology N) : BetheAddress → Fin N
   | .root => G.r
   | .branch sector bits => followWord G (nthChild G G.r sector.val) bits
 
@@ -2836,7 +2789,7 @@ private theorem internal_children_two {N d : Nat} {G : VacuumTopology N} (regula
     Nat.ne_of_lt below ((regular.leaves_at_depth v).mp empty)
   exact regular.branching.internal_degree v nonroot children
 
-private theorem evaluate_child {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d)
+theorem evaluate_child {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d)
     {a b : BetheAddress} (h : a.Child b) (depth : G.depth (evaluateAddress G a) = a.level)
     (below : a.level < d) : G.D (evaluateAddress G a) (evaluateAddress G b) := by
   cases a with
@@ -2860,7 +2813,7 @@ private theorem evaluate_child {N d : Nat} {G : VacuumTopology N} (regular : Reg
       have count := internal_children_two regular positive (depth.symm ▸ below)
       exact nth_child_edge G _ (count.symm ▸ child_index_bound bit)
 
-private theorem evaluate_address_depth {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d)
+theorem evaluate_address_depth {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d)
     (a : BetheAddress) (bound : a.level ≤ d) : G.depth (evaluateAddress G a) = a.level := by
   have depthAt (k : Nat) : ∀ a : BetheAddress, a.level = k → a.level ≤ d →
       G.depth (evaluateAddress G a) = a.level := by
@@ -2877,7 +2830,7 @@ private theorem evaluate_address_depth {N d : Nat} {G : VacuumTopology N} (regul
         rw [G.depth_step (evaluate_child regular child pDepth (by omega)), pDepth, level]
   exact depthAt a.level a rfl bound
 
-private theorem lift_evaluated_child {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d)
+theorem lift_evaluated_child {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d)
     {a : BetheAddress} {v : Fin N} (bound : a.level ≤ d) (edge : G.D (evaluateAddress G a) v) :
     ∃ b, a.Child b ∧ evaluateAddress G b = v := by
   obtain ⟨i, hi, eq⟩ := child_has_index G edge
@@ -2947,7 +2900,7 @@ private theorem evaluated_siblings_injective {N d : Nat} {G : VacuumTopology N}
         subst next
         rfl
 
-private theorem evaluate_injective {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d) :
+theorem evaluate_injective {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d) :
     Function.Injective (fun a : BoundedBetheAddress d => evaluateAddress G a.val) := by
   have atLevel (level : Nat) : ∀ a b : BetheAddress, a.level = level → a.level ≤ d → b.level ≤ d →
       evaluateAddress G a = evaluateAddress G b → a = b := by
@@ -2974,7 +2927,7 @@ private theorem evaluate_injective {N d : Nat} {G : VacuumTopology N} (regular :
   intro a b same
   exact Subtype.ext (atLevel a.val.level a.val b.val rfl a.property b.property same)
 
-private theorem evaluate_surjective {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d)
+theorem evaluate_surjective {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d)
     (v : Fin N) : ∃ a : BoundedBetheAddress d, evaluateAddress G a.val = v := by
   have descend (k : Nat) : ∀ v : Fin N, G.depth v = k → ∃ a : BoundedBetheAddress d, evaluateAddress G a.val = v := by
     induction k using Nat.strongRecOn with
@@ -3057,11 +3010,11 @@ Equal coordination alone does not guarantee this symmetry for an arbitrarily tru
 :::info[**Definition of the Weighted Optimality Score Balancing Symmetry and Homogeneity via Structural Optimality Metric**]
 :::
 
-Let $\mathcal{O}(G; \lambda)$ denote the **Structural Optimality Score**, defined as $\lambda \log_2 |\text{Aut}(G)| + (1 - \lambda) H_S(G)$, where $|\text{Aut}(G)|$ is the cardinality of the automorphism group and $H_S(G)$ is the Shannon entropy of the orbit size distribution. Then the parameter $\lambda \in [0,1]$ weights the balance between global symmetry and local homogeneity.
+Let $\mathcal{O}(G; \lambda)$ denote the **Structural Optimality Score**, defined as $\lambda \log_2 |\text{Aut}(G)| + (1 - \lambda) H_S(G)$, where $|\text{Aut}(G)|$ is the cardinality of the automorphism group and $H_S(G)$ is the Rashevsky-Mowshowitz Shannon entropy of the vertex orbit-size partition. Then the parameter $\lambda \in [0,1]$ weights the trade-off between global automorphism symmetry and orbit-partition diversity.
 
 ### 3.2.10.1 Proof: Structural Optimality Metric {#3.2.10.1}
 
-:::tip[**Justification of Relational Uniformity via Extremal Case Analysis**]
+:::tip[**Characterization of the Structural Optimality Trade-Off via Convex Interpolation**]
 :::
 
 **I. The Two Real Score Components**
@@ -3162,9 +3115,14 @@ Type-theoretic certification of the real-valued optimality metric properties and
 3.  **Scope Boundary:** The certificate operates over real-valued finite orbit partitions using Mathlib base-two logarithms. Concrete finite tree skeleton enumeration and full-interval score gaps are certified in the companion quantitative supremacy validations.
 
 ```lean
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Analysis.Convex.Jensen
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+module
+
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Analysis.Convex.Jensen
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+
+@[expose] public section
 
 namespace QBDMathlib.Ch03
 
@@ -3265,7 +3223,7 @@ The structural optimality metric defines the explicit comparison criterion of th
 
 Maximizing $\mathcal{O}(G; \lambda)$ favors the regular Bethe fragment topology over irregular alternatives such as linear caterpillars within the trivalent comparison class. This scoring criterion selects a highly symmetric, isotropic background from which continuous metric space subsequently emerges, providing a uniform, coordinate-free foundation for the propagation of physical quantum fields, gauge interactions, and fundamental particles.
 
-The weighting formula defines a comparison score; it does not establish its optimizer over a graph class. The orbit entropy measures the distribution of orbit sizes, and its interpretation as a proxy for local homogeneity needs care: splitting an orbit of probability mass p into two nonempty parts increases the Shannon entropy of the partition. Claims that a particular regular tree uniquely maximizes this score therefore require separate candidate inequalities and cannot follow merely from having fewer orbits.
+The weighting formula defines a comparison score; it does not establish its optimizer over a graph class. In the classical graph-information formalism <Cite id="A.151" label="(Rashevsky, 1955)" /> <Cite id="A.131" label="(Mowshowitz, 1968)" />, the orbit-partition entropy $H_S(G)$ vanishes ($H_S = 0$) on vertex-transitive graphs where all vertices share a single orbit and attains its maximum ($\log_2 N$) on asymmetric graphs where every vertex forms a singleton orbit. Splitting an orbit of probability mass $p$ into two nonempty parts strictly increases $H_S(G)$, so $H_S$ quantifies structural orbit diversity rather than vertex indistinguishability. Claims that a particular regular tree uniquely maximizes $\mathcal{O}(G; \lambda)$ therefore require separate candidate inequalities weighing its automorphism advantage against any orbit-entropy disadvantage.
 
 ---
 
@@ -3374,288 +3332,7 @@ The two candidate isomorphism classes exhaust the stated domain, and the score d
 
 Q.E.D.
 
-### 3.2.11.2 Calculation: Small N Census {#3.2.11.2}
-
-:::note[**Algorithmic Census via Optimal Tree Topology**]
-:::
-
-Computational verification of the bounds established in **Quantitative Supremacy** <Ref id="3.2.11.1" label="§3.2.11.1" />, demonstrating the Regular Bethe Fragment as the unique maximizer under the **Structural Optimality Metric** <Ref id="3.2.10.1" label="§3.2.10.1" />, is based on the following protocols:
-
-1.  **Combinatorial Enumeration:** Because regular Bethe fragments obey a scale-invariant leaf-to-bulk ratio $L/N = \tfrac{1}{2} + \tfrac{1}{N} \to 50\%$ across all $N$, the algorithm utilizes `networkx` generators on $N=10$ (the minimal even vertex count admitting more than one internally trivalent tree, with consistent balanced-fragment dominance checked through $N=12, 14$, while extending this scale-invariant Bethe symmetry family to larger $N$ serves as the canonical initial-state substrate), establishing the finite comparison space at the bifurcation order for vacuum candidates.
-2.  **Axiomatic Filtering:** Three sequential filters are applied to the candidate set based on prior constraints:
-    * **Simplicial Closure:** Rejects graphs with a coordination number $k_{deg} > 3$, as established by the **Simplicial Closure Constraint** <Ref id="3.2.13" label="§3.2.13" />.
-    * **Site Maximality:** Rejects linear chains ($k_{deg} < 3$) which lack sufficient branching for rewrite sites, per **Site Maximality** <Ref id="3.2.7" label="§3.2.7" />.
-    * **Strict Regularity:** Rejects graphs with non-zero variance in internal node degree, enforcing isotropy per **Degree Regularity** <Ref id="3.2.8" label="§3.2.8" />.
-3.  **Optimality Scoring:** The surviving candidates are ranked via the Structural Optimality Score $\mathcal{O}(G; \lambda) = \lambda \log_2 |\text{Aut}(G)| + (1-\lambda)H_S(G)$. The parameter $\lambda$ is swept across the interval $[0.4, 0.6]$ to verify that the optimal selection is robust against parameter tuning.
-
-```python
-import networkx as nx
-import numpy as np
-import pandas as pd
-
-# --- Metrics & Helpers ---
-
-def compute_metrics(G):
-    """Computes Symmetry (|Aut|) and Orbit Entropy (H_S) for UNDIRECTED graphs."""
-    matcher = nx.isomorphism.GraphMatcher(G, G)
-    try:
-        autos = list(matcher.isomorphisms_iter())
-        num_autos = len(autos)
-    except:
-        return 0, 0
-    
-    # Orbit Entropy
-    nodes = list(G.nodes())
-    orbit_map = {v: frozenset(m[v] for m in autos) for v in nodes}
-    unique_orbits = set(orbit_map.values())
-    orbit_sizes = [len(o) for o in unique_orbits]
-    
-    N = G.number_of_nodes()
-    probs = np.array(orbit_sizes) / N
-    h_s = -np.sum(probs * np.log2(probs + 1e-10))
-    
-    return num_autos, h_s
-
-def classify_structure(G):
-    """Classifies the undirected topology."""
-    degrees = dict(G.degree())
-    max_k = max(degrees.values())
-    internal_nodes = [n for n, d in degrees.items() if d > 1]
-    
-    if not internal_nodes: return "Point"
-    
-    # Check for Regular Trees (Uniform Internal Degree)
-    if max_k == 3 and all(degrees[n] == 3 for n in internal_nodes) and len(internal_nodes) == 4:
-        skeleton = G.subgraph(internal_nodes)
-        skeleton_max_k = max(dict(skeleton.degree()).values())
-        if skeleton_max_k == 3:
-            return "Balanced Bethe Fragment"
-        elif skeleton_max_k == 2:
-            return "Caterpillar (Linear Core)"
-        
-    if max_k == 1: return "Linear Chain"
-    if max_k == G.number_of_nodes() - 1: return f"Star Graph (k={max_k})"
-
-    return f"Irregular (k_max={max_k})"
-
-# --- The Axiomatic Sieve ---
-
-def filter_lemma_3_2_13_simplicial_closure(G):
-    """
-    Lemma 3.2.13: The Simplicial Closure Constraint.
-    Constraint: Max degree <= 3.
-    Physical Logic: A coordination number k_deg >= 4 is rejected because it
-    forces non-manifold combinatorial singularities upon parallel rewrite ignition.
-    """
-    degrees = [d for n, d in G.degree()]
-    return max(degrees) <= 3
-
-def filter_lemma_3_2_7_site_maximality(G):
-    """
-    Lemma 3.2.7: Site Maximality.
-    Constraint: Max degree >= 3 (Branching).
-    Physical Logic: Linear chains possess minimal compliant sites, stalling 
-    geometric ignition. The vacuum must be branched.
-    """
-    degrees = [d for n, d in G.degree()]
-    return max(degrees) >= 3
-
-def filter_lemma_3_2_8_regularity(G):
-    """
-    Lemma 3.2.8: Degree Regularity.
-    Constraint: Uniform internal degree (Variance = 0).
-    Physical Logic: Any variation in internal degree introduces distinguishability 
-    between locations, violating the isotropy of the vacuum.
-    """
-    degrees = [d for n, d in G.degree()]
-    internal = [d for d in degrees if d > 1]
-    if not internal: return False
-    return len(set(internal)) == 1
-
-# --- Main Census ---
-
-print(f"{'STEP':<45} | {'SURVIVORS':<10} | {'ELIMINATED'}")
-print("-" * 70)
-
-# 1. Enumerate
-candidates = list(nx.nonisomorphic_trees(10))
-print(f"{'1. Enumerate Undirected Topologies':<45} | {len(candidates):<10} | -")
-
-# 2. Apply Lemma 3.2.13
-survivors = [g for g in candidates if filter_lemma_3_2_13_simplicial_closure(g)]
-dropped = len(candidates) - len(survivors)
-print(f"{'2. Lemma 3.2.13: Simplicial Closure Constraint (k<=3)':<45} | {len(survivors):<10} | {dropped} (Stars/Hubs)")
-
-# 3. Apply Lemma 3.2.7
-prev_len = len(survivors)
-survivors = [g for g in survivors if filter_lemma_3_2_7_site_maximality(g)]
-dropped = prev_len - len(survivors)
-print(f"{'3. Lemma 3.2.7: Site Maximality':<45} | {len(survivors):<10} | {dropped} (Linear Chains)")
-
-# 4. Apply Lemma 3.2.8
-prev_len = len(survivors)
-survivors = [g for g in survivors if filter_lemma_3_2_8_regularity(g)]
-dropped = prev_len - len(survivors)
-print(f"{'4. Lemma 3.2.8: Strict Regularity':<45} | {len(survivors):<10} | {dropped} (Irregular)")
-
-print("-" * 70)
-print(f"\n{'--- FINAL SCORECARD (Lambda Sweep [0.4 - 0.6]) ---':^70}")
-
-results = []
-lambda_range = [0.4, 0.5, 0.6]
-
-for G in survivors:
-    aut, hs = compute_metrics(G)
-    name = classify_structure(G)
-    
-    scores = []
-    for lam in lambda_range:
-        s = lam * np.log2(aut) + (1 - lam) * hs
-        scores.append(s)
-        
-    results.append({
-        "Name": name,
-        "|Aut|": aut,
-        "Entropy": hs,
-        "Score (0.4)": scores[0],
-        "Score (0.5)": scores[1],
-        "Score (0.6)": scores[2],
-        "Mean Score": np.mean(scores)
-    })
-
-df = pd.DataFrame(results).sort_values(by="Mean Score", ascending=False)
-print(df.to_string(index=False, float_format="%.4f"))
-
-if not df.empty:
-    winner = df.iloc[0]
-    is_robust = all(winner[f"Score ({lam})"] > df.iloc[1][f"Score ({lam})"] for lam in lambda_range)
-    status = "ROBUST" if is_robust else "FRAGILE"
-    
-    print(f"\nWINNER: {winner['Name']}")
-    print(f"Status: {status} across lambda [0.4, 0.6]")
-    print("Reason: Maximizes Optimality Score regardless of specific weighting.")
-```
-
-**Simulation Results:**
-
-```text
-STEP                                          | SURVIVORS  | ELIMINATED
-----------------------------------------------------------------------
-1. Enumerate Undirected Topologies            | 106        | -
-2. Lemma 3.2.13: Simplicial Closure Constraint (k<=3) | 37         | 69 (Stars/Hubs)
-3. Lemma 3.2.7: Site Maximality               | 36         | 1 (Linear Chains)
-4. Lemma 3.2.8: Strict Regularity             | 2          | 34 (Irregular)
-----------------------------------------------------------------------
-
-          --- FINAL SCORECARD (Lambda Sweep [0.4 - 0.6]) ---          
-                     Name  |Aut|  Entropy  Score (0.4)  Score (0.5)  Score (0.6)  Mean Score
-  Balanced Bethe Fragment     48   1.2955       3.0113       3.4402       3.8692      3.4402
-Caterpillar (Linear Core)      8   1.9219       2.3532       2.4610       2.5688      2.4610
-
-WINNER: Balanced Bethe Fragment
-Status: ROBUST across lambda [0.4, 0.6]
-Reason: Maximizes Optimality Score regardless of specific weighting.
-```
-
-**Conclusion:**
-The census reveals that while 37 topologies satisfy the basic geometric constraints, only two satisfy the strict requirement for internal regularity: the **Balanced Bethe Fragment** (Isotropic, $|Aut|=48$) and the **Caterpillar** (Anisotropic, $|Aut|=8$). Given the bound from the **Simplicial Closure Constraint** <Ref id="3.2.13" label="§3.2.13" />, the census confirms that the regular Bethe Fragment ($k_{deg}=3$) also dominates other non-regular alternatives. The Bethe Fragment consistently dominates the optimality score across the entire parameter sweep, confirming that the preference for isotropy is a robust feature of the vacuum axioms and not a result of fine-tuning. The data verifies that the vacuum optimizes for a "bushy" crystalline structure ($|Aut|=48$) rather than a "long" linear core ($|Aut|=8$).
-
-### 3.2.11.3 Calculation: Large Depth Scaling {#3.2.11.3}
-
-:::note[**Computational Analysis of Regularity Convergence through Large Bethe Fragments using Asymptotic Scaling**]
-:::
-
-Numerical quantification of the scaling behavior of the Bethe fragment established by **Degree Regularity** <Ref id="3.2.8.1" label="§3.2.8.1" /> is based on the following protocols:
-
-1.  **Asymptotic Construction:** The algorithm generates regular Bethe fragments for a range of depths $d \in [3, 15]$ and coordination numbers $b \in [3, 6]$ to probe the behavior of the structure in the thermodynamic limit, verifying the **Vacuum Topology** <Ref id="3.1.2" label="§3.1.2" />.
-2.  **Regularity Analysis:** The metric calculates the ratio of "bulk" nodes (those satisfying the full degree condition $k=b$) relative to the total population of the graph.
-3.  **Limit Convergence:** The computed bulk fractions $I/N$ are compared with their limit $1/(b-1)$.
-
-```python
-import networkx as nx
-import pandas as pd
-
-def bethe_fragment_metrics(depth: int, b: int) -> dict:
-    """Generate finite regular Bethe fragment and compute key metrics."""
-    if depth < 1 or b < 3:
-        raise ValueError("Depth ≥ 1 and coordination b ≥ 3 required.")
-    
-    G = nx.Graph()
-    node_id = 0
-    root = node_id
-    node_id += 1
-    G.add_node(root)
-    
-    current_level = [root]
-    
-    for _ in range(depth):
-        next_level = []
-        for parent in current_level:
-            children = b if parent == root else (b - 1)
-            for _ in range(children):
-                child = node_id
-                node_id += 1
-                G.add_node(child)
-                G.add_edge(parent, child)
-                next_level.append(child)
-        if not next_level:
-            break
-        current_level = next_level
-    
-    total_nodes = G.number_of_nodes()
-    regular_nodes = sum(1 for v in G if G.degree(v) == b)
-    regularity_frac = regular_nodes / total_nodes if total_nodes > 0 else 0.0
-    theoretical_frac = 1.0 / (b - 1)
-    
-    return {
-        'Depth': depth,
-        'Coordination (b)': b,
-        'Nodes': total_nodes,
-        'b-Regular Fraction': f'{regularity_frac:.4%}',
-        'Theoretical Limit': f'{theoretical_frac:.4%}'
-    }
-
-# Test configurations
-configs = (
-    [{'depth': d, 'b': 3} for d in range(3, 16)] +   # b=3, depth 3–15
-    [{'depth': 5, 'b': b} for b in [4, 5, 6]]       # depth=5, b=4,5,6
-)
-
-results = [bethe_fragment_metrics(**cfg) for cfg in configs]
-df = pd.DataFrame(results)
-
-print("Bethe Fragment Regularity Scaling")
-print("=" * 50)
-print(df.to_markdown(index=False, tablefmt="github"))
-```
-
-**Simulation Results:**
-
-Bethe Fragment Regularity Scaling
-==================================================
-|   Depth |   Coordination (b) |   Nodes | b-Regular Fraction   | Theoretical Limit   |
-|---------|--------------------|---------|----------------------|---------------------|
-|       3 |                  3 |      22 | 45.4545%             | 50.0000%            |
-|       4 |                  3 |      46 | 47.8261%             | 50.0000%            |
-|       5 |                  3 |      94 | 48.9362%             | 50.0000%            |
-|       6 |                  3 |     190 | 49.4737%             | 50.0000%            |
-|       7 |                  3 |     382 | 49.7382%             | 50.0000%            |
-|       8 |                  3 |     766 | 49.8695%             | 50.0000%            |
-|       9 |                  3 |    1534 | 49.9348%             | 50.0000%            |
-|      10 |                  3 |    3070 | 49.9674%             | 50.0000%            |
-|      11 |                  3 |    6142 | 49.9837%             | 50.0000%            |
-|      12 |                  3 |   12286 | 49.9919%             | 50.0000%            |
-|      13 |                  3 |   24574 | 49.9959%             | 50.0000%            |
-|      14 |                  3 |   49150 | 49.9980%             | 50.0000%            |
-|      15 |                  3 |   98302 | 49.9990%             | 50.0000%            |
-|       5 |                  4 |     485 | 33.1959%             | 33.3333%            |
-|       5 |                  5 |    1706 | 24.9707%             | 25.0000%            |
-|       5 |                  6 |    4687 | 19.9915%             | 20.0000%            |
-
-**Conclusion:**
-The tabulated regularity fraction is the bulk share $I/N$. The exact law $I/N=(1-2/N)/(b-1)$ gives its finite-size correction $2/((b-1)N)$ and its limit $1/(b-1)$ (**Extensive Leaf Boundary of Bethe Fragments** <Ref id="3.2.14" label="§3.2.14" />). For $b=3$, the fraction converges to 50% ($1/2$), while for $b=6$, it converges to 20% ($1/5$). The corresponding bulk-to-boundary ratio is $I/L$, which tends to $1/(b-2)$. This convergence highlights the Bethe fragment's efficient approximation of uniform local structure at lower coordination numbers, which contributes to its high $H_S$ and overall optimality, confirming the fragment's suitability as an optimal vacuum structure.
-
-### 3.2.11.4 Type-Theoretic Validation via Lean 4 Core {#3.2.11.4}
+### 3.2.11.2 Type-Theoretic Validation via Lean 4 Core {#3.2.11.2}
 
 :::note[**Lean 4 Encoding of Quantitative Supremacy via Finite Skeleton Census and Symmetry Factors**]
 :::
@@ -3667,9 +3344,13 @@ Type-theoretic certification of the finite skeleton census and rational score co
 3.  **Scope Boundary:** The Core module certifies the finite combinatorial census and parameterized rational gap; the real logarithmic score gap and asymptotic leaf-fraction limit are certified via Mathlib in the companion validation of **Optimal Vacuum** <Ref id="3.2.16" label="§3.2.16" />.
 
 ```lean
-import QBD.Ch03.Defs
-import Init.Data.Rat
-import Init.Grind.Ordered.Rat
+module
+
+public import QBD.Ch03.Defs
+public import Init.Data.Rat
+public import Init.Grind.Ordered.Rat
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -3718,7 +3399,7 @@ def skeletonAutomorphismCount (code : Fin 64) : Nat :=
 def attachmentCounts (code : Fin 64) : List Nat :=
   (List.finRange 4).map fun v => 3 - (List.finRange 4).countP (skeletonAdj code v)
 
-private def factorial : Nat → Nat
+def factorial : Nat → Nat
   | 0 => 1
   | n + 1 => (n + 1) * factorial n
 
@@ -3731,7 +3412,7 @@ theorem ten_vertex_symmetry_factors :
     attachmentCounts starSkeleton = [0,2,2,2] ∧ attachmentCounts pathSkeleton = [2,1,1,2] ∧
     attachmentPermutationCount starSkeleton = 48 ∧ attachmentPermutationCount pathSkeleton = 8 := by decide
 
-private def internalOrbit (code : Fin 64) (v : Fin 4) : List (Fin 4) :=
+def internalOrbit (code : Fin 64) (v : Fin 4) : List (Fin 4) :=
   (List.finRange 4).filter fun w => skeletonPermutations.any fun p =>
     preservesSkeleton code code p && p[v.val]?.getD 0 == w
 
@@ -3780,7 +3461,7 @@ end QBD.Ch03
 
 The machine-checked proofs verify the finite tree skeleton census, exact automorphism symmetry factors of 48 and 8, orbit partitions, and the parameterized rational score gap favoring the regular Bethe fragment. Real-valued logarithmic evaluation and asymptotic depth limits are certified separately via Mathlib. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the discrete census claims of **Quantitative Supremacy** <Ref id="3.2.11" label="§3.2.11" />.
 
-### 3.2.11.5 Commentary: Quantitative Bounds {#3.2.11.5}
+### 3.2.11.3 Commentary: Quantitative Bounds {#3.2.11.3}
 
 :::info[**Weight Sensitivity and Finite-Size Scope of the Trivalent Score Gap**]
 :::
@@ -3842,7 +3523,11 @@ Type-theoretic certification of the fan-counting and degree-three closure constr
 3.  **Scope Boundary:** The certificate checks local combinatorial fan incidence around a vertex. Global continuum manifold triangulations remain outside this local graph-theoretic check.
 
 ```lean
-import QBD.Ch03.L3_2_7_SiteMaximality
+module
+
+public import QBD.Ch03.L3_2_7_SiteMaximality
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -3980,7 +3665,11 @@ Type-theoretic certification of the exact finite leaf and internal counts establ
 3.  **Scope Boundary:** The Core certificate verifies exact finite shell and leaf identities for every positive depth; the real-valued asymptotic leaf-fraction limit is certified via Mathlib in the companion validation of **Optimal Vacuum** <Ref id="3.2.16" label="§3.2.16" />.
 
 ```lean
-import QBD.Ch03.L3_1_9_PathUniquenessAndSparsity
+module
+
+public import QBD.Ch03.L3_1_8_PathUniquenessAndSparsity
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -4174,7 +3863,7 @@ The machine-checked proofs establish exact finite handshaking, outdegree sums, l
 :::info[**Initial Depth and Later Updates**]
 :::
 
-The leaf count describes the initial outward fragment, whose nonroot interior vertices contribute exactly $b-1$ outgoing edges each. A finite regular tree retains an extensive leaf boundary as depth increases <Cite id="A.100" label="(Ostilli, 2012)" />. A leaf cannot begin a two-path or serve as its middle vertex at that snapshot. It can still be the terminal vertex of a path from a parent and a grandparent.
+The leaf count describes the initial outward fragment, whose nonroot interior vertices contribute exactly $b-1$ outgoing edges each. A finite regular tree retains an extensive leaf boundary as depth increases, a defining property of Cayley trees and Bethe lattices in statistical mechanics <Cite id="A.19" label="(Baxter, 1982)" /> <Cite id="A.136" label="(Ostilli, 2012)" /> and of tree-like hyperbolic geometries used in holographic tensor-network codes <Cite id="A.143" label="(Pastawski, Yoshida, Harlow, & Preskill, 2015)" />. A leaf cannot begin a two-path or serve as its middle vertex at that snapshot. It can still be the terminal vertex of a path from a parent and a grandparent.
 
 If that path closes, its return chord starts at the original leaf, so the same vertex can gain an outgoing edge under the update. Initial depth remains a useful label for organizing the finite substrate. A dynamical boundary condition would describe what happens to activity under later transitions and needs its own rule or estimate. The size of the initial boundary gives the combinatorial input for such an analysis, with boundary membership fixed by the initial depth labels.
 
@@ -4206,55 +3895,7 @@ For a final graph $F\subseteq M$ obtained by edge deletion, $\mathcal C_3(F)\sub
 
 Q.E.D.
 
-### 3.2.15.2 Calculation: Interacting Chord Face Counts {#3.2.15.2}
-
-:::note[**Interacting Chord Face Counts via Merged Incidence on a Six-Vertex Example**]
-:::
-
-Verification of complete triangle incidence on the interacting batch (**Full Triangle Incidence Check** <Ref id="3.2.15.1" label="§3.2.15.1" />) (**Simplicial Closure Constraint** <Ref id="3.2.13" label="§3.2.13" />) is based on the following protocols:
-
-1.  **Input:** Specify the old graph and the three admitted additions.
-2.  **Counting:** Count supporting faces and all merged triangle faces at each edge.
-3.  **Comparison:** Check the edge whose supporting-face count misses an interacting triangle.
-
-```python
-from collections import Counter
-from itertools import permutations
-
-
-def triangles(edges):
-    vertices = sorted({vertex for edge in edges for vertex in edge})
-    return {
-        ((a, b), (b, c), (c, a))
-        for a, b, c in permutations(vertices, 3)
-        if a == min(a, b, c) and {(a, b), (b, c), (c, a)} <= edges
-    }
-
-
-old = {(0, 1), (0, 3), (0, 4), (1, 3), (1, 4), (1, 5),
-       (2, 0), (2, 1), (2, 3), (4, 3), (5, 4)}
-batch = {(3, 5), (5, 0), (5, 2)}
-merged = triangles(old | batch)
-supporting = {face for face in merged if len(set(face) & batch) <= 1}
-support_counts = Counter(edge for face in supporting for edge in face)
-full_counts = Counter(edge for face in merged for edge in face)
-assert max(support_counts.values()) <= 2
-assert full_counts[(3, 5)] == 3
-assert any(len(set(face) & batch) >= 2 for face in merged)
-print(f"Edge (3, 5): {support_counts[(3, 5)]} supporting, {full_counts[(3, 5)]} full")
-```
-
-**Simulation Results:**
-
-```text
-Edge (3, 5): 1 supporting, 3 full
-```
-
-**Conclusion:**
-
-The supporting-triangle test passes the batch, while complete incidence finds three faces at the indicated edge. The finite fixture checks the need to count interacting chords.
-
-### 3.2.15.3 Type-Theoretic Validation via Lean 4 Core {#3.2.15.3}
+### 3.2.15.2 Type-Theoretic Validation via Lean 4 Core {#3.2.15.2}
 
 :::note[**Lean 4 Encoding of Full Triangle Incidence Check via Canonical Rotation and Deletion Monotonicity**]
 :::
@@ -4266,14 +3907,18 @@ Type-theoretic certification of the triangle catalog and deletion-monotonicity c
 3.  **Scope Boundary:** The certificate verifies exact combinatorial face incidence on finite directed graphs and the named interacting-chord fixture. Dynamical acceptance rates remain outside this structural check.
 
 ```lean
-import QBD.Ch03.L3_2_7_SiteMaximality
+module
+
+public import QBD.Ch03.L3_2_7_SiteMaximality
+
+@[expose] public section
 
 namespace QBD.Ch03
 
 universe u
 
 -- All ordered triples of vertices before imposing the triangle predicate.
-private def vertexTriples (N : Nat) : List (VacuumTopology.Triple N) :=
+def vertexTriples (N : Nat) : List (VacuumTopology.Triple N) :=
   (List.finRange N).flatMap (fun a =>
     (List.finRange N).flatMap (fun b =>
       (List.finRange N).map (fun c => (a, b, c))))
@@ -4421,7 +4066,7 @@ end QBD.Ch03
 
 The machine-checked proofs establish unique canonical rotation and duplicate-free enumeration of directed triangles, certify deletion monotonicity of face incidence, and verify exact face counts on the interacting-chord fixture. Dynamical selection weights remain outside this combinatorial certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the incidence claims of **Full Triangle Incidence Check** <Ref id="3.2.15" label="§3.2.15" />.
 
-### 3.2.15.4 Commentary: Choice of Face Set and Check Stage {#3.2.15.4}
+### 3.2.15.3 Commentary: Choice of Face Set and Check Stage {#3.2.15.3}
 
 :::info[**Choice of Face Set and Check Stage**]
 :::
@@ -4467,7 +4112,52 @@ The full face check evaluates a specified batch (**Full Triangle Incidence Check
 
 Q.E.D.
 
-### 3.2.16.1 Type-Theoretic Validation via Lean 4 Core {#3.2.16.1}
+### 3.2.16.1 Example: Minimal Scale and Depth-Invariant Scaling {#3.2.16.1}
+
+:::tip[**Minimal Non-Trivial Scale, Universal Leaf Scaling, and Bethe Symmetry Growth**]
+:::
+
+**I. Why $N = 10$ Is the First Non-Singleton Trivalent Class**
+
+For any tree whose $I \ge 1$ internal vertices all have total degree $k_{\mathrm{deg}} = 3$ and whose $L$ leaves have degree $1$, handshaking enforces $L = I + 2$ and $N = I + L = 2I + 2$ (**Extensive Leaf Boundary of Bethe Fragments** <Ref id="3.2.14" label="§3.2.14" />). Enumerating the internal-vertex skeleton (a tree on $I$ vertices of maximum degree at most $3$) explains why $N = 10$ is the smallest size at which a selection problem exists:
+
+| Internal $I$ | Total $N = 2I + 2$ | Leaves $L = I + 2$ | Distinct Skeletons | Trivalent Trees |
+| :---: | :---: | :---: | :---: | :--- |
+| $1$ | $4$ | $3$ | $1$ | Star $K_{1,3}$ ($d=1$) |
+| $2$ | $6$ | $4$ | $1$ | Single internal edge |
+| $3$ | $8$ | $5$ | $1$ | Three-vertex path skeleton |
+| $4$ | $10$ | $6$ | $2$ | Balanced Bethe ($d=2$) vs. Linear Caterpillar |
+
+Below $N = 10$, the trivalent class is a singleton and every comparison score is vacuous. At $N = 10$, the four-vertex skeleton first splits into the star skeleton and the path skeleton (**Quantitative Supremacy** <Ref id="3.2.11" label="§3.2.11" />).
+
+**II. Universal 50/50 Bulk-to-Boundary Scaling Across Depths**
+
+For every positive depth $d$, the complete trivalent **Regular Bethe Fragment** <Ref id="3.2.1" label="§3.2.1" /> has $N = 3 \cdot 2^d - 2$ vertices, $I = 3 \cdot 2^{d-1} - 2$ internal vertices, and $L = 3 \cdot 2^{d-1}$ leaves. Its count of open directed two-paths is exactly $M = N - 4$ (**Site Maximality** <Ref id="3.2.7" label="§3.2.7" />).
+
+| Depth $d$ | Vertices $N$ | Internal $I$ | Leaves $L$ | Leaf Ratio $L/N$ | Open 2-Paths $M$ |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| $1$ | $4$ | $1$ | $3$ | $0.7500$ | $0$ |
+| $2$ | $10$ | $4$ | $6$ | $0.6000$ | $6$ |
+| $3$ | $22$ | $10$ | $12$ | $0.5455$ | $18$ |
+| $4$ | $46$ | $22$ | $24$ | $0.5217$ | $42$ |
+| $5$ | $94$ | $46$ | $48$ | $0.5106$ | $90$ |
+
+At every size, the boundary holds exactly two more vertices than the interior ($L - I = 2$), locking $L/N = \frac{1}{2} + \frac{1}{N} \to \frac{1}{2}$ so the bulk-to-boundary split approaches an exact 50/50 partition at all larger depths.
+
+**III. Widening Bethe Symmetry Supremacy Beyond $N = 10$ ($d = 2 \to d = 3$)**
+
+For the depth-$d$ Bethe fragment, the root admits $3!$ sector permutations and each of the $I - 1$ non-root internal vertices admits $2$ child swaps, giving $\lvert\operatorname{Aut}(\text{Bethe}_d)\rvert = 3 \cdot 2^I$ and linear logarithmic growth $\log_2\lvert\operatorname{Aut}(\text{Bethe}_d)\rvert = I + \log_2 3$. By contrast, the $N = 2I + 2$ linear caterpillar ($I \ge 4$) retains only its two twin-leaf end-caps and end-to-end reversal, fixing $\lvert\operatorname{Aut}(\text{Cat}_I)\rvert = 8$ ($\log_2\lvert\operatorname{Aut}\rvert = 3$ bits) at every size:
+
+| Scale | Candidate | $\lvert\operatorname{Aut}(G)\rvert$ | $\log_2\lvert\operatorname{Aut}(G)\rvert$ | Orbit Entropy $H_S$ | Score $\mathcal{O}(G; 0.5)$ | Crossover $\lambda_*$ |
+| --- | --- | :---: | :---: | :---: | :---: | :---: |
+| $N = 10$ ($d=2$) | Bethe$_2$ | $48$ | $5.5850$ | $1.2955$ | $3.4402$ | $0.1951$ |
+| $N = 10$ ($d=2$) | Cat$_4$ | $8$ | $3.0000$ | $1.9219$ | $2.4610$ | $0.1951$ |
+| $N = 22$ ($d=3$) | Bethe$_3$ | $3072$ | $11.5850$ | $1.5640$ | $6.5745$ | $0.1664$ |
+| $N = 22$ ($d=3$) | Cat$_{10}$ | $8$ | $3.0000$ | $3.2775$ | $3.1388$ | $0.1664$ |
+
+Because $\log_2\lvert\operatorname{Aut}(\text{Bethe}_d)\rvert \sim N/2$ grows linearly while $H_S(G) \le \log_2 N$ is bounded logarithmically (**Structural Optimality Metric** <Ref id="3.2.10" label="§3.2.10" />), the equal-weight margin widens from $+0.979$ bits at $N = 10$ to $+3.436$ bits at $N = 22$, and the critical crossover $\lambda_*$ collapses toward zero as depth increases.
+
+### 3.2.16.2 Type-Theoretic Validation via Lean 4 Core {#3.2.16.2}
 
 :::note[**Lean 4 Encoding of Optimal Vacuum via Modular Exclusion and Regular-Fragment Assembly**]
 :::
@@ -4479,18 +4169,22 @@ Type-theoretic certification of the finite structural optimality synthesis estab
 3.  **Scope Boundary:** This Core assembly certifies all discrete exclusion, census, and finite regular-fragment properties; real-valued logarithmic score gaps and asymptotic leaf-fraction limits are certified separately via Lean 4 and Mathlib in the companion analytic validation.
 
 ```lean
-import QBD.Ch03.L3_2_3_ExclusionOfCyclicTopologies
-import QBD.Ch03.L3_2_4_ExclusionOfShortRangeLoops
-import QBD.Ch03.L3_2_5_ExclusionOfDisconnectedStates
-import QBD.Ch03.L3_2_6_ExclusionOfRedundantDAGs
-import QBD.Ch03.L3_2_7_SiteMaximality
-import QBD.Ch03.L3_2_8_DegreeRegularity
-import QBD.Ch03.L3_2_9_OrbitTransitivity
-import QBD.Ch03.L3_2_11_QuantitativeSupremacy
-import QBD.Ch03.L3_2_13_SimplicialClosureConstraint
-import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
-import QBD.Ch03.L3_2_15_FullTriangleIncidenceCheck
-import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+module
+
+public import QBD.Ch03.L3_2_3_ExclusionOfCyclicTopologies
+public import QBD.Ch03.L3_2_4_ExclusionOfShortRangeLoops
+public import QBD.Ch03.L3_2_5_ExclusionOfDisconnectedStates
+public import QBD.Ch03.L3_2_6_ExclusionOfRedundantDAGs
+public import QBD.Ch03.L3_2_7_SiteMaximality
+public import QBD.Ch03.L3_2_8_DegreeRegularity
+public import QBD.Ch03.L3_2_9_OrbitTransitivity
+public import QBD.Ch03.L3_2_11_QuantitativeSupremacy
+public import QBD.Ch03.L3_2_13_SimplicialClosureConstraint
+public import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
+public import QBD.Ch03.L3_2_15_FullTriangleIncidenceCheck
+public import QBD.Ch03.L3_1_6_ExclusionOfReflexivityAndReciprocity
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -4548,7 +4242,7 @@ end QBD.Ch03
 
 The machine-checked proofs assemble all discrete exclusion filters, finite skeleton census bounds, and regular Bethe fragment certificates into a unified Core theorem. Real-valued logarithmic score gaps and asymptotic leaf-fraction limits are certified in the companion Mathlib validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the discrete assembly of **Optimal Vacuum** <Ref id="3.2.16" label="§3.2.16" />.
 
-### 3.2.16.2 Type-Theoretic Validation via Lean 4 and Mathlib {#3.2.16.2}
+### 3.2.16.3 Type-Theoretic Validation via Lean 4 and Mathlib {#3.2.16.3}
 
 :::note[**Lean 4 Encoding of Real Score Gap Interval and Asymptotic Leaf Limit via Mathlib Real Analysis**]
 :::
@@ -4560,13 +4254,17 @@ Type-theoretic certification of the full-interval real logarithmic score gap and
 3.  **Scope Boundary:** The score gap covers the entire weight range $w \ge 2/5$ using exact real base-two logarithms, and the leaf-fraction limit applies to regular fragments of unbounded depth, complementing the finite discrete census certified in the Core assembly.
 
 ```lean
-import QBDMathlib.Ch03.L3_2_10_StructuralOptimalityMetric
-import QBD.Ch03.L3_1_7_GlobalAcyclicity
-import QBD.Ch03.L3_2_11_QuantitativeSupremacy
-import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fin.VecNotation
+module
+
+public import QBDMathlib.Ch03.L3_2_10_StructuralOptimalityMetric
+public import QBD.Ch03.L3_1_9_GlobalAcyclicity
+public import QBD.Ch03.L3_2_11_QuantitativeSupremacy
+public import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fin.VecNotation
+
+@[expose] public section
 
 open Filter
 open scoped Topology
@@ -4590,6 +4288,10 @@ private theorem log2_eight : Real.logb 2 8 = 3 := by
 private theorem log2_six : Real.logb 2 6 = 1 + Real.logb 2 3 := by
   rw [show (6 : ℝ) = 2 * 3 by norm_num, log2_double (by norm_num)]
 
+private theorem log2_nine : Real.logb 2 9 = 2 * Real.logb 2 3 := by
+  rw [show (9 : ℝ) = 3 * 3 by norm_num, Real.logb_mul (by norm_num) (by norm_num)]
+  ring
+
 private theorem log2_fortyEight : Real.logb 2 48 = 4 + Real.logb 2 3 := by
   calc
     Real.logb 2 48 = Real.logb 2 (8 * 6) := by norm_num
@@ -4600,16 +4302,6 @@ private theorem log2_fortyEight : Real.logb 2 48 = 4 + Real.logb 2 3 := by
 private theorem log2_over_ten {x : ℝ} (hx : x ≠ 0) :
     Real.logb 2 (x / 10) = Real.logb 2 x - Real.logb 2 10 :=
   Real.logb_div hx (by norm_num)
-
-/-- The gap at equal weights for the orbit lists specified in the task. -/
-theorem real_score_gap :
-    structuralOptimalityScore (1 / 2) (Real.logb 2 8) (orbitEntropy 10 ![1, 1, 2, 2, 2, 2]) <
-    structuralOptimalityScore (1 / 2) (Real.logb 2 48) (orbitEntropy 10 ![1, 3, 6]) := by
-  simp [structuralOptimalityScore, orbitEntropy, Fin.sum_univ_succ]
-  rw [log2_eight, log2_fortyEight]
-  simp [log2_over_ten, log2_six]
-  have nonneg : 0 ≤ Real.logb 2 3 := Real.logb_nonneg (by norm_num) (by norm_num)
-  linarith
 
 theorem logb_two_three_bounds : (1 : ℝ) < Real.logb 2 3 ∧ Real.logb 2 3 < 2 := by
   constructor
@@ -4683,6 +4375,26 @@ theorem trivalent_leaf_fraction_tendsto {N : ℕ → ℕ}
   convert bethe_leaf_fraction_tendsto (by decide : 3 ≤ 3) G regular reachesDepth using 2
   norm_num
 
+/-- Exact orbit-entropy difference between the N=10 Bethe fragment (`[1, 3, 6]`)
+and the N=10 Star graph (`[1, 9]`). -/
+theorem bethe_star_orbit_entropy_diff :
+    orbitEntropy 10 ![1, 3, 6] - orbitEntropy 10 ![1, 9] =
+      (9 / 10 : ℝ) * Real.logb 2 3 - 6 / 10 := by
+  simp [orbitEntropy, Fin.sum_univ_succ]
+  rw [log2_over_ten (by norm_num : (3 : ℝ) ≠ 0),
+    log2_over_ten (by norm_num : (6 : ℝ) ≠ 0),
+    log2_over_ten (by norm_num : (9 : ℝ) ≠ 0),
+    log2_six, log2_nine]
+  ring
+
+/-- The N=10 Bethe fragment (`[1, 3, 6]`) has strictly greater orbit entropy than
+the N=10 Star graph (`[1, 9]`), comparing `|Aut| = 48` against `|Aut| = 9! = 362880`. -/
+theorem star_lt_bethe_orbit_entropy :
+    orbitEntropy 10 ![1, 9] < orbitEntropy 10 ![1, 3, 6] := by
+  have hdiff := bethe_star_orbit_entropy_diff
+  have hlb := logb_two_three_bounds.1
+  linarith
+
 end QBDMathlib.Ch03
 
 #print axioms QBDMathlib.Ch03.logb_two_three_bounds
@@ -4690,6 +4402,7 @@ end QBDMathlib.Ch03
 #print axioms QBDMathlib.Ch03.core_orbit_real_score_gap
 #print axioms QBDMathlib.Ch03.bethe_leaf_fraction_tendsto
 #print axioms QBDMathlib.Ch03.trivalent_leaf_fraction_tendsto
+#print axioms QBDMathlib.Ch03.star_lt_bethe_orbit_entropy
 ```
 
 **Verification Summary:**
@@ -4711,13 +4424,13 @@ Finally, this stage cleanly demarcates its architectural scope boundary: establi
 
 ---
 
-## 3.3 Only Maximal Parallelism Preserves Vacuum Symmetry {#3.3}
+## 3.3 Orbit-Invariant Parallelism Preserves Vacuum Symmetry {#3.3}
 
 The perfect symmetry of the Bethe vacuum imposes an unavoidable constraint on the mechanism of time evolution and forces us to design a scheduler that advances the state of the universe without breaking the indistinguishability of its components. We face the operational challenge of processing the graph without introducing artificial distinctions between topologically identical locations which would effectively determine the outcome of physics through the arbitrary choices of the update order. The clock of the universe must function as a global operator that respects the inherent equality of the vacuum and ensures that the relativity of the system is preserved.
 
 Any update strategy that relies on sequential execution or arbitrary subset selection introduces a persistent historical scar into the vacuum and distinguishes otherwise identical sites based solely on the moment they were processed. This introduction of extrinsic information destroys the covariance of the theory as the physical state becomes dependent on the hidden variable of the scheduler's queue rather than the intrinsic geometry of the causal graph. A universe driven by a serial processor exhibits preferred frames of reference defined by the processing sequence and creates a reality where the laws of physics are not invariant under translation or rotation.
 
-We establish maximal parallelism as the protocol for time evolution by mandating that the rewrite rule acts simultaneously on every compliant site in the universe during a single logical tick of the clock. This global synchronization ensures that the automorphism group of the vacuum is strictly preserved through the update and guarantees that the symmetry of space is not violated by the passage of time. By processing all potential events in a single unified wave, we ensure that the universe evolves as a coherent whole and prevents the scheduler from imprinting its own arbitrary patterns onto the vacuum.
+We establish orbit-invariant parallelism as the protocol for time evolution by requiring that any deterministic selection of rewrite sites form a union of automorphism orbits, with simultaneous execution across all compliant sites serving as the canonical maximal case. This global synchronization ensures that the automorphism group of the vacuum is strictly preserved through the update and guarantees that the symmetry of space is maintained across each logical tick. By processing complete orbits in a single unified wave, we ensure that the universe evolves covariantly and prevent the scheduler from imprinting arbitrary ordering patterns onto the vacuum.
 
 ---
 
@@ -4824,9 +4537,8 @@ The proof proceeds by partition into candidate orbits, then checks conflict sele
 ├── 3.3.5 Lemma: Conflict Resolution
 │   ├── 3.3.5.1 Proof: Conflict Resolution
 │   ├── 3.3.5.2 Example: Cycle Resolution
-│   ├── 3.3.5.3 Calculation: Symmetry Metrics Pre/Post-Update
-│   ├── 3.3.5.4 Validation: Lean 4 Core
-│   └── 3.3.5.5 Commentary: Conflict Resolution Rules
+│   ├── 3.3.5.3 Validation: Lean 4 Core
+│   └── 3.3.5.4 Commentary: Conflict Resolution Rules
 │
 ├── 3.3.6 Lemma: Covariant Conflict Resolution
 │   ├── 3.3.6.1 Proof: Covariant Conflict Resolution
@@ -4845,7 +4557,8 @@ The proof proceeds by partition into candidate orbits, then checks conflict sele
 │   └── 3.3.8.4 Commentary: Component Radius and Occupancy
 │
 └── 3.3.9 Proof: Preservation of Automorphisms
-    └── 3.3.9.1 Validation: Lean 4 Core
+    ├── 3.3.9.1 Example: Scheduler Deadlock and Conflict Tails
+    └── 3.3.9.2 Validation: Lean 4 Core
 ```
 
 ### 3.3.3.2 Diagram: Scheduler Symmetry Outcomes {#3.3.3.2}
@@ -4941,7 +4654,11 @@ Type-theoretic certification of the geometric and annotated site equivariance es
 3.  **Scope Boundary:** Equivariance holds for deterministic site definitions depending solely on intrinsic graph structure and annotations. Extrinsic vertex-ID tie-breakers violate this condition.
 
 ```lean
-import QBD.Ch03.Defs
+module
+
+public import QBD.Ch03.Defs
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -4998,7 +4715,7 @@ Assumption A2 (Universality of Eligibility) enforces the Generalized Copernican 
 
 Assumption A3 (Deterministic Acceptance) implements strict determinism at the level of the selection mechanism itself. While the outcome of the universe may be probabilistic due to thermodynamic weighting, the procedure for accepting a valid candidate must be purely a function of the state. No additional randomness or hidden variables may influence acceptance beyond the explicit state configuration and the thermodynamic selection criteria.
 
-Assumption A4 (Joint-Update Equivariance) guarantees that the physical outcome of simultaneous local modifications remains consistent under symmetry transformations. This requirement is critical to avoid the updating artifacts identified by <Cite id="A.147" label="(Wolfram, 2002)" /> in his analysis of cellular automata and network systems. Wolfram demonstrated that sequential or partial updates inevitably introduce arbitrary, history-dependent asymmetries, whereas maximally parallel updates preserve the underlying rule invariance. By enforcing joint-update equivariance, we ensure the scheduler does not imprint a spurious preferred frame onto the vacuum, maintaining the discrete precursor to General Covariance.
+Assumption A4 (Joint-Update Equivariance) guarantees that the physical outcome of simultaneous local modifications remains consistent under symmetry transformations. This requirement is critical to avoid the updating artifacts identified by <Cite id="A.193" label="(Wolfram, 2002)" /> in his analysis of cellular automata and network systems. Wolfram demonstrated that sequential or partial updates inevitably introduce arbitrary, history-dependent asymmetries, whereas maximally parallel updates preserve the underlying rule invariance. By enforcing joint-update equivariance, we ensure the scheduler does not imprint a spurious preferred frame onto the vacuum, maintaining the discrete precursor to General Covariance.
 
 The automorphism must preserve the annotations actually read by the eligibility test. A permutation preserving only the unannotated edge set need not preserve a timestamp-dependent predicate. This result establishes covariance of the site set itself. Choosing an invariant subset of those sites, resolving collisions and proving validity of a joint update are additional scheduler requirements; none follows merely from the existence of a bijection on eligible sites.
 
@@ -5121,59 +4838,16 @@ A → B C → D E → F A
 
 Index the vertices $A,\ldots,H$ modulo eight. The merge adds $v_i\to v_{i-2}$ at each vertex. The same displacement list $3,0,-3,-6$ is divisible by eight only for $c=1$, giving the eight perimeter-supported triangles. Deleting $B\to C$, $D\to E$, $F\to G$, and $H\to A$ leaves only even-to-odd perimeter edges. The parity argument again restricts all cycles to the chord subgraph. Subtracting two modulo eight returns to the starting index in four steps, with one orbit on each parity class. The surviving cycles are $A\to G\to E\to C\to A$ and $B\to H\to F\to D\to B$.
 
-On the unannotated directed perimeter, the image of $A$ fixes the images of all its successive neighbors, so the initial automorphisms are exactly the rotations $C_8$. After deletion, even vertices have outdegree two and odd vertices have outdegree one. Choosing the image of $A$ among the four even vertices fixes the rest of its chord cycle and then all odd images through the surviving perimeter edges. Each of the four even rotations does preserve the graph, so the final unannotated group is $C_4$. The six-cycle's distinct input heights fix each edge individually, giving the identity as its only annotation-preserving automorphism.
+On the unannotated directed perimeter, the image of $A$ fixes the images of all its successive neighbors, so the initial automorphisms are exactly the rotations $C_8$. After deletion, even vertices have outdegree two and odd vertices have outdegree one.
 
-### 3.3.5.3 Calculation: Symmetry Metrics Pre/Post-Update {#3.3.5.3}
+| Cycle Stage | Surviving Directed Cycles | Unannotated Automorphism Group | Annotated Group |
+| --- | --- | :---: | :---: |
+| Initial 8-cycle | $A \to B \to \cdots \to H \to A$ | $C_8$ (order $8$) | $C_1$ (distinct heights) |
+| Post-deletion 8-cycle | $A \to G \to E \to C \to A$, $B \to H \to F \to D \to B$ | $C_4$ (order $4$) | $C_1$ (distinct heights) |
 
-:::note[**Finite Conflict Selection via Strict Priority Comparisons**]
-:::
+Choosing the image of $A$ among the four even vertices fixes the rest of its chord cycle and then all odd images through the surviving perimeter edges. Each of the four even rotations preserves the graph, so the final unannotated group is $C_4$. The six-cycle's distinct input heights fix each edge individually, giving the identity as its only annotation-preserving automorphism.
 
-Verification of strict priority selection on finite conflict graphs (**Conflict Resolution** <Ref id="3.3.5.1" label="§3.3.5.1" />) (**Equivariance of Site Definition** <Ref id="3.3.4" label="§3.3.4" />) is based on the following protocols:
-
-1.  **Weighted Graphs:** Construct a three-candidate path and a symmetric equal-priority conflict.
-2.  **Selection:** Select each candidate that strictly dominates its neighbors.
-3.  **Relabeling:** Transport weights and edges, and compare the selected sets under relabeling.
-
-```python
-import networkx as nx
-
-
-def select(graph, priorities):
-    return {a for a in graph if all(priorities[a] > priorities[b] for b in graph[a])}
-
-
-conflicts = nx.Graph([(0, 1), (1, 2)])
-weights = {0: 2, 1: 1, 2: 3}
-selected = select(conflicts, weights)
-assert selected == {0, 2}
-assert all(not {a, b} <= selected for a, b in conflicts.edges)
-labels = {0: "right", 1: "middle", 2: "left"}
-relabeled = nx.relabel_nodes(conflicts, labels)
-relabeled_weights = {labels[a]: weight for a, weight in weights.items()}
-assert select(relabeled, relabeled_weights) == {labels[a] for a in selected}
-
-tie = nx.Graph([(0, 1)])
-selected_tie = select(tie, {0: 1, 1: 1})
-assert selected_tie == set()
-assert all(select(tie, {0: 1, 1: 1}) <= {a} for a in tie)
-print(f"Independent selection: {sorted(selected)}")
-print(f"Relabeled selection: {sorted(select(relabeled, relabeled_weights))}")
-print(f"Equal-priority pair: {len(selected_tie)} retained")
-```
-
-**Simulation Results:**
-
-```text
-Independent selection: [0, 2]
-Relabeled selection: ['left', 'right']
-Equal-priority pair: 0 retained
-```
-
-**Conclusion:**
-
-The selected sets confirm independence, relabeling covariance, and the loss of maximality at the symmetric tie.
-
-### 3.3.5.4 Type-Theoretic Validation via Lean 4 Core {#3.3.5.4}
+### 3.3.5.3 Type-Theoretic Validation via Lean 4 Core {#3.3.5.3}
 
 :::note[**Lean 4 Encoding of Conflict Resolution via Retained-Set Independence and Weighted Equivariance**]
 :::
@@ -5185,7 +4859,11 @@ Type-theoretic certification of the conflict-resolution independence and equivar
 3.  **Scope Boundary:** Equivariance requires weights invariant under the automorphism action. Arbitrary tie-breaking by vertex index breaks this symmetry.
 
 ```lean
-import QBD.Ch03.Defs
+module
+
+public import QBD.Ch03.Defs
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -5221,12 +4899,12 @@ end QBD.Ch03
 
 The machine-checked proofs establish that retained candidate sets are pairwise conflict-free and that weighted conflict resolution commutes with graph relabeling whenever weights are automorphism-invariant. Index-dependent tie-breakers remain outside this covariant certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the resolution claims of **Conflict Resolution** <Ref id="3.3.5" label="§3.3.5" />.
 
-### 3.3.5.5 Commentary: Conflict Resolution Rules {#3.3.5.5}
+### 3.3.5.4 Commentary: Conflict Resolution Rules {#3.3.5.4}
 
 :::info[**Strict Dominance and Symmetric Ties**]
 :::
 
-A strict local priority comparison has a well-defined outcome under a relabeling because all the inequalities are transported with the conflict graph. The local comparison is the priority-selection step used in parallel independent-set algorithms <Cite id="A.88" label="(Luby, 1986)" />. On an equal-priority pair of adjacent candidates the rule rejects both, so the selected set can be extended by either one. This example separates equivariance and independence from the additional demand for maximality.
+A strict local priority comparison has a well-defined outcome under a relabeling because all the inequalities are transported with the conflict graph. The local comparison is the priority-selection step used in parallel independent-set algorithms <Cite id="A.118" label="(Luby, 1986)" />. On an equal-priority pair of adjacent candidates the rule rejects both, so the selected set can be extended by either one. This example separates equivariance and independence from the additional demand for maximality.
 
 The priority resolver describes a rule on a weighted conflict graph. The reference tick uses reciprocal filtering for simultaneous stochastic proposals. At a symmetric conflict the choice of a deterministic maximal set can require extra distinguishing information, since a relabeling can exchange the two possible selections. The strict comparison avoids this choice at ties and thereby preserves the stated covariance. Isolated candidates pass the priority test because they have no neighbors.
 
@@ -5281,9 +4959,13 @@ Type-theoretic certification of the covariant conflict-resolution law establishe
 3.  **Scope Boundary:** Covariance assumes automorphisms preserve causal heights as specified in the annotated state space. Non-height-preserving relabelings lie outside this framework.
 
 ```lean
-import QBD.Ch03.Defs
-import Init.Data.Rat
-import Init.Grind.Ordered.Rat
+module
+
+public import QBD.Ch03.Defs
+public import Init.Data.Rat
+public import Init.Grind.Ordered.Rat
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -5371,7 +5053,7 @@ $$
 n_{\mathrm{nonfull}}\le \sum_{t=0}^{T-1}(D_t-D_{t+1})=D_0-D_T=D .
 $$
 
-Consequently $T=n_{\mathrm{full}}+n_{\mathrm{nonfull}}\le\lfloor W/P\rfloor+D$ <Cite id="A.26" label="(Brent, 1974)" />.
+Consequently $T=n_{\mathrm{full}}+n_{\mathrm{nonfull}}\le\lfloor W/P\rfloor+D$ <Cite id="A.31" label="(Brent, 1974)" />.
 
 **III. Extension Probabilities and Prefix Counts**
 
@@ -5424,7 +5106,11 @@ Type-theoretic certification of the scheduler work budgets and greedy parallel m
 3.  **Scope Boundary:** The certificate verifies finite algebraic work budgets and greedy makespan bounds under explicit per-site operation and conflict-degree premises. Hardware wall-clock latencies and distributed network jitter remain outside this discrete model.
 
 ```lean
-import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
+module
+
+public import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -5508,6 +5194,155 @@ theorem greedy_schedule_makespan_bound {P : Nat} (sched : GreedySchedule P) (pro
   rw [greedy_schedule_round_partition sched]
   exact greedy_unit_operation_bound processors (greedy_schedule_work_bound sched) (Nat.le_refl _)
 
+/-- A greedy schedule of `W` unit tasks on `P` processors respecting a dependency DAG
+of span `D` (every task has a DAG level strictly below `D`). -/
+structure GreedyDagSchedule (P W D : Nat) where
+  rounds : Nat
+  dep : Fin W → Fin W → Prop
+  level : Fin W → Nat
+  level_lt : ∀ v, level v < D
+  dep_level : ∀ u v, dep u v → level u + 1 ≤ level v
+  execRound : Fin W → Nat
+  exec_lt : ∀ v, execRound v < rounds
+  dep_order : ∀ u v, dep u v → execRound u < execRound v
+  round_nonempty : ∀ t, t < rounds → ∃ v, execRound v = t
+  round_cap : ∀ t, ((List.finRange W).filter (fun v => execRound v == t)).length ≤ P
+  greedy : ∀ t, t < rounds →
+    ((List.finRange W).filter (fun v => execRound v == t)).length < P →
+    ∀ v, t ≤ execRound v → (∀ u, dep u v → execRound u < t) → execRound v = t
+
+def GreedyDagSchedule.roundWork {P W D : Nat} (S : GreedyDagSchedule P W D) (t : Nat) : Nat :=
+  ((List.finRange W).filter (fun v => S.execRound v == t)).length
+
+def GreedyDagSchedule.toSchedule {P W D : Nat} (S : GreedyDagSchedule P W D) : GreedySchedule P where
+  rounds := (List.range S.rounds).map S.roundWork
+  bounded := by
+    intro r hr
+    rcases List.mem_map.mp hr with ⟨t, _, rfl⟩
+    exact S.round_cap t
+
+private theorem sum_filter_eq_length {α : Type} (xs : List α) (f : α → Nat) (R : Nat)
+    (hf : ∀ x ∈ xs, f x < R) :
+    ((List.range R).map (fun t => (xs.filter (fun x => f x == t)).length)).sum = xs.length := by
+  induction xs with
+  | nil =>
+    have zero_sum : ∀ k, ((List.range k).map (fun _ => (0 : Nat))).sum = 0 := by
+      intro k
+      induction k with
+      | zero => rfl
+      | succ k ihk => rw [List.range_succ, List.map_append, List.sum_append, ihk]; rfl
+    simpa only [List.filter_nil, List.length_nil] using zero_sum R
+  | cons x xs ih =>
+    have hxs := ih (fun y hy => hf y (List.mem_cons_of_mem _ hy))
+    have hx : f x < R := hf x (List.mem_cons_self ..)
+    have step : ∀ k, ((List.range k).map (fun t =>
+        ((x :: xs).filter (fun y => f y == t)).length)).sum =
+      ((List.range k).map (fun t => (xs.filter (fun y => f y == t)).length)).sum +
+        if f x < k then 1 else 0 := by
+      intro k
+      induction k with
+      | zero => simp
+      | succ k ihk =>
+        rw [List.range_succ, List.map_append, List.sum_append, List.map_append, List.sum_append, ihk]
+        simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Nat.add_zero]
+        by_cases hfk : f x = k
+        · subst hfk
+          have hcons : ((x :: xs).filter (fun y => f y == f x)).length =
+              (xs.filter (fun y => f y == f x)).length + 1 := by
+            simp
+          rw [hcons]
+          have hlt : ¬ f x < f x := Nat.lt_irrefl _
+          have hlt' : f x < f x + 1 := Nat.lt_succ_self _
+          simp only [hlt, hlt', ite_true, ite_false]
+          omega
+        · have hcons : ((x :: xs).filter (fun y => f y == k)).length =
+              (xs.filter (fun y => f y == k)).length := by
+            simp [beq_false_of_ne hfk]
+          rw [hcons]
+          have hiff : (f x < k + 1) ↔ (f x < k) := by omega
+          simp only [hiff]
+          omega
+    simp [step R, hx, hxs]
+
+theorem GreedyDagSchedule.totalWork_eq {P W D : Nat} (S : GreedyDagSchedule P W D) :
+    S.toSchedule.totalWork = W := by
+  unfold GreedySchedule.totalWork GreedyDagSchedule.toSchedule GreedyDagSchedule.roundWork
+  rw [sum_filter_eq_length (List.finRange W) S.execRound S.rounds (fun v _ => S.exec_lt v),
+    List.length_finRange]
+
+/-- After `k` short rounds among `0, ..., t - 1`, every still-remaining task has DAG level
+at least `k`. -/
+private theorem remaining_level_ge_short_prefix {P W D : Nat} (S : GreedyDagSchedule P W D) :
+    ∀ t, t ≤ S.rounds →
+      ∀ v, t ≤ S.execRound v →
+        (((List.range t).map S.roundWork).filter (fun r => decide (r < P))).length ≤ S.level v := by
+  intro t ht
+  induction t with
+  | zero =>
+    intro v _
+    exact Nat.zero_le _
+  | succ t ih =>
+    have ht_lt : t < S.rounds := Nat.lt_of_succ_le ht
+    have ih' := ih (Nat.le_of_lt ht_lt)
+    rw [List.range_succ, List.map_append, List.filter_append, List.length_append]
+    simp only [List.map_cons, List.map_nil, List.filter_cons, List.filter_nil]
+    by_cases hshort : S.roundWork t < P
+    · simp only [decide_eq_true hshort, ite_true, List.length_cons, List.length_nil]
+      intro v hv
+      have hge := ih' v (Nat.le_of_lt hv)
+      rcases Nat.lt_or_eq_of_le hge with hlt | heq
+      · exact hlt
+      · exfalso
+        have hready : ∀ u, S.dep u v → S.execRound u < t := by
+          intro u huv
+          rcases Nat.lt_or_ge (S.execRound u) t with hlt_u | hrem
+          · exact hlt_u
+          · have hu := ih' u hrem
+            have hdep := S.dep_level u v huv
+            omega
+        have hexec := S.greedy t ht_lt hshort v (Nat.le_of_lt hv) hready
+        omega
+    · simp only [decide_eq_false hshort, Bool.false_eq_true, ite_false, List.length_nil,
+        Nat.add_zero]
+      intro v hv
+      exact ih' v (Nat.le_of_lt hv)
+
+/-- Every short round advances the minimum remaining DAG level, so at most `D` short rounds occur. -/
+theorem greedy_dag_shortRounds_le_span {P W D : Nat} (S : GreedyDagSchedule P W D) :
+    S.toSchedule.shortRounds ≤ D := by
+  unfold GreedySchedule.shortRounds GreedyDagSchedule.toSchedule
+  dsimp only
+  have aux : ∀ t, t ≤ S.rounds →
+      (((List.range t).map S.roundWork).filter (fun r => decide (r < P))).length ≤ D := by
+    intro t ht
+    induction t with
+    | zero => exact Nat.zero_le _
+    | succ t ih =>
+      have ht_lt : t < S.rounds := Nat.lt_of_succ_le ht
+      rw [List.range_succ, List.map_append, List.filter_append, List.length_append]
+      simp only [List.map_cons, List.map_nil, List.filter_cons, List.filter_nil]
+      by_cases hshort : S.roundWork t < P
+      · simp only [decide_eq_true hshort, ite_true, List.length_cons, List.length_nil]
+        obtain ⟨v, hv⟩ := S.round_nonempty t ht_lt
+        have hge := remaining_level_ge_short_prefix S t (Nat.le_of_lt ht_lt) v
+          (Nat.le_of_eq hv.symm)
+        have hlt := S.level_lt v
+        omega
+      · simp only [decide_eq_false hshort, Bool.false_eq_true, ite_false, List.length_nil,
+          Nat.add_zero]
+        exact ih (Nat.le_of_lt ht_lt)
+  exact aux S.rounds (Nat.le_refl _)
+
+/-- Brent's greedy makespan bound on a dependency DAG of work `W` and span `D`: `T ≤ W / P + D`. -/
+theorem greedy_dag_makespan_bound {P W D : Nat} (S : GreedyDagSchedule P W D)
+    (processors : 0 < P) :
+    S.rounds ≤ W / P + D := by
+  have hlen : S.toSchedule.rounds.length = S.rounds := by
+    simp [GreedyDagSchedule.toSchedule]
+  have h1 := greedy_schedule_makespan_bound S.toSchedule processors
+  rw [hlen, S.totalWork_eq] at h1
+  exact Nat.le_trans h1 (Nat.add_le_add_left (greedy_dag_shortRounds_le_span S) _)
+
 end QBD.Ch03
 
 #print axioms QBD.Ch03.greedy_unit_operation_bound
@@ -5515,6 +5350,8 @@ end QBD.Ch03
 #print axioms QBD.Ch03.greedy_schedule_work_bound
 #print axioms QBD.Ch03.greedy_schedule_round_partition
 #print axioms QBD.Ch03.greedy_schedule_makespan_bound
+#print axioms QBD.Ch03.greedy_dag_shortRounds_le_span
+#print axioms QBD.Ch03.greedy_dag_makespan_bound
 ```
 
 **Verification Summary:**
@@ -5576,7 +5413,11 @@ Type-theoretic certification of the half-radius reduction, bounded-degree nonbac
 3.  **Scope Boundary:** The nonbacktracking path bound assumes reciprocal adjacency with maximum degree $D$. Measure-theoretic conditional union bounds and exponential tail decay to zero are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="3.3.8.3" label="§3.3.8.3" />.
 
 ```lean
-import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
+module
+
+public import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -5604,7 +5445,7 @@ theorem conditional_conflict_diameter_tail (degree m : Nat) (p mass : Rat) (posi
 variable {N : Nat}
 
 /-- Continue a walk while excluding every occurrence of the preceding vertex. -/
-private def walkExtensions (neighbors : Fin N → List (Fin N)) (previous current : Fin N) :
+def walkExtensions (neighbors : Fin N → List (Fin N)) (previous current : Fin N) :
     Nat → List (List (Fin N))
   | 0 => [[current]]
   | steps + 1 => ((neighbors current).filter (· != previous)).flatMap fun next =>
@@ -5682,9 +5523,13 @@ Type-theoretic certification of the graph-derived measure-theoretic conditional 
 3.  **Scope Boundary:** The graph-level measure bound consumes reciprocal bounded-degree adjacency and per-path excursion probability bounds as explicit hypotheses. Infinite-volume percolation critical exponents remain outside this subcritical tail certificate.
 
 ```lean
-import QBD.Ch03.L3_3_8_ConditionalConflictDiameterTail
-import QBDMathlib.Ch02.L2_7_4_MeasureUnionAndAsymptotics
-import Mathlib.Probability.ConditionalProbability
+module
+
+public import QBD.Ch03.L3_3_8_ConditionalConflictDiameterTail
+public import QBDMathlib.Ch02.L2_7_4_MeasureUnionAndAsymptotics
+public import Mathlib.Probability.ConditionalProbability
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter
 open scoped Topology
@@ -5696,20 +5541,18 @@ noncomputable def realConflictTail (degree m : ℕ) (p : ℝ) : ℝ :=
     p ^ QBD.Ch03.halfDiameter m
 
 theorem conditional_conflict_measure_bound {Ω I : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] {given : Set Ω} (given₀ : μ given ≠ 0)
+    (μ : Measure Ω) [IsProbabilityMeasure μ] {given : Set Ω} (_given₀ : μ given ≠ 0)
     (degree m : ℕ) {p : ℝ} (p₀ : 0 ≤ p) (catalog : Finset I) (events : I → Set Ω)
     (size : catalog.card ≤ degree * (degree - 1) ^ (QBD.Ch03.halfDiameter m - 1))
     (each : ∀ i ∈ catalog, (cond μ given).real (events i) ≤ p ^ QBD.Ch03.halfDiameter m)
     {diameter : Set Ω} (covered : diameter ⊆ ⋃ i ∈ catalog, events i) :
     (cond μ given).real diameter ≤ realConflictTail degree m p := by
-  letI := cond_isProbabilityMeasure (μ := μ) given₀
   calc
     _ ≤ ∑ i ∈ catalog, (cond μ given).real (events i) :=
       QBDMathlib.Ch02.finite_measure_union_bound (cond μ given) catalog events covered
     _ ≤ ∑ _i ∈ catalog, p ^ QBD.Ch03.halfDiameter m := Finset.sum_le_sum each
     _ = (catalog.card : ℝ) * p ^ QBD.Ch03.halfDiameter m := by simp
     _ ≤ _ := mul_le_mul_of_nonneg_right (by
-      push_cast at *
       exact_mod_cast size) (pow_nonneg p₀ _)
 
 theorem conflict_diameter_tail_tendsto (degree : ℕ) {p : ℝ} (p₀ : 0 ≤ p)
@@ -5815,7 +5658,46 @@ Work and span control parallel time under the stated premises (**Scalability of 
 
 Q.E.D.
 
-### 3.3.9.1 Type-Theoretic Validation via Lean 4 Core {#3.3.9.1}
+### 3.3.9.1 Example: Scheduler Deadlock and Conflict Tails {#3.3.9.1}
+
+:::tip[**Comparing Tie-Drop, Orbit-Splitting, Covariant Kernels, and Subcritical Conflict Tails on a Concrete Bethe Conflict Graph**]
+:::
+
+**I. Branch-Local Conflict Graph on $G_0(d=2)$**
+
+On the depth-$2$ trivalent vacuum $G_0$ ($N = 10$), the six open two-path candidates $s_{i,j} = (r \to w_i \to u_{i,j})$ for sectors $i \in \{1,2,3\}$ and sibling leaves $j \in \{1,2\}$ form a single orbit of size $6$ under the root-preserving automorphism group $\Gamma = \operatorname{Aut}(G_0)$ ($\lvert\Gamma\rvert = 48$). Impose the branch-local conflict rule forbidding two sibling return chords from closing across the same stem edge $(r, w_i)$. The resulting conflict graph consists of three disjoint conflict edges:
+
+$$
+\mathcal{K}(G_0) \cong 3K_2 = \bigl\{\{s_{1,1}, s_{1,2}\},\ \{s_{2,1}, s_{2,2}\},\ \{s_{3,1}, s_{3,2}\}\bigr\}.
+$$
+
+Because every $\varphi \in \Gamma$ maps sibling pairs to sibling pairs, both the candidate set and $\mathcal{K}(G_0)$ are strictly $\Gamma$-equivariant (**Equivariance of Site Definition** <Ref id="3.3.4" label="§3.3.4" />).
+
+**II. Three Scheduling Rules on $3K_2$**
+
+Evaluating deterministic strict-priority resolution, arbitrary serial tie-breaking, and equivariant random priorities on $\mathcal{K}(G_0)$ illustrates the exact scope of **Preservation of Automorphisms** <Ref id="3.3.3" label="§3.3.3" />:
+
+| Scheduler Rule | Selected Set $S$ | Successor $\lvert\operatorname{Aut}(G_1)\rvert$ | Kernel $K(\varphi G_0, \varphi F) = K(G_0, F)$ |
+| --- | --- | :---: | :---: |
+| Deterministic strict priority ($H_0 \equiv 0$) | $\varnothing$ (all ties dropped) | $48$ (exact) | Yes (deadlock) |
+| Serial index tie-breaking (orbit split) | $\{s_{1,1}, s_{2,1}, s_{3,1}\}$ | $6$ (broken) | No (index-biased) |
+| Equivariant independent random tie-breaker | $1$ of $8$ triples, prob. $1/8$ each | $6$ per draw | Yes (exact covariance) |
+
+Under uniform timestamps, sibling candidates carry equal priority, so strict-priority dominance retains $\varnothing$ and preserves $\lvert\operatorname{Aut}\rvert = 48$ at the cost of zero progress (**Conflict Resolution** <Ref id="3.3.5" label="§3.3.5" />). Arbitrary index tie-breaking splits the single orbit and scars the successor by reducing $\lvert\operatorname{Aut}\rvert$ from $48$ to $3! = 6$. Independent symmetric tie-breakers break symmetry on each individual draw ($\lvert\operatorname{Aut}\rvert = 6$), yet assign equal probability $1/8$ to every $\Gamma$-image, preserving exact distributional covariance (**Covariant Conflict Resolution** <Ref id="3.3.6" label="§3.3.6" />).
+
+**III. Subcritical vs. Critical Conflict-Component Tails**
+
+On a larger conflict graph of maximum degree $d = 3$, the rooted radius reduction sets $r = \lceil m/2 \rceil$ and bounds the probability of an active conflict component of diameter at least $m$ by $d(d-1)^{r-1}p^r = 3 \cdot 2^{r-1} p^r$ (**Conditional Conflict Diameter Tail** <Ref id="3.3.8" label="§3.3.8" />):
+
+$$
+\text{At } p = \tfrac{1}{4}\ ((d-1)p = \tfrac{1}{2} < 1):\quad
+m = 6\ (r=3) \implies \frac{3}{16} = 0.1875,\qquad
+m = 10\ (r=5) \implies \frac{3}{64} \approx 0.0469.
+$$
+
+At the critical threshold $p = 1/2$, the branching factor reaches $(d-1)p = 1$ and the bound freezes at $3/2$ for every $r \ge 1$, demonstrating concretely why subcritical occupancy $(d-1)p < 1$ is required to keep conflict clusters localized.
+
+### 3.3.9.2 Type-Theoretic Validation via Lean 4 Core {#3.3.9.2}
 
 :::note[**Lean 4 Encoding of Preservation of Automorphisms via Site-Retention Equivariance and Kernel Covariance**]
 :::
@@ -5827,11 +5709,15 @@ Type-theoretic certification of the automorphism preservation, site-and-retentio
 3.  **Scope Boundary:** Preservation holds for maximally parallel updates with automorphism-invariant site eligibility and covariant conflict resolution. Sequential or index-biased tie-breaking breaks symmetry.
 
 ```lean
-import QBD.Ch03.L3_3_4_EquivarianceOfSiteDefinition
-import QBD.Ch03.L3_3_5_ConflictResolution
-import QBD.Ch03.L3_3_6_CovariantConflictResolution
-import QBD.Ch03.L3_3_7_ScalabilityOfScheduler
-import QBD.Ch03.L3_3_8_ConditionalConflictDiameterTail
+module
+
+public import QBD.Ch03.L3_3_4_EquivarianceOfSiteDefinition
+public import QBD.Ch03.L3_3_5_ConflictResolution
+public import QBD.Ch03.L3_3_6_CovariantConflictResolution
+public import QBD.Ch03.L3_3_7_ScalabilityOfScheduler
+public import QBD.Ch03.L3_3_8_ConditionalConflictDiameterTail
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -5976,11 +5862,11 @@ Combined with the polylogarithmic depth bounds of **Scalability of the Scheduler
 
 ## 3.4 Seeded Local Geometrogenesis {#3.4}
 
-We encounter a profound thermodynamic deadlock within the architecture of the Bethe vacuum where the very structural perfection that ensures stability creates a formidable barrier to the formation of the first geometric structures. The strict bipartition of the tree topology renders the closure of odd-length cycles topologically impossible and creates a false vacuum where the system is trapped in a pre-geometric stasis that prohibits the emergence of space. The universe is physically frozen because the rules required to maintain the tree also prevent the formation of the triangles necessary to build a spatial manifold and leave us with a static crystal rather than a dynamic cosmos.
+We encounter a sharp physical threshold within the architecture of the Bethe vacuum where the very tree topology that secures initial acyclicity also leaves the universe completely empty of pre-existing geometry. The strict bipartition of the initial tree excludes all odd-length cycles, withholding the three-cycles needed to build spatial fabric. Although the vacuum already harbors open directed two-paths across every internal branch, bridging the divide from an odd-cycle-free tree to a geometric mesh requires inserting a same-parity return edge that breaches the initial bipartition.
 
-A system governed strictly by deterministic evolution from this state remains frozen for eternity as no valid internal transition exists to bridge the topological gap between the open tree and the closed mesh. Without a mechanism to breach this barrier, the universe exists as a sterile void capable of supporting neither matter nor observers and remains trapped in a state of potentiality that can never be realized through standard updates. The rigidity of the initial state acts as a cage that prevents the complexity of the graph from manifesting and leaves the timeline empty of meaningful events.
+Under a strictly deterministic update that preserves every automorphism of the rooted tree, equivalent sites across symmetric branches must evolve in lockstep, preventing any single localized patch of geometry from detaching from the symmetric background. Without a localized symmetry-breaking fluctuation to single out an initial two-path, the vacuum retains its global tree symmetries rather than nucleating an isolated geometric seed. Analyzing this minimal onset isolates how a single parity-crossing return edge disrupts local symmetry and transforms the surrounding causal neighborhood without presupposing any continuous background.
 
-We overcome this stasis by modeling the first event as a thermodynamic tunneling event that injects a single symmetry-breaking edge into the lattice. This violation of the parity constraint acts as the nucleation site for geometrogenesis and triggers a runaway cascade of cycle formation that transforms the static void into a dynamical manifold by creating the first compliant site in history. This phase transition represents the physical birth of the universe where the entropic pressure to create structure finally overcomes the topological barrier of the vacuum and shatters the symmetry to create the first moment of geometric history.
+We resolve this onset by modeling the first geometric event as a minimal topological tunneling step that injects a single same-parity return edge across a root two-path. This spark closes the first directed triangle in history while immediately opening two new cross-branch two-path candidates capable of sustaining further local rewrites. Evaluating the exact sixteen-outcome one-tick micro-kinetics then confirms that this localized seed yields a strictly positive next-tick survival probability for cross-branch descendants under independent chord trials and uniform seed-edge deletion.
 
 ---
 
@@ -6027,12 +5913,11 @@ The proof proceeds via the parity lower bound, a one-edge construction, and enum
 │
 ├── 3.4.6 Lemma: One-Tick Seed-Sector Survival
 │   ├── 3.4.6.1 Proof: One-Tick Seed-Sector Survival
-│   ├── 3.4.6.2 Calculation: Exact Local Survival Enumeration
-│   ├── 3.4.6.3 Validation: Lean 4 Core
-│   └── 3.4.6.4 Commentary: Named Triangle Events and Local Survival
+│   ├── 3.4.6.2 Validation: Lean 4 Core
+│   └── 3.4.6.3 Commentary: Named Triangle Events and Local Survival
 │
 └── 3.4.7 Proof: Seeded Geometrogenesis
-    ├── 3.4.7.1 Calculation: Simulated Ignition Trajectories
+    ├── 3.4.7.1 Example: Seed-Sector Survival and Subcriticality
     └── 3.4.7.2 Validation: Lean 4 Core
 ```
 
@@ -6120,9 +6005,13 @@ Type-theoretic certification of the parity-breaking tunneling characterization e
 3.  **Scope Boundary:** The certificate verifies the combinatorial effect of a single chord insertion on a bipartite tree. Quantum tunneling amplitudes and barrier actions remain outside this graph-theoretic check.
 
 ```lean
-import QBD.Ch03.L3_1_8_GlobalConnectivity
-import QBD.Ch03.L3_1_11_ExclusionOfOddCycles
-import QBD.Ch03.L3_4_4_FirstGeometricQuantum
+module
+
+public import QBD.Ch03.L3_1_7_GlobalConnectivity
+public import QBD.Ch03.L3_1_11_ExclusionOfOddCycles
+public import QBD.Ch03.L3_4_4_FirstGeometricQuantum
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -6276,9 +6165,13 @@ Type-theoretic certification of the cross-branch site nucleation established in 
 3.  **Scope Boundary:** Nucleation is certified for the minimal cross-branch seed configuration. Multi-seed interference across distant branches is treated separately.
 
 ```lean
-import QBD.Ch03.L3_4_4_FirstGeometricQuantum
-import QBD.Ch03.L3_3_4_EquivarianceOfSiteDefinition
-import QBD.Ch02.L2_6_2_EffectiveInfluence
+module
+
+public import QBD.Ch03.L3_4_4_FirstGeometricQuantum
+public import QBD.Ch03.L3_3_4_EquivarianceOfSiteDefinition
+public import QBD.Ch02.L2_6_2_EffectiveInfluence
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -6423,8 +6316,12 @@ Type-theoretic certification of the seed-triangle creation and height assignment
 3.  **Scope Boundary:** The certificate verifies local creation of the first geometric triangle from a nucleated cross-branch site. Subsequent percolation of triangles across the bulk lies outside this single-step check.
 
 ```lean
-import QBD.Ch03.L3_1_7_GlobalAcyclicity
-import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+module
+
+public import QBD.Ch03.L3_1_9_GlobalAcyclicity
+public import QBD.Ch03.L3_1_6_ExclusionOfReflexivityAndReciprocity
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -6550,9 +6447,13 @@ Type-theoretic certification of the exact one-tick ignition probability mass est
 3.  **Scope Boundary:** The exact enumeration applies to the local seeded one-tick fixture with strictly positive trial probabilities. Multi-tick global runaway dynamics remain outside this local probability certificate.
 
 ```lean
-import QBD.Ch03.Defs
-import Init.Data.Rat
-import Init.Grind.Ordered.Rat
+module
+
+public import QBD.Ch03.Defs
+public import Init.Data.Rat
+public import Init.Grind.Ordered.Rat
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -6576,6 +6477,15 @@ def descendantSurvives (r : SeedOutcome) : Bool :=
 
 def seedEventMass (p q : Rat) (event : SeedOutcome → Bool) : Rat :=
   ((seedOutcomes.filter event).map (seedOutcomeWeight p q)).sum
+
+-- Number of surviving descendant triangles across each seeded realization.
+def survivingDescendants (r : SeedOutcome) : Rat :=
+  if r.2.2 = SeedDeletion.returnEdge then 0
+  else (if r.1 then 1 else 0) + (if r.2.1 then 1 else 0)
+
+-- Expected value of a rational statistic over the 16 seeded realizations.
+def seedExpectedValue (p q : Rat) (stat : SeedOutcome → Rat) : Rat :=
+  (seedOutcomes.map fun r => seedOutcomeWeight p q r * stat r).sum
 
 theorem seed_outcome_count : seedOutcomes.length = 16 ∧ seedOutcomes.Nodup ∧ ∀ r, r ∈ seedOutcomes := by
   refine ⟨by decide, by decide, ?_⟩
@@ -6611,6 +6521,12 @@ theorem ignition_probability_positive (p q : Rat) (positive : 0 < p) (pBound : p
     grind
   · grind
 
+/-- The expected surviving descendant count is `2 p (1 - q / 3)` over the 16 realizations. -/
+theorem expected_surviving_descendants (p q : Rat) :
+    seedExpectedValue p q survivingDescendants = 2 * p * (1 - q / 3) := by
+  simp [seedExpectedValue, seedOutcomes, seedOutcomeWeight, survivingDescendants, List.sum_cons]
+  grind
+
 end QBD.Ch03
 
 #print axioms QBD.Ch03.seed_outcome_count
@@ -6618,6 +6534,7 @@ end QBD.Ch03
 #print axioms QBD.Ch03.seed_outcome_weights_normalize
 #print axioms QBD.Ch03.ignition_probability
 #print axioms QBD.Ch03.ignition_probability_positive
+#print axioms QBD.Ch03.expected_surviving_descendants
 ```
 
 **Verification Summary:**
@@ -6681,58 +6598,7 @@ $$
 
 Q.E.D.
 
-### 3.4.6.2 Calculation: Exact Local Survival Enumeration {#3.4.6.2}
-
-:::note[**Exact Local Survival Enumeration via Rational Enumeration of the Seed and Descendant Events**]
-:::
-
-Verification of the named local triangle survival probability (**One-Tick Seed-Sector Survival** <Ref id="3.4.6.1" label="§3.4.6.1" />) (**Ignition Probability** <Ref id="3.4.5" label="§3.4.5" />) is based on the following protocols:
-
-1.  **Inputs:** Fix rational addition and deletion probabilities.
-2.  **Outcomes:** Enumerate independent selections and the four old-triangle deletion outcomes.
-3.  **Comparison:** Check the exact probability of at least one surviving named triangle.
-
-```python
-from fractions import Fraction
-from itertools import product
-
-
-p = Fraction(2, 5)
-q = Fraction(3, 4)
-seed = {"seed_leg_a", "seed_leg_b", "chord"}
-first = {"branch_a", "addition_a", "chord"}
-second = {"branch_b", "addition_b", "chord"}
-deletions = [(None, 1 - q)] + [(edge, q / 3) for edge in sorted(seed)]
-total = Fraction(0)
-survival = Fraction(0)
-for accept_first, accept_second in product((False, True), repeat=2):
-    additions = (p if accept_first else 1 - p) * (p if accept_second else 1 - p)
-    edges = seed | {"branch_a", "branch_b"}
-    if accept_first:
-        edges.add("addition_a")
-    if accept_second:
-        edges.add("addition_b")
-    for edge, weight in deletions:
-        final = edges - {edge}
-        total += additions * weight
-        if any(face <= final for face in (seed, first, second)):
-            survival += additions * weight
-assert total == 1
-assert survival == 1 - q + 2 * q / 3 * (2 * p - p * p)
-print(f"Exact seed-sector survival: {survival}")
-```
-
-**Simulation Results:**
-
-```text
-Exact seed-sector survival: 57/100
-```
-
-**Conclusion:**
-
-The enumeration confirms the exact union probability for the old seed and two named descendant events at the rational fixture.
-
-### 3.4.6.3 Type-Theoretic Validation via Lean 4 Core {#3.4.6.3}
+### 3.4.6.2 Type-Theoretic Validation via Lean 4 Core {#3.4.6.2}
 
 :::note[**Lean 4 Encoding of One-Tick Seed-Sector Survival via Named Triangle Enumeration**]
 :::
@@ -6744,7 +6610,11 @@ Type-theoretic certification of the local one-tick seed-sector survival mass est
 3.  **Scope Boundary:** Survival is certified locally for one synchronous tick on the named seeded fixture. Asymptotic survival over unbounded horizons requires separate global proofs.
 
 ```lean
-import QBD.Ch03.L3_4_5_IgnitionProbability
+module
+
+public import QBD.Ch03.L3_4_5_IgnitionProbability
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -6797,7 +6667,7 @@ end QBD.Ch03
 
 The machine-checked proofs classify all 16 one-tick descendants of the seeded fixture across deletion outcomes and certify the exact rational probability mass of named-triangle survival. Multi-tick asymptotic persistence remains outside this one-tick local check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the survival claims of **One-Tick Seed-Sector Survival** <Ref id="3.4.6" label="§3.4.6" />.
 
-### 3.4.6.4 Commentary: Named Triangle Events and Local Survival {#3.4.6.4}
+### 3.4.6.3 Commentary: Named Triangle Events and Local Survival {#3.4.6.3}
 
 :::info[**Named Triangle Events and Local Survival**]
 :::
@@ -6839,70 +6709,43 @@ The probability of survival of any named triangle also includes the outcome in w
 
 Q.E.D.
 
-### 3.4.7.1 Calculation: Simulated Ignition Trajectories {#3.4.7.1}
+### 3.4.7.1 Example: Seed-Sector Survival and Subcriticality {#3.4.7.1}
 
-:::note[**Verification of One-Tick Descendant Survival via Snapshot Enumeration**]
+:::tip[**Exact Sixteen-Outcome Micro-Kinetics, Shared-Edge Vulnerability, and the Local Branching Threshold**]
 :::
 
-Verification of the finite local descendant survival estimate (**Seeded Geometrogenesis** <Ref id="3.4.7" label="§3.4.7" />) (**Ignition Probability** <Ref id="3.4.5" label="§3.4.5" />) is based on the following protocols:
+**I. Sixteen-Outcome Probability Partition at $(p, q) = (2/5, 3/4)$**
 
-1.  **Seed Snapshot:** The prescribed root-to-grandchild seed fixes two cross-branch candidates with stress two.
-2.  **Exact Finite Enumeration:** Two binary addition choices and four seed-cycle deletion outcomes enumerate the descendant event.
-3.  **Analytic Comparison:** The summed event probability is compared with the product expression, and the two-candidate expectation is recorded.
+Fix the seeded Bethe state with seed triangle $T_0 = (r, w_1, u, r)$ and two cross-branch candidates $e_2 = (w_2, u)$ and $e_3 = (w_3, u)$ (**Seeded Geometrogenesis** <Ref id="3.4.1" label="§3.4.1" />). At chord probability $p = 2/5$ and seed-deletion probability $q = 3/4$, the $2 \times 2$ independent chord trials partition into $k \in \{0, 1, 2\}$ fired chords with probabilities $(3/5)^2 = 9/25$, $2(2/5)(3/5) = 12/25$, and $(2/5)^2 = 4/25$, while the four deletion outcomes (none, $(r,w_1)$, $(w_1,u)$, $(u,r)$) each occur with exact probability $1/4$:
 
-The old triangle contributes incidence one at $u$, $r$, and $w_1$ and zero at $w_2,w_3$. Thus each addition stress is $s_{\mathrm{add}}=1+1+0=2$, and the deletion stress is $1+1+1-1=2$. Substituting these stresses into the snapshot weights (**Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />) gives
+| Deletion Outcome (Prob.) | $k = 0$ ($9/25$) | $k = 1$ ($12/25$) | $k = 2$ ($4/25$) | Surviving Named Triangles |
+| --- | :---: | :---: | :---: | --- |
+| No deletion ($1/4$) | $9/100$ | $12/100$ | $4/100$ | Seed $T_0$ + all $k$ descendants |
+| Delete $(r,w_1)$ ($1/4$) | $9/100$ | $12/100$ | $4/100$ | All $k$ descendants only |
+| Delete $(w_1,u)$ ($1/4$) | $9/100$ | $12/100$ | $4/100$ | All $k$ descendants only |
+| Delete shared $(u,r)$ ($1/4$) | $9/100$ | $12/100$ | $4/100$ | None ($0$ triangles survive) |
+
+Summing the cells with at least one surviving descendant gives $\Pr(\text{descendant}) = \frac{16}{25} \cdot \frac{3}{4} = \frac{12}{25} = 0.48$, and adding the $9/100$ cell where $T_0$ survives alone yields $\Pr(\text{any named triangle}) = \frac{12}{25} + \frac{9}{100} = \frac{57}{100} = 0.57$ (**One-Tick Seed-Sector Survival** <Ref id="3.4.6" label="§3.4.6" />).
+
+**II. Shared-Edge Vulnerability of $(u, r)$**
+
+The four deletion rows reveal the exact structural asymmetry between the three legs of $T_0$. Deleting either original tree edge $(r, w_1)$ or $(w_1, u)$ (combined probability $2q/3 = 1/2$) destroys $T_0$ while leaving both cross-branch triangles $(u, r, w_2, u)$ and $(u, r, w_3, u)$ intact. Deleting the shared seed return $(u, r)$ (probability $q/3 = 1/4$) simultaneously severs $T_0$ and both descendants, yielding the exact factor $(1 - q/3)$ in **Ignition Probability** <Ref id="3.4.5" label="§3.4.5" />:
 
 $$
-p=e^{-\mu_0(1+1+0)}=e^{-2\mu_0},\qquad
-q=\min\left(1,\tfrac12\bigl(1+\lambda_0(1+1+1-1)\bigr)e^{-\mu_0(1+1+1-1)}\right)
-=\min\left(1,\tfrac12(1+2\lambda_0)e^{-2\mu_0}\right).
+\Pr(\text{descendant}) = \bigl[1 - (1 - p)^2\bigr]\!\left(1 - \frac{q}{3}\right), \qquad
+\Pr(\text{any triangle}) = (1 - q) + \frac{2q}{3}(2p - p^2).
 $$
 
-```python
-import math
-from itertools import product
+**III. Subcritical vs. Supercritical One-Tick Branching**
 
-mu = 1/math.sqrt(2*math.pi)
-lam = math.e-1
-p = math.exp(-2*mu)
-q = min(1.0,0.5*(1+2*lam)*math.exp(-2*mu))
-event = 0.0
-expected = 0.0
-mass = 0.0
-for a,b in product((0,1),repeat=2):
-    additions = (p if a else 1-p)*(p if b else 1-p)
-    # -1 = no deletion; 0 = seed return edge; 1,2 = other seed edges.
-    for selected,probability in [(-1,1-q),(0,q/3),(1,q/3),(2,q/3)]:
-        weight = additions*probability
-        survivors = (a+b) if selected != 0 else 0
-        mass += weight
-        expected += weight*survivors
-        event += weight*(survivors>0)
-analytic = (1-(1-p)**2)*(1-q/3)
-assert abs(mass-1)<1e-12
-assert abs(event-analytic)<1e-12
-assert abs(expected-2*p*(1-q/3))<1e-12
-print(f'Cross-branch acceptance p: {p:.9f}')
-print(f'Seed cycle deletion q: {q:.9f}')
-print(f'Realization probability mass: {mass:.9f}')
-print(f'At least one surviving descendant: {event:.9f}')
-print(f'Expected surviving cross-branch descendants: {expected:.9f}')
-print(f'Analytic/enumerated difference: {abs(event-analytic):.3e}')
-```
+The expected count of surviving cross-branch descendants after one tick is $E[N_{\mathrm{desc}}] = 2p(1 - q/3)$. Comparing two concrete parameter pairs separates positive one-tick survival mass from supercritical local growth:
 
-**Simulation Results:**
+$$
+(p, q) = \left(\tfrac{2}{5}, \tfrac{3}{4}\right) \implies E[N_{\mathrm{desc}}] = \frac{3}{5} = 0.60 < 1, \qquad
+(p, q) = \left(\tfrac{3}{4}, \tfrac{1}{2}\right) \implies E[N_{\mathrm{desc}}] = \frac{5}{4} = 1.25 > 1.
+$$
 
-```text
-Cross-branch acceptance p: 0.450280498
-Seed cycle deletion q: 0.998849047
-Realization probability mass: 1.000000000
-At least one surviving descendant: 0.465473361
-Expected surviving cross-branch descendants: 0.600719499
-Analytic/enumerated difference: 5.551e-17
-```
-
-**Conclusion:**
-All 16 local realizations have total mass one. The enumerated descendant-event probability equals the analytic product to numerical precision, and the expected surviving descendant count agrees with the independent-trial expression. These values validate the local seeded probability calculation without asserting a macroscopic burst, a long-time survival probability or a nucleation-barrier crossing.
+At $(2/5, 3/4)$, the survival probability is strictly positive ($0.48$) yet the local expectation is subcritical ($0.60 < 1$), whereas $(3/4, 1/2)$ exceeds unity ($1.25$) with descendant survival probability $25/32 = 0.78125$. Positive one-tick survival mass therefore establishes local ignition feasibility without implying an unconditional macroscopic cascade.
 
 ### 3.4.7.2 Type-Theoretic Validation via Lean 4 Core {#3.4.7.2}
 
@@ -6916,11 +6759,15 @@ Type-theoretic certification of the complete seeded-geometrogenesis chain and ge
 3.  **Scope Boundary:** The assembly certifies local one-tick ignition and triangle survival both on the named fixture and for general seeded graphs. Multi-tick global percolation across macroscopic graphs remains outside this one-tick assembly.
 
 ```lean
-import QBD.Ch03.L3_4_2_TopologicalTunneling
-import QBD.Ch03.L3_4_3_NucleationOfCompliantSites
-import QBD.Ch03.L3_4_4_FirstGeometricQuantum
-import QBD.Ch03.L3_4_5_IgnitionProbability
-import QBD.Ch03.L3_4_6_OneTickSeedSectorSurvival
+module
+
+public import QBD.Ch03.L3_4_2_TopologicalTunneling
+public import QBD.Ch03.L3_4_3_NucleationOfCompliantSites
+public import QBD.Ch03.L3_4_4_FirstGeometricQuantum
+public import QBD.Ch03.L3_4_5_IgnitionProbability
+public import QBD.Ch03.L3_4_6_OneTickSeedSectorSurvival
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -7010,7 +6857,7 @@ At the algebraic state-space interface, a single nucleation cycle populates the 
 
 ---
 
-## 3.5 Fault-Tolerance (QECC) {#3.5}
+## 3.5 Diagonal Occupancy Embedding and Syndrome Readout {#3.5}
 
 A graph occupancy representation provides a precise language for local consistency checks. Each labeled directed adjacency configuration is represented by a computational basis state, and forbidden occupancy patterns can be removed by diagonal projections. The immediate mathematical task is to establish this embedding and the associated readout algebra before interpreting either as a physical error-correction mechanism.
 
@@ -7060,7 +6907,7 @@ structure GeneralizedStabilizerFormulation (N : Nat) where
 
 The occupancy representation provides exact algebraic readouts of labeled adjacency. Hard projections specify a family of permitted basis configurations; pair checks supply a lower-dimensional syndrome used for diagnostics. An admissible classical bit flip can be represented by the corresponding Pauli action on a basis vector, but that action need not be a logical operator of an error-correcting quantum code. Coherent control, code distance and correction conditions require additional constructions.
 
-The term generalized stabilizer formulation names this diagonal constraint description. Its projection algebra must be distinguished from a subgroup of invertible Pauli tensors. The framework's later matter-code constructions have their own premises and do not follow from this occupancy embedding alone. The distinction also keeps the classical diagnostic probability law separate from any proposed coherent quantum evolution on the same adjacency Hilbert space.
+The term generalized stabilizer formulation names this diagonal constraint description. Its projection algebra must be distinguished from a subgroup of invertible Pauli tensors as in standard stabilizer codes <Cite id="A.74" label="(Gottesman, 1997)" />, topological surface codes <Cite id="A.100" label="(Kitaev, 2003)" />, or holographic tree and hyperbolic tensor-network codes <Cite id="A.143" label="(Pastawski, Yoshida, Harlow, & Preskill, 2015)" />. The framework's later matter-code constructions have their own premises and do not follow from this occupancy embedding alone. The distinction also keeps the classical diagnostic probability law separate from any proposed coherent quantum evolution on the same adjacency Hilbert space.
 
 ---
 
@@ -7089,16 +6936,13 @@ The proof proceeds via Direct Construction, establishing an explicit algebraic b
 │
 ├── 3.5.4 Lemma: Hard Constraint Validity
 │   ├── 3.5.4.1 Proof: Hard Constraint Validity
-│   ├── 3.5.4.2 Calculation: Eigenvalue Verification
-│   ├── 3.5.4.3 Validation: Lean 4 Core
-│   └── 3.5.4.4 Commentary: Justification of the Undirected Metric
+│   ├── 3.5.4.2 Validation: Lean 4 Core
+│   └── 3.5.4.3 Commentary: Justification of the Undirected Metric
 │
 ├── 3.5.5 Lemma: Syndrome Classification for Triplets
 │   ├── 3.5.5.1 Proof: Syndrome Classification for Triplets
-│   ├── 3.5.5.2 Calculation: Qubit Syndrome Table
-│   ├── 3.5.5.3 Calculation: Triad Quantum Occupancy and Projectors
-│   ├── 3.5.5.4 Validation: Lean 4 Core
-│   └── 3.5.5.5 Commentary: Physical Interpretation of Syndromes
+│   ├── 3.5.5.2 Validation: Lean 4 Core
+│   └── 3.5.5.3 Commentary: Physical Interpretation of Syndromes
 │
 ├── 3.5.6 Lemma: Stabilizer Commutativity
 │   ├── 3.5.6.1 Proof: Stabilizer Commutativity
@@ -7111,7 +6955,7 @@ The proof proceeds via Direct Construction, establishing an explicit algebraic b
 │   └── 3.5.7.3 Commentary: Physical Reality of the Ground State
 │
 └── 3.5.8 Proof: Stabilizer Isomorphism
-    ├── 3.5.8.1 Calculation: End-to-End Codespace Verification
+    ├── 3.5.8.1 Example: Four-Vertex Occupancy and Triad Readout
     ├── 3.5.8.2 Validation: Lean 4 Core
     ├── 3.5.8.3 Validation: Lean 4 and Mathlib
     └── 3.5.8.4 Diagram: Stabilizer Isomorphism
@@ -7220,8 +7064,12 @@ Type-theoretic certification of the occupancy basis encoding and disjoint suppor
 3.  **Scope Boundary:** The Core module certifies the finite combinatorial occupancy basis over discrete states; the complex Hilbert-space extension is certified separately via Mathlib in the companion validation of **Stabilizer Isomorphism** <Ref id="3.5.8" label="§3.5.8" />.
 
 ```lean
-import QBD.Ch03.Defs
-import Init.Data.Rat
+module
+
+public import QBD.Ch03.Defs
+public import Init.Data.Rat
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -7419,80 +7267,7 @@ This proves annihilation by the specified hard constraints (**Hard Constraint Va
 
 Q.E.D.
 
-### 3.5.4.2 Calculation: Eigenvalue Verification {#3.5.4.2}
-
-:::note[**Computational Verification through Projector Eigenvalues using Matrix Multiplication**]
-:::
-
-Computational verification of the spectral properties of geometric stabilizers established by **Hard Constraint Validity** <Ref id="3.5.4.1" label="§3.5.4.1" /> is based on the following protocols:
-
-1.  **Operator Construction:** The algorithm constructs the stabilizer operator $S$ as the tensor product of four Pauli-Z matrices ($Z^{\otimes 4}$), implementing the **Generalized Stabilizer Formulation** <Ref id="3.5.1" label="§3.5.1" />. This operator represents the geometric parity check on a local plaquette of 4 qubits.
-2.  **Spectral Analysis:** The simulation iterates through the complete 16-dimensional computational basis. For each basis state $|\psi\rangle$, the expectation value $\langle \psi | S | \psi \rangle$ is computed via matrix multiplication.
-3.  **Subspace Partitioning:** The states are classified by their resulting eigenvalues: $+1$ identifies states within the valid code subspace (vacuum/closed cycles), while $-1$ identifies states in the error subspace (unclosed paths), verifying the detection mechanism.
-
-```python
-import numpy as np
-import pandas as pd
-
-# Pauli-Z matrix
-Z = np.array([[1.0, 0.0],
-              [0.0, -1.0]])
-
-# Stabilizer operator S = Z ⊗ Z ⊗ Z ⊗ Z (4-qubit parity check)
-S = np.kron(np.kron(np.kron(Z, Z), Z), Z)
-
-# Computational basis states (16 vectors in ℝ¹⁶)
-basis_states = np.eye(16)
-
-# Compute eigenvalues and collect results
-results = []
-for i in range(16):
-    state = basis_states[:, i]
-    eigenvalue = float(state.T @ S @ state)  # Exact eigenvalue: ±1.0
-
-    binary = format(i, '04b')
-    excitations = bin(i).count('1')
-    parity = "Even" if excitations % 2 == 0 else "Odd"
-
-    results.append({
-        "State ψ⟩": f"{binary}⟩",
-        "Excitations": excitations,
-        "Parity": parity,
-        "Eigenvalue": int(eigenvalue),
-    })
-
-# Render as aligned Markdown table
-df = pd.DataFrame(results)
-print(df.to_markdown(index=False, tablefmt="github"))
-```
-
-**Simulation Results:**
-
-| State ψ⟩   |   Excitations | Parity   |   Eigenvalue |
-|------------|---------------|----------|----------------|
-| 0000⟩      |             0 | Even     |              1 |
-| 0001⟩      |             1 | Odd      |             -1 |
-| 0010⟩      |             1 | Odd      |             -1 |
-| 0011⟩      |             2 | Even     |              1 |
-| 0100⟩      |             1 | Odd      |             -1 |
-| 0101⟩      |             2 | Even     |              1 |
-| 0110⟩      |             2 | Even     |              1 |
-| 0111⟩      |             3 | Odd      |             -1 |
-| 1000⟩      |             1 | Odd      |             -1 |
-| 1001⟩      |             2 | Even     |              1 |
-| 1010⟩      |             2 | Even     |              1 |
-| 1011⟩      |             3 | Odd      |             -1 |
-| 1100⟩      |             2 | Even     |              1 |
-| 1101⟩      |             3 | Odd      |             -1 |
-| 1110⟩      |             3 | Odd      |             -1 |
-| 1111⟩      |             4 | Even     |              1 |
-
-**Conclusion:**
-The simulation output confirms the fundamental operation of the stabilizer code. States with an even number of occupied edges (e.g., `|0000>`, `|0011>`, `|1111>`) consistently yield the $+1$ eigenvalue, identifying them as members of the valid code subspace $\mathcal{C}$. Conversely, states with an odd number of occupied edges (e.g., `|0001>`, `|0111>`) yield the $-1$ eigenvalue, flagging them as error states.
-
-This parity check provides the mechanism for **Error Detection**. A local rewrite operation corresponds to a Pauli-X bit flip. A single bit flip (e.g., `|0000>` $\to$ `|1000>`) transitions the system from a $+1$ eigenstate to a $-1$ eigenstate. This eigenvalue separation allows local parity operators to flag odd-occupancy configurations directly on the computational basis without global graph inspection. Within this diagonal occupancy model, valid configurations form the $+1$ eigenspace of the check operator; full quantum error correction or a gapped topological phase requires additional non-commuting structure beyond Chapter 3's kinematic embedding.
-
-### 3.5.4.3 Type-Theoretic Validation via Lean 4 Core {#3.5.4.3}
+### 3.5.4.2 Type-Theoretic Validation via Lean 4 Core {#3.5.4.2}
 
 :::note[**Lean 4 Encoding of Hard Constraint Validity via Annihilation of Forbidden Configurations**]
 :::
@@ -7504,7 +7279,11 @@ Type-theoretic certification of the hard-constraint projector annihilation estab
 3.  **Scope Boundary:** The certificate checks diagonal annihilation on the finite occupancy basis. Chronological admission under the third axiom is enforced separately.
 
 ```lean
-import QBD.Ch03.L3_5_3_ConfigurationSpaceValidity
+module
+
+public import QBD.Ch03.L3_5_3_ConfigurationSpaceValidity
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -7566,7 +7345,7 @@ end QBD.Ch03
 
 The machine-checked proofs establish that passing the reciprocal-pair and locality hard tests is equivalent to configuration validity and that both diagonal projectors annihilate every invalid configuration. Temporal causal admission remains outside this static constraint module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the hard-constraint claims of **Hard Constraint Validity** <Ref id="3.5.4" label="§3.5.4" />.
 
-### 3.5.4.4 Commentary: Justification of the Undirected Metric {#3.5.4.4}
+### 3.5.4.3 Commentary: Justification of the Undirected Metric {#3.5.4.3}
 
 :::info[**Requirement of the Undirected Metric for Spatial Locality Definition**]
 :::
@@ -7642,166 +7421,7 @@ The even syndromes are $(0,0,0),(0,1,1),(1,0,1),(1,1,0)$, since $s_3=s_1\oplus s
 
 Q.E.D.
 
-### 3.5.5.2 Calculation: Qubit Syndrome Table {#3.5.5.2}
-
-:::note[**Computational Verification of Triplet $\mathbb{F}_2$ Syndrome Inversion and Diagonal Channel Detection via Algebraic Simulation**]
-:::
-
-Algorithmic verification of the diagnostic lookup tables established by **Syndrome Classification for Triplets** <Ref id="3.5.5.1" label="§3.5.5.1" /> is based on the following protocols:
-
-1.  **$\mathbb{F}_2$ Syndrome & Inversion Check:** Across all 8 triad occupancy states $|x_1 x_2 x_3\rangle \in (\mathbb{C}^2)^{\otimes 3}$, the script computes the pair-check bits $(s_1, s_2, s_3)$ and volume bit $t$, asserting even parity ($s_1 \oplus s_2 \oplus s_3 = 0$), complement degeneracy ($x$ vs. $x \oplus 111$), and exact recovery via $(t \oplus s_2, t \oplus s_3, t \oplus s_1) = (x_1, x_2, x_3)$.
-2.  **Diagonal Channel Commutation:** For QBD's commuting $Z$-diagonal check set $(S_1, S_2, S_3, V) = (\mathrm{ZZI}, \mathrm{IZZ}, \mathrm{ZIZ}, \mathrm{ZZZ})$, the script computes the anti-commutation syndrome delta for all single-edge Pauli operators ($X, Y, Z$) on edges $e_1, e_2, e_3$.
-3.  **Localization vs. Phase-Insensitivity:** The channel table confirms that every single-edge occupancy flip ($X_i$) produces a unique non-zero syndrome delta, whereas diagonal phase operators ($Z_i$) commute with every check (`0000`), matching the diagonal diagnostic scope of **Generalized Stabilizer Formulation** <Ref id="3.5.1" label="§3.5.1" />.
-
-```python
-import pandas as pd
-
-# 1. F2 Syndrome Classification & Explicit Inverse across all 8 triad states
-rows = []
-for i in range(8):
-    x1, x2, x3 = (i >> 2) & 1, (i >> 1) & 1, i & 1
-    s1, s2, s3 = x1 ^ x2, x2 ^ x3, x3 ^ x1
-    t = x1 ^ x2 ^ x3
-    assert (s1 ^ s2 ^ s3) == 0, "Even parity violated"
-    inv = (t ^ s2, t ^ s3, t ^ s1)
-    assert inv == (x1, x2, x3), "Inverse failed"
-    rows.append({
-        "State |x1x2x3>": f"|{x1}{x2}{x3}>",
-        "Pair (s1,s2,s3)": f"{s1}{s2}{s3}",
-        "Vol t": t,
-        "Inverse (t^s2,t^s3,t^s1)": f"{inv[0]}{inv[1]}{inv[2]}",
-        "Complement": f"|{x1^1}{x2^1}{x3^1}>",
-    })
-
-print("Triplet F2 Syndrome & Inversion Table")
-print(pd.DataFrame(rows).to_markdown(index=False, tablefmt="github"))
-print()
-
-# 2. Single-edge Pauli channel detection against diagonal checks (S1, S2, S3, V)
-checks = ["ZZI", "IZZ", "ZIZ", "ZZZ"]
-
-def commutes(p1: str, p2: str) -> bool:
-    return sum(a in "XYZ" and b in "XYZ" and a != b for a, b in zip(p1, p2)) % 2 == 0
-
-def syndrome_delta(op: str) -> str:
-    return "".join("0" if commutes(op, c) else "1" for c in checks)
-
-chan_rows = [{"Operator": "III (None)", "Edge": "-", "Delta (S1,S2,S3,V)": syndrome_delta("III"), "Detected": "No"}]
-for q in range(3):
-    for p in ["X", "Y", "Z"]:
-        op = ["I", "I", "I"]
-        op[q] = p
-        op_s = "".join(op)
-        d = syndrome_delta(op_s)
-        chan_rows.append({
-            "Operator": op_s,
-            "Edge": f"e{q+1}",
-            "Delta (S1,S2,S3,V)": d,
-            "Detected": "Yes" if "1" in d else "No (commutes)",
-        })
-
-print("Diagonal Triad Channel Detection Table")
-print(pd.DataFrame(chan_rows).to_markdown(index=False, tablefmt="github"))
-```
-
-**Simulation Results:**
-
-Triplet F2 Syndrome & Inversion Table
-
-| State \|x1x2x3\> | Pair (s1,s2,s3) | Vol t | Inverse (t^s2,t^s3,t^s1) | Complement |
-| :--- | :---: | :---: | :---: | :--- |
-| \|000\> | 000 | 0 | 000 | \|111\> |
-| \|001\> | 011 | 1 | 001 | \|110\> |
-| \|010\> | 110 | 1 | 010 | \|101\> |
-| \|011\> | 101 | 0 | 011 | \|100\> |
-| \|100\> | 101 | 1 | 100 | \|011\> |
-| \|101\> | 110 | 0 | 101 | \|010\> |
-| \|110\> | 011 | 0 | 110 | \|001\> |
-| \|111\> | 000 | 1 | 111 | \|000\> |
-
-Diagonal Triad Channel Detection Table
-
-| Operator | Edge | Delta (S1,S2,S3,V) | Detected |
-| :--- | :---: | :---: | :--- |
-| III (None) | - | 0000 | No |
-| XII | e1 | 1011 | Yes |
-| YII | e1 | 1011 | Yes |
-| ZII | e1 | 0000 | No (commutes) |
-| IXI | e2 | 1101 | Yes |
-| IYI | e2 | 1101 | Yes |
-| IZI | e2 | 0000 | No (commutes) |
-| IIX | e3 | 0111 | Yes |
-| IIY | e3 | 0111 | Yes |
-| IIZ | e3 | 0000 | No (commutes) |
-
-**Conclusion:**
-The first table verifies all claims of **Syndrome Classification for Triplets** <Ref id="3.5.5.1" label="§3.5.5.1" /> exhaustively: every pair syndrome satisfies even binary parity, complementary occupancy strings share identical pair syndromes, and adjoining the volume bit $t$ yields an exact $\mathbb{F}_2$ bijection onto all 8 triad states. The second table confirms that single-edge occupancy flips ($X_1, X_2, X_3$) map to three distinct non-zero syndrome deltas (`1011`, `1101`, `0111`), uniquely localizing edge insertions and deletions, while diagonal phase operators ($Z_1, Z_2, Z_3$) commute with all checks (`0000`), reflecting the purely diagonal occupancy scope of Chapter 3's readout algebra.
-
-### 3.5.5.3 Calculation: Triad Quantum Occupancy and Projectors {#3.5.5.3}
-
-:::note[**Numerical Evaluation of Triad Occupancies via Qubit Projectors**]
-:::
-
-Computational verification of the eight-state computational basis of the directed triad established in **Syndrome Classification for Triplets** <Ref id="3.5.5.1" label="§3.5.5.1" /> and **Hard Constraint Validity** <Ref id="3.5.4" label="§3.5.4" /> is based on the following protocols:
-
-1.  **Computational Basis Enumeration:** The algorithm evaluates the eight basis states $|q_{12} q_{23} q_{31}\rangle \in (\mathbb{C}^2)^{\otimes 3}$ representing the directed edge occupancies of a triangular vertex triplet.
-2.  **Stabilizer and Volume Measurement:** The protocol computes the eigenvalues of boundary check operators $S_1 = Z_{12}Z_{23}$, $S_2 = Z_{23}Z_{31}$, $S_3 = Z_{31}Z_{12}$ and the three-qubit volume operator $V = Z_{12}Z_{23}Z_{31}$.
-3.  **Order Projector Discrimination:** The simulation measures the non-linear order projector $\Pi_{\mathrm{order}} = I - \frac{1}{8}(I-Z_{12})(I-Z_{23})(I-Z_{31})$, asserting that $\Pi_{\mathrm{order}}$ vanishes exclusively on the closed 3-cycle $|111\rangle$ while preserving all other seven states.
-
-```python
-TRIAD_CONFIGS = [
-    (0, 0, 0, "Vacuum", "Pre-geometric Void"),
-    (1, 0, 0, "Tension A", "Single Edge 1 -> 2"),
-    (0, 1, 0, "Tension B", "Single Edge 2 -> 3"),
-    (0, 0, 1, "Tension C", "Single Edge 3 -> 1"),
-    (1, 1, 0, "Precursor A", "Compliant 2-Path 1 -> 2 -> 3"),
-    (0, 1, 1, "Precursor B", "Compliant 2-Path 2 -> 3 -> 1"),
-    (1, 0, 1, "Precursor C", "Compliant 2-Path 3 -> 1 -> 2"),
-    (1, 1, 1, "Geometric Quantum", "Closed 3-Cycle"),
-]
-
-def z_val(bit: int) -> int:
-    return 1 if bit == 0 else -1
-
-def evaluate_triad(q12: int, q23: int, q31: int):
-    z12, z23, z31 = z_val(q12), z_val(q23), z_val(q31)
-    s1, s2, s3 = z12 * z23, z23 * z31, z31 * z12
-    v = z12 * z23 * z31
-    proj_factor = ((1 - z12) * (1 - z23) * (1 - z31)) // 8
-    pi_order = 1 - proj_factor
-    return {"S1": s1, "S2": s2, "S3": s3, "V": v, "Pi_order": pi_order}
-
-print("Triad Quantum Occupancy and Projector Evaluation")
-print("=" * 80)
-print(f"{'State':<10} | {'Classification':<18} | {'S1':<4} {'S2':<4} {'S3':<4} | {'V':<4} | {'Pi_order':<8} | {'Description'}")
-print("-" * 80)
-for q12, q23, q31, name, desc in TRIAD_CONFIGS:
-    res = evaluate_triad(q12, q23, q31)
-    print(f"|{q12}{q23}{q31}>     | {name:<18} | {res['S1']:>2}   {res['S2']:>2}   {res['S3']:>2}  | {res['V']:>2}   | {res['Pi_order']:>8} | {desc}")
-print("=" * 80)
-```
-
-**Simulation Results:**
-
-```text
-Triad Quantum Occupancy and Projector Evaluation
-================================================================================
-State      | Classification     | S1   S2   S3   | V    | Pi_order | Description
---------------------------------------------------------------------------------
-|000>      | Vacuum             |  1    1    1  |  1   |        1 | Pre-geometric Void
-|100>      | Tension A          | -1    1   -1  | -1   |        1 | Single Edge 1 -> 2
-|010>      | Tension B          | -1   -1    1  | -1   |        1 | Single Edge 2 -> 3
-|001>      | Tension C          |  1   -1   -1  | -1   |        1 | Single Edge 3 -> 1
-|110>      | Precursor A        |  1   -1   -1  |  1   |        1 | Compliant 2-Path 1 -> 2 -> 3
-|011>      | Precursor B        | -1    1   -1  |  1   |        1 | Compliant 2-Path 2 -> 3 -> 1
-|101>      | Precursor C        | -1   -1    1  |  1   |        1 | Compliant 2-Path 3 -> 1 -> 2
-|111>      | Geometric Quantum  |  1    1    1  | -1   |        0 | Closed 3-Cycle
-================================================================================
-Verification Successful: Pi_order strictly discriminates closed cycles.
-Volume Operator V lifts the (+1, +1, +1) degeneracy between |000> and |111>.
-```
-
-### 3.5.5.4 Type-Theoretic Validation via Lean 4 Core {#3.5.5.4}
+### 3.5.5.2 Type-Theoretic Validation via Lean 4 Core {#3.5.5.2}
 
 :::note[**Lean 4 Encoding of Syndrome Classification for Triplets via Parity and Volume Resolution**]
 :::
@@ -7813,7 +7433,12 @@ Type-theoretic certification of the triplet syndrome parity and degeneracy resol
 3.  **Scope Boundary:** Syndrome classification applies to local binary triplet diagnostics. Full fault-tolerant quantum error-correction thresholds lie outside this algebraic triad check.
 
 ```lean
-import QBD.Ch03.Defs
+module
+
+public import QBD.Ch03.Defs
+public import QBD.Ch03.BinaryPauli
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -7844,23 +7469,88 @@ theorem syndrome_classification_for_triplets :
   cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;>
     simp [pairSyndrome, volumeParity] at combined ⊢
 
+-- Explicit F2 inverse recovering (x1, x2, x3) from flattened syndrome (s1, s2, s3, t).
+def syndromeInverse (st : Bool × Bool × Bool × Bool) : OccupancyTriplet :=
+  let (s1, s2, s3, t) := st
+  (xor t s2, xor t s3, xor t s1)
+
+/-- The explicit inverse `(t ⊕ s₂, t ⊕ s₃, t ⊕ s₁)` recovers any triad from its syndrome. -/
+theorem syndrome_inverse_left (x : OccupancyTriplet) :
+    let s := pairSyndrome x
+    syndromeInverse (s.1, s.2.1, s.2.2, volumeParity x) = x := by
+  obtain ⟨a, b, c⟩ := x
+  cases a <;> cases b <;> cases c <;> rfl
+
+/-- On any even-parity syndrome `(s₁, s₂, s₃)` and volume bit `t`, re-encoding the inverse
+    reproduces `(s₁, s₂, s₃, t)`. -/
+theorem syndrome_inverse_right (s1 s2 s3 t : Bool) (h : xor s1 (xor s2 s3) = false) :
+    let x := syndromeInverse (s1, s2, s3, t)
+    let s := pairSyndrome x
+    (s.1, s.2.1, s.2.2, volumeParity x) = (s1, s2, s3, t) := by
+  cases s1 <;> cases s2 <;> cases s3 <;> cases t <;>
+    simp_all [syndromeInverse, pairSyndrome, volumeParity]
+
+-- Pure Z-type Pauli operator on 3 qubits specified by its Z support triple.
+def zTriadOp (z0 z1 z2 : Bool) : PauliOp 3 where
+  x := fun _ => false
+  z := fun i => match i.val with
+    | 0 => z0
+    | 1 => z1
+    | _ => z2
+
+-- Single-edge Pauli operator on qubit `q` with bit-flip flag `px` and phase-flip flag `pz`.
+def singleEdgePauli (q : Fin 3) (px pz : Bool) : PauliOp 3 where
+  x := fun i => if i = q then px else false
+  z := fun i => if i = q then pz else false
+
+-- Diagonal triad stabilizer checks: S1 = ZZI, S2 = IZZ, S3 = ZIZ, V = ZZZ.
+def triadChecks : StabilizerCode 3 where
+  generators :=
+    [ zTriadOp true true false
+    , zTriadOp false true true
+    , zTriadOp true false true
+    , zTriadOp true true true ]
+  mutually_commuting := by
+    intro g1 g2 hg1 hg2
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hg1 hg2
+    rcases hg1 with rfl | rfl | rfl | rfl <;>
+    rcases hg2 with rfl | rfl | rfl | rfl <;>
+    rfl
+
+/-- Exact syndrome signatures of all 10 single-edge Pauli channels (`III`, `X_i`, `Y_i`, `Z_i`)
+    against the four diagonal triad checks `(ZZI, IZZ, ZIZ, ZZZ)`. -/
+theorem triad_channel_detection_table :
+    extract_syndrome triadChecks (pauli_id 3) = [false, false, false, false] ∧
+    extract_syndrome triadChecks (singleEdgePauli 0 true false) = [true, false, true, true] ∧
+    extract_syndrome triadChecks (singleEdgePauli 0 true true) = [true, false, true, true] ∧
+    extract_syndrome triadChecks (singleEdgePauli 0 false true) = [false, false, false, false] ∧
+    extract_syndrome triadChecks (singleEdgePauli 1 true false) = [true, true, false, true] ∧
+    extract_syndrome triadChecks (singleEdgePauli 1 true true) = [true, true, false, true] ∧
+    extract_syndrome triadChecks (singleEdgePauli 1 false true) = [false, false, false, false] ∧
+    extract_syndrome triadChecks (singleEdgePauli 2 true false) = [false, true, true, true] ∧
+    extract_syndrome triadChecks (singleEdgePauli 2 true true) = [false, true, true, true] ∧
+    extract_syndrome triadChecks (singleEdgePauli 2 false true) = [false, false, false, false] := by
+  decide
+
 end QBD.Ch03
 
 #print axioms QBD.Ch03.pair_syndrome_even
 #print axioms QBD.Ch03.equal_pair_syndrome_iff
 #print axioms QBD.Ch03.syndrome_classification_for_triplets
+#print axioms QBD.Ch03.syndrome_inverse_left
+#print axioms QBD.Ch03.triad_channel_detection_table
 ```
 
 **Verification Summary:**
 
 The machine-checked proofs confirm that pairwise triplet syndromes have even weight, exhibit exact complement degeneracy, and uniquely recover the triplet occupancy state once combined with total volume parity. Full quantum error-correction threshold theorems remain outside this local diagnostic module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the syndrome claims of **Syndrome Classification for Triplets** <Ref id="3.5.5" label="§3.5.5" />.
 
-### 3.5.5.5 Commentary: Physical Interpretation of Syndromes {#3.5.5.5}
+### 3.5.5.3 Commentary: Physical Interpretation of Syndromes {#3.5.5.3}
 
 :::info[**Interpretation of Syndrome Tuples as Topological Configurations within the Thermodynamic Context**]
 :::
 
-The syndrome tuples produced by the triplet check operators provide a complete and physically meaningful classification of local topological configurations. This classification directly determines the thermodynamic and dynamical response of the system at every site. The framework builds upon the extension of the stabilizer formalism to operator algebras developed by <Cite id="A.35" label="(Dauphinais, Kribs, & Vasmer, 2024)" />, which permits a rigorous mapping of syndrome sectors to distinct topological states. Within Quantum Braid Dynamics, these syndromes distinguish stable configurations from unstable defects, where the latter serve as the active drivers of structural evolution.
+The syndrome tuples produced by the triplet check operators provide a complete and physically meaningful classification of local topological configurations. This classification directly determines the thermodynamic and dynamical response of the system at every site. The framework builds upon the extension of the stabilizer formalism to operator algebras developed by <Cite id="A.47" label="(Dauphinais, Kribs, & Vasmer, 2024)" />, which permits a rigorous mapping of syndrome sectors to distinct topological states. Within Quantum Braid Dynamics, these syndromes distinguish stable configurations from unstable defects, where the latter serve as the active drivers of structural evolution.
 
 The trivial syndrome $(+1, +1, +1)$ characterizes the degenerate class that encompasses both the **Vacuum State** ($|000\rangle$, empty triplet) and the **Geometric State** ($|111\rangle$, closed 3-cycle). The Vacuum State constitutes the absolute ground configuration: a region devoid of edges, exhibiting zero local curvature and zero information density. Thermodynamically, this state is inert, possessing no internal potential to initiate rewrites and remaining transparent to the update engine absent external tunneling fluctuations. The Geometric State, while topologically closed and carrying the minimal quantum of spatial area, shares the trivial syndrome but incurs an energy penalty $\epsilon_{geo}$ relative to the Vacuum, derived from the non-zero expectation of the number operator $\hat{N}$. Alternatively, the Volume Operator $V = Z_{12}Z_{23}Z_{31}$ distinguishes the Geometric State ($\lambda_V = -1$) from the Vacuum ($\lambda_V = +1$). Thermodynamically, the Geometric State is preserved as a robust, history-storing knot in the causal fabric, resistant to spontaneous decay.
 
@@ -7936,8 +7626,12 @@ Type-theoretic certification of the projector commutativity, Pauli-Z involutivit
 3.  **Scope Boundary:** The Core module certifies discrete algebraic commutativity and pure-Z Pauli homomorphisms over signed basis states. Complex Hilbert-space linearity and orthogonal projection norms are certified separately via Mathlib in the companion Mathlib assembly.
 
 ```lean
-import QBD.Ch03.L3_5_4_HardConstraintValidity
-import QBD.Ch03.BinaryPauli
+module
+
+public import QBD.Ch03.L3_5_4_HardConstraintValidity
+public import QBD.Ch03.BinaryPauli
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -8127,13 +7821,17 @@ Q.E.D.
 
 Type-theoretic certification of the codespace non-triviality established in **Codespace Non-Triviality** <Ref id="3.5.7" label="§3.5.7" /> proceeds via the following verification strategy:
 
-1.  **Model:** Valid off-diagonal configurations, an arbitrary locality-compliant `VacuumTopology N` witness, diagonal constraint projectors, and binary Pauli syndrome generators represent codespace existence.
-2.  **Certified Claims:** The module certifies that every valid basis state is fixed by all hard projectors, that any locality-compliant `G : VacuumTopology N` witnesses a nonempty valid codespace, and that generator states carry zero syndrome in **Codespace Non-Triviality** <Ref id="3.5.7.1" label="§3.5.7.1" />.
+1.  **Model:** Valid off-diagonal configurations, an arbitrary locality-compliant `VacuumTopology N` witness, and diagonal constraint projectors represent codespace existence.
+2.  **Certified Claims:** The module certifies that every valid basis state is fixed by all hard projectors and that any locality-compliant `G : VacuumTopology N` witnesses a nonempty valid codespace in **Codespace Non-Triviality** <Ref id="3.5.7.1" label="§3.5.7.1" />.
 3.  **Scope Boundary:** Non-triviality is witnessed combinatorially by any locality-compliant `VacuumTopology N`. Physical energy spectra and ground-state gaps remain outside this algebraic check.
 
 ```lean
-import QBD.Ch03.L3_5_6_StabilizerCommutativity
-import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+module
+
+public import QBD.Ch03.L3_5_6_StabilizerCommutativity
+public import QBD.Ch03.L3_1_6_ExclusionOfReflexivityAndReciprocity
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -8174,12 +7872,11 @@ end QBD.Ch03
 
 #print axioms QBD.Ch03.valid_basis_fixed
 #print axioms QBD.Ch03.codespace_nontriviality
-#print axioms QBD.Ch03.stabilizer_generator_zero_syndrome
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs confirm that every valid occupancy basis state lies in the common fixed space, that any locality-compliant `VacuumTopology N` witnesses non-triviality of the codespace, and that stabilizer generators yield zero syndrome. Physical Hamiltonian spectra remain outside this algebraic module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the non-triviality claims of **Codespace Non-Triviality** <Ref id="3.5.7" label="§3.5.7" />.
+The machine-checked proofs confirm that every valid occupancy basis state lies in the common fixed space and that any locality-compliant `VacuumTopology N` witnesses non-triviality of the codespace. Physical Hamiltonian spectra remain outside this algebraic module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the non-triviality claims of **Codespace Non-Triviality** <Ref id="3.5.7" label="§3.5.7" />.
 
 ### 3.5.7.3 Commentary: Physical Reality of the Ground State {#3.5.7.3}
 
@@ -8231,104 +7928,43 @@ The pair checks and volume give the stated local classification (**Syndrome Clas
 
 Q.E.D.
 
-### 3.5.8.1 Calculation: End-to-End Codespace Verification {#3.5.8.1}
+### 3.5.8.1 Example: Four-Vertex Occupancy and Triad Readout {#3.5.8.1}
 
-:::note[**Computational Verification of Codespace Projection through Syndrome Extraction for a Full Directed Triplet using Simulation**]
+:::tip[**Concrete Four-Vertex Projector Evaluation, Triad Syndrome Inversion, and Bit-Flip vs. Phase-Flip Diagnostics**]
 :::
 
-Computational verification of the codespace projection and syndrome extraction under **Stabilizer Isomorphism** <Ref id="3.5.8" label="§3.5.8" /> is based on the following protocols:
+**I. Explicit Twelve-Qubit Basis State and Projector Evaluation ($N = 4$)**
 
-1.  **System Embedding:** The simulation models a full geometric triplet using a 6-qubit Hilbert space defined in **Configuration Space Validity** <Ref id="3.5.3" label="§3.5.3" />, where each qubit represents one of the directed edges in the $\{u, v, w\}$ triad.
-2.  **Constraint Implementation:** Hard constraints are implemented as diagonal projectors $\Pi$ that strictly annihilate states containing reciprocal 2-cycles ($|11\rangle_{uv}$). Geometric checks are implemented as $Z$-operators measuring edge presence.
-3.  **State Verification:** The algorithm tests specific physical configurations (Vacuum, Tension, Excitation, Invalid) against the projectors and check operators. It computes the projection amplitude and syndrome to confirm that valid geometries survive in the $+1$ eigenspace while paradoxes are annihilated.
+On $N = 4$ vertices $\{0, 1, 2, 3\}$, there are $K = 4 \cdot 3 = 12$ ordered off-diagonal slots and $\dim_{\mathbb{C}}\mathcal{H} = 2^{12} = 4096$. Ordering slots in reciprocal pairs $\bigl((0,1),(1,0),\ (0,2),(2,0),\ (0,3),(3,0),\ (1,2),(2,1),\ (1,3),(3,1),\ (2,3),(3,2)\bigr)$, the rooted star $G_0 = \{(0,1), (0,2), (0,3)\}$ maps to the explicit computational basis vector
 
-```python
-import numpy as np
-import pandas as pd
+$$
+\lvert G_0 \rangle = \lvert 10,\ 10,\ 10,\ 00,\ 00,\ 00 \rangle \in \mathcal{H}.
+$$
 
-# Pauli matrices
-I = np.eye(2)
-Z = np.array([[1.0, 0.0], [0.0, -1.0]])
+Impose the tree locality mask $F = \{(1,2), (2,1), (1,3), (3,1), (2,3), (3,2)\}$ forbidding the three non-tree unordered pairs (**Generalized Stabilizer Formulation** <Ref id="3.5.1" label="§3.5.1" />). Each unmasked pair retains $3$ asymmetric states ($\lvert 00\rangle, \lvert 10\rangle, \lvert 01\rangle$) and each masked pair is pinned to $\lvert 00\rangle$, giving $\dim\mathcal{C}_F = 3^3 = 27$ inside $\mathcal{H}$ ($\dim\mathcal{C}_\varnothing = 3^6 = 729$ without $F$). Adding the reciprocal edge $(1,0)$ yields $\Pi_{\mathrm{cycle}}(0,1)\lvert G_{\mathrm{bad},1}\rangle = 0$, adding masked edge $(2,3)$ yields $\Pi_{\mathrm{local}}(2,3)\lvert G_{\mathrm{bad},2}\rangle = 0$, and $\lvert G_0\rangle$ satisfies $\Pi_{\mathrm{cycle}}\lvert G_0\rangle = \Pi_{\mathrm{local}}\lvert G_0\rangle = \lvert G_0\rangle$ (**Hard Constraint Validity** <Ref id="3.5.4" label="§3.5.4" />).
 
-def tensor_op(op, pos, n=6):
-    """Tensor product of operator at position pos with identity elsewhere."""
-    ops = [I] * n
-    ops[pos] = op
-    result = ops[0]
-    for o in ops[1:]:
-        result = np.kron(result, o)
-    return result
+**II. Concrete Triad Readout and $\mathbb{F}_2$ Inversion on $\{0, 1, 2\}$**
 
-# Hard constraint projectors: annihilate reciprocal edges (2-cycles)
-def cycle_projector(q_fwd, q_rev):
-    """Diagonal projector: 0 if both forward and reverse edges present."""
-    diag = np.ones(64)
-    for i in range(64):
-        bin_str = f'{i:06b}'
-        fwd = int(bin_str[q_fwd])
-        rev = int(bin_str[q_rev])
-        if fwd == 1 and rev == 1:
-            diag[i] = 0.0
-    return np.diag(diag)
+Restrict to the directed triad $(x_1, x_2, x_3) = (x_{01}, x_{12}, x_{20})$ and evaluate the pair checks $(S_1, S_2, S_3) = (Z_1 Z_2, Z_2 Z_3, Z_3 Z_1)$ and volume check $V = Z_1 Z_2 Z_3$ on four concrete configurations (**Syndrome Classification for Triplets** <Ref id="3.5.5" label="§3.5.5" />):
 
-Pi_AB = cycle_projector(0, 1)   # q_AB=0, q_BA=1
-Pi_BC = cycle_projector(2, 3)   # q_BC=2, q_CB=3
-Pi_CA = cycle_projector(4, 5)   # q_CA=4, q_AC=5
+| State $\lvert x_1 x_2 x_3 \rangle$ | Role | Eigenvalues $(S_1, S_2, S_3, V)$ | Bits $(s_1, s_2, s_3, t)$ | Inverse $(t \oplus s_2, t \oplus s_3, t \oplus s_1)$ |
+| :---: | --- | :---: | :---: | :---: |
+| $\lvert 000 \rangle$ | Empty triad | $(+1, +1, +1, +1)$ | $(0, 0, 0, 0)$ | $(0, 0, 0)$ |
+| $\lvert 110 \rangle$ | Open 2-path | $(+1, -1, -1, +1)$ | $(0, 1, 1, 0)$ | $(1, 1, 0)$ |
+| $\lvert 111 \rangle$ | Closed 3-cycle | $(+1, +1, +1, -1)$ | $(0, 0, 0, 1)$ | $(1, 1, 1)$ |
+| $\lvert 101 \rangle$ | Single-edge defect | $(-1, -1, +1, +1)$ | $(1, 1, 0, 0)$ | $(1, 0, 1)$ |
 
-# Geometric check operators (forward edges only)
-K_AB = tensor_op(Z, 0)
-K_BC = tensor_op(Z, 2)
-K_CA = tensor_op(Z, 4)
+Both $\lvert 000\rangle$ and $\lvert 111\rangle$ produce the identical pair syndrome $(0,0,0)$; adjoining the volume bit $t$ separates them and recovers every occupancy triple exactly.
 
-# Test states (binary index → 6-qubit state)
-test_states = {
-    0:  '000000 (Vacuum)',
-    2:  '000010 (Tension: CA present)',
-    42: '101010 (Excitation: forward 3-cycle)',
-    48: '110000 (Invalid: AB↔BA 2-cycle)'
-}
+**III. Bit-Flip vs. Phase-Flip Action on a Two-State Superposition**
 
-results = []
-for idx, label in test_states.items():
-    vec = np.zeros(64)
-    vec[idx] = 1.0
-    
-    # Total projector eigenvalue
-    pi_ab = vec @ Pi_AB @ vec
-    pi_bc = vec @ Pi_BC @ vec
-    pi_ca = vec @ Pi_CA @ vec
-    pi_total = pi_ab * pi_bc * pi_ca
-    
-    # Syndrome eigenvalues
-    k_ab = float(vec @ K_AB @ vec)
-    k_bc = float(vec @ K_BC @ vec)
-    k_ca = float(vec @ K_CA @ vec)
-    
-    results.append({
-        'State': label,
-        'Π_total': f'{pi_total:.1f}',
-        'Syndrome (K_AB, K_BC, K_CA)': f'({k_ab:+.1f}, {k_bc:+.1f}, {k_ca:+.1f})',
-        'In Codespace ℂ': 'Yes' if np.isclose(pi_total, 1.0) else 'No'
-    })
+Form the valid superposition $\lvert \psi \rangle = \frac{1}{\sqrt{2}}(\lvert G_0 \rangle + \lvert G_{\triangle} \rangle) \in \mathcal{C}_{F'}$ where $G_{\triangle} = G_0 \cup \{(1,2), (2,0)\}$ closes the triangle $(0,1,2,0)$. Applying the bit-flip $X_{20}$ shifts the triad syndrome $(s_1, s_2, s_3, t)$ by the nonzero delta $(0, 1, 1, 1)$, uniquely pinpointing edge $(2,0)$. Applying the phase-flip $Z_{20}$ produces
 
-df = pd.DataFrame(results)
-print(df.to_markdown(index=False, tablefmt="github"))
-```
+$$
+Z_{20}\lvert \psi \rangle = \frac{1}{\sqrt{2}}\bigl(\lvert G_0 \rangle - \lvert G_{\triangle} \rangle\bigr), \qquad \Delta(s_1, s_2, s_3, t) = (0, 0, 0, 0),
+$$
 
-**Simulation Results:**
-
-| State                                |   Π_total | Syndrome (K_AB, K_BC, K_CA)   | In Codespace ℂ   |
-|--------------------------------------|-----------|-------------------------------|------------------|
-| 000000 (Vacuum)                      |         1 | (+1.0, +1.0, +1.0)            | Yes              |
-| 000010 (Tension: CA present)         |         1 | (+1.0, +1.0, -1.0)            | Yes              |
-| 101010 (Excitation: forward 3-cycle) |         1 | (-1.0, -1.0, -1.0)            | Yes              |
-| 110000 (Invalid: $AB \leftrightarrow BA$ 2-cycle)      |         0 | (-1.0, +1.0, +1.0)            | No               |
-
-**Conclusion:**
-
-The simulation confirms that valid states reside in the code subspace $\mathcal{C}$ while causal violations are strictly annihilated.
-**Vacuum** (`|000000>`) and **Tension** (`|000010>`) states yield a $+1$ projector eigenvalue, confirming they are physically permissible geometries.; **Invalid 2-Cycle** state (`|110000>`), representing a reciprocal edge pair $u \leftrightarrow v$, yields a $0$ eigenvalue, confirming its annihilation by the hard constraints.
-This verifies that the quantum code subspace correctly mirrors the physical constraints of the graph model, effectively filtering out paradoxes and ensuring valid states form the kernel of the error syndrome.
+because every check is diagonal in the computational basis (**Stabilizer Commutativity** <Ref id="3.5.6" label="§3.5.6" />). This concrete contrast displays the exact diagnostic scope of the occupancy embedding: classical edge flips are localized by $(S_1, S_2, S_3, V)$, while relative phase flips remain invisible to diagonal $Z$-checks.
 
 ### 3.5.8.2 Type-Theoretic Validation via Lean 4 Core {#3.5.8.2}
 
@@ -8342,11 +7978,15 @@ Type-theoretic certification of the discrete stabilizer isomorphism established 
 3.  **Scope Boundary:** This Core assembly operates over finite rational amplitudes; the complex Hilbert-space isometry and Hermitian projector laws are certified separately via Lean 4 and Mathlib in the companion Hilbert-space validation.
 
 ```lean
-import QBD.Ch03.L3_5_3_ConfigurationSpaceValidity
-import QBD.Ch03.L3_5_4_HardConstraintValidity
-import QBD.Ch03.L3_5_5_SyndromeClassificationForTriplets
-import QBD.Ch03.L3_5_6_StabilizerCommutativity
-import QBD.Ch03.L3_5_7_CodespaceNonTriviality
+module
+
+public import QBD.Ch03.L3_5_3_ConfigurationSpaceValidity
+public import QBD.Ch03.L3_5_4_HardConstraintValidity
+public import QBD.Ch03.L3_5_5_SyndromeClassificationForTriplets
+public import QBD.Ch03.L3_5_6_StabilizerCommutativity
+public import QBD.Ch03.L3_5_7_CodespaceNonTriviality
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -8463,8 +8103,12 @@ Type-theoretic certification of the complex Hilbert-space isometry and Hermitian
 3.  **Scope Boundary:** The certificate establishes finite-dimensional complex Hilbert-space isometry and projector algebra for the static kinematic constraints. Dynamical error-correction thresholds and chronological admission remain outside this static codespace certificate.
 
 ```lean
-import QBD.Ch03.L3_5_4_HardConstraintValidity
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import QBD.Ch03.L3_5_4_HardConstraintValidity
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+@[expose] public section
 
 open QBD QBD.Ch03
 open scoped InnerProductSpace
@@ -8494,7 +8138,7 @@ theorem occupancy_inner_sum {ι : Type*} [Fintype ι] (ψ φ : EuclideanSpace �
   simp only [PiLp.inner_apply, RCLike.inner_apply]
   exact Finset.sum_congr rfl (fun _ _ => mul_comm _ _)
 
-private def extend (F : GeneralizedStabilizerFormulation N) (ψ : ConfigurationHilbert F)
+def extend (F : GeneralizedStabilizerFormulation N) (ψ : ConfigurationHilbert F)
     (x : LoopFreeAdjacency N) : ℂ := by
   classical
   exact if valid : F.Valid x then ψ ⟨x, valid⟩ else 0
@@ -8511,7 +8155,7 @@ def hilbertExtensionLinear (F : GeneralizedStabilizerFormulation N) :
     change extend F (a • ψ) x = a * extend F ψ x
     by_cases valid : F.Valid x <;> simp [extend, valid, smul_eq_mul]
 
-private theorem extensionLinear_inner (F : GeneralizedStabilizerFormulation N)
+theorem extensionLinear_inner (F : GeneralizedStabilizerFormulation N)
     (ψ φ : ConfigurationHilbert F) :
     ⟪hilbertExtensionLinear F ψ, hilbertExtensionLinear F φ⟫_ℂ = ⟪ψ, φ⟫_ℂ := by
   classical
@@ -8682,7 +8326,7 @@ The machine-checked proofs extend the discrete stabilizer isomorphism to finite-
 
 The stabilizer encoding closes this architectural layer by translating pre-geometric topology, covariant parallelism, and seeded nucleation into a three-layer operator algebra over labeled edge occupancies. First, **Configuration Space Validity** <Ref id="3.5.3" label="§3.5.3" /> and **Stabilizer Isomorphism** <Ref id="3.5.2" label="§3.5.2" /> pair permitted classical adjacency states linearly with computational basis spans inside $\mathcal{H}$. Second, commuting orthogonal projectors $\Pi_{\mathrm{cycle}}(u,v)$ and $\Pi_{\mathrm{local}}(u,v)$ carve out the cyclic-exclusion and locality-masked subspaces (**Hard Constraint Validity** <Ref id="3.5.4" label="§3.5.4" />), while **Syndrome Classification for Triplets** <Ref id="3.5.5" label="§3.5.5" /> maps local triad motifs onto uniquely invertible $(S_1, S_2, S_3, V)$ readouts.
 
-Diagonal hard constraints remain mutually consistent across all pair checks (**Stabilizer Commutativity** <Ref id="3.5.6" label="§3.5.6" />) and vanish nowhere on the finite Bethe state $|G_0\rangle \in \mathcal{C}_F$ (**Codespace Non-Triviality** <Ref id="3.5.7" label="§3.5.7" />). Paired with the corrected multi-qubit Pauli tables of **Qubit Syndrome Table** <Ref id="3.5.5.2" label="§3.5.5.2" />, this establishes a strict separation between kinematic subspace indexing (diagonal projections and single-triad diagnostics) and full active quantum error recovery or nonzero code distance, which require multi-site dynamical protocols beyond Chapter 3.
+Diagonal hard constraints remain mutually consistent across all pair checks (**Stabilizer Commutativity** <Ref id="3.5.6" label="§3.5.6" />) and vanish nowhere on the finite Bethe state $|G_0\rangle \in \mathcal{C}_F$ (**Codespace Non-Triviality** <Ref id="3.5.7" label="§3.5.7" />). Paired with the machine-checked multi-qubit Pauli channel syndrome signatures (**Type-Theoretic Validation via Lean 4 Core** <Ref id="3.5.5.2" label="§3.5.5.2" />), this establishes a strict separation between kinematic subspace indexing (diagonal projections and single-triad diagnostics) and full active quantum error recovery or nonzero code distance, which require multi-site dynamical protocols beyond Chapter 3.
 
 Across Chapter 3's architectural progression, these results assemble the complete static and kinematic interface delivered to **Chapter 4**: a unique trivalent rooted-tree vacuum, a relabeling-covariant parallel update scheduler, a localized same-parity triangle nucleation mechanism (**Seeded Geometrogenesis** <Ref id="3.4.1" label="§3.4.1" />), and the **Generalized Stabilizer Formulation** <Ref id="3.5.1" label="§3.5.1" /> over Hilbert-space edge occupancies. Chapter 4 takes this initialized Universe Object and equips it with functorial dynamics, thermodynamic parameters, and the Universal Evolution Operator $\mathcal{U}$.
 
@@ -8711,7 +8355,7 @@ This synthesis yields a "Universe Object" at $t_L = 0$ that is complete and prim
 | $V_{even}, V_{odd}$ | Vertex partitions based on depth parity | [§3.1.2](/monograph/rules/architecture/3.1/#3.1.2) |
 | $G_0$ | The Initial State (Vacuum) at $t_L=0$ | [§3.1.3](/monograph/rules/architecture/3.1/#3.1.3) |
 | $V_0, E_0$ | Vertex and Edge sets of the Initial State | [§3.1.3](/monograph/rules/architecture/3.1/#3.1.3) |
-| $\operatorname{Aut}(G)$ | Automorphism group of graph $G$ | [§3.1.8.2](/monograph/rules/architecture/3.1/#3.1.8.2) |
+| $\operatorname{Aut}(G)$ | Automorphism group of graph $G$ | [§3.1.7.2](/monograph/rules/architecture/3.1/#3.1.7.2) |
 | $k_{\mathrm{deg}}$ | Internal coordination number (Regular Bethe Fragment) | [§3.2.1](/monograph/rules/architecture/3.2/#3.2.1) |
 | $\mathcal{O}(G; \lambda)$ | Structural Optimality Score | [§3.2.10](/monograph/rules/architecture/3.2/#3.2.10) |
 | $\lambda$ | Weighting parameter for optimality score | [§3.2.10](/monograph/rules/architecture/3.2/#3.2.10) |
@@ -8720,7 +8364,6 @@ This synthesis yields a "Universe Object" at $t_L = 0$ that is complete and prim
 | $\varphi$ | An automorphism mapping | [§3.3.1](/monograph/rules/architecture/3.3/#3.3.1) |
 | $\mathcal{S}(G)$ | Set of eligible candidate rewrite sites | [§3.3.2](/monograph/rules/architecture/3.3/#3.3.2) |
 | $\mathcal{S}_{\text{sites}}(G)$ | Equivariant candidate rewrite site set | [§3.3.4](/monograph/rules/architecture/3.3/#3.3.4) |
-| $s_{\mathrm{add}}$ | Addition stress score of a candidate 2-path site | [§3.4.7.1](/monograph/rules/architecture/3.4/#3.4.7.1) |
 | $\mathcal{H}$ | Configuration Hilbert Space $(\mathbb{C}^2)^{\otimes K}$ | [§3.5.1](/monograph/rules/architecture/3.5/#3.5.1) |
 | $F$ | Fixed forbidden-pair locality mask | [§3.5.1](/monograph/rules/architecture/3.5/#3.5.1) |
 | $\mathcal{C}_F$ | QECC codespace for forbidden-pair mask $F$ (abbreviated $\mathcal{C}$ when $F$ is fixed) | [§3.5.1](/monograph/rules/architecture/3.5/#3.5.1) |
@@ -8732,12 +8375,2522 @@ This synthesis yields a "Universe Object" at $t_L = 0$ that is complete and prim
 | $V = Z_{uv}Z_{vw}Z_{wu}$ | Three-qubit triplet volume readout resolving pair-check degeneracy | [§3.5.1](/monograph/rules/architecture/3.5/#3.5.1) |
 | $\Omega_F$ | Set of labeled adjacency configurations satisfying hard projections | [§3.5.2](/monograph/rules/architecture/3.5/#3.5.2) |
 | $X_{uv}$ | Pauli-X operator on edge qubit (Action) | [§3.5.3.4](/monograph/rules/architecture/3.5/#3.5.3.4) |
-| $\Pi_{\mathrm{order}}$ | Non-linear triad order projector annihilating closed 3-cycles | [§3.5.5.3](/monograph/rules/architecture/3.5/#3.5.5.3) |
+
+{/* LEAN-LIBRARY-DEPENDENCIES:START */}
+
+---
+
+### Lean Library Dependencies
+
+The following `QBD` and `QBDMathlib` modules are transitively imported by this chapter's Lean 4 formalizations and are not already printed in full in earlier subsections of this chapter.
+
+#### `QBD.Core.Graph` (`code/lean/QBD/Core/Graph.lean`)
+
+```lean
+module
+
+@[expose] public section
+
+namespace QBD
+
+universe u
+
+/-- An ordered pair of vertices. -/
+abbrev Edge (V : Type u) := V × V
+
+/-- A directed graph on the vertex type `V`. -/
+structure DiGraph (V : Type u) where
+  Adj : V → V → Prop
+
+/-- A Boolean adjacency table on a fixed finite vertex set. -/
+abbrev FinDiGraph (n : Nat) := Edge (Fin n) → Bool
+
+def FinDiGraph.toDiGraph {n : Nat} (G : FinDiGraph n) : DiGraph (Fin n) :=
+  ⟨fun u v => G (u, v) = true⟩
+
+def DiGraph.HasEdge {V : Type u} (G : DiGraph V) (e : Edge V) : Prop := G.Adj e.1 e.2
+
+def DiGraph.Bipartite {V : Type u} (G : DiGraph V) : Prop :=
+  ∃ side : V → Bool, ∀ ⦃u v⦄, G.Adj u v → side u ≠ side v
+
+def DiGraph.TwoPath {V : Type u} (G : DiGraph V) (v w u : V) : Prop :=
+  v ≠ w ∧ w ≠ u ∧ v ≠ u ∧ G.Adj v w ∧ G.Adj w u
+
+def DiGraph.TwoCycle {V : Type u} (G : DiGraph V) (u v : V) : Prop :=
+  u ≠ v ∧ G.Adj u v ∧ G.Adj v u
+
+def DiGraph.ThreeCycle {V : Type u} (G : DiGraph V) (v w u : V) : Prop :=
+  G.TwoPath v w u ∧ G.Adj u v
+
+/-- Nonempty directed reachability for an arbitrary relation. -/
+inductive Reachable {V : Type u} (adj : V → V → Prop) : V → V → Prop where
+  | single {u v} : adj u v → Reachable adj u v
+  | tail {u v w} : Reachable adj u v → adj v w → Reachable adj u w
+
+/-- No nonempty directed walk returns to its start. -/
+def DiGraph.DAG {V : Type u} (G : DiGraph V) : Prop :=
+  ∀ v, ¬ Reachable G.Adj v v
+
+/-- The active adjacency excludes self-edges and opposite orientations. -/
+def CausalAdjacency {n : Nat} (G : FinDiGraph n) : Prop :=
+  (∀ x, G (x, x) = false) ∧ (∀ u v, G (u, v) = true → G (v, u) = false)
+
+/-- The ordered pairs of different vertices. -/
+structure OffDiagonal (N : Nat) where
+  source : Fin N
+  target : Fin N
+  different : target ≠ source
+
+abbrev LoopFreeAdjacency (N : Nat) := OffDiagonal N → Bool
+
+def OffDiagonal.reverse {N : Nat} (edge : OffDiagonal N) : OffDiagonal N :=
+  ⟨edge.target, edge.source, Ne.symm edge.different⟩
+
+/-- Replace a single coordinate of a function. -/
+def updateAt {α : Type u} {β : Type v} [DecidableEq α]
+    (f : α → β) (key : α) (value : β) : α → β :=
+  fun x => if x = key then value else f x
+
+-- The incoming neighbors of a vertex in ambient vertex order.
+def inNeighbors {N : Nat} (G : FinDiGraph N) (x : Fin N) : List (Fin N) :=
+  (List.finRange N).filter (fun y => G (y, x))
+
+-- The outgoing neighbors of a vertex in ambient vertex order.
+def outNeighbors {N : Nat} (G : FinDiGraph N) (x : Fin N) : List (Fin N) :=
+  (List.finRange N).filter (fun y => G (x, y))
+
+-- Incoming degree counts the sources of present incoming edges.
+def d_in {N : Nat} (G : FinDiGraph N) (x : Fin N) : Nat := (inNeighbors G x).length
+
+-- Outgoing degree counts the targets of present outgoing edges.
+def d_out {N : Nat} (G : FinDiGraph N) (x : Fin N) : Nat := (outNeighbors G x).length
+
+-- Total incidence degree is the sum of the incoming and outgoing degrees.
+def d_tot {N : Nat} (G : FinDiGraph N) (x : Fin N) : Nat := d_in G x + d_out G x
+
+-- An active vertex has positive total incidence degree.
+def V_act {N : Nat} (G : FinDiGraph N) (x : Fin N) : Prop := 0 < d_tot G x
+
+end QBD
+```
+
+#### `QBD.Core.Walk` (`code/lean/QBD/Core/Walk.lean`)
+
+```lean
+module
+
+public import QBD.Core.Graph
+
+@[expose] public section
+
+namespace QBD
+
+universe u
+
+theorem Reachable.trans {V : Type u} {adj : V → V → Prop} {a b c : V}
+    (first : Reachable adj a b) (second : Reachable adj b c) : Reachable adj a c := by
+  induction second with
+  | single step => exact .tail first step
+  | tail _ step ih => exact .tail ih step
+
+/-- A directed walk, including the length-zero walk at any vertex. -/
+inductive Walk {V : Type u} (G : DiGraph V) : V → V → Type u where
+  | nil (v : V) : Walk G v v
+  | cons {u v w : V} : G.Adj u v → Walk G v w → Walk G u w
+
+namespace Walk
+
+variable {V : Type u} {G : DiGraph V} {u v w : V}
+
+def length : {a b : V} → Walk G a b → Nat
+  | _, _, .nil _ => 0
+  | _, _, .cons _ rest => rest.length + 1
+
+def vertices : {a b : V} → Walk G a b → List V
+  | _, _, .nil x => [x]
+  | x, _, .cons _ rest => x :: rest.vertices
+
+def edges : {a b : V} → Walk G a b → List (Edge V)
+  | _, _, .nil _ => []
+  | x, _, @cons _ _ _ y _ _ rest => (x, y) :: rest.edges
+
+theorem edge_adj (path : Walk G u v) {e : Edge V} (member : e ∈ path.edges) :
+    G.Adj e.1 e.2 := by
+  induction path with
+  | nil => simp [edges] at member
+  | cons step rest ih =>
+    rcases List.mem_cons.mp member with rfl | tail
+    · exact step
+    · exact ih tail
+
+theorem length_edges (path : Walk G u v) : path.edges.length = path.length := by
+  induction path with
+  | nil => rfl
+  | cons step rest ih => simp [edges, length, ih]
+
+def append : {a b c : V} → Walk G a b → Walk G b c → Walk G a c
+  | _, _, _, .nil _, second => second
+  | _, _, _, .cons step rest, second => .cons step (rest.append second)
+
+theorem length_append (first : Walk G u v) (second : Walk G v w) :
+    (first.append second).length = first.length + second.length := by
+  induction first with
+  | nil => simp [append, length]
+  | cons step rest ih => simp only [append, length, ih]; omega
+
+def snoc (p : Walk G u v) (step : G.Adj v w) : Walk G u w :=
+  p.append (.cons step (.nil w))
+
+@[simp] theorem length_snoc (p : Walk G u v) (step : G.Adj v w) :
+    (p.snoc step).length = p.length + 1 := by simp [snoc, length_append, length]
+
+theorem vertices_length (p : Walk G u v) : p.vertices.length = p.length + 1 := by
+  induction p with
+  | nil => rfl
+  | cons _ _ ih => simp [vertices, length, ih]
+
+theorem start_mem (p : Walk G u v) : u ∈ p.vertices := by cases p <;> exact List.mem_cons_self ..
+
+theorem end_mem (p : Walk G u v) : v ∈ p.vertices := by
+  induction p with
+  | nil => exact List.mem_cons_self ..
+  | cons _ _ ih => exact List.mem_cons_of_mem _ ih
+
+theorem exists_snoc (p : Walk G u v) :
+    (∃ eq : u = v, p = (eq ▸ Walk.nil u : Walk G u v)) ∨
+      ∃ (mid : V) (q : Walk G u mid) (step : G.Adj mid v), p = q.snoc step := by
+  induction p with
+  | nil => exact Or.inl ⟨rfl, rfl⟩
+  | cons first rest ih =>
+    rcases ih with ⟨eq, rfl⟩ | ⟨mid, q, step, rfl⟩
+    · cases eq
+      exact Or.inr ⟨_, .nil _, first, rfl⟩
+    · exact Or.inr ⟨mid, .cons first q, step, rfl⟩
+
+def map {H : DiGraph V} (includeEdge : ∀ ⦃a b⦄, G.Adj a b → H.Adj a b) :
+    {a b : V} → Walk G a b → Walk H a b
+  | _, _, .nil x => .nil x
+  | _, _, .cons step rest => .cons (includeEdge step) (map includeEdge rest)
+
+theorem length_map {H : DiGraph V} (includeEdge : ∀ ⦃a b⦄, G.Adj a b → H.Adj a b)
+    (p : Walk G u v) : (p.map includeEdge).length = p.length := by
+  induction p with
+  | nil => rfl
+  | cons _ rest ih => exact congrArg (· + 1) ih
+
+theorem vertices_map {H : DiGraph V} (includeEdge : ∀ ⦃a b⦄, G.Adj a b → H.Adj a b)
+    (p : Walk G u v) : (p.map includeEdge).vertices = p.vertices := by
+  induction p with
+  | nil => rfl
+  | cons _ rest ih => exact congrArg (_ :: ·) ih
+
+def reverse (symm : ∀ ⦃a b⦄, G.Adj a b → G.Adj b a) : {a b : V} → Walk G a b → Walk G b a
+  | _, _, .nil x => .nil x
+  | _, _, .cons step rest => (reverse symm rest).snoc (symm step)
+
+theorem predecessor (p : Walk G u v) {z : V} (visited : z ∈ p.vertices) (notStart : z ≠ u) :
+    ∃ x ∈ p.vertices, G.Adj x z := by
+  induction p with
+  | nil => exact False.elim (notStart (List.mem_singleton.mp visited))
+  | @cons a b c step rest ih =>
+    have tail := (List.mem_cons.mp visited).resolve_left notStart
+    by_cases atHead : z = b
+    · exact ⟨a, List.mem_cons_self .., atHead.symm ▸ step⟩
+    · obtain ⟨x, inside, edge⟩ := ih tail atHead
+      exact ⟨x, List.mem_cons_of_mem _ inside, edge⟩
+
+theorem vertices_snoc (p : Walk G u v) (step : G.Adj v w) :
+    (p.snoc step).vertices = p.vertices ++ [w] := by
+  induction p with
+  | nil => rfl
+  | cons _ _ ih => simp only [snoc, append, vertices, List.cons_append]; exact congrArg (_ :: ·) (ih step)
+
+theorem closed_predecessor (p : Walk G u u) (positive : 0 < p.length) {z : V}
+    (visited : z ∈ p.vertices) : ∃ x ∈ p.vertices, G.Adj x z := by
+  by_cases equal : z = u
+  · subst z
+    rcases p.exists_snoc with ⟨eq, rfl⟩ | ⟨x, q, step, rfl⟩
+    · exact False.elim (Nat.lt_irrefl 0 positive)
+    · exact ⟨x, by rw [vertices_snoc]; exact List.mem_append_left _ q.end_mem, step⟩
+  · exact p.predecessor visited equal
+
+theorem suffix (p : Walk G u v) {z : V} (visited : z ∈ p.vertices) : Nonempty (Walk G z v) := by
+  induction p with
+  | nil => obtain rfl := List.mem_singleton.mp visited; exact ⟨.nil _⟩
+  | cons step rest ih =>
+    rcases List.mem_cons.mp visited with rfl | tail
+    · exact ⟨.cons step rest⟩
+    · exact ih tail
+
+theorem simple_suffix (p : Walk G u v) (simple : p.vertices.Nodup) {z : V} (visited : z ∈ p.vertices) :
+    ∃ q : Walk G z v, q.vertices.Nodup := by
+  induction p with
+  | nil => obtain rfl := List.mem_singleton.mp visited; exact ⟨.nil _, simple⟩
+  | cons step rest ih =>
+    rcases List.mem_cons.mp visited with rfl | tail
+    · exact ⟨.cons step rest, simple⟩
+    · exact ih (List.nodup_cons.mp simple).2 tail
+
+theorem simple_prefix (p : Walk G u v) (simple : p.vertices.Nodup) {z : V} (visited : z ∈ p.vertices) :
+    ∃ q : Walk G u z, q.vertices.Nodup ∧ q.vertices ⊆ p.vertices := by
+  induction p with
+  | nil => obtain rfl := List.mem_singleton.mp visited; exact ⟨.nil _, simple, fun _ h => h⟩
+  | cons step rest ih =>
+    rcases List.mem_cons.mp visited with rfl | tail
+    · exact ⟨.nil _, by simp [vertices], fun _ h => List.mem_singleton.mp h ▸ List.mem_cons_self ..⟩
+    · obtain ⟨q, distinct, sub⟩ := ih (List.nodup_cons.mp simple).2 tail
+      refine ⟨.cons step q, List.nodup_cons.mpr ⟨fun h => (List.nodup_cons.mp simple).1 (sub h), distinct⟩, ?_⟩
+      intro a member
+      exact (List.mem_cons.mp member).elim (fun eq => List.mem_cons.mpr (Or.inl eq))
+        (fun h => List.mem_cons_of_mem _ (sub h))
+
+theorem exists_simple (p : Walk G u v) : ∃ q : Walk G u v, q.vertices.Nodup := by
+  classical
+  induction p with
+  | nil => exact ⟨.nil _, by simp [vertices]⟩
+  | @cons a b c step _ ih =>
+    obtain ⟨q, distinct⟩ := ih
+    by_cases repeated : a ∈ q.vertices
+    · exact q.simple_suffix distinct repeated
+    · exact ⟨.cons step q, List.nodup_cons.mpr ⟨repeated, distinct⟩⟩
+
+def IsSimple (path : Walk G u v) : Prop := path.vertices.Nodup
+
+/-- The endpoint is repeated once to close the walk. -/
+def IsCycle (path : Walk G u u) : Prop := 0 < path.length ∧ path.vertices.dropLast.Nodup
+
+theorem reachable_of_positive_length (path : Walk G u v) (positive : 0 < path.length) :
+    Reachable G.Adj u v := by
+  induction path with
+  | nil => exact False.elim (Nat.lt_irrefl 0 positive)
+  | cons step rest ih =>
+    cases rest with
+    | nil => exact .single step
+    | cons next tail => exact (.single step : Reachable G.Adj _ _).trans (ih (Nat.zero_lt_succ _))
+
+theorem exists_positive_walk (path : Reachable G.Adj u v) :
+    ∃ walk : Walk G u v, 0 < walk.length := by
+  induction path with
+  | single step => exact ⟨.cons step (.nil _), Nat.zero_lt_succ _⟩
+  | tail _ step ih =>
+    obtain ⟨walk, _⟩ := ih
+    refine ⟨walk.append (.cons step (.nil _)), ?_⟩
+    rw [length_append]
+    exact Nat.zero_lt_succ _
+
+theorem dag_iff_no_closed_walk : G.DAG ↔ ∀ x (walk : Walk G x x), walk.length = 0 := by
+  constructor
+  · intro dag x walk
+    by_cases zero : walk.length = 0
+    · exact zero
+    · exact False.elim (dag x (walk.reachable_of_positive_length (Nat.zero_lt_of_ne_zero zero)))
+  · intro noClosedWalk x reachable
+    obtain ⟨walk, positive⟩ := exists_positive_walk reachable
+    rw [noClosedWalk x walk] at positive
+    exact Nat.lt_irrefl 0 positive
+
+theorem no_cycle_in_dag (dag : G.DAG) (walk : Walk G u u) : ¬ walk.IsCycle :=
+  fun cycle => dag u (walk.reachable_of_positive_length cycle.1)
+
+end Walk
+
+end QBD
+```
+
+#### `QBD.Core.EdgePath` (`code/lean/QBD/Core/EdgePath.lean`)
+
+```lean
+module
+
+public import QBD.Core.Walk
+
+@[expose] public section
+
+namespace QBD
+
+universe u
+
+variable {V : Type u}
+
+/-- Ordered edge lists retain the endpoints of a directed walk. -/
+def DirectedEdgePath (E : Edge V → Prop) (start finish : V) : List (Edge V) → Prop
+  | [] => start = finish
+  | e :: rest => E e ∧ e.1 = start ∧ DirectedEdgePath E e.2 finish rest
+
+instance directedEdgePathDecidable [DecidableEq V] (E : Edge V → Prop) [DecidablePred E]
+    (start finish : V) (path : List (Edge V)) : Decidable (DirectedEdgePath E start finish path) :=
+  match path with
+  | [] => inferInstanceAs (Decidable (start = finish))
+  | e :: rest =>
+    letI := directedEdgePathDecidable E e.2 finish rest
+    inferInstanceAs (Decidable (E e ∧ e.1 = start ∧ DirectedEdgePath E e.2 finish rest))
+
+def IsEdgePathMonotone (height : Edge V → Nat) (path : List (Edge V)) : Prop :=
+  path.Pairwise (fun e next => height e < height next)
+
+def IsAdjacentHeightIncreasing (height : Edge V → Nat) : List (Edge V) → Prop
+  | [] => True
+  | [_] => True
+  | e :: next :: rest => height e < height next ∧ IsAdjacentHeightIncreasing height (next :: rest)
+
+def IsSimple (start : V) (path : List (Edge V)) : Prop := (start :: path.map Prod.snd).Nodup
+
+instance [DecidableEq V] (start : V) (path : List (Edge V)) : Decidable (IsSimple start path) :=
+  inferInstanceAs (Decidable (start :: path.map Prod.snd).Nodup)
+
+def edgesFrom (start : V) : List V → List (Edge V)
+  | [] => []
+  | next :: rest => (start, next) :: edgesFrom next rest
+
+def cycleEdges : List V → List (Edge V)
+  | [] => []
+  | start :: rest => edgesFrom start (rest ++ [start])
+
+def IsSimpleCycle (E : Edge V → Prop) (vertices : List V) : Prop :=
+  vertices ≠ [] ∧ vertices.Nodup ∧ ∀ e ∈ cycleEdges vertices, E e
+
+instance [DecidableEq V] (E : Edge V → Prop) [DecidablePred E] (vertices : List V) :
+    Decidable (IsSimpleCycle E vertices) := by
+  unfold IsSimpleCycle
+  infer_instance
+
+theorem DirectedEdgePath.append {E : Edge V → Prop} {a b c : V} {p q : List (Edge V)}
+    (first : DirectedEdgePath E a b p) (second : DirectedEdgePath E b c q) :
+    DirectedEdgePath E a c (p ++ q) := by
+  induction p generalizing a with
+  | nil => exact (show a = b from first) ▸ second
+  | cons e rest ih => exact ⟨first.1, first.2.1, ih first.2.2⟩
+
+theorem DirectedEdgePath.edgesFrom_rebuild {E : Edge V → Prop} {a b : V} {path : List (Edge V)}
+    (directed : DirectedEdgePath E a b path) : edgesFrom a (path.map Prod.snd) = path := by
+  induction path generalizing a with
+  | nil => rfl
+  | cons e rest ih =>
+    obtain ⟨_, source, tail⟩ := directed
+    rw [← source]
+    change (e.1, e.2) :: edgesFrom e.2 (rest.map Prod.snd) = e :: rest
+    rw [ih tail]
+
+theorem Walk.directedEdgePath {G : DiGraph V} {a b : V} (walk : Walk G a b) :
+    DirectedEdgePath G.HasEdge a b walk.edges := by
+  induction walk with
+  | nil => rfl
+  | cons step rest ih => exact ⟨step, rfl, ih⟩
+
+theorem Reachable.prepend {R : V → V → Prop} {a b c : V} (step : R a b)
+    (rest : Reachable R b c) : Reachable R a c := (Reachable.single step).trans rest
+
+theorem Reachable.first {R : V → V → Prop} {a b : V} (path : Reachable R a b) : ∃ x, R a x := by
+  induction path with
+  | single edge => exact ⟨_, edge⟩
+  | tail _ _ ih => exact ih
+
+/-- A nonempty relation chain with its number of steps. -/
+inductive RelationChain (R : V → V → Prop) : Nat → V → V → Prop where
+  | one {a b} : R a b → RelationChain R 1 a b
+  | cons {a b c m} : R a b → RelationChain R m b c → RelationChain R (m + 1) a c
+
+theorem RelationChain.toReachable {R : V → V → Prop} {m : Nat} {a b : V}
+    (chain : RelationChain R m a b) : Reachable R a b := by
+  induction chain with
+  | one edge => exact .single edge
+  | cons edge _ ih => exact .prepend edge ih
+
+theorem RelationChain.snoc {R : V → V → Prop} {m : Nat} {a b c : V}
+    (chain : RelationChain R m a b) (edge : R b c) : RelationChain R (m + 1) a c := by
+  induction chain with
+  | one first => exact .cons first (.one edge)
+  | cons first _ ih => exact .cons first (ih edge)
+
+theorem Reachable.toChain {R : V → V → Prop} {a b : V} (path : Reachable R a b) :
+    ∃ m, RelationChain R m a b := by
+  induction path with
+  | single edge => exact ⟨1, .one edge⟩
+  | tail _ edge ih =>
+    obtain ⟨m, initial⟩ := ih
+    exact ⟨m + 1, initial.snoc edge⟩
+
+end QBD
+```
+
+#### `QBD.Core.Finite` (`code/lean/QBD/Core/Finite.lean`)
+
+```lean
+module
+
+public import QBD.Core.Graph
+
+@[expose] public section
+
+namespace QBD
+
+universe u
+
+/-- Enumerate all lists of entries from a finite alphabet up to a length bound. -/
+def boundedLists {α : Type u} (alphabet : List α) : Nat → List (List α)
+  | 0 => [[]]
+  | bound + 1 => [] :: alphabet.flatMap (fun a => (boundedLists alphabet bound).map (a :: ·))
+
+theorem mem_boundedLists {n bound : Nat} {xs : List (Fin n)} (length : xs.length ≤ bound) :
+    xs ∈ boundedLists (List.finRange n) bound := by
+  induction bound generalizing xs with
+  | zero => simp [List.length_eq_zero_iff.mp (Nat.eq_zero_of_le_zero length), boundedLists]
+  | succ bound ih =>
+    cases xs with
+    | nil => simp [boundedLists]
+    | cons v rest =>
+      exact List.mem_cons_of_mem _ (List.mem_flatMap.mpr ⟨v, List.mem_finRange v,
+        List.mem_map.mpr ⟨rest, ih (by simpa using length), rfl⟩⟩)
+
+theorem nodup_fin_length {n : Nat} {xs : List (Fin n)} (distinct : xs.Nodup) : xs.length ≤ n := by
+  simpa using distinct.length_le_of_subset (fun v _ => List.mem_finRange v)
+
+instance finForallDecidable {n : Nat} (P : Fin n → Prop) [DecidablePred P] : Decidable (∀ v, P v) :=
+  decidable_of_iff (∀ v ∈ List.finRange n, P v)
+    ⟨fun all v => all v (List.mem_finRange v), fun all v _ => all v⟩
+
+-- Compress the indices of `Fin (n + 1)` after removing one index.
+def removeIndex {n : Nat} (hole x : Fin (n + 1)) (different : x ≠ hole) : Fin n :=
+  if below : x.val < hole.val then ⟨x.val, Nat.lt_of_lt_of_le below (Nat.le_of_lt_succ hole.isLt)⟩
+  else ⟨x.val - 1, by
+    have ne : x.val ≠ hole.val := fun eq => different (Fin.ext eq)
+    have bound := x.isLt
+    omega⟩
+
+-- Expand a compressed index, skipping the removed index.
+def insertIndex {n : Nat} (hole : Fin (n + 1)) (x : Fin n) : Fin (n + 1) :=
+  if x.val < hole.val then ⟨x.val, by omega⟩ else ⟨x.val + 1, by omega⟩
+
+-- The expanded index lies outside the hole.
+/-- The retained index is below the hole or its successor is strictly above it. -/
+theorem insertIndex_ne {n : Nat} (hole : Fin (n + 1)) (x : Fin n) :
+    insertIndex hole x ≠ hole := by
+  intro eq
+  have values := congrArg Fin.val eq
+  unfold insertIndex at values
+  split at values <;> simp only at values <;> omega
+
+-- Expansion recovers every original index other than the hole.
+/-- Compression subtracts one only above the deleted index, where expansion adds it back. -/
+private theorem insert_removeIndex {n : Nat} (hole x : Fin (n + 1)) (different : x ≠ hole) :
+    insertIndex hole (removeIndex hole x different) = x := by
+  have ne : x.val ≠ hole.val := fun eq => different (Fin.ext eq)
+  apply Fin.ext
+  unfold removeIndex
+  split <;> rename_i side
+  · unfold insertIndex
+    simp only [ite_eq_left side]
+  · have notBelow : ¬ x.val - 1 < hole.val := by omega
+    unfold insertIndex
+    simp only [ite_eq_right notBelow]
+    omega
+
+-- Compression recovers the index used to expand outside the hole.
+/-- Expanding and then deleting the skipped index leaves a compressed index unchanged. -/
+private theorem remove_insertIndex {n : Nat} (hole : Fin (n + 1)) (x : Fin n) :
+    removeIndex hole (insertIndex hole x) (insertIndex_ne hole x) = x := by
+  apply Fin.ext
+  by_cases below : x.val < hole.val
+  · have expandedBelow : (insertIndex hole x).val < hole.val := by
+      simpa only [insertIndex, ite_eq_left below] using below
+    rw [removeIndex, dite_eq_left expandedBelow]
+    simp only [insertIndex, ite_eq_left below]
+  · have expandedNotBelow : ¬ (insertIndex hole x).val < hole.val := by
+      simp only [insertIndex, ite_eq_right below]
+      omega
+    rw [removeIndex, dite_eq_right expandedNotBelow]
+    change (insertIndex hole x).val - 1 = x.val
+    simp only [insertIndex, ite_eq_right below]
+    omega
+
+-- Injecting into a finite index type cannot increase its cardinality.
+/-- Delete the last source index and its image, then apply induction on the target size. -/
+theorem injective_history_capacity {h M : Nat} (encode : Fin h → Fin M)
+    (injective : ∀ ⦃i j⦄, encode i = encode j → i = j) : h ≤ M := by
+  induction M generalizing h with
+  | zero =>
+    cases h with
+    | zero => exact Nat.le_refl _
+    | succ h => exact Fin.elim0 (encode ⟨0, Nat.zero_lt_succ h⟩)
+  | succ M ih =>
+    cases h with
+    | zero => exact Nat.zero_le _
+    | succ h =>
+      let hole := encode (Fin.last h)
+      have avoids (i : Fin h) : encode i.castSucc ≠ hole := by
+        intro eq
+        have same := congrArg Fin.val (injective eq)
+        exact (Nat.ne_of_lt i.isLt) same
+      let reduced (i : Fin h) := removeIndex hole (encode i.castSucc) (avoids i)
+      have reducedInjective : ∀ ⦃i j⦄, reduced i = reduced j → i = j := by
+        intro i j eq
+        have expanded := congrArg (insertIndex hole) eq
+        change insertIndex hole (removeIndex hole _ _) = insertIndex hole (removeIndex hole _ _) at expanded
+        rw [insert_removeIndex, insert_removeIndex] at expanded
+        have same := congrArg Fin.val (injective expanded)
+        exact Fin.ext same
+      exact Nat.succ_le_succ (ih reduced reducedInjective)
+
+-- Pigeonhole collisions can be given in increasing observation order.
+/-- If all distinct indices had distinct images, capacity would imply `m + 1 ≤ m`. -/
+theorem finite_pigeonhole (m : Nat) (f : Fin (m + 1) → Fin m) :
+    ∃ i j, i < j ∧ f i = f j := by
+  classical
+  by_cases collision : ∃ i j, i < j ∧ f i = f j
+  · exact collision
+  · have injective : ∀ ⦃i j⦄, f i = f j → i = j := by
+      intro i j same
+      rcases Nat.lt_trichotomy i.val j.val with before | equal | after
+      · exact False.elim (collision ⟨i, j, before, same⟩)
+      · exact Fin.ext equal
+      · exact False.elim (collision ⟨j, i, after, same.symm⟩)
+    exact False.elim ((Nat.not_succ_le_self m) (injective_history_capacity f injective))
+
+-- Row-major indexing of a product of two finite index types.
+def productIndex {m n : Nat} (row : Fin m) (column : Fin n) : Fin (m * n) :=
+  ⟨row.val * n + column.val, by
+    have up := Nat.mul_le_mul_right n (Nat.succ_le_of_lt row.isLt)
+    rw [Nat.succ_mul] at up
+    omega⟩
+
+-- Quotient and remainder recover both coordinates of a product index.
+/-- The column is strictly less than the row width, so it cannot carry into the row. -/
+private theorem productIndex_injective {m n : Nat} {a c : Fin m} {b d : Fin n}
+    (equal : productIndex a b = productIndex c d) : a = c ∧ b = d := by
+  have positive := Nat.lt_of_le_of_lt (Nat.zero_le _) b.isLt
+  have values : a.val * n + b.val = c.val * n + d.val := congrArg Fin.val equal
+  have columns := congrArg (· % n) values
+  rw [Nat.mul_add_mod_self_right, Nat.mul_add_mod_self_right,
+    Nat.mod_eq_of_lt b.isLt, Nat.mod_eq_of_lt d.isLt] at columns
+  refine ⟨Fin.ext ?_, Fin.ext columns⟩
+  have rows := congrArg (· / n) values
+  rw [Nat.add_comm (a.val * n), Nat.add_comm (c.val * n),
+    Nat.add_mul_div_right _ _ positive, Nat.add_mul_div_right _ _ positive,
+    Nat.div_eq_of_lt b.isLt, Nat.div_eq_of_lt d.isLt, Nat.zero_add, Nat.zero_add] at rows
+  exact rows
+
+/-- More observations than an injective finite state code can represent force recurrence. -/
+theorem finite_trajectory_recurrence {S : Type u} (m : Nat) (encode : S → Fin m)
+    (injective : ∀ ⦃a b⦄, encode a = encode b → a = b) (trajectory : Fin (m + 1) → S) :
+    ∃ i j, i < j ∧ trajectory i = trajectory j := by
+  obtain ⟨i, j, ordered, collision⟩ := finite_pigeonhole m (fun t => encode (trajectory t))
+  exact ⟨i, j, ordered, injective collision⟩
+
+-- The two endpoints determine an off-diagonal pair.
+/-- Proofs of different endpoints identify the same edge once its endpoints agree. -/
+private theorem offDiagonal_ext {N : Nat} {a b : OffDiagonal N}
+    (source : a.source = b.source) (target : a.target = b.target) : a = b := by
+  cases a
+  cases b
+  cases source
+  cases target
+  rfl
+
+-- Index each source row by the targets remaining after removing its diagonal entry.
+def offDiagonalIndex : {N : Nat} → OffDiagonal N → Fin (N * (N - 1))
+  | 0, edge => Fin.elim0 edge.source
+  | _n + 1, edge => productIndex edge.source (removeIndex edge.source edge.target edge.different)
+
+-- Recover the source and the target from an off-diagonal coordinate.
+def offDiagonalAt : {N : Nat} → Fin (N * (N - 1)) → OffDiagonal N
+  | 0, i => Fin.elim0 i
+  | n + 1, i =>
+    have positive : 0 < n := by
+      have bound := i.isLt
+      change i.val < (n + 1) * n at bound
+      by_cases zero : n = 0
+      · simp [zero] at bound
+      · omega
+    let source : Fin (n + 1) := ⟨i.val / n, (Nat.div_lt_iff_lt_mul positive).2 i.isLt⟩
+    let column : Fin n := ⟨i.val % n, Nat.mod_lt _ positive⟩
+    ⟨source, insertIndex source column, insertIndex_ne source column⟩
+
+-- Every ordered pair is recovered from its coordinate.
+/-- Quotient and remainder recover the compressed position, then expansion skips the diagonal. -/
+theorem offDiagonal_at_index {N : Nat} (edge : OffDiagonal N) :
+    offDiagonalAt (offDiagonalIndex edge) = edge := by
+  cases N with
+  | zero => exact Fin.elim0 edge.source
+  | succ n =>
+    obtain ⟨source, target, different⟩ := edge
+    let column := removeIndex source target different
+    have positive := Nat.lt_of_le_of_lt (Nat.zero_le _) column.isLt
+    have row : (source.val * n + column.val) / n = source.val := by
+      rw [Nat.add_comm, Nat.add_mul_div_right _ _ positive, Nat.div_eq_of_lt column.isLt, Nat.zero_add]
+    have col : (source.val * n + column.val) % n = column.val := Nat.mul_add_mod_of_lt column.isLt
+    have sameSource : (offDiagonalAt (offDiagonalIndex ⟨source, target, different⟩)).source = source :=
+      Fin.ext row
+    have sameColumn : (⟨(source.val * n + column.val) % n, Nat.mod_lt _ positive⟩ : Fin n) = column :=
+      Fin.ext col
+    have sameTarget : (offDiagonalAt (offDiagonalIndex ⟨source, target, different⟩)).target = target := by
+      change insertIndex (offDiagonalAt (offDiagonalIndex ⟨source, target, different⟩)).source
+        ⟨(source.val * n + column.val) % n, Nat.mod_lt _ positive⟩ = target
+      rw [sameSource, sameColumn, insert_removeIndex]
+    exact offDiagonal_ext sameSource sameTarget
+
+-- Every coordinate is recovered from its ordered pair.
+/-- Deleting the expanded target position recovers the remainder in the division algorithm. -/
+theorem offDiagonal_index_at {N : Nat} (i : Fin (N * (N - 1))) :
+    offDiagonalIndex (offDiagonalAt i) = i := by
+  cases N with
+  | zero => exact Fin.elim0 i
+  | succ n =>
+    have positive : 0 < n := by
+      have bound := i.isLt
+      change i.val < (n + 1) * n at bound
+      by_cases zero : n = 0
+      · simp [zero] at bound
+      · omega
+    let source := (offDiagonalAt i).source
+    let column : Fin n := ⟨i.val % n, Nat.mod_lt _ positive⟩
+    change productIndex source (removeIndex source (insertIndex source column) (insertIndex_ne _ _)) = i
+    rw [remove_insertIndex]
+    apply Fin.ext
+    change i.val / n * n + i.val % n = i.val
+    rw [Nat.mul_comm, Nat.add_comm, Nat.mod_add_div]
+
+-- Encode a finite Boolean vector by adding the last bit as the least significant digit.
+def bitVectorCode : (n : Nat) → (Fin n → Bool) → Fin (2 ^ n)
+  | 0, _ => ⟨0, by decide⟩
+  | n + 1, bits =>
+    let earlier := bitVectorCode n (fun i => bits i.castSucc)
+    let digit := (bits (Fin.last n)).toNat
+    ⟨2 * earlier.val + digit, by
+      have digitBound : digit < 2 := by
+        dsimp [digit]
+        cases bits (Fin.last n) <;> decide
+      have prefixBound := earlier.isLt
+      rw [Nat.pow_succ, Nat.mul_comm (2 ^ n)]
+      omega⟩
+
+-- Boolean vector codes distinguish all coordinates.
+/-- Equality of codes gives equality of the final bit and of the two prefix codes. -/
+private theorem bitVectorCode_injective (n : Nat) {a b : Fin n → Bool}
+    (same : bitVectorCode n a = bitVectorCode n b) : a = b := by
+  induction n with
+  | zero => funext i; exact Fin.elim0 i
+  | succ n ih =>
+    have values := congrArg Fin.val same
+    change 2 * (bitVectorCode n (fun i => a i.castSucc)).val + (a (Fin.last n)).toNat =
+      2 * (bitVectorCode n (fun i => b i.castSucc)).val + (b (Fin.last n)).toNat at values
+    have digitBound (digit : Bool) : digit.toNat < 2 := by cases digit <;> decide
+    have aDigit := digitBound (a (Fin.last n))
+    have bDigit := digitBound (b (Fin.last n))
+    have digits : (a (Fin.last n)).toNat = (b (Fin.last n)).toNat := by omega
+    have sameLast : a (Fin.last n) = b (Fin.last n) := by
+      revert digits
+      cases a (Fin.last n) <;> cases b (Fin.last n) <;> decide
+    have sameEarlier : (bitVectorCode n (fun i => a i.castSucc)).val =
+        (bitVectorCode n (fun i => b i.castSucc)).val := by omega
+    have prefixes := ih (Fin.ext sameEarlier)
+    funext i
+    exact Fin.lastCases sameLast (fun j => congrFun prefixes j) i
+
+/-- Encode each off-diagonal adjacency bit into a finite state index. -/
+def loopFreeAdjacencyCode (N : Nat) (adjacency : LoopFreeAdjacency N) : Fin (2 ^ (N * (N - 1))) :=
+  bitVectorCode _ (fun i => adjacency (offDiagonalAt i))
+
+theorem loopFreeAdjacencyCode_injective {N : Nat} {a b : LoopFreeAdjacency N}
+    (equal : loopFreeAdjacencyCode N a = loopFreeAdjacencyCode N b) : a = b := by
+  funext edge
+  have bits := congrFun (bitVectorCode_injective _ equal) (offDiagonalIndex edge)
+  simpa only [offDiagonal_at_index] using bits
+
+-- The active ordered pairs of an adjacency, listed in coordinate order.
+def activeEdges {N : Nat} (adjacency : LoopFreeAdjacency N) : List (OffDiagonal N) :=
+  (List.ofFn (fun i : Fin (N * (N - 1)) => offDiagonalAt i)).filter adjacency
+
+-- Count the active ordered pairs at a snapshot.
+def edgeCount {N : Nat} (adjacency : LoopFreeAdjacency N) : Nat := (activeEdges adjacency).length
+
+-- An active edge excludes the reversed edge at the same snapshot.
+def AsymmetricAdjacency {N : Nat} (adjacency : LoopFreeAdjacency N) : Prop :=
+  ∀ edge, adjacency edge = true → adjacency edge.reverse = false
+
+-- The active list is duplicate-free and contains precisely the present edges.
+/-- The off-diagonal coordinates enumerate distinct edges, and filtering preserves distinctness. -/
+private theorem activeEdges_spec {N : Nat} (adjacency : LoopFreeAdjacency N) :
+    (activeEdges adjacency).Nodup ∧ ∀ edge, edge ∈ activeEdges adjacency ↔ adjacency edge = true := by
+  constructor
+  · have allDistinct : (List.ofFn (fun i : Fin (N * (N - 1)) => offDiagonalAt i)).Nodup := by
+      apply List.nodup_iff_eq_of_getElem_eq.2
+      intro i j hi hj eq
+      simp only [List.getElem_ofFn] at eq
+      have indices := congrArg offDiagonalIndex eq
+      rw [offDiagonal_index_at, offDiagonal_index_at] at indices
+      exact congrArg Fin.val indices
+    exact allDistinct.filter _
+  · intro edge
+    unfold activeEdges
+    rw [List.mem_filter]
+    refine ⟨And.right, fun present => ⟨?_, present⟩⟩
+    exact List.mem_ofFn.2 ⟨offDiagonalIndex edge, offDiagonal_at_index edge⟩
+
+-- An asymmetric loop-free graph uses at most half the off-diagonal pairs.
+/-- Assign each active edge both its own coordinate and the unused reverse coordinate.
+    Asymmetry separates the two classes, and reversal is injective. -/
+theorem asymmetric_adjacency_edge_bound {N : Nat} (adjacency : LoopFreeAdjacency N)
+    (asymmetric : AsymmetricAdjacency adjacency) :
+    2 * edgeCount adjacency ≤ N * (N - 1) ∧ edgeCount adjacency ≤ N * (N - 1) / 2 := by
+  let edges := activeEdges adjacency
+  let count := edgeCount adjacency
+  have posInList (i : Fin (2 * count)) : i.val / 2 < edges.length := by
+    change i.val / 2 < count
+    have bound := i.isLt
+    omega
+  let edgeAt (i : Fin (2 * count)) := edges[i.val / 2]'(posInList i)
+  let oriented (i : Fin (2 * count)) := if i.val % 2 = 0 then edgeAt i else (edgeAt i).reverse
+  have present (i : Fin (2 * count)) : adjacency (edgeAt i) = true :=
+    (activeEdges_spec adjacency).2 _ |>.1 (List.getElem_mem (posInList i))
+  have sameEdgeIndex {i j : Fin (2 * count)} (eq : edgeAt i = edgeAt j) : i.val / 2 = j.val / 2 :=
+    (activeEdges_spec adjacency).1.eq_of_getElem_eq (posInList i) (posInList j) eq
+  have sameOrientation {i j : Fin (2 * count)} (eq : oriented i = oriented j) : i = j := by
+    have orientation (k : Fin (2 * count)) : adjacency (oriented k) = decide (k.val % 2 = 0) := by
+      by_cases even : k.val % 2 = 0
+      · simpa [oriented, even] using present k
+      · simpa [oriented, even] using asymmetric (edgeAt k) (present k)
+    have parityTest := congrArg adjacency eq
+    rw [orientation, orientation] at parityTest
+    have parity : i.val % 2 = j.val % 2 := by
+      by_cases even : i.val % 2 = 0 <;> by_cases other : j.val % 2 = 0 <;>
+        simp [even, other] at parityTest <;> omega
+    have original : edgeAt i = edgeAt j := by
+      by_cases even : i.val % 2 = 0
+      · have other : j.val % 2 = 0 := parity ▸ even
+        simpa [oriented, even, other] using eq
+      · have other : ¬ j.val % 2 = 0 := parity ▸ even
+        have reversed : (edgeAt i).reverse = (edgeAt j).reverse := by
+          simpa [oriented, even, other] using eq
+        exact congrArg OffDiagonal.reverse reversed
+    have positions := sameEdgeIndex original
+    apply Fin.ext
+    omega
+  have doubled : 2 * count ≤ N * (N - 1) :=
+    injective_history_capacity (fun i => offDiagonalIndex (oriented i)) (by
+      intro i j eq
+      exact sameOrientation (by simpa only [offDiagonal_at_index] using congrArg offDiagonalAt eq))
+  exact ⟨doubled, (Nat.le_div_iff_mul_le (by decide : 0 < 2)).2
+    (by rwa [Nat.mul_comm count 2])⟩
+
+-- An unordered pair of distinct vertices, represented in canonical increasing order.
+structure OrderedPair (N : Nat) where
+  source : Fin N
+  target : Fin N
+  ordered : source.val < target.val
+
+-- Enumerate all strictly increasing vertex pairs in `Fin N`.
+def orderedPairs : (N : Nat) → List (OrderedPair N)
+  | 0 => []
+  | n + 1 =>
+    (orderedPairs n).map (fun p => ⟨p.source.castSucc, p.target.castSucc, p.ordered⟩) ++
+      (List.finRange n).map (fun i => ⟨i.castSucc, Fin.last n, i.isLt⟩)
+
+private theorem mul_succ_step (k : Nat) : (k + 2) * (k + 1) = (k + 1) * k + 2 * (k + 1) := by
+  calc
+    (k + 2) * (k + 1) = (k + 1) * (k + 2) := Nat.mul_comm _ _
+    _ = (k + 1) * k + (k + 1) * 2 := Nat.mul_add (k + 1) k 2
+    _ = (k + 1) * k + 2 * (k + 1) := by rw [Nat.mul_comm (k + 1) 2]
+
+private theorem even_mul_pred (n : Nat) : 2 ∣ n * (n - 1) := by
+  induction n with
+  | zero => exact ⟨0, rfl⟩
+  | succ k ih =>
+    cases k with
+    | zero => exact ⟨0, rfl⟩
+    | succ m =>
+      obtain ⟨q, hq⟩ := ih
+      refine ⟨q + (m + 1), ?_⟩
+      simp only [Nat.succ_sub_one] at hq ⊢
+      rw [mul_succ_step, hq]
+      omega
+
+-- There are exactly `N * (N - 1) / 2` unordered pairs of distinct vertices.
+theorem orderedPairs_length (N : Nat) : (orderedPairs N).length = N * (N - 1) / 2 := by
+  induction N with
+  | zero => rfl
+  | succ n ih =>
+    simp only [orderedPairs, List.length_append, List.length_map, List.length_finRange, ih,
+      Nat.succ_sub_one]
+    cases n with
+    | zero => rfl
+    | succ k =>
+      obtain ⟨q, hq⟩ := even_mul_pred (k + 1)
+      simp only [Nat.succ_sub_one] at hq ⊢
+      rw [mul_succ_step, hq, ← Nat.mul_add, Nat.mul_div_cancel_left _ (by decide : 0 < 2),
+        Nat.mul_div_cancel_left _ (by decide : 0 < 2)]
+
+-- Every strictly increasing pair appears in the canonical enumeration.
+theorem orderedPairs_complete {N : Nat} (p : OrderedPair N) : p ∈ orderedPairs N := by
+  induction N with
+  | zero => exact Fin.elim0 p.source
+  | succ n ih =>
+    simp only [orderedPairs, List.mem_append, List.mem_map, List.mem_finRange, true_and]
+    by_cases hLast : p.target.val = n
+    · right
+      have hsLt : p.source.val < n := by have := p.ordered; omega
+      refine ⟨⟨p.source.val, hsLt⟩, ?_⟩
+      cases p with
+      | mk s t ord =>
+        have hs : (⟨s.val, hsLt⟩ : Fin n).castSucc = s := Fin.ext rfl
+        have ht : Fin.last n = t := Fin.ext hLast.symm
+        cases hs; cases ht; rfl
+    · left
+      have htLt : p.target.val < n := by
+        have := p.target.isLt
+        omega
+      have hsLt : p.source.val < n := Nat.lt_trans p.ordered htLt
+      refine ⟨⟨⟨p.source.val, hsLt⟩, ⟨p.target.val, htLt⟩, p.ordered⟩, ih _, ?_⟩
+      cases p; rfl
+
+-- Encode a list of ternary digits into `Fin (3 ^ digits.length)`.
+def ternaryListCode : (digits : List (Fin 3)) → Fin (3 ^ digits.length)
+  | [] => ⟨0, by decide⟩
+  | d :: rest =>
+    let tailCode := ternaryListCode rest
+    ⟨d.val + 3 * tailCode.val, by
+      have hd := d.isLt
+      have ht := tailCode.isLt
+      rw [List.length_cons, Nat.pow_succ, Nat.mul_comm (3 ^ rest.length)]
+      omega⟩
+
+private theorem ternaryListCode_injective :
+    ∀ {a b : List (Fin 3)}, a.length = b.length →
+      (ternaryListCode a).val = (ternaryListCode b).val → a = b
+  | [], [], _, _ => rfl
+  | _ :: _, [], h, _ => by simp at h
+  | [], _ :: _, h, _ => by simp at h
+  | da :: ra, db :: rb, hLen, hVal => by
+    have hLen' : ra.length = rb.length := by simpa using hLen
+    change da.val + 3 * (ternaryListCode ra).val = db.val + 3 * (ternaryListCode rb).val at hVal
+    have hda := da.isLt
+    have hdb := db.isLt
+    have hDigit : da.val = db.val := by omega
+    have hTail : (ternaryListCode ra).val = (ternaryListCode rb).val := by omega
+    rw [Fin.ext hDigit, ternaryListCode_injective hLen' hTail]
+
+-- Canonical forward and reverse off-diagonal edges of a strictly increasing pair.
+def OrderedPair.forward {N : Nat} (p : OrderedPair N) : OffDiagonal N :=
+  ⟨p.source, p.target, fun h => Nat.ne_of_gt p.ordered (congrArg Fin.val h)⟩
+
+def OrderedPair.backward {N : Nat} (p : OrderedPair N) : OffDiagonal N :=
+  ⟨p.target, p.source, fun h => Nat.ne_of_lt p.ordered (congrArg Fin.val h)⟩
+
+-- Ternary state of an unordered pair under an asymmetric adjacency: 0 absent, 1 forward, 2 reverse.
+def pairOrientationState {N : Nat} (adjacency : LoopFreeAdjacency N) (p : OrderedPair N) : Fin 3 :=
+  if adjacency p.forward then ⟨1, by decide⟩
+  else if adjacency p.backward then ⟨2, by decide⟩
+  else ⟨0, by decide⟩
+
+/-- Encode an asymmetric loop-free adjacency into `Fin (3 ^ (N * (N - 1) / 2))`. -/
+def asymmetricAdjacencyCode (N : Nat) (adjacency : LoopFreeAdjacency N) :
+    Fin (3 ^ (N * (N - 1) / 2)) :=
+  let digits := (orderedPairs N).map (pairOrientationState adjacency)
+  have hLen : digits.length = N * (N - 1) / 2 := by
+    simp [digits, orderedPairs_length]
+  Fin.cast (congrArg (3 ^ ·) hLen) (ternaryListCode digits)
+
+theorem asymmetricAdjacencyCode_injective {N : Nat} {a b : LoopFreeAdjacency N}
+    (ha : AsymmetricAdjacency a) (hb : AsymmetricAdjacency b)
+    (equal : asymmetricAdjacencyCode N a = asymmetricAdjacencyCode N b) : a = b := by
+  have hVal : (ternaryListCode ((orderedPairs N).map (pairOrientationState a))).val =
+      (ternaryListCode ((orderedPairs N).map (pairOrientationState b))).val := by
+    simpa [asymmetricAdjacencyCode] using congrArg Fin.val equal
+  have hList : (orderedPairs N).map (pairOrientationState a) =
+      (orderedPairs N).map (pairOrientationState b) :=
+    ternaryListCode_injective (by simp) hVal
+  have hPair : ∀ p : OrderedPair N, pairOrientationState a p = pairOrientationState b p := by
+    intro p
+    have hMem := orderedPairs_complete p
+    have hEq : ∀ (xs : List (OrderedPair N)),
+        xs.map (pairOrientationState a) = xs.map (pairOrientationState b) →
+        ∀ x ∈ xs, pairOrientationState a x = pairOrientationState b x := by
+      intro xs
+      induction xs with
+      | nil => intro _ _ h; cases h
+      | cons y ys ih =>
+        intro h x hx
+        simp only [List.map_cons, List.cons.injEq] at h
+        rcases List.mem_cons.1 hx with rfl | hTail
+        · exact h.1
+        · exact ih h.2 x hTail
+    exact hEq (orderedPairs N) hList p hMem
+  funext edge
+  obtain ⟨u, v, hne⟩ := edge
+  have hLtOrGt : u.val < v.val ∨ v.val < u.val := by
+    have : v.val ≠ u.val := fun h => hne (Fin.ext h)
+    omega
+  rcases hLtOrGt with hlt | hgt
+  · let p : OrderedPair N := ⟨u, v, hlt⟩
+    have hEdge : (⟨u, v, hne⟩ : OffDiagonal N) = p.forward := rfl
+    rw [hEdge]
+    have hp := congrArg Fin.val (hPair p)
+    unfold pairOrientationState at hp
+    cases hau : a p.forward <;> cases hbu : b p.forward
+    · rfl
+    · simp only [hau, hbu, Bool.false_eq_true, ↓reduceIte] at hp
+      split at hp <;> simp at hp
+    · simp only [hau, hbu, Bool.false_eq_true, ↓reduceIte] at hp
+      split at hp <;> simp at hp
+    · rfl
+  · let p : OrderedPair N := ⟨v, u, hgt⟩
+    have hEdge : (⟨u, v, hne⟩ : OffDiagonal N) = p.backward := rfl
+    rw [hEdge]
+    have hp := congrArg Fin.val (hPair p)
+    unfold pairOrientationState at hp
+    cases hau : a p.backward <;> cases hbu : b p.backward
+    · rfl
+    · have hbRev : b p.forward = false := hb p.backward hbu
+      simp only [hau, hbu, hbRev, Bool.false_eq_true, ↓reduceIte] at hp
+      split at hp <;> simp at hp
+    · have haRev : a p.forward = false := ha p.backward hau
+      simp only [hau, hbu, haRev, Bool.false_eq_true, ↓reduceIte] at hp
+      split at hp <;> simp at hp
+    · rfl
+
+-- Sum a natural quantity over the vertices or other indices of a finite type.
+def finSum {n : Nat} (f : Fin n → Nat) : Nat := ((List.finRange n).map f).sum
+
+end QBD
+```
+
+#### `QBD.Core.Timestamp` (`code/lean/QBD/Core/Timestamp.lean`)
+
+```lean
+module
+
+public import QBD.Core.Walk
+
+@[expose] public section
+
+namespace QBD
+
+universe u
+
+/-- A directed adjacency table and the creation height at each coordinate. -/
+structure TimestampedGraph (V : Type u) (Membership : Type := Bool) where
+  E : Edge V → Membership
+  H : Edge V → Nat
+
+theorem TimestampedGraph.ext {V : Type u} {Membership : Type}
+    {first second : TimestampedGraph V Membership}
+    (adjacency : first.E = second.E) (heights : first.H = second.H) : first = second := by
+  cases first
+  cases second
+  exact (TimestampedGraph.mk.injEq ..).mpr ⟨adjacency, heights⟩
+
+def TimestampedGraph.toDiGraph {V : Type u} (G : TimestampedGraph V) : DiGraph V :=
+  ⟨fun u v => G.E (u, v) = true⟩
+
+abbrev TimestampedGraph.edges {V : Type u} (G : TimestampedGraph V) (e : Edge V) : Prop :=
+  G.E e = true
+
+abbrev TimestampedGraph.height {V : Type u} (G : TimestampedGraph V) : Edge V → Nat := G.H
+
+@[simp] theorem TimestampedGraph.toDiGraph_adj {V : Type u} (G : TimestampedGraph V) (a b : V) :
+    G.toDiGraph.Adj a b ↔ G.edges (a, b) := Iff.rfl
+
+instance {V : Type u} (G : TimestampedGraph V) (a b : V) : Decidable (G.toDiGraph.Adj a b) :=
+  inferInstanceAs (Decidable (G.E (a, b) = true))
+
+def TimestampedGraph.ofOptionalHeights {V : Type u} (heightAt : Edge V → Option Nat) : TimestampedGraph V :=
+  ⟨fun e => (heightAt e).isSome, fun e => (heightAt e).getD 0⟩
+
+abbrev RelTimestampedGraph (V : Type u) := TimestampedGraph V Prop
+
+abbrev RelTimestampedGraph.edges {V : Type u} (G : RelTimestampedGraph V) : Edge V → Prop := G.E
+
+abbrev RelTimestampedGraph.height {V : Type u} (G : RelTimestampedGraph V) : Edge V → Nat := G.H
+
+def TimestampedGraph.toRel {V : Type u} (G : TimestampedGraph V) : RelTimestampedGraph V :=
+  ⟨G.edges, G.H⟩
+
+@[simp] theorem TimestampedGraph.toRel_edges {V : Type u} (G : TimestampedGraph V) (e : Edge V) :
+    G.toRel.edges e ↔ G.edges e := Iff.rfl
+
+@[simp] theorem TimestampedGraph.toRel_height {V : Type u} (G : TimestampedGraph V) (e : Edge V) :
+    G.toRel.height e = G.height e := rfl
+
+/-- The heights increase across direct dependencies between occurrences. -/
+def StrictCausalMonotonicity {Ω : Type u} (D : Ω → Ω → Prop) (h : Ω → Nat) : Prop :=
+  ∀ ⦃ω η⦄, D ω η → h ω < h η
+
+theorem StrictCausalMonotonicity.onReachable {Ω : Type u} {D : Ω → Ω → Prop} {h : Ω → Nat}
+    (monotone : StrictCausalMonotonicity D h) : StrictCausalMonotonicity (Reachable D) h := by
+  intro ω η path
+  induction path with
+  | single step => exact monotone step
+  | tail _ step ih => exact Nat.lt_trans ih (monotone step)
+
+theorem StrictCausalMonotonicity.dag {Ω : Type u} {D : Ω → Ω → Prop} {h : Ω → Nat}
+    (monotone : StrictCausalMonotonicity D h) : (DiGraph.mk D).DAG :=
+  fun ω loop => Nat.lt_irrefl (h ω) (monotone.onReachable loop)
+
+variable {Ω : Type u}
+
+-- An attained maximum among zero and the heights of the selected elements.
+def AttainedHeightMaximum (selected : Ω → Prop) (h : Ω → Nat) (m : Nat) : Prop :=
+  (∀ ω, selected ω → h ω ≤ m) ∧ (m = 0 ∨ ∃ ω, selected ω ∧ m = h ω)
+
+/-- The maximum active incoming height, with zero included for a source without incoming edges. -/
+def TimestampedGraph.incomingMaximum {N : Nat} (G : TimestampedGraph (Fin N)) (source : Fin N) : Nat :=
+  (0 :: (inNeighbors G.E source).map (fun x => G.H (x, source))).max (by simp)
+
+theorem TimestampedGraph.incomingMaximum_spec {N : Nat} (G : TimestampedGraph (Fin N))
+    (source : Fin N) : AttainedHeightMaximum (fun x => G.E (x, source) = true)
+      (fun x => G.H (x, source)) (G.incomingMaximum source) := by
+  constructor
+  · intro x incoming
+    have listed : x ∈ inNeighbors G.E source := by simpa [inNeighbors] using incoming
+    have listedHeight : G.H (x, source) ∈ (inNeighbors G.E source).map (fun y => G.H (y, source)) :=
+      List.mem_map.2 ⟨x, listed, rfl⟩
+    have heightListed := List.mem_cons_of_mem 0 listedHeight
+    exact List.le_max_of_mem heightListed
+  · have member : G.incomingMaximum source ∈ 0 :: (inNeighbors G.E source).map (fun x => G.H (x, source)) :=
+      List.max_mem _
+    rcases List.mem_cons.1 member with zero | heightListed
+    · exact Or.inl zero
+    · obtain ⟨x, listed, height⟩ := List.mem_map.1 heightListed
+      exact Or.inr ⟨x, by simpa [inNeighbors] using listed, height.symm⟩
+
+-- The shifted attained maximum at a later creation occurrence.
+def ShiftedSourceMaximum (D : Ω → Ω → Prop) (h : Ω → Nat) (η : Ω) : Prop :=
+  (1 ≤ h η ∧ ∀ ω, D ω η → h ω + 1 ≤ h η) ∧
+  (h η = 1 ∨ ∃ ω, D ω η ∧ h η = h ω + 1)
+
+-- The birth conditions on direct dependencies between creation occurrences.
+structure CausalBirthRules (birth : Ω → Nat) (D : Ω → Ω → Prop) : Prop where
+  initial_no_predecessors : ∀ η, birth η = 0 → ∀ ω, ¬ D ω η
+  predecessor_earlier : ∀ {ω η}, D ω η → birth ω < birth η
+
+-- Zero initialization and the source-maximum recurrence at later births.
+def SourceMaximumHeight (birth : Ω → Nat) (D : Ω → Ω → Prop) (h : Ω → Nat) : Prop :=
+  (∀ η, birth η = 0 → h η = 0) ∧
+  (∀ η, 0 < birth η → ShiftedSourceMaximum D h η)
+
+-- The later-birth floor and direct dependency bounds on a natural labeling.
+def AdmissibleLabeling (birth : Ω → Nat) (D : Ω → Ω → Prop) (c : Ω → Nat) : Prop :=
+  (∀ η, 0 < birth η → 1 ≤ c η) ∧ (∀ ω η, D ω η → c ω + 1 ≤ c η)
+
+-- An admissible labeling bounded above pointwise by every admissible labeling.
+def PointwiseLeastAdmissible (birth : Ω → Nat) (D : Ω → Ω → Prop) (h : Ω → Nat) : Prop :=
+  AdmissibleLabeling birth D h ∧ ∀ c, AdmissibleLabeling birth D c → ∀ η, h η ≤ c η
+
+-- The unshifted and shifted source-maximum specifications are equivalent.
+/-- Adding one to an attained maximum with floor zero gives exactly the attained maximum
+    of successor heights with floor one. Subtracting one recovers the original maximum. -/
+theorem source_max_shifted_iff (D : Ω → Ω → Prop) (h : Ω → Nat) (η : Ω) :
+    (∃ m, AttainedHeightMaximum (fun ω => D ω η) h m ∧ h η = 1 + m) ↔
+    ShiftedSourceMaximum D h η := by
+  constructor
+  · intro ⟨m, ⟨bounds, attained⟩, recurrence⟩
+    rw [Nat.add_comm 1 m] at recurrence
+    refine ⟨⟨?_, ?_⟩, ?_⟩
+    · rw [recurrence]
+      exact Nat.succ_le_succ (Nat.zero_le m)
+    · intro ω predecessor
+      rw [recurrence]
+      exact Nat.succ_le_succ (bounds ω predecessor)
+    · rcases attained with zero | ⟨ω, predecessor, equal⟩
+      · exact Or.inl (recurrence.trans (congrArg (· + 1) zero))
+      · exact Or.inr ⟨ω, predecessor, recurrence.trans (congrArg (· + 1) equal)⟩
+  · intro ⟨⟨floor, bounds⟩, attained⟩
+    have recurrence : h η = (h η - 1) + 1 := (Nat.sub_add_cancel floor).symm
+    refine ⟨h η - 1, ⟨?_, ?_⟩, recurrence.trans (Nat.add_comm _ _)⟩
+    · intro ω predecessor
+      have bound := bounds ω predecessor
+      rw [recurrence] at bound
+      exact Nat.le_of_succ_le_succ bound
+    · rcases attained with one | ⟨ω, predecessor, equal⟩
+      · exact Or.inl (congrArg (· - 1) one)
+      · exact Or.inr ⟨ω, predecessor, (congrArg (· - 1) equal).trans (Nat.add_sub_cancel _ _)⟩
+
+-- The source-maximum height is admissible.
+/-- The shifted recurrence supplies the later-birth floor and every direct dependency bound. -/
+theorem source_max_is_admissible {birth : Ω → Nat} {D : Ω → Ω → Prop} {h : Ω → Nat}
+    (birthRules : CausalBirthRules birth D) (source : SourceMaximumHeight birth D h) :
+    AdmissibleLabeling birth D h := by
+  constructor
+  · intro η later
+    exact (source.2 η later).1.1
+  · intro ω η predecessor
+    rcases Nat.eq_zero_or_pos (birth η) with initial | later
+    · exact False.elim (birthRules.initial_no_predecessors η initial ω predecessor)
+    · exact (source.2 η later).1.2 ω predecessor
+
+end QBD
+```
+
+#### `QBD.Core` (`code/lean/QBD/Core.lean`)
+
+```lean
+module
+
+public import QBD.Core.Graph
+public import QBD.Core.Walk
+public import QBD.Core.EdgePath
+public import QBD.Core.Finite
+public import QBD.Core.Timestamp
+```
+
+#### `QBD.Ch01.Defs` (`code/lean/QBD/Ch01/Defs.lean`)
+
+```lean
+module
+
+public import QBD.Core
+
+@[expose] public section
+
+namespace QBD.Ch01
+
+universe u v
+
+/-- §1.2.3 Directed path, including paths of length zero. -/
+abbrev DirectedPath {V : Type u} (G : DiGraph V) (a b : V) := Walk G a b
+
+/-- §1.2.5 Simple directed two-path. -/
+abbrev TwoPath {V : Type u} (G : DiGraph V) (a b c : V) := G.TwoPath a b c
+
+/-- §1.2.6 Positive-length closed path, simple before returning to its start. -/
+abbrev Cycle {V : Type u} {G : DiGraph V} {a : V} (path : DirectedPath G a a) := path.IsCycle
+
+/-- §1.2.7 Directed two-cycle. -/
+abbrev TwoCycle {V : Type u} (G : DiGraph V) (a b : V) := G.TwoCycle a b
+
+/-- §1.2.8 Directed three-cycle. -/
+abbrev ThreeCycle {V : Type u} (G : DiGraph V) (a b c : V) := G.ThreeCycle a b c
+
+/-- §1.3.2 Proper duration from the path length and its edge heights in path order. -/
+def emergentPhysicalTime {V : Type u} {Duration : Type v} {a b : V}
+    (G : TimestampedGraph V) (f : Nat → List Nat → Duration)
+    (path : DirectedPath G.toDiGraph a b) : Duration :=
+  f path.length (path.edges.map G.H)
+
+/-- §1.3.3 Global logical time counts forward updates from zero. -/
+abbrev LogicalTime := Nat
+
+/-- §1.4.2 A persistent abstract event in a fixed ambient vertex type. -/
+abbrev AbstractEvent (N : Nat) := Fin N
+
+/-- An edge creation record, with separate birth tick and causal height. -/
+structure CreationOccurrence (N : Nat) where
+  edge : Edge (AbstractEvent N)
+  birth : LogicalTime
+  height : Nat
+  deriving DecidableEq
+
+/-- §1.4.1 The active graph, its birth coordinates, and the retained creation ledger. -/
+structure CausalGraphSubstrate (N : Nat) where
+  tick : LogicalTime
+  snapshot : TimestampedGraph (AbstractEvent N)
+  activeBirth : Edge (AbstractEvent N) → LogicalTime
+  ledger : List (CreationOccurrence N)
+
+/-- §1.4.3 A causal relation is an ordered pair present in the active graph. -/
+abbrev CausalRelation {N : Nat} (G : CausalGraphSubstrate N) :=
+  {e : Edge (AbstractEvent N) // G.snapshot.E e = true}
+
+/-- §1.4.4 The height of the active occurrence of a causal relation. -/
+def creationTimestamp {N : Nat} (G : CausalGraphSubstrate N) (e : CausalRelation G) : Nat :=
+  G.snapshot.H e.val
+
+def CausalGraphSubstrate.activeOccurrence {N : Nat} (G : CausalGraphSubstrate N)
+    (e : CausalRelation G) : CreationOccurrence N :=
+  ⟨e.val, G.activeBirth e.val, creationTimestamp G e⟩
+
+/-- The spatial and historical invariants of a well-formed substrate snapshot. -/
+def CausalGraphSubstrate.Valid {N : Nat} (G : CausalGraphSubstrate N) : Prop :=
+  CausalAdjacency G.snapshot.E ∧
+  (∀ e, G.snapshot.E e = false → G.snapshot.H e = 0) ∧
+  (∀ e : CausalRelation G, G.activeOccurrence e ∈ G.ledger) ∧
+  (G.ledger.map (fun ω => (ω.edge, ω.birth))).Nodup ∧
+  (∀ ω ∈ G.ledger, ω.birth ≤ G.tick) ∧
+  (∀ ω ∈ G.ledger, ω.birth = 0 → ω.height = 0)
+
+/-- §1.4.4 Height assigned to a new edge from `source`, using the input snapshot. -/
+def newCreationHeight {N : Nat} (G : TimestampedGraph (AbstractEvent N))
+    (source : AbstractEvent N) : Nat :=
+  1 + G.incomingMaximum source
+
+def addRecordedEdge {V : Type u} [DecidableEq V] (e : Edge V) (height : Nat)
+    (G : TimestampedGraph V) : TimestampedGraph V :=
+  ⟨updateAt G.E e true, updateAt G.H e height⟩
+
+def deleteRecordedEdge {V : Type u} [DecidableEq V] (e : Edge V)
+    (G : TimestampedGraph V) : TimestampedGraph V × Nat :=
+  (⟨updateAt G.E e false, updateAt G.H e 0⟩, G.H e)
+
+def addAdjacency {N : Nat} (u v : Fin N) (G : FinDiGraph N) : FinDiGraph N :=
+  updateAt G (u, v) true
+
+def delAdjacency {N : Nat} (u v : Fin N) (G : FinDiGraph N) : FinDiGraph N :=
+  updateAt G (u, v) false
+
+inductive VacuumTask (N : Nat) where
+  | add (u v : AbstractEvent N)
+  | del (u v : AbstractEvent N)
+
+def VacuumTask.result {N : Nat} (task : VacuumTask N) (G : FinDiGraph N) : FinDiGraph N :=
+  match task with
+  | .add u v => addAdjacency u v G
+  | .del u v => delAdjacency u v G
+
+def VacuumTask.Legal {N : Nat} (task : VacuumTask N) (G : FinDiGraph N) : Prop :=
+  match task with
+  | .add u v => u ≠ v ∧ G (u, v) = false ∧ G (v, u) = false
+  | .del u v => u ≠ v ∧ G (u, v) = true
+
+/-- §1.5.1 Elementary tasks admissible at the input snapshot. -/
+abbrev ElementaryTaskSpace {N : Nat} (G : CausalGraphSubstrate N) :=
+  {task : VacuumTask N // task.Legal G.snapshot.E}
+
+/-- §1.5.2 Insert one edge with its source-side height and append its creation record. -/
+def edgeAdditionTask {N : Nat} (G : CausalGraphSubstrate N) (u v : AbstractEvent N)
+    (_legal : (VacuumTask.add u v).Legal G.snapshot.E) : CausalGraphSubstrate N :=
+  let height := newCreationHeight G.snapshot u
+  let birth := G.tick + 1
+  { tick := birth
+    snapshot := addRecordedEdge (u, v) height G.snapshot
+    activeBirth := updateAt G.activeBirth (u, v) birth
+    ledger := G.ledger ++ [⟨(u, v), birth, height⟩] }
+
+/-- §1.5.3 Delete an active edge while retaining its record in the ledger. -/
+def edgeDeletionTask {N : Nat} (G : CausalGraphSubstrate N) (u v : AbstractEvent N)
+    (_legal : (VacuumTask.del u v).Legal G.snapshot.E) : CausalGraphSubstrate N :=
+  { tick := G.tick + 1
+    snapshot := (deleteRecordedEdge (u, v) G.snapshot).1
+    activeBirth := updateAt G.activeBirth (u, v) 0
+    ledger := G.ledger }
+
+def ElementaryTaskSpace.apply {N : Nat} {G : CausalGraphSubstrate N} :
+    ElementaryTaskSpace G → CausalGraphSubstrate N
+  | ⟨.add u v, legal⟩ => edgeAdditionTask G u v legal
+  | ⟨.del u v, legal⟩ => edgeDeletionTask G u v legal
+
+end QBD.Ch01
+```
+
+#### `QBD.Ch02.Defs` (`code/lean/QBD/Ch02/Defs.lean`)
+
+```lean
+module
+
+public import QBD.Core
+public import QBD.Ch01.Defs
+
+@[expose] public section
+
+namespace QBD.Ch02
+
+universe u
+
+/-- §2.1.1 Axiom 1. Each active edge has distinct endpoints and excludes its reverse. -/
+def DirectedCausalLink {V : Type u} (E : V → V → Prop) : Prop :=
+  ∀ u v, E u v → u ≠ v ∧ ¬ E v u
+
+/-- Exclude a direct bypass and alternative middle vertices. -/
+def UniqueTwoPathSupport {V : Type u} (E : V → V → Prop) (v w u : V) : Prop :=
+  ¬ E v u ∧ (∀ x, E v x ∧ E x u → x = w)
+
+def IsCompliant2Path {V : Type u} (E : V → V → Prop) (v w u : V) : Prop :=
+  E v w ∧ E w u ∧ UniqueTwoPathSupport E v w u
+
+/-- §2.3.1 Axiom 2. The return chord of this simple two-path passes candidate-relative PUC. -/
+def GeometricConstructibility {V : Type u} (G : DiGraph V) (v w u : V) : Prop :=
+  G.TwoPath v w u ∧ UniqueTwoPathSupport G.Adj v w u
+
+/-- A simple directed witness with at least two edges and strictly increasing active heights. -/
+def IsMediatedPath {V : Type u} (G : RelTimestampedGraph V) (a b : V)
+    (path : List (Edge V)) : Prop :=
+  2 ≤ path.length ∧ DirectedEdgePath G.edges a b path ∧
+    IsEdgePathMonotone G.height path ∧ IsSimple a path
+
+def Mediated {V : Type u} (G : RelTimestampedGraph V) (a b : V) : Prop :=
+  ∃ path, IsMediatedPath G a b path
+
+/-- §2.7.1 Axiom 3. The nonempty closure of effective influence is irreflexive. -/
+def AcyclicEffectiveCausality {V : Type u} (G : RelTimestampedGraph V) : Prop :=
+  (DiGraph.mk (Mediated G)).DAG
+
+def ThreeDistinct {V : Type u} (v w u : V) : Prop := v ≠ w ∧ v ≠ u ∧ w ≠ u
+
+structure FourDistinct {V : Type u} (v w u x : V) : Prop where
+  vw : v ≠ w
+  vu : v ≠ u
+  vx : v ≠ x
+  wu : w ≠ u
+  wx : w ≠ x
+  ux : u ≠ x
+
+def IsCreationHeight {V : Type u} (G : RelTimestampedGraph V) (source : V) (height : Nat) : Prop :=
+  ∃ m, height = 1 + m ∧ AttainedHeightMaximum (fun x => G.edges (x, source))
+    (fun x => G.height (x, source)) m
+
+end QBD.Ch02
+```
+
+#### `QBD.Ch03.Defs` (`code/lean/QBD/Ch03/Defs.lean`)
+
+```lean
+module
+
+public import QBD.Core
+public import QBD.Ch01.Defs
+public import QBD.Ch02.Defs
+
+@[expose] public section
+
+namespace QBD.Ch03
+
+universe u
+
+/-- §3.1.2. An initial rooted digraph with bounded branching and reachability,
+and a unique parent wherever one exists. -/
+structure VacuumTopology (N : Nat) where
+  E : FinDiGraph N
+  r : Fin N
+  branching : Nat
+  horizon : Nat
+  root_no_incoming : ∀ x, E (x, r) = false
+  non_reconvergence : ∀ x y z, E (x, z) = true → E (y, z) = true → x = y
+  bounded_branching : ∀ x, d_out E x ≤ branching
+  reachable : ∀ v, ∃ p : Walk E.toDiGraph r v, p.length ≤ horizon
+
+namespace VacuumTopology
+
+variable {N : Nat} (G : VacuumTopology N)
+
+abbrev D (x y : Fin N) : Prop := G.E (x, y) = true
+abbrev U (x y : Fin N) : Prop := G.D x y ∨ G.D y x
+abbrev directed : DiGraph (Fin N) := G.E.toDiGraph
+abbrev undirected : DiGraph (Fin N) := ⟨G.U⟩
+abbrev parents := inNeighbors G.E
+abbrev children := outNeighbors G.E
+abbrev indegree := d_in G.E
+abbrev outdegree := d_out G.E
+
+def initialSnapshot : TimestampedGraph (Fin N) := ⟨G.E, fun _ => 0⟩
+
+noncomputable def rootPath (v : Fin N) : Walk G.directed G.r v := Classical.choose (G.reachable v)
+
+noncomputable def depth (v : Fin N) : Nat := (G.rootPath v).length
+
+structure RegularBranching (b : Nat) : Prop where
+  degree_bound : 3 ≤ b
+  root_degree : G.outdegree G.r = b
+  internal_degree : ∀ v, v ≠ G.r → 0 < G.outdegree v → G.outdegree v = b - 1
+
+end VacuumTopology
+
+/-- §3.2.1. A full outward trivalent fragment with a common positive leaf depth. -/
+structure RegularBetheFragment {N : Nat} (G : VacuumTopology N) (d : Nat) : Prop where
+  positive_depth : 0 < d
+  branching : G.RegularBranching 3
+  depth_bound : ∀ v, G.depth v ≤ d
+  leaves_at_depth : ∀ v, G.outdegree v = 0 ↔ G.depth v = d
+
+/-- §3.3.1. A timestamped active snapshot with finite vertex and active-edge labels. -/
+structure AnnotatedStateSpace (N vertexLabels edgeLabels : Nat) where
+  snapshot : TimestampedGraph (Fin N)
+  vertexLabel : Fin N → Fin vertexLabels
+  edgeLabel : {e : Edge (Fin N) // snapshot.edges e} → Fin edgeLabels
+
+structure GraphAutomorphism (V : Type u) (E : Edge V → Prop) where
+  perm : V → V
+  bijective : Function.Injective perm ∧ ∀ y, ∃ x, perm x = y
+  preserves_edges : ∀ u v, E (perm u, perm v) ↔ E (u, v)
+
+structure AnnotatedAutomorphism {N nv ne : Nat} (G : AnnotatedStateSpace N nv ne) extends
+    GraphAutomorphism (Fin N) G.snapshot.edges where
+  height : ∀ u v, G.snapshot.edges (u, v) →
+    G.snapshot.height (perm u, perm v) = G.snapshot.height (u, v)
+  vertex : ∀ u, G.vertexLabel (perm u) = G.vertexLabel u
+  edge : ∀ u v (active : G.snapshot.edges (u, v)),
+    G.edgeLabel ⟨(perm u, perm v), (preserves_edges u v).mpr active⟩ = G.edgeLabel ⟨(u, v), active⟩
+
+/-- §3.3.2. Eligibility, footprints, proposals, and deterministic joint updates respect relabeling. -/
+structure FormalSymmetryFramework (Symmetry State Site Footprint Proposal : Type u) where
+  relabelState : Symmetry → State → State
+  relabelSite : Symmetry → Site → Site
+  relabelFootprint : Symmetry → Footprint → Footprint
+  relabelProposal : Symmetry → Proposal → Proposal
+  footprint : Site → Footprint
+  proposal : Site → Proposal
+  eligible : State → Site → Prop
+  update : State → (Site → Prop) → State
+  site_bijective : ∀ g, Function.Injective (relabelSite g) ∧ ∀ y, ∃ x, relabelSite g x = y
+  footprint_equivariant : ∀ g s, footprint (relabelSite g s) = relabelFootprint g (footprint s)
+  proposal_equivariant : ∀ g s, proposal (relabelSite g s) = relabelProposal g (proposal s)
+  eligibility_equivariant : ∀ g x s, eligible (relabelState g x) (relabelSite g s) ↔ eligible x s
+  joint_equivariant : ∀ g x selected, relabelState g (update x selected) =
+    update (relabelState g x) (fun s => ∃ t, selected t ∧ relabelSite g t = s)
+
+/-- §3.5.1. A fixed mask on the off-diagonal occupancy basis. -/
+structure GeneralizedStabilizerFormulation (N : Nat) where
+  forbidden : OffDiagonal N → Bool
+
+namespace GeneralizedStabilizerFormulation
+
+variable {N : Nat} (F : GeneralizedStabilizerFormulation N)
+
+def Valid (x : LoopFreeAdjacency N) : Prop :=
+  AsymmetricAdjacency x ∧ ∀ e, F.forbidden e = true → x e = false
+
+abbrev Configurations := {x : LoopFreeAdjacency N // F.Valid x}
+
+def cycleKeeps (x : LoopFreeAdjacency N) (e : OffDiagonal N) : Bool := !(x e && x e.reverse)
+
+def localityKeeps (x : LoopFreeAdjacency N) (e : OffDiagonal N) : Bool := !(F.forbidden e && x e)
+
+end GeneralizedStabilizerFormulation
+
+end QBD.Ch03
+```
+
+#### `QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses` (`code/lean/QBD/Ch02/L2_7_4_BoundedReverseWitnessMisses.lean`)
+
+```lean
+module
+
+public import QBD.Ch02.Defs
+public import Init.Data.Rat
+public import Init.Grind.Ordered.Rat
+
+@[expose] public section
+
+namespace QBD.Ch02
+
+/-- The cutoff used in the bounded reverse search. -/
+def reverseWitnessCutoff (N : Nat) : Nat := Nat.log2 N + 3
+
+def reverseWitnessMissBound (N : Nat) (p : Rat) : Rat :=
+  18 * (N : Rat) * (2 * p) ^ reverseWitnessCutoff N / (1 - 2 * p)
+
+/-- A finite sum over indices from zero to `terms - 1`. -/
+def rationalPrefixSum (f : Nat → Rat) : Nat → Rat
+  | 0 => 0
+  | terms + 1 => rationalPrefixSum f terms + f terms
+
+variable {N : Nat}
+
+/-- Checkable hypotheses on a degree-three undirected support. -/
+structure DegreeThreeSupport (neighbors : Fin N → List (Fin N)) : Prop where
+  distinct : ∀ v, (neighbors v).Nodup
+  degree : ∀ v, (neighbors v).length ≤ 3
+  symmetric : ∀ {u v}, v ∈ neighbors u → u ∈ neighbors v
+
+/-- After the first edge, exclude the immediately preceding vertex. -/
+def reverseExtensions (neighbors : Fin N → List (Fin N)) (previous current : Fin N) :
+    Nat → List (List (Fin N))
+  | 0 => [[]]
+  | length + 1 => ((neighbors current).erase previous).flatMap fun next =>
+      (reverseExtensions neighbors current next length).map (next :: ·)
+
+def reverseRouteCatalog (neighbors : Fin N → List (Fin N)) (root : Fin N) :
+    Nat → List (List (Fin N))
+  | 0 => [[]]
+  | length + 1 => (neighbors root).flatMap fun next =>
+      (reverseExtensions neighbors root next length).map (next :: ·)
+
+/-- A site starts with an ordered pair of distinct neighbors of a middle vertex. -/
+def candidateSiteCatalog (neighbors : Fin N → List (Fin N)) : List (Fin N × Fin N × Fin N) :=
+  (List.finRange N).flatMap fun middle => (neighbors middle).flatMap fun v =>
+    ((neighbors middle).erase v).map fun u => (v, middle, u)
+
+private theorem flatMap_length_bound {α β : Type} (xs : List α) (branch : α → List β) (width : Nat)
+    (bounded : ∀ x ∈ xs, (branch x).length ≤ width) :
+    (xs.flatMap branch).length ≤ xs.length * width := by
+  induction xs with
+  | nil => simp
+  | cons x rest ih =>
+    have current := bounded x (by simp)
+    have remaining := ih (fun y member => bounded y (List.mem_cons_of_mem _ member))
+    simp only [List.flatMap_cons, List.length_append, List.length_cons, Nat.succ_mul]
+    omega
+
+private theorem DegreeThreeSupport.erase_length {neighbors : Fin N → List (Fin N)}
+    (support : DegreeThreeSupport neighbors) {v previous : Fin N} (present : previous ∈ neighbors v) :
+    ((neighbors v).erase previous).length ≤ 2 := by
+  rw [List.length_erase_of_mem present]
+  have degree := support.degree v
+  omega
+
+private theorem reverse_extension_count {neighbors : Fin N → List (Fin N)}
+    (support : DegreeThreeSupport neighbors) (length : Nat) {previous current : Fin N}
+    (edge : previous ∈ neighbors current) :
+      (reverseExtensions neighbors previous current length).length ≤ 2 ^ length := by
+  induction length generalizing previous current with
+  | zero => simp [reverseExtensions]
+  | succ length ih =>
+    have branches := flatMap_length_bound ((neighbors current).erase previous)
+      (fun next => (reverseExtensions neighbors current next length).map (next :: ·)) (2 ^ length)
+      (fun next member => by
+        rw [List.length_map]
+        exact ih (support.symmetric (List.mem_of_mem_erase member)))
+    exact Nat.le_trans branches (by
+      rw [Nat.pow_succ']
+      exact Nat.mul_le_mul_right _ (support.erase_length edge))
+
+/-- Degree three bounds the first step by three, each extension by two, and sites by `6N`. -/
+theorem degree_three_catalog_bounds {neighbors : Fin N → List (Fin N)}
+    (support : DegreeThreeSupport neighbors) :
+    (candidateSiteCatalog neighbors).length ≤ 6 * N ∧
+    ∀ root length, (reverseRouteCatalog neighbors root (length + 1)).length ≤ 3 * 2 ^ length := by
+  constructor
+  · have budget := flatMap_length_bound (List.finRange N) (fun middle =>
+      (neighbors middle).flatMap fun v => ((neighbors middle).erase v).map fun u => (v, middle, u)) 6
+      (fun middle _ => by
+        apply Nat.le_trans (flatMap_length_bound (neighbors middle) _ 2 ?_)
+        · exact Nat.mul_le_mul_right _ (support.degree middle)
+        · intro v member
+          simpa using support.erase_length member)
+    simpa [candidateSiteCatalog, Nat.mul_comm] using budget
+  · intro root length
+    apply Nat.le_trans (flatMap_length_bound (neighbors root) _ (2 ^ length) ?_)
+    · exact Nat.mul_le_mul_right _ (support.degree root)
+    · intro next member
+      rw [List.length_map]
+      exact reverse_extension_count support length (support.symmetric member)
+
+private theorem reverse_extension_complete {neighbors : Fin N → List (Fin N)}
+    (support : DegreeThreeSupport neighbors) {E : Edge (Fin N) → Prop}
+    (covered : ∀ a b, E (a, b) → b ∈ neighbors a) {previous current finish : Fin N} {ds : List (Fin N)}
+    (walk : DirectedEdgePath E current finish (edgesFrom current ds))
+    (distinct : (previous :: current :: ds).Nodup) :
+    ds ∈ reverseExtensions neighbors previous current ds.length := by
+  induction ds generalizing previous current with
+  | nil => simp [reverseExtensions]
+  | cons next rest ih =>
+    have different : next ≠ previous := fun eq => (List.nodup_cons.mp distinct).1 (by simp [← eq])
+    have choice := (support.distinct current).mem_erase_iff.mpr ⟨different, covered _ _ walk.1⟩
+    exact List.mem_flatMap.mpr ⟨next, choice,
+      List.mem_map.mpr ⟨rest, ih walk.2.2 (List.nodup_cons.mp distinct).2, rfl⟩⟩
+
+/-- Every directed simple path on the support is represented in the route catalog. -/
+theorem simple_route_in_catalog {neighbors : Fin N → List (Fin N)}
+    (support : DegreeThreeSupport neighbors) {E : Edge (Fin N) → Prop}
+    (covered : ∀ a b, E (a, b) → b ∈ neighbors a) {a b : Fin N} {path : List (Edge (Fin N))}
+    (walk : DirectedEdgePath E a b path) (simple : IsSimple a path) :
+    path.map Prod.snd ∈ reverseRouteCatalog neighbors a path.length := by
+  have rebuilt := walk.edgesFrom_rebuild
+  have directed : DirectedEdgePath E a b (edgesFrom a (path.map Prod.snd)) := rebuilt.symm ▸ walk
+  have length : (path.map Prod.snd).length = path.length := List.length_map Prod.snd
+  rw [← length]
+  unfold IsSimple at simple
+  generalize path.map Prod.snd = ds at directed simple ⊢
+  cases ds with
+  | nil => simp [reverseRouteCatalog]
+  | cons next rest =>
+    exact List.mem_flatMap.mpr ⟨next, covered _ _ directed.1,
+      List.mem_map.mpr ⟨rest, reverse_extension_complete support covered directed.2.2 simple, rfl⟩⟩
+
+/-- The site catalog contains each simple two-path in the directed support. -/
+theorem candidate_in_site_catalog {neighbors : Fin N → List (Fin N)}
+    (support : DegreeThreeSupport neighbors) {G : DiGraph (Fin N)}
+    (covered : ∀ a b, G.Adj a b → b ∈ neighbors a) {v w u : Fin N} (path : G.TwoPath v w u) :
+    (v, w, u) ∈ candidateSiteCatalog neighbors := by
+  obtain ⟨_, _, different, first, second⟩ := path
+  refine List.mem_flatMap.mpr ⟨w, List.mem_finRange _, List.mem_flatMap.mpr ⟨v, ?_, ?_⟩⟩
+  · exact support.symmetric (covered _ _ first)
+  · exact List.mem_map.mpr ⟨u, (support.distinct w).mem_erase_iff.mpr
+      ⟨different.symm, covered _ _ second⟩, rfl⟩
+
+/-- A conditional comparison bound compounds along an exposed prefix. -/
+theorem comparison_prefix_probability (mass : Nat → Rat) (p : Rat) (pNonneg : 0 ≤ p)
+    (initial : mass 0 ≤ 1) (conditional : ∀ j, mass (j + 1) ≤ p * mass j) (k : Nat) :
+    mass k ≤ p ^ k := by
+  induction k with
+  | zero => simpa using initial
+  | succ k ih =>
+    rw [Rat.pow_succ, Rat.mul_comm]
+    exact Rat.le_trans (conditional k) (Rat.mul_le_mul_of_nonneg_left ih pNonneg)
+
+theorem rational_sum_mono {f g : Nat → Rat} {terms : Nat}
+    (bound : ∀ j, j < terms → f j ≤ g j) : rationalPrefixSum f terms ≤ rationalPrefixSum g terms := by
+  induction terms with
+  | zero => exact Rat.le_refl
+  | succ terms ih =>
+    have initial := ih (fun j h => bound j (Nat.lt_trans h (Nat.lt_succ_self _)))
+    have last := bound terms (Nat.lt_succ_self _)
+    change rationalPrefixSum f terms + f terms ≤ rationalPrefixSum g terms + g terms
+    grind
+
+theorem rational_sum_mul (c : Rat) (f : Nat → Rat) (terms : Nat) :
+    rationalPrefixSum (fun j => c * f j) terms = c * rationalPrefixSum f terms := by
+  induction terms with
+  | zero => simp [rationalPrefixSum]
+  | succ _ ih => simp only [rationalPrefixSum, ih, Rat.mul_add]
+
+private theorem rational_sum_const (c : Rat) (terms : Nat) :
+    rationalPrefixSum (fun _ => c) terms = (terms : Rat) * c := by
+  induction terms with
+  | zero => simp [rationalPrefixSum]
+  | succ terms ih =>
+    change rationalPrefixSum (fun _ => c) terms + c = ((terms + 1 : Nat) : Rat) * c
+    rw [ih, Rat.natCast_add]
+    grind
+
+private theorem geometric_sum_identity (q : Rat) (start terms : Nat) :
+    (1 - q) * rationalPrefixSum (fun j => q ^ (start + j)) terms + q ^ (start + terms) = q ^ start := by
+  induction terms with
+  | zero => simp [rationalPrefixSum, Rat.zero_add]
+  | succ terms ih =>
+    rw [rationalPrefixSum, ← Nat.add_assoc, Rat.pow_succ, Rat.mul_add]
+    grind
+
+/-- The finite geometric sum is bounded by the stated tail with no limit argument. -/
+theorem finite_geometric_tail (q : Rat) (nonnegative : 0 ≤ q) (belowOne : q < 1) (start terms : Nat) :
+    rationalPrefixSum (fun j => q ^ (start + j)) terms ≤ q ^ start / (1 - q) := by
+  have positive : 0 < 1 - q := by grind
+  have nonzero : 1 - q ≠ 0 := by grind
+  have tail := geometric_sum_identity q start terms
+  have residual := Rat.pow_nonneg (n := start + terms) nonnegative
+  apply Rat.le_of_mul_le_mul_right (c := 1 - q) _ positive
+  rw [Rat.div_mul_cancel nonzero, Rat.mul_comm _ (1 - q)]
+  grind
+
+theorem list_mass_le (weights : List Rat) (bound : Rat)
+    (each : ∀ w ∈ weights, w ≤ bound) : weights.sum ≤ (weights.length : Rat) * bound := by
+  induction weights with
+  | nil => simp
+  | cons w rest ih =>
+    have current := each w (by simp)
+    have remaining := ih (fun x hx => each x (List.mem_cons_of_mem _ hx))
+    simp only [List.sum_cons, List.length_cons, Rat.natCast_add]
+    grind
+
+private theorem rat_mul_pow (a b : Rat) (k : Nat) : (a * b) ^ k = a ^ k * b ^ k := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [Rat.pow_succ, Rat.pow_succ a, Rat.pow_succ b, ih]
+    grind
+
+/-- §2.7.4. A finite union estimate using the site count, path counts, and conditional prefix bounds.
+    Each list holds the reverse-witness probabilities at one site and one length above the cutoff. -/
+theorem bounded_reverse_witness_misses (N sites terms : Nat) (p miss : Rat)
+    (pPositive : 0 < p) (pSmall : p < 1 / 4)
+    (weights : Nat → Nat → List Rat) (siteCount : sites ≤ 6 * N)
+    (pathCount : ∀ s j, s < sites → j < terms →
+      (weights s j).length ≤ 3 * 2 ^ (reverseWitnessCutoff N + j))
+    (pathProb : ∀ s j, s < sites → j < terms →
+      ∀ w ∈ weights s j, w ≤ p ^ (reverseWitnessCutoff N + j))
+    (unionBound : miss ≤ rationalPrefixSum
+      (fun s => rationalPrefixSum (fun j => (weights s j).sum) terms) sites) :
+    miss ≤ reverseWitnessMissBound N p := by
+  let q : Rat := 2 * p
+  let K := reverseWitnessCutoff N
+  let tail := q ^ K / (1 - q)
+  have pNonneg : 0 ≤ p := Rat.le_of_lt pPositive
+  have qNonneg : 0 ≤ q := by dsimp [q]; grind
+  have qLt : q < 1 := by dsimp [q]; grind
+  have tailNonneg : 0 ≤ tail := by
+    have finite := finite_geometric_tail q qNonneg qLt K 0
+    exact finite
+  have perLength (s j : Nat) (hs : s < sites) (hj : j < terms) :
+      (weights s j).sum ≤ 3 * q ^ (K + j) := by
+    calc
+      _ ≤ ((weights s j).length : Rat) * p ^ (K + j) := list_mass_le _ _ (pathProb s j hs hj)
+      _ ≤ ((3 * 2 ^ (K + j) : Nat) : Rat) * p ^ (K + j) :=
+        Rat.mul_le_mul_of_nonneg_right (Rat.natCast_le_natCast.mpr (pathCount s j hs hj))
+          (Rat.pow_nonneg pNonneg)
+      _ = 3 * q ^ (K + j) := by
+        rw [Rat.natCast_mul, Rat.natCast_pow, rat_mul_pow]
+        exact Rat.mul_assoc ..
+  have perSite (s : Nat) (hs : s < sites) :
+      rationalPrefixSum (fun j => (weights s j).sum) terms ≤ 3 * tail := by
+    apply Rat.le_trans (rational_sum_mono (perLength s · hs ·))
+    rw [rational_sum_mul]
+    exact Rat.mul_le_mul_of_nonneg_left (finite_geometric_tail q qNonneg qLt K terms) (by decide)
+  calc
+    miss ≤ rationalPrefixSum (fun s => rationalPrefixSum (fun j => (weights s j).sum) terms) sites := unionBound
+    _ ≤ rationalPrefixSum (fun _ => 3 * tail) sites := rational_sum_mono perSite
+    _ = (sites : Rat) * (3 * tail) := rational_sum_const _ _
+    _ ≤ ((6 * N : Nat) : Rat) * (3 * tail) :=
+      Rat.mul_le_mul_of_nonneg_right (Rat.natCast_le_natCast.mpr siteCount)
+        (Rat.mul_nonneg (by decide) tailNonneg)
+    _ = reverseWitnessMissBound N p := by
+      unfold reverseWitnessMissBound tail K q
+      rw [Rat.natCast_mul, Rat.div_def, Rat.div_def]
+      grind
+
+/-- The degree-three catalogs and conditional prefix controls supply the one-tick estimate. -/
+theorem bounded_reverse_witness_misses_from_catalogs {neighbors : Fin N → List (Fin N)}
+    (support : DegreeThreeSupport neighbors) (sites terms : Nat) (p miss : Rat)
+    (pPositive : 0 < p) (pSmall : p < 1 / 4) (rootOf : Nat → Fin N)
+    (weights : Nat → Nat → List Rat) (siteCover : sites ≤ (candidateSiteCatalog neighbors).length)
+    (pathCover : ∀ s j, s < sites → j < terms → (weights s j).length ≤
+      (reverseRouteCatalog neighbors (rootOf s) (reverseWitnessCutoff N + j + 1)).length)
+    (conditional : ∀ s j, s < sites → j < terms → ∀ w ∈ weights s j,
+      ∃ prefixMass : Nat → Rat, prefixMass 0 ≤ 1 ∧
+        (∀ k, prefixMass (k + 1) ≤ p * prefixMass k) ∧
+        w ≤ prefixMass (reverseWitnessCutoff N + j))
+    (unionBound : miss ≤ rationalPrefixSum
+      (fun s => rationalPrefixSum (fun j => (weights s j).sum) terms) sites) :
+    miss ≤ reverseWitnessMissBound N p := by
+  obtain ⟨siteCount, paths⟩ := degree_three_catalog_bounds support
+  refine bounded_reverse_witness_misses N sites terms p miss pPositive pSmall weights
+    (Nat.le_trans siteCover siteCount) (fun s j hs hj => Nat.le_trans (pathCover s j hs hj) (paths _ _))
+    ?_ unionBound
+  intro s j hs hj w member
+  obtain ⟨prefixMass, initial, comparison, weightBound⟩ := conditional s j hs hj w member
+  exact Rat.le_trans weightBound
+    (comparison_prefix_probability prefixMass p (Rat.le_of_lt pPositive) initial comparison _)
+
+/-- Apply the one-tick bound under uniform conditional control across a finite horizon. -/
+theorem reverse_witness_misses_over_ticks (N ticks : Nat) (p miss : Rat) (tickMass : Nat → Rat)
+    (perTick : ∀ t, t < ticks → tickMass t ≤ reverseWitnessMissBound N p)
+    (unionBound : miss ≤ rationalPrefixSum tickMass ticks) :
+    miss ≤ (ticks : Rat) * reverseWitnessMissBound N p := by
+  apply Rat.le_trans unionBound
+  rw [← rational_sum_const]
+  exact rational_sum_mono perTick
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.comparison_prefix_probability
+#print axioms QBD.Ch02.degree_three_catalog_bounds
+#print axioms QBD.Ch02.bounded_reverse_witness_misses
+#print axioms QBD.Ch02.bounded_reverse_witness_misses_from_catalogs
+#print axioms QBD.Ch02.reverse_witness_misses_over_ticks
+```
+
+#### `QBD.Ch02.FiniteModels` (`code/lean/QBD/Ch02/FiniteModels.lean`)
+
+```lean
+module
+
+public import QBD.Ch02.Defs
+
+@[expose] public section
+
+namespace QBD.Ch02
+
+variable {n : Nat} {V : Type}
+
+/-- The finite raw universe permits loops and reciprocal edges for independence tests. -/
+abbrev FinTimestampedGraph (n : Nat) := TimestampedGraph (Fin n)
+
+def graphFrom (edges : List (Edge (Fin n) × Nat)) : FinTimestampedGraph n :=
+  TimestampedGraph.ofOptionalHeights fun e => (edges.find? (fun row => decide (row.1 = e))).map Prod.snd
+
+abbrev insertFiniteChord (G : FinTimestampedGraph n) (chord : Edge (Fin n)) (height : Nat) :=
+  Ch01.addRecordedEdge chord height G
+
+abbrev creationHeight (G : FinTimestampedGraph n) (source : Fin n) := Ch01.newCreationHeight G source
+
+abbrev FinSimpleCycle (G : FinTimestampedGraph n) := IsSimpleCycle G.edges
+
+instance [DecidableEq V] (v w u : V) : Decidable (ThreeDistinct v w u) := by
+  unfold ThreeDistinct
+  infer_instance
+
+abbrev FinitePUC (G : FinTimestampedGraph n) := IsCompliant2Path G.toDiGraph.Adj
+
+instance (G : FinTimestampedGraph n) (v w u : Fin n) : Decidable (FinitePUC G v w u) := by
+  unfold FinitePUC IsCompliant2Path UniqueTwoPathSupport TimestampedGraph.toDiGraph
+  infer_instance
+
+-- Every simple two-path passes the same PUC test.
+def AllSimple2PathsCompliant (G : FinTimestampedGraph n) : Prop :=
+  ∀ v w u, ThreeDistinct v w u → G.edges (v, w) → G.edges (w, u) → FinitePUC G v w u
+
+-- Axiom 1 combines irreflexivity and asymmetry on active edges.
+abbrev SatisfiesAxiom1 (G : FinTimestampedGraph n) := DirectedCausalLink G.toDiGraph.Adj
+
+-- The static diagnostic allows only triangles among cycles of length at least two.
+def SatisfiesStaticAxiom2 (G : FinTimestampedGraph n) : Prop :=
+  (∀ cycle, FinSimpleCycle G cycle → 2 ≤ cycle.length → cycle.length = 3) ∧
+    AllSimple2PathsCompliant G
+
+-- Constructive accretion starts without multivertex cycles and forbids newly created long cycles.
+inductive SatisfiesConstructiveAxiom2 : FinTimestampedGraph n → Prop where
+  | base {G} (noCycle : ∀ c, FinSimpleCycle G c → 2 ≤ c.length → False)
+      (puc : AllSimple2PathsCompliant G) : SatisfiesConstructiveAxiom2 G
+  | accrete {G} (old : SatisfiesConstructiveAxiom2 G) (v w u : Fin n)
+      (distinct : ThreeDistinct v w u) (puc : FinitePUC G v w u)
+      (fresh : ¬ G.edges (u, v))
+      (noNewLong : ∀ c, FinSimpleCycle (insertFiniteChord G (u, v) (creationHeight G u)) c →
+        (u, v) ∈ cycleEdges c → 4 ≤ c.length → False) :
+      SatisfiesConstructiveAxiom2 (insertFiniteChord G (u, v) (creationHeight G u))
+
+abbrev FinMediatedPath (G : FinTimestampedGraph n) := IsMediatedPath G.toRel
+abbrev FinMediated (G : FinTimestampedGraph n) := Mediated G.toRel
+abbrev SatisfiesAxiom3 (G : FinTimestampedGraph n) := AcyclicEffectiveCausality G.toRel
+
+-- Enumerate distinct vertex lists up to a finite length bound.
+def vertexLists (n : Nat) : Nat → List (List (Fin n))
+  | 0 => [[]]
+  | bound + 1 => [] :: (List.finRange n).flatMap (fun v =>
+      ((vertexLists n bound).filter (fun rest => decide (v ∉ rest))).map (v :: ·))
+
+-- Completeness of bounded vertex lists.
+/-- Each distinct vertex list occurs in the enumeration at every bound at least its length. -/
+theorem mem_vertexLists {bound : Nat} {path : List (Fin n)} (len : path.length ≤ bound)
+    (distinct : path.Nodup) :
+    path ∈ vertexLists n bound := by
+  induction bound generalizing path with
+  | zero =>
+    have empty := List.length_eq_zero_iff.mp (Nat.eq_zero_of_le_zero len)
+    simp [empty, vertexLists]
+  | succ bound ih =>
+    cases path with
+    | nil => simp [vertexLists]
+    | cons v rest =>
+      obtain ⟨fresh, tailDistinct⟩ := List.nodup_cons.mp distinct
+      exact List.mem_cons_of_mem _ (List.mem_flatMap.mpr ⟨v, List.mem_finRange v,
+        List.mem_map.mpr ⟨rest, List.mem_filter.mpr
+          ⟨ih (by simpa using len) tailDistinct, decide_eq_true fresh⟩, rfl⟩⟩)
+
+/-- Every simple cycle is among the vertex lists of length at most the support size. -/
+theorem certify_cycles {G : FinTimestampedGraph n} {P : List (Fin n) → Prop}
+    [DecidablePred P]
+    (check : (vertexLists n n).all (fun c => decide (FinSimpleCycle G c → P c)) = true) :
+    ∀ c, FinSimpleCycle G c → P c :=
+  fun c simple => of_decide_eq_true
+    (List.all_eq_true.mp check c (mem_vertexLists (nodup_fin_length simple.2.1) simple.2.1)) simple
+
+instance (G : FinTimestampedGraph n) (a b : Fin n) (p : List (Edge (Fin n))) :
+    Decidable (FinMediatedPath G a b p) := by
+  unfold FinMediatedPath IsMediatedPath IsEdgePathMonotone
+  change Decidable (2 ≤ p.length ∧ DirectedEdgePath G.edges a b p ∧
+    p.Pairwise (fun e next => G.height e < G.height next) ∧ IsSimple a p)
+  infer_instance
+
+/-- Enumerate simple directed witnesses by their bounded lists of destinations. -/
+def decideSimplePaths {E : Edge (Fin n) → Prop} (a b : Fin n) (P : List (Edge (Fin n)) → Prop)
+    [DecidablePred P] (directed : ∀ p, P p → DirectedEdgePath E a b p)
+    (simple : ∀ p, P p → IsSimple a p) : Decidable (∃ path, P path) :=
+  decidable_of_iff
+    (∃ destinations ∈ vertexLists n (n - 1), P (edgesFrom a destinations))
+    ⟨fun ⟨ds, _, witness⟩ => ⟨edgesFrom a ds, witness⟩, fun ⟨path, witness⟩ => by
+      have distinct := simple path witness
+      have bound := nodup_fin_length (xs := a :: path.map Prod.snd) distinct
+      have short : (path.map Prod.snd).length ≤ n - 1 := by
+        simp only [List.length_cons] at bound
+        omega
+      exact ⟨path.map Prod.snd, mem_vertexLists short (List.nodup_cons.mp distinct).2,
+        (directed path witness).edgesFrom_rebuild.symm ▸ witness⟩⟩
+
+instance (G : FinTimestampedGraph n) (a b : Fin n) : Decidable (FinMediated G a b) :=
+  decideSimplePaths a b (FinMediatedPath G a b) (fun _ witness => witness.2.1)
+    (fun _ witness => witness.2.2.2)
+
+-- The constructive long-cycle invariant.
+/-- The base excludes all multivertex cycles. At a step, a long cycle would
+either use the newly inserted chord or already be a long cycle in the previous graph. -/
+theorem accretion_no_long_cycle {G : FinTimestampedGraph n} (built : SatisfiesConstructiveAxiom2 G) :
+    ∀ c, FinSimpleCycle G c → 4 ≤ c.length → False := by
+  induction built with
+  | base noCycle _ =>
+    exact fun c active length => noCycle c active (Nat.le_trans (by decide) length)
+  | @accrete G old v w u distinct puc fresh noNewLong ih =>
+    intro c active length
+    by_cases throughChord : (u, v) ∈ cycleEdges c
+    · exact noNewLong c active throughChord length
+    · apply ih c ⟨active.1, active.2.1, ?_⟩ length
+      intro e member
+      have different : e ≠ (u, v) := fun eq => throughChord (eq ▸ member)
+      have present := active.2.2 e member
+      simpa [TimestampedGraph.edges, insertFiniteChord, Ch01.addRecordedEdge, updateAt, different] using present
+
+-- Uniform-height snapshots have no mediated arrows.
+/-- A path with two or more edges cannot start with a strict comparison of equal heights. -/
+theorem uniform_no_mediated {G : FinTimestampedGraph n} {height : Nat}
+    (uniform : ∀ a b, G.edges (a, b) → G.height (a, b) = height) :
+    ∀ a b, ¬ FinMediated G a b := by
+  rintro a b ⟨path, length, directed, monotone, _⟩
+  rcases path with _ | ⟨first, _ | ⟨second, rest⟩⟩
+  · simp at length
+  · simp at length
+  · have compare := (List.pairwise_cons.mp monotone).1 second (by simp)
+    change G.height (first.1, first.2) < G.height (second.1, second.2) at compare
+    rw [uniform first.1 first.2 directed.1, uniform second.1 second.2 directed.2.2.1] at compare
+    exact Nat.lt_irrefl _ compare
+
+theorem axiom3_of_empty {G : FinTimestampedGraph n} (empty : ∀ a b, ¬ FinMediated G a b) :
+    SatisfiesAxiom3 G := by
+  intro a loop
+  obtain ⟨z, arrow⟩ := Reachable.first loop
+  exact empty a z arrow
+
+-- A single nonreflexive arrow is acyclic.
+/-- The one-edge case cannot be diagonal and a second edge cannot follow the first. -/
+theorem axiom3_of_single_arrow {G : FinTimestampedGraph n} {source target : Fin n}
+    (distinct : source ≠ target)
+    (only : ∀ a b, FinMediated G a b → a = source ∧ b = target) : SatisfiesAxiom3 G := by
+  intro a loop
+  cases loop with
+  | single step =>
+    obtain ⟨start, finish⟩ := only _ _ step
+    exact distinct (start.symm.trans finish)
+  | tail initial last =>
+    obtain ⟨_, finish⟩ := only _ _ last
+    obtain ⟨z, first⟩ := initial.first
+    obtain ⟨start, _⟩ := only _ z first
+    exact distinct (start.symm.trans finish)
+
+end QBD.Ch02
+```
+
+#### `QBD.Ch02.L2_6_2_EffectiveInfluence` (`code/lean/QBD/Ch02/L2_6_2_EffectiveInfluence.lean`)
+
+```lean
+module
+
+public import QBD.Ch02.FiniteModels
+
+@[expose] public section
+
+namespace QBD.Ch02
+
+variable {n : Nat} {V : Type}
+
+theorem directed_split {E : Edge V → Prop} {a b : V} {p q : List (Edge V)}
+    (path : DirectedEdgePath E a b (p ++ q)) :
+    ∃ mid, DirectedEdgePath E a mid p ∧ DirectedEdgePath E mid b q := by
+  induction p generalizing a with
+  | nil => exact ⟨a, rfl, path⟩
+  | cons e rest ih =>
+    obtain ⟨mid, left, right⟩ := ih path.2.2
+    exact ⟨mid, ⟨path.1, path.2.1, left⟩, right⟩
+
+-- Membership and the endpoint of a directed walk.
+/-- The final vertex occurs in the vertex list, including in the targets if there is an edge. -/
+private theorem finish_mem {E : Edge V → Prop} {a b : V} {p : List (Edge V)}
+    (path : DirectedEdgePath E a b p) : b ∈ a :: p.map Prod.snd := by
+  induction p generalizing a with
+  | nil => exact List.mem_cons.mpr (Or.inl path.symm)
+  | cons e rest ih => exact List.mem_cons_of_mem _ (ih path.2.2)
+
+-- The endpoint is an edge target in a nonempty directed walk.
+/-- The last vertex of a nonempty walk belongs to the list of edge targets. -/
+private theorem finish_mem_targets {E : Edge V → Prop} {a b : V} {p : List (Edge V)}
+    (path : DirectedEdgePath E a b p) (nonempty : p ≠ []) : b ∈ p.map Prod.snd := by
+  cases p with
+  | nil => exact False.elim (nonempty rfl)
+  | cons e rest => exact finish_mem path.2.2
+
+-- Irreflexivity of effective influence.
+/-- The targets of a nonempty simple path cannot contain its starting vertex. -/
+theorem mediated_irreflexive (G : FinTimestampedGraph n) : ∀ u, ¬ FinMediated G u u := by
+  rintro u ⟨path, length, directed, _, simple⟩
+  exact (List.nodup_cons.mp simple).1
+    (finish_mem_targets directed (List.length_pos_iff.mp (by omega)))
+
+-- Interior splits of mediated witnesses.
+/-- Any decomposition into positive-length pieces yields simple increasing subpaths,
+with a strictly increasing comparison between the terminal and initial edges at the join. -/
+theorem mediated_interior_split {G : FinTimestampedGraph n} {a b : Fin n}
+    {left right : List (Edge (Fin n))} (leftNonempty : left ≠ []) (rightNonempty : right ≠ [])
+    (witness : FinMediatedPath G a b (left ++ right)) :
+    ∃ mid last first, DirectedEdgePath G.edges a mid left ∧ DirectedEdgePath G.edges mid b right ∧
+      IsSimple a left ∧ IsSimple mid right ∧
+      IsEdgePathMonotone G.height left ∧ IsEdgePathMonotone G.height right ∧
+      left.getLast? = some last ∧ right.head? = some first ∧ G.height last < G.height first := by
+  obtain ⟨_, directed, monotone, simple⟩ := witness
+  obtain ⟨mid, leftPath, rightPath⟩ := directed_split directed
+  have allDistinct : ((a :: left.map Prod.snd) ++ right.map Prod.snd).Nodup := by
+    simpa [IsSimple] using simple
+  obtain ⟨leftSimple, rightTargets, disjoint⟩ := List.nodup_append.mp allDistinct
+  have rightSimple : IsSimple mid right := List.nodup_cons.mpr
+    ⟨fun overlap => disjoint mid (List.mem_cons_of_mem _ (finish_mem_targets leftPath leftNonempty))
+      mid overlap rfl, rightTargets⟩
+  obtain ⟨leftMono, rightMono, across⟩ := List.pairwise_append.mp monotone
+  let last := left.getLast leftNonempty
+  let first := right.head rightNonempty
+  exact ⟨mid, last, first, leftPath, rightPath, leftSimple, rightSimple, leftMono, rightMono,
+    List.getLast?_eq_some_getLast leftNonempty, List.head?_eq_some_head rightNonempty,
+    across last (List.getLast_mem _) first (List.head_mem _)⟩
+
+-- Splitting at an arbitrary interior edge count.
+/-- Taking and dropping any positive number of edges less than the witness length
+gives the two nonempty simple increasing subpaths and the strict join comparison. -/
+theorem mediated_split_at {G : FinTimestampedGraph n} {a b : Fin n} {p : List (Edge (Fin n))}
+    (witness : FinMediatedPath G a b p) {j : Nat} (positive : 0 < j) (inside : j < p.length) :
+    let left := p.take j
+    let right := p.drop j
+    ∃ mid last first, left ≠ [] ∧ right ≠ [] ∧
+      DirectedEdgePath G.edges a mid left ∧ DirectedEdgePath G.edges mid b right ∧
+      IsSimple a left ∧ IsSimple mid right ∧
+      IsEdgePathMonotone G.height left ∧ IsEdgePathMonotone G.height right ∧
+      left.getLast? = some last ∧ right.head? = some first ∧ G.height last < G.height first := by
+  have left : p.take j ≠ [] := List.length_pos_iff.mp (by
+    rw [List.length_take]
+    omega)
+  have right : p.drop j ≠ [] := List.length_pos_iff.mp (by
+    rw [List.length_drop]
+    omega)
+  have splitWitness : FinMediatedPath G a b (p.take j ++ p.drop j) := by
+    rw [List.take_append_drop]
+    exact witness
+  obtain ⟨mid, last, first, properties⟩ := mediated_interior_split left right splitWitness
+  exact ⟨mid, last, first, left, right, properties⟩
+
+private theorem height_le_last {H : Edge V → Nat} {path : List (Edge V)} {last : Edge V}
+    (mono : IsEdgePathMonotone H path) (ending : path.getLast? = some last) :
+    ∀ e ∈ path, H e ≤ H last := by
+  obtain ⟨pre, rfl⟩ := List.getLast?_eq_some_iff.mp ending
+  intro e member
+  rcases List.mem_append.mp member with inside | lastOnly
+  · exact Nat.le_of_lt ((List.pairwise_append.mp mono).2.2 e inside last (by simp))
+  · simpa using (show H e ≤ H last from (List.mem_singleton.mp lastOnly).symm ▸ Nat.le_refl _)
+
+-- Monotonicity bounds every edge below by the initial height.
+/-- The initial height is a lower bound for every later edge's height. -/
+private theorem first_height_le {H : Edge V → Nat} {path : List (Edge V)} {first : Edge V}
+    (mono : IsEdgePathMonotone H path) (starting : path.head? = some first) :
+    ∀ e ∈ path, H first ≤ H e := by
+  cases path with
+  | nil => simp at starting
+  | cons e rest =>
+    have eq : e = first := by simpa using starting
+    subst e
+    exact List.forall_mem_cons.mpr ⟨Nat.le_refl _, fun next member =>
+      Nat.le_of_lt ((List.pairwise_cons.mp mono).1 next member)⟩
+
+-- Strict concatenation at a simple join.
+/-- Positive-length simple increasing paths join to a mediated witness when their
+only common vertex is the join and the heights strictly increase across it. -/
+theorem mediated_strict_join {G : FinTimestampedGraph n} {a mid b : Fin n}
+    {left right : List (Edge (Fin n))} {last first : Edge (Fin n)}
+    (leftPath : DirectedEdgePath G.edges a mid left) (rightPath : DirectedEdgePath G.edges mid b right)
+    (leftSimple : IsSimple a left) (rightSimple : IsSimple mid right)
+    (leftMono : IsEdgePathMonotone G.height left) (rightMono : IsEdgePathMonotone G.height right)
+    (common : ∀ z, z ∈ a :: left.map Prod.snd → z ∈ mid :: right.map Prod.snd → z = mid)
+    (ending : left.getLast? = some last) (starting : right.head? = some first)
+    (increases : G.height last < G.height first) :
+    FinMediatedPath G a b (left ++ right) := by
+  have leftLength := List.length_pos_iff.mpr (List.ne_nil_of_mem (List.mem_of_getLast? ending))
+  have rightLength := List.length_pos_iff.mpr (List.ne_nil_of_mem (List.mem_of_head? starting))
+  refine ⟨by simp only [List.length_append]; omega, DirectedEdgePath.append leftPath rightPath, ?_, ?_⟩
+  · exact List.pairwise_append.mpr ⟨leftMono, rightMono, fun e he f hf =>
+      Nat.lt_of_le_of_lt (height_le_last leftMono ending e he)
+        (Nat.lt_of_lt_of_le increases (first_height_le rightMono starting f hf))⟩
+  · have combined : ((a :: left.map Prod.snd) ++ right.map Prod.snd).Nodup :=
+      List.nodup_append.mpr ⟨leftSimple, (List.nodup_cons.mp rightSimple).2, fun z hz y hy eq => by
+        subst y
+        have join := common z hz (List.mem_cons_of_mem _ hy)
+        exact (List.nodup_cons.mp rightSimple).1 (join ▸ hy)⟩
+    simpa [IsSimple] using combined
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.mediated_irreflexive
+#print axioms QBD.Ch02.mediated_interior_split
+#print axioms QBD.Ch02.mediated_split_at
+#print axioms QBD.Ch02.mediated_strict_join
+```
+
+#### `QBD.Ch03.BinaryPauli` (`code/lean/QBD/Ch03/BinaryPauli.lean`)
+
+```lean
+module
+
+@[expose] public section
+
+namespace QBD.Ch03
+
+/--
+A Pauli operator on n qubits is represented in the binary symplectic framework
+by a pair of binary vectors (x, z) ∈ F₂ⁿ × F₂ⁿ (quotiented by global phases U(1)).
+x specifies bit-flip (X) locations and z specifies phase-flip (Z) locations.
+-/
+@[ext]
+structure PauliOp (n : Nat) where
+  x : Fin n → Bool
+  z : Fin n → Bool
+
+/--
+Binary XOR addition on Pauli operators representing operator multiplication in 𝒫_n / U(1).
+-/
+def pauli_mul {n : Nat} (p1 p2 : PauliOp n) : PauliOp n where
+  x := fun i => xor (p1.x i) (p2.x i)
+  z := fun i => xor (p1.z i) (p2.z i)
+
+/--
+Identity Pauli operator (all X and Z components false).
+-/
+def pauli_id (n : Nat) : PauliOp n where
+  x := fun _ => false
+  z := fun _ => false
+
+/--
+Coordinate-wise symplectic inner product contribution at qubit index i:
+  ω_i(p1, p2) = (x1_i ∧ z2_i) ⊕ (z1_i ∧ x2_i)
+-/
+def symplectic_term (p1 p2 : PauliOp n) (i : Fin n) : Bool :=
+  xor (p1.x i && p2.z i) (p1.z i && p2.x i)
+
+/--
+Global symplectic inner product ω(p1, p2) = ⨁_{i=0}^{n-1} ω_i(p1, p2).
+Computed recursively over Fin n represented as a list of indices.
+-/
+def symplectic_inner_aux {n : Nat} (p1 p2 : PauliOp n) : List (Fin n) → Bool
+  | [] => false
+  | i :: is => xor (symplectic_term p1 p2 i) (symplectic_inner_aux p1 p2 is)
+
+def symplectic_inner {n : Nat} (p1 p2 : PauliOp n) : Bool :=
+  symplectic_inner_aux p1 p2 (List.finRange n)
+
+/--
+Two Pauli operators commute if and only if their binary symplectic inner product vanishes.
+-/
+def Commutes {n : Nat} (p1 p2 : PauliOp n) : Prop :=
+  symplectic_inner p1 p2 = false
+
+/--
+Anti-commutation holds when the symplectic inner product is unity.
+-/
+def AntiCommutes {n : Nat} (p1 p2 : PauliOp n) : Prop :=
+  symplectic_inner p1 p2 = true
+
+/--
+Lemma: The symplectic term is bilinear (distributes over XOR on the first argument).
+-/
+theorem symplectic_term_add_left {n : Nat} (p1 p2 q : PauliOp n) (i : Fin n) :
+    symplectic_term (pauli_mul p1 p2) q i =
+    xor (symplectic_term p1 q i) (symplectic_term p2 q i) := by
+  dsimp [symplectic_term, pauli_mul]
+  cases (p1.x i) <;> cases (p1.z i) <;>
+  cases (p2.x i) <;> cases (p2.z i) <;>
+  cases (q.x i) <;> cases (q.z i) <;> rfl
+
+/--
+Lemma: Symplectic inner product auxiliary distributes over XOR addition.
+-/
+theorem symplectic_inner_aux_add_left {n : Nat} (p1 p2 q : PauliOp n) (l : List (Fin n)) :
+    symplectic_inner_aux (pauli_mul p1 p2) q l =
+    xor (symplectic_inner_aux p1 q l) (symplectic_inner_aux p2 q l) := by
+  induction l with
+  | nil => rfl
+  | cons i is ih =>
+    dsimp [symplectic_inner_aux]
+    rw [symplectic_term_add_left]
+    rw [ih]
+    cases (symplectic_term p1 q i) <;>
+    cases (symplectic_term p2 q i) <;>
+    cases (symplectic_inner_aux p1 q is) <;>
+    cases (symplectic_inner_aux p2 q is) <;> rfl
+
+/--
+THEOREM 3.5.1: Bilinear Additivity of the Symplectic Form
+Formally proves that the binary symplectic inner product is bilinear over operator products:
+  ω(P₁ · P₂, Q) = ω(P₁, Q) ⊕ ω(P₂, Q).
+-/
+theorem symplectic_inner_add_left {n : Nat} (p1 p2 q : PauliOp n) :
+    symplectic_inner (pauli_mul p1 p2) q =
+    xor (symplectic_inner p1 q) (symplectic_inner p2 q) := by
+  dsimp [symplectic_inner]
+  exact symplectic_inner_aux_add_left p1 p2 q (List.finRange n)
+
+/--
+THEOREM 3.5.2: Closure of the Stabilizer Group Space
+Formally proves that if two stabilizer generators P₁ and P₂ both commute with a test operator Q
+(in particular, with all other generators of the stabilizer code), their operator product
+P₁ · P₂ also commutes with Q.
+-/
+theorem stabilizer_group_closure {n : Nat} (p1 p2 q : PauliOp n)
+    (h1 : Commutes p1 q) (h2 : Commutes p2 q) :
+    Commutes (pauli_mul p1 p2) q := by
+  dsimp [Commutes] at h1 h2 ⊢
+  rw [symplectic_inner_add_left]
+  rw [h1, h2]
+  rfl
+
+/--
+A finite list of mutually commuting binary symplectic labels, with global phases omitted.
+-/
+structure StabilizerCode (n : Nat) where
+  generators : List (PauliOp n)
+  mutually_commuting : ∀ g1 g2, g1 ∈ generators → g2 ∈ generators → Commutes g1 g2
+
+/--
+Syndrome Extraction:
+Measures an arbitrary physical Pauli error E against each stabilizer generator.
+The resulting syndrome is a list of boolean parity checks (0 = no error detected, 1 = syndrome violation).
+-/
+def extract_syndrome {n : Nat} (code : StabilizerCode n) (error : PauliOp n) : List Bool :=
+  code.generators.map (fun g => symplectic_inner g error)
+
+/--
+THEOREM 3.5.3: Symplectic Symmetry (Self-Orthogonality)
+The symplectic inner product of any Pauli operator with itself is identically zero: ω(P, P) = 0.
+Every Pauli operator commutes with itself.
+-/
+theorem symplectic_term_self {n : Nat} (p : PauliOp n) (i : Fin n) :
+    symplectic_term p p i = false := by
+  dsimp [symplectic_term]
+  cases (p.x i) <;> cases (p.z i) <;> rfl
+
+theorem symplectic_inner_self {n : Nat} (p : PauliOp n) :
+    symplectic_inner p p = false := by
+  dsimp [symplectic_inner]
+  have h_all : ∀ l : List (Fin n), symplectic_inner_aux p p l = false := by
+    intro l
+    induction l with
+    | nil => rfl
+    | cons i is ih =>
+      dsimp [symplectic_inner_aux]
+      rw [symplectic_term_self, ih]
+      rfl
+  exact h_all (List.finRange n)
+
+/--
+THEOREM 3.5.4: Stabilizer Generator Transparency
+Formally proves that any stabilizer generator g ∈ S has zero syndrome when measured
+against its own generator set: extract_syndrome(g) is entirely false.
+This is a phase-free commutation certificate for membership in the generator set.
+-/
+theorem stabilizer_generator_zero_syndrome {n : Nat} (code : StabilizerCode n)
+    (g : PauliOp n) (hg : g ∈ code.generators) :
+    ∀ s ∈ extract_syndrome code g, s = false := by
+  intro s hs
+  dsimp [extract_syndrome] at hs
+  rcases List.mem_map.mp hs with ⟨g_i, hgi_mem, rfl⟩
+  have h_comm := code.mutually_commuting g_i g hgi_mem hg
+  exact h_comm
+
+/--
+THEOREM 3.5.5: Homomorphism of Error Syndromes
+Formally proves that the syndrome map is a linear group homomorphism on error chains:
+  s(E₁ · E₂) = s(E₁) ⊕ s(E₂).
+Composite error syndromes are the direct bitwise XOR of individual error syndromes.
+-/
+theorem extract_syndrome_homomorphism {n : Nat} (code : StabilizerCode n) (e1 e2 : PauliOp n) :
+    extract_syndrome code (pauli_mul e1 e2) =
+    List.zipWith xor (extract_syndrome code e1) (extract_syndrome code e2) := by
+  dsimp [extract_syndrome]
+  induction code.generators with
+  | nil => rfl
+  | cons g gs ih =>
+    dsimp [List.map, List.zipWith]
+    have h_bilin : symplectic_inner g (pauli_mul e1 e2) =
+                   xor (symplectic_inner g e1) (symplectic_inner g e2) := by
+      dsimp [symplectic_inner]
+      have h_term_right : ∀ i : Fin n,
+          symplectic_term g (pauli_mul e1 e2) i =
+          xor (symplectic_term g e1 i) (symplectic_term g e2 i) := by
+        intro i
+        dsimp [symplectic_term, pauli_mul]
+        cases (g.x i) <;> cases (g.z i) <;>
+        cases (e1.x i) <;> cases (e1.z i) <;>
+        cases (e2.x i) <;> cases (e2.z i) <;> rfl
+      have h_aux_right : ∀ l : List (Fin n),
+          symplectic_inner_aux g (pauli_mul e1 e2) l =
+          xor (symplectic_inner_aux g e1 l) (symplectic_inner_aux g e2 l) := by
+        intro l
+        induction l with
+        | nil => rfl
+        | cons j js ih_j =>
+          dsimp [symplectic_inner_aux]
+          rw [h_term_right j, ih_j]
+          cases (symplectic_term g e1 j) <;>
+          cases (symplectic_term g e2 j) <;>
+          cases (symplectic_inner_aux g e1 js) <;>
+          cases (symplectic_inner_aux g e2 js) <;> rfl
+      exact h_aux_right (List.finRange n)
+    rw [h_bilin, ih]
+
+end QBD.Ch03
+```
+
+#### `QBDMathlib.Ch02.L2_7_4_MeasureUnionAndAsymptotics` (`code/lean-mathlib/QBDMathlib/Ch02/L2_7_4_MeasureUnionAndAsymptotics.lean`)
+
+```lean
+module
+
+public import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
+
+open MeasureTheory Filter
+open scoped ENNReal Topology
+
+namespace QBDMathlib.Ch02
+
+noncomputable def realReverseWitnessMissBound (N : ℕ) (p : ℝ) : ℝ :=
+  18 * N * (2 * p) ^ QBD.Ch02.reverseWitnessCutoff N / (1 - 2 * p)
+
+theorem finite_measure_union_bound {Ω I : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [IsFiniteMeasure μ] (sites : Finset I) (events : I → Set Ω)
+    {miss : Set Ω} (covered : miss ⊆ ⋃ i ∈ sites, events i) :
+    μ.real miss ≤ ∑ i ∈ sites, μ.real (events i) := by
+  have bound := (measure_mono (μ := μ) covered).trans
+    (measure_biUnion_finset_le (μ := μ) sites events)
+  have finite : (∑ i ∈ sites, μ (events i)) ≠ ∞ :=
+    ENNReal.sum_ne_top.mpr fun i _ => measure_ne_top μ (events i)
+  simpa only [measureReal_def, ENNReal.toReal_sum (fun i _ => measure_ne_top μ (events i))]
+    using ENNReal.toReal_mono finite bound
+
+theorem reverse_witness_measure_bound {Ω : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [IsProbabilityMeasure μ] (N sites terms : ℕ) {p : ℝ}
+    (p₀ : 0 ≤ p) (p₁ : p < 1 / 4) (paths : Fin sites → Fin terms → ℕ → Set Ω)
+    (count : Fin sites → Fin terms → ℕ) (siteBound : sites ≤ 6 * N)
+    (pathBound : ∀ s j, count s j ≤ 3 * 2 ^ (QBD.Ch02.reverseWitnessCutoff N + j.val))
+    (pathMass : ∀ s j i, μ.real (paths s j i) ≤ p ^ (QBD.Ch02.reverseWitnessCutoff N + j.val))
+    {miss : Set Ω}
+    (cover : miss ⊆ ⋃ s, ⋃ j, ⋃ i ∈ Finset.range (count s j), paths s j i) :
+    μ.real miss ≤ realReverseWitnessMissBound N p := by
+  let K := QBD.Ch02.reverseWitnessCutoff N
+  let q := 2 * p
+  have q₀ : 0 ≤ q := by dsimp [q]; positivity
+  have q₁ : q < 1 := by dsimp [q]; linarith
+  have tail : ∑ j ∈ Finset.range terms, q ^ (K + j) ≤ q ^ K / (1 - q) := by
+    have series := (hasSum_geometric_of_lt_one q₀ q₁).mul_left (q ^ K)
+    have leSeries := series.summable.sum_le_tsum (Finset.range terms) (fun j _ => by positivity)
+    rw [series.tsum_eq] at leSeries
+    simpa only [pow_add, div_eq_mul_inv] using leSeries
+  have perSite (s : Fin sites) :
+      μ.real (⋃ j, ⋃ i ∈ Finset.range (count s j), paths s j i) ≤ 3 * (q ^ K / (1 - q)) := by
+    calc
+      _ ≤ ∑ j : Fin terms, μ.real (⋃ i ∈ Finset.range (count s j), paths s j i) :=
+        measureReal_iUnion_fintype_le _
+      _ ≤ ∑ j : Fin terms, 3 * q ^ (K + j.val) := by
+        apply Finset.sum_le_sum
+        intro j _
+        calc
+          _ ≤ ∑ i ∈ Finset.range (count s j), μ.real (paths s j i) :=
+            finite_measure_union_bound μ _ _ (fun _ h => h)
+          _ ≤ ∑ _i ∈ Finset.range (count s j), p ^ (K + j.val) :=
+            Finset.sum_le_sum fun i _ => pathMass s j i
+          _ = (count s j : ℝ) * p ^ (K + j.val) := by simp
+          _ ≤ (3 * 2 ^ (K + j.val) : ℝ) * p ^ (K + j.val) :=
+            mul_le_mul_of_nonneg_right (by exact_mod_cast pathBound s j) (pow_nonneg p₀ _)
+          _ = _ := by rw [mul_pow]; ring
+      _ ≤ _ := by
+        rw [← Finset.mul_sum, Fin.sum_univ_eq_sum_range (fun j => q ^ (K + j)) terms]
+        exact mul_le_mul_of_nonneg_left tail (by norm_num)
+  calc
+    _ ≤ μ.real (⋃ s, ⋃ j, ⋃ i ∈ Finset.range (count s j), paths s j i) := measureReal_mono cover
+    _ ≤ ∑ s : Fin sites, μ.real (⋃ j, ⋃ i ∈ Finset.range (count s j), paths s j i) :=
+      measureReal_iUnion_fintype_le _
+    _ ≤ ∑ _s : Fin sites, 3 * (q ^ K / (1 - q)) := Finset.sum_le_sum fun s _ => perSite s
+    _ = (sites : ℝ) * (3 * (q ^ K / (1 - q))) := by simp
+    _ ≤ (6 * N : ℝ) * (3 * (q ^ K / (1 - q))) :=
+      mul_le_mul_of_nonneg_right (by exact_mod_cast siteBound) (by positivity)
+    _ = _ := by simp only [realReverseWitnessMissBound, q, K]; ring
+
+theorem reverse_witness_miss_bound_tendsto {p : ℝ} (p₀ : 0 ≤ p) (p₁ : p < 1 / 4) :
+    Tendsto (fun N : ℕ => realReverseWitnessMissBound N p) atTop (𝓝 0) := by
+  let q := 2 * p
+  have q₀ : 0 ≤ q := by dsimp [q]; positivity
+  have q₁ : 0 < 1 - q := by dsimp [q]; linarith
+  have logGrows : Tendsto Nat.log2 atTop atTop := tendsto_atTop.2 fun k => by
+    filter_upwards [eventually_ge_atTop (2 ^ k)] with N hN
+    exact (Nat.le_log2 (by have := Nat.two_pow_pos k; omega)).2 hN
+  have small : 2 * q < 1 := by dsimp [q]; linarith
+  have decay := ((tendsto_pow_atTop_nhds_zero_of_lt_one
+    (show 0 ≤ 2 * q by positivity) small).comp logGrows).const_mul (36 * q ^ 3 / (1 - q))
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
+    (by simpa only [Function.comp_def, mul_zero] using decay) (fun N => ?_) (fun N => ?_)
+  · change 0 ≤ 18 * (N : ℝ) * q ^ QBD.Ch02.reverseWitnessCutoff N / (1 - q)
+    positivity
+  · have size : (N : ℝ) ≤ 2 ^ (N.log2 + 1) := by exact_mod_cast Nat.lt_log2_self.le
+    change 18 * (N : ℝ) * q ^ (N.log2 + 3) / (1 - q) ≤ _
+    calc
+      _ ≤ 18 * 2 ^ (N.log2 + 1) * q ^ (N.log2 + 3) / (1 - q) :=
+        div_le_div_of_nonneg_right (by gcongr) q₁.le
+      _ = _ := by
+        rw [pow_add (2 : ℝ) N.log2 1, pow_add q N.log2 3,
+          show (2 * q) ^ N.log2 = 2 ^ N.log2 * q ^ N.log2 from mul_pow _ _ _]
+        ring
+
+/-- Each additional prefix constraint multiplies the probability bound by at most `p`. -/
+theorem prefix_chain_measure_bound {Ω : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [IsProbabilityMeasure μ] {p : ℝ} (p₀ : 0 ≤ p)
+    (chain : ℕ → Set Ω) (m : ℕ)
+    (contracts : ∀ k < m, μ.real (chain (k + 1)) ≤ p * μ.real (chain k)) :
+    μ.real (chain m) ≤ p ^ m := by
+  induction m with
+  | zero => simp [measureReal_le_one]
+  | succ m ih =>
+    calc
+      _ ≤ p * μ.real (chain m) := contracts m (Nat.lt_succ_self m)
+      _ ≤ p * p ^ m := mul_le_mul_of_nonneg_left
+        (ih fun k hk => contracts k (Nat.lt_succ_of_lt hk)) p₀
+      _ = _ := (pow_succ' p m).symm
+
+/-- The candidate-site and route budgets follow from degree three, and route mass follows
+from prefix contraction. -/
+theorem reverse_witness_measure_bound_from_support {Ω : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [IsProbabilityMeasure μ] {N : ℕ} {neighbors : Fin N → List (Fin N)}
+    (support : QBD.Ch02.DegreeThreeSupport neighbors) {p : ℝ}
+    (p₀ : 0 ≤ p) (p₁ : p < 1 / 4) (terms : ℕ) :
+    let sites := QBD.Ch02.candidateSiteCatalog neighbors
+    let depth := fun j : Fin terms => QBD.Ch02.reverseWitnessCutoff N + j.val
+    let routes := fun (s : Fin N × Fin N × Fin N) j =>
+      QBD.Ch02.reverseRouteCatalog neighbors s.1 (depth j + 1)
+    ∀ (routeEvent : ∀ s ∈ sites, ∀ j, ∀ r ∈ routes s j, Set Ω)
+      (chain : ∀ s ∈ sites, ∀ j, ∀ r ∈ routes s j, ℕ → Set Ω),
+      (∀ s hs j r hr, routeEvent s hs j r hr = chain s hs j r hr (depth j)) →
+      (∀ s hs j r hr k, chain s hs j r hr (k + 1) ⊆ chain s hs j r hr k) →
+      (∀ s hs j r hr k, k < depth j →
+        μ.real (chain s hs j r hr (k + 1)) ≤ p * μ.real (chain s hs j r hr k)) →
+      ∀ {miss : Set Ω},
+        miss ⊆ ⋃ s, ⋃ hs : s ∈ sites, ⋃ j, ⋃ r, ⋃ hr : r ∈ routes s j, routeEvent s hs j r hr →
+        μ.real miss ≤ realReverseWitnessMissBound N p := by
+  intro sites depth routes routeEvent chain terminal _ contracts miss cover
+  obtain ⟨siteBound, routeBound⟩ := QBD.Ch02.degree_three_catalog_bounds support
+  let count := fun (s : Fin sites.length) j => (routes sites[s.val] j).length
+  let paths := fun (s : Fin sites.length) j (i : ℕ) =>
+    if hi : i < count s j then
+      routeEvent sites[s.val] (List.getElem_mem s.isLt) j (routes sites[s.val] j)[i]
+        (List.getElem_mem hi)
+    else ∅
+  apply reverse_witness_measure_bound μ N sites.length terms p₀ p₁ paths count siteBound
+  · intro s j
+    exact routeBound sites[s.val].1 (depth j)
+  · intro s j i
+    dsimp only [paths]
+    split
+    · rw [terminal]
+      exact prefix_chain_measure_bound μ p₀ _ _ (contracts _ _ _ _ _)
+    · simp only [measureReal_empty]
+      positivity
+  · intro x hx
+    have covered := cover hx
+    simp only [Set.mem_iUnion] at covered
+    obtain ⟨s, hs, j, r, hr, member⟩ := covered
+    obtain ⟨si, hsi, rfl⟩ := List.getElem_of_mem hs
+    obtain ⟨ri, hri, rfl⟩ := List.getElem_of_mem hr
+    refine Set.mem_iUnion.mpr ⟨⟨si, hsi⟩, Set.mem_iUnion.mpr ⟨j, ?_⟩⟩
+    refine Set.mem_iUnion.mpr ⟨ri, Set.mem_iUnion.mpr ⟨Finset.mem_range.mpr hri, ?_⟩⟩
+    have inRange : ri < count ⟨si, hsi⟩ j := hri
+    simpa only [paths, dite_eq_left inRange] using member
+
+end QBDMathlib.Ch02
+
+#print axioms QBDMathlib.Ch02.finite_measure_union_bound
+#print axioms QBDMathlib.Ch02.reverse_witness_measure_bound
+#print axioms QBDMathlib.Ch02.reverse_witness_miss_bound_tendsto
+#print axioms QBDMathlib.Ch02.prefix_chain_measure_bound
+#print axioms QBDMathlib.Ch02.reverse_witness_measure_bound_from_support
+```
+
+{/* LEAN-LIBRARY-DEPENDENCIES:END */}
 
 \newpage
 # References
 
-### 26. **Brent, R. P. (1974).** {#A.26}
+### 19. **Baxter, R. J. (1982).** {#A.19}
+**"Exactly Solved Models in Statistical Mechanics"**
+- *Academic Press, London*
+    * **Link:** [https://www.sciencedirect.com/book/9780120831807/exactly-solved-models-in-statistical-mechanics](https://www.sciencedirect.com/book/9780120831807/exactly-solved-models-in-statistical-mechanics)
+
+
+**Overview:**
+Baxter's treatise solves canonical lattice models in statistical mechanics, including exact treatments of the Bethe lattice (Cayley tree interior) where the extensive boundary fraction remains finite in the thermodynamic limit.
+
+**Relevance to QBD:**
+Section 3.2.14 cites Baxter alongside Ostilli (2012) to situate the exact trivalent leaf-to-vertex scaling ($L/N \to 1/2$) of the Regular Bethe Fragment within the classical statistical-mechanics theory of Bethe lattices.
+
+---
+
+### 31. **Brent, R. P. (1974).** {#A.31}
 **"The parallel evaluation of general arithmetic expressions"**
 - *Journal of the ACM, 21(2), 201–206.*
     * **Link:** [https://maths-people.anu.edu.au/~brent/pub/pub022.html](https://maths-people.anu.edu.au/~brent/pub/pub022.html)
@@ -8751,7 +10904,7 @@ Chapter 3 bounds greedy execution time for a dependency DAG in terms of work and
 
 ---
 
-### 32. **Coleman, S. (1977).** {#A.32}
+### 43. **Coleman, S. (1977).** {#A.43}
 **"The Uses of Instantons"**
     * **Link:** [http://www.physics.mcgill.ca/~jcline/742/Coleman-Instantons.pdf](http://www.physics.mcgill.ca/~jcline/742/Coleman-Instantons.pdf)
 
@@ -8764,7 +10917,7 @@ Instantons are the continuous analogs of the non-perturbative transition operati
 
 ---
 
-### 35. **Dauphinais, G., Kribs, D. W., & Vasmer, M. (2024).** {#A.35}
+### 47. **Dauphinais, G., Kribs, D. W., & Vasmer, M. (2024).** {#A.47}
 **"Stabilizer Formalism for Operator Algebra Quantum Error Correction"**
     * **Link:** [https://quantum-journal.org/papers/q-2024-02-21-1261/pdf](https://quantum-journal.org/papers/q-2024-02-21-1261/pdf)
 
@@ -8777,7 +10930,7 @@ This algebraic apparatus is indispensable for formalizing topological protection
 
 ---
 
-### 57. **Gottesman, D. (1997).** {#A.57}
+### 74. **Gottesman, D. (1997).** {#A.74}
 **"Stabilizer Codes and Quantum Error Correction"**
     * **Link:** [https://arxiv.org/abs/quant-ph/9705052](https://arxiv.org/abs/quant-ph/9705052)
 
@@ -8790,7 +10943,7 @@ The stabilizer formalism is the leading tool used to protect the topological gra
 
 ---
 
-### 78. **Laflamme, R., Miquel, C., Paz, J. P., & Zurek, W. H. (1996).** {#A.78}
+### 106. **Laflamme, R., Miquel, C., Paz, J. P., & Zurek, W. H. (1996).** {#A.106}
 **"Perfect quantum error correcting code"**
 - *Physical Review Letters, 77(1), 198–201.*
     * **Link:** [https://doi.org/10.1103/PhysRevLett.77.198](https://doi.org/10.1103/PhysRevLett.77.198)
@@ -8804,7 +10957,7 @@ Chapter 3 uses the five-qubit perfect code as a worked example of a Pauli error 
 
 ---
 
-### 88. **Luby, M. (1986).** {#A.88}
+### 118. **Luby, M. (1986).** {#A.118}
 **"A simple parallel algorithm for the maximal independent set problem"**
 - *SIAM Journal on Computing, 15(4), 1036–1053.*
     * **Link:** [https://doi.org/10.1137/0215074](https://doi.org/10.1137/0215074)
@@ -8818,7 +10971,21 @@ Chapter 3 uses the related local priority comparison in its independent candidat
 
 ---
 
-### 100. **Ostilli, M. (2012).** {#A.100}
+### 131. **Mowshowitz, A. (1968).** {#A.131}
+**"Entropy and the complexity of graphs: I. An index of the relative complexity of a graph"**
+- *Bulletin of Mathematical Biophysics, 30(1), 175–204, doi:10.1007/BF02476948*
+    * **Link:** [https://doi.org/10.1007/BF02476948](https://doi.org/10.1007/BF02476948)
+
+
+**Overview:**
+Mowshowitz formalizes the topological information content of a finite graph as the Shannon entropy of its automorphism-group vertex-orbit partition, proving that it vanishes on vertex-transitive graphs and attains $\log_2 N$ on asymmetric graphs.
+
+**Relevance to QBD:**
+Section 3.2.10 cites Mowshowitz (alongside Rashevsky 1955) to ground the orbit-partition entropy $H_S(G)$ as a measure of structural orbit diversity rather than vertex indistinguishability.
+
+---
+
+### 136. **Ostilli, M. (2012).** {#A.136}
 **"Cayley trees and Bethe lattices, a concise analysis for mathematicians and physicists"**
 - *Physica A, 391, 3417–3423.*
     * **Link:** [https://arxiv.org/abs/1109.6725](https://arxiv.org/abs/1109.6725)
@@ -8832,7 +10999,7 @@ Chapter 3 derives the bulk and boundary counts for finite regular fragments used
 
 ---
 
-### 106. **Pastawski, F., Yoshida, B., Harlow, D., & Preskill, J. (2015).** {#A.106}
+### 143. **Pastawski, F., Yoshida, B., Harlow, D., & Preskill, J. (2015).** {#A.143}
 **"Holographic quantum error-correcting codes: Toy models for the bulk/boundary correspondence"**
     * **Link:** [https://arxiv.org/abs/1503.06237](https://arxiv.org/abs/1503.06237)
 
@@ -8845,7 +11012,21 @@ The HaPPY code is the direct template for the holographic screen mechanisms deve
 
 ---
 
-### 125. **Sorkin, R. D. (2005).** {#A.125}
+### 151. **Rashevsky, N. (1955).** {#A.151}
+**"Life, information theory, and topology"**
+- *Bulletin of Mathematical Biophysics, 17(3), 229–235, doi:10.1007/BF02477860*
+    * **Link:** [https://doi.org/10.1007/BF02477860](https://doi.org/10.1007/BF02477860)
+
+
+**Overview:**
+Rashevsky introduces topological information content for graphs by applying Shannon entropy to the equivalence-class partition of vertices under graph automorphisms.
+
+**Relevance to QBD:**
+Section 3.2.10 cites Rashevsky as the origin of the orbit-partition Shannon entropy $H_S(G)$ used in the Structural Optimality Metric.
+
+---
+
+### 171. **Sorkin, R. D. (2005).** {#A.171}
 **"Causal sets: Discrete gravity"**
 - *In Lectures on Quantum Gravity (pp. 305-327). Springer*
     * **Link:** [https://arxiv.org/abs/gr-qc/0309009](https://arxiv.org/abs/gr-qc/0309009)
@@ -8859,7 +11040,7 @@ Sorkin's causal set model is a core physical pillar for the discrete causal subs
 
 ---
 
-### 126. **Steane, A. M. (1996).** {#A.126}
+### 172. **Steane, A. M. (1996).** {#A.172}
 **"Error correcting codes in quantum theory"**
 - *Physical Review Letters, 77(5), 793–797.*
     * **Link:** [https://doi.org/10.1103/PhysRevLett.77.793](https://doi.org/10.1103/PhysRevLett.77.793)
@@ -8873,7 +11054,7 @@ Chapter 3 uses the seven-qubit Steane code as a worked example of a Pauli error 
 
 ---
 
-### 146. **Woess, W. (2000).** {#A.146}
+### 192. **Woess, W. (2000).** {#A.192}
 **"Random Walks on Infinite Graphs and Groups"**
     * **Link:** [http://math.bme.hu/~gabor/oktatas/SztoM/Woess.RWonInfinGrGp.pdf](http://math.bme.hu/~gabor/oktatas/SztoM/Woess.RWonInfinGrGp.pdf)
 
@@ -8886,7 +11067,7 @@ This reference is necessary for the discrete diffusion analyses conducted in Cha
 
 ---
 
-### 147. **Wolfram, S. (2002).** {#A.147}
+### 193. **Wolfram, S. (2002).** {#A.193}
 **"A New Kind of Science"**
     * **Link:** [https://www.wolframscience.com/nks/](https://www.wolframscience.com/nks/)
 

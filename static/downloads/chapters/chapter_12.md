@@ -120,7 +120,8 @@ The proof proceeds by limits in the four-dimensional geometric growth regime. Th
 │   └── 12.1.6.3 Commentary: Physical Significance
 │
 └── 12.1.7 Proof: Smooth Manifold Limit
-    └── 12.1.7.1 Validation: Lean 4 and Mathlib
+    ├── 12.1.7.1 Example: A Spectral Chart That Folds at a Quarter Turn
+    └── 12.1.7.2 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -225,7 +226,7 @@ $$
 
 The last two terms come from replacing $Q_u$ with $Q(x_u)$ at each vertex and then replacing the discrete measure by $\nu$. In the Laplace-Beltrami comparison the normalization of $Q$ and $\nu$ must give the intended continuum Dirichlet form. A variational resolvent comparison additionally needs interpolation, control of varying sequences of tests, and energy compactness.
 
-In the mesoscopic kernel route one instead compares an operator built with bandwidth $h_t$, which is distinct from the one-hop spacing. For example, the $\varepsilon$-graph comparison of <Cite id="A.28" label="(Calder & García Trillos, 2022)" /> uses independent samples with a smooth positive density bounded away from zero on a compact smooth manifold without boundary, and the small-bandwidth sampling regime $(\log N_t/N_t)^{1/d}\ll h_t\ll1$ for eigenvalue consistency. For the sampled points $x_i$ the operator and its continuum normalization are
+In the mesoscopic kernel route one instead compares an operator built with bandwidth $h_t$, which is distinct from the one-hop spacing. For example, the $\varepsilon$-graph comparison of <Cite id="A.35" label="(Calder & García Trillos, 2022)" /> uses independent samples with a smooth positive density bounded away from zero on a compact smooth manifold without boundary, and the small-bandwidth sampling regime $(\log N_t/N_t)^{1/d}\ll h_t\ll1$ for eigenvalue consistency. For the sampled points $x_i$ the operator and its continuum normalization are
 
 $$
 \begin{aligned}
@@ -651,7 +652,8 @@ theorem eigenvalues_tendsto_of_resolvent_error {ι : Type*} {l : Filter ι}
     (he : Tendsto ε l (𝓝 0)) (h : ∀ i, |r i - r₀| ≤ ε i) :
     Tendsto (fun i => (r i)⁻¹ - 1) l (𝓝 (r₀⁻¹ - 1)) := by
   have hz : Tendsto (fun i => r i - r₀) l (𝓝 0) :=
-    squeeze_zero_norm' (f := fun i => r i - r₀) (a := ε) (Eventually.of_forall fun i => by simpa only [Real.norm_eq_abs] using h i) he
+    squeeze_zero_norm' (f := fun i => r i - r₀) (a := ε)
+      (Eventually.of_forall fun i => by simpa only [Real.norm_eq_abs] using h i) he
   have hr : Tendsto r l (𝓝 r₀) := by simpa using hz.add_const r₀
   exact (hr.inv₀ hr₀.ne').sub_const 1
 
@@ -1135,7 +1137,7 @@ $$
 
 A weak $L^2(U)$ limit of the uniformly bounded quotients therefore represents $\partial_j\partial_i u$. Summing the bounds over coordinate directions and using $F=\lambda_kbu$ yields $\|f_k\|_{H^2(U)}\le C(1+|\lambda_k|)\|f_k\|_{L^2(V)}$.
 
-At higher orders the interior elliptic estimate for smooth coefficients <Cite id="A.53" label="(Gilbarg & Trudinger, 2001)" /> gives the local gain
+At higher orders the interior elliptic estimate for smooth coefficients <Cite id="A.66" label="(Gilbarg & Trudinger, 2001)" /> gives the local gain
 
 $$
 \|f_k\|_{H^{m+2}(U)}
@@ -1345,7 +1347,7 @@ $$
 w\longmapsto \bigl(\exp_x w,\exp_y(\mathcal P_{x\to y}w)\bigr)
 $$
 
-is a coupling $\pi_{\mathrm{PT}}$ of the two tangent-ball push-forward laws, since parallel transport $\mathcal P_{x\to y}$ is an isometry. For the curvature convention $R(v,w,w,v)>0$ on positive sectional curvature planes, the distance expansion of Proposition 6 <Cite id="A.99" label="(Ollivier, 2009)" /> gives
+is a coupling $\pi_{\mathrm{PT}}$ of the two tangent-ball push-forward laws, since parallel transport $\mathcal P_{x\to y}$ is an isometry. For the curvature convention $R(v,w,w,v)>0$ on positive sectional curvature planes, the distance expansion of Proposition 6 <Cite id="A.135" label="(Ollivier, 2009)" /> gives
 
 $$
 d_g\bigl(\exp_x w,\exp_y(\mathcal P_{x\to y}w)\bigr)
@@ -1396,7 +1398,7 @@ $$
        {\operatorname{Vol}_g(B_h(x))}\,\mathrm dw .
 $$
 
-Example 7 <Cite id="A.99" label="(Ollivier, 2009)" /> uses the common part of the two volume-density corrections under parallel transport and bounds the remaining mismatch. It also provides the matching lower bound by testing a Lipschitz distance to an exponentiated transverse set. These two steps give the optimal cost and the corresponding curvature:
+Example 7 <Cite id="A.135" label="(Ollivier, 2009)" /> uses the common part of the two volume-density corrections under parallel transport and bounds the remaining mismatch. It also provides the matching lower bound by testing a Lipschitz distance to an exponentiated transverse set. These two steps give the optimal cost and the corresponding curvature:
 
 $$
 \begin{aligned}
@@ -1920,7 +1922,7 @@ The continuum heat expansion uses the Riemannian comparison metric and the graph
 
 **III. Spectral coordinate charts**
 
-For smooth limit eigenfunctions define $\Phi_K(x)=(f_1(x),\ldots,f_K(x))$. If $D\Phi_K$ has rank $d$ at $x$ for $d=\dim M$, then a choice of $d$ component rows yields an invertible derivative. The inverse function theorem gives a local smooth chart $\Phi_i$ after restricting to a neighborhood on which the selected map is invertible. A global spectral embedding additionally requires global injectivity and the embedding topology. On an already identified closed smooth Riemannian manifold, a finite collection of Laplace eigenfunctions can supply an embedding, with the finite cutoff controlled under the geometric hypotheses of the spectral embedding theorem <Cite id="A.111" label="(Portegies, 2016)" />.
+For smooth limit eigenfunctions define $\Phi_K(x)=(f_1(x),\ldots,f_K(x))$. If $D\Phi_K$ has rank $d$ at $x$ for $d=\dim M$, then a choice of $d$ component rows yields an invertible derivative. The inverse function theorem gives a local smooth chart $\Phi_i$ after restricting to a neighborhood on which the selected map is invertible. A global spectral embedding additionally requires global injectivity and the embedding topology. On an already identified closed smooth Riemannian manifold, a finite collection of Laplace eigenfunctions can supply an embedding, with the finite cutoff controlled under the geometric hypotheses of the spectral embedding theorem <Cite id="A.149" label="(Portegies, 2016)" />.
 
 On an overlap of two such charts set $\psi_{ij}=\Phi_j\circ\Phi_i^{-1}$. For $x$ in the overlap,
 
@@ -1948,7 +1950,49 @@ The inverse matrix gives the covariant components. The comparison of transport c
 
 Q.E.D.
 
-### 12.1.7.1 Type-Theoretic Validation via Lean 4 and Mathlib {#12.1.7.1}
+### 12.1.7.1 Example: A Spectral Chart That Folds at a Quarter Turn {#12.1.7.1}
+
+:::tip[**Recovering a Mixed Metric Entry and Replacing a Singular Coordinate**]
+:::
+
+**I. Four Eigenfunctions on a Flat Torus**
+
+Take the flat four-torus with angles $x_1,\ldots,x_4$ of period $2\pi$ and metric $\sum_j(\mathrm dx_j)^2$. Each $\sin x_j$ has eigenvalue one for $-\Delta$. Linear combinations within this eigenspace remain eigenfunctions. Choose the four coordinates
+
+$$
+y_1=\sin x_1,\qquad y_2=\sin x_1+\sin x_2,\qquad
+y_3=\sin x_3,\qquad y_4=\sin x_4.
+$$
+
+At the origin the first two derivative rows are $(1,0,0,0)$ and $(1,1,0,0)$. The last two are the remaining coordinate rows. The determinant is one, so these functions give a local chart (**Smooth Manifold Limit** <Ref id="12.1.7" label="§12.1.7" />).
+
+**II. Recovering the Metric from Three Symbol Values**
+
+At the origin the principal symbol $p$ is the squared Euclidean norm of a covector written in the original angles. Since $\mathrm dy_1+\mathrm dy_2=2\,\mathrm dx_1+\mathrm dx_2$, the three evaluations give
+
+$$
+p(\mathrm dy_1)=1,\qquad p(\mathrm dy_2)=2,\qquad
+p(\mathrm dy_1+\mathrm dy_2)=5,\qquad
+g^{12}=\tfrac12(5-1-2)=1.
+$$
+
+The last two coordinates retain the identity block and have no mixed entries with the first two. Inverting the first block gives
+
+$$
+(g^{ij})_{i,j\le2}=\begin{pmatrix}1&1\\1&2\end{pmatrix},
+\qquad
+(g_{ij})_{i,j\le2}=\begin{pmatrix}2&-1\\-1&1\end{pmatrix}.
+$$
+
+The negative mixed entry agrees with direct substitution of $\mathrm dx_2=\mathrm dy_2-\mathrm dy_1$ at the origin.
+
+**III. A Fold and a Replacement Chart**
+
+Move to $x=(\pi/2,0,0,0)$. The first derivative row vanishes and the rank drops to three. For every small positive $h$, the two points with first angles $\pi/2-h$ and $\pi/2+h$ and other angles zero give identical values of all four functions. No neighborhood of the fold separates them.
+
+Replace only $y_1$ by $\cos x_1$, another eigenfunction of eigenvalue one. Its derivative at the fold is $-\mathrm dx_1$ and the second row there is $\mathrm dx_2$. The new determinant is $-1$. The metric stays smooth throughout. This example assumes the smooth torus and tests the chart construction independently of graph convergence.
+
+### 12.1.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#12.1.7.2}
 
 :::note[**Lean 4 Encoding of Smooth Manifold Limit via Unified Spectral, Heat, Regularity, and Curvature Assembly**]
 :::
@@ -2143,7 +2187,8 @@ The proof proceeds via Direct Construction, mapping discrete edge-level equation
 │   └── 12.2.5.3 Commentary: Physical Significance
 │
 └── 12.2.6 Proof: Tensorial Continuum Limit
-    └── 12.2.6.1 Validation: Lean 4 and Mathlib
+    ├── 12.2.6.1 Example: One Oblique Edge in a Balanced Sample
+    └── 12.2.6.2 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -2866,7 +2911,50 @@ The two convergence hypotheses give a distributional identity in the chosen norm
 
 Q.E.D.
 
-### 12.2.6.1 Type-Theoretic Validation via Lean 4 and Mathlib {#12.2.6.1}
+### 12.2.6.1 Example: One Oblique Edge in a Balanced Sample {#12.2.6.1}
+
+:::tip[**A Fixed Trace Can Hide a Directional Error in a Tensor Pairing**]
+:::
+
+**I. A Sample with Zero Scalar Variance**
+
+In an orthonormal four-frame take $n$ edges along each coordinate direction and one additional edge along $q=(e_1+e_2)/\sqrt2$. Assign unit weights and the constant scalar $\mathcal S_e=4$. The scalar variance vanishes for every $n$. The averaging map gives (**Tensorial Averaging Map** <Ref id="12.2.1" label="§12.2.1" />)
+
+$$
+F_n=\frac{4nI_4+4qq^{\mathsf T}}{4n+1},\qquad
+F_1=\frac15\begin{pmatrix}
+6&2&0&0\\2&6&0&0\\0&0&4&0\\0&0&0&4
+\end{pmatrix}.
+$$
+
+The trace is four at every sample size, yet the five-edge sample has a mixed entry of $2/5$.
+
+**II. Separating Field Error from Sampling Error**
+
+Use this same local sample at every point of a unit interval as a one-dimensional test of the pairing estimate. Put mass $1/n$ at each right endpoint $j/n$ for $j=1,\ldots,n$. Select the first diagonal component with test weight $\phi(x)=x$. The limiting field is $I_4$ and the limiting measure is ordinary length (**Tensorial Continuum Limit** <Ref id="12.2.6" label="§12.2.6" />).
+
+$$
+\begin{aligned}
+A_n&=\frac1n\sum_{j=1}^n\frac jn(F_n)_{11}
+=\frac{n+1}{2n}\left(1+\frac1{4n+1}\right),\\
+A_n-\int_0^1 x\,\mathrm dx
+&=\frac{n+1}{2n(4n+1)}+\frac1{2n}.
+\end{aligned}
+$$
+
+At $n=2$ the field error contributes $1/12$ and the right-endpoint sampling error contributes $1/4$. Their sum is $1/3$, giving $A_2=5/6$. Both terms tend to zero under refinement.
+
+**III. Keeping the Oblique Fraction Fixed**
+
+Instead repeat the entire five-edge sample $n$ times at each point. The tensor remains $F_1$ even as the spatial grid refines. The same pairing now tends to
+
+$$
+\lim_{n\to\infty}\frac65\frac{n+1}{2n}=\frac35\ne\frac12.
+$$
+
+The scalar variance and trace agree in both sequences. The persistent directional bias accounts for the difference. The first sequence reproduces the isotropic second moment in the limit even though its directions concentrate on four axes. This finite moment test alone cannot establish convergence to the uniform spherical law.
+
+### 12.2.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#12.2.6.2}
 
 :::note[**Lean 4 Encoding of Tensorial Continuum Limit via Weak-Limit Field-Equation Transfer**]
 :::
@@ -3021,8 +3109,9 @@ The argument proceeds via Direct Construction, reconciling the spatial isotropy 
 │   └── 12.3.4.3 Commentary: Speed of Light
 │
 └── 12.3.5 Proof: Signature Selectivity
-    ├── 12.3.5.1 Calculation: Signature Verification
-    └── 12.3.5.2 Validation: Lean 4 and Mathlib
+    ├── 12.3.5.1 Example: Two Velocity Laws with the Same Second Moment
+    ├── 12.3.5.2 Calculation: Signature Verification
+    └── 12.3.5.3 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -3399,7 +3488,45 @@ The transverse block is positive definite. Thus the comparison metric has one ne
 
 Q.E.D.
 
-### 12.3.5.1 Calculation: Signature Verification {#12.3.5.1}
+### 12.3.5.1 Example: Two Velocity Laws with the Same Second Moment {#12.3.5.1}
+
+:::tip[**A Round Cone and an Octahedral Cone Share the Same Drift and Covariance**]
+:::
+
+**I. A Circular Boundary in Three Spatial Dimensions**
+
+Take an orthonormal comparison frame $e_0,e_1,e_2,e_3$ and the unit velocities $v(n)=(e_0+n)/\sqrt2$, where $n$ is a spatial unit vector. First distribute $n$ uniformly over the sphere. The drift is $e_0/\sqrt2$. Reflection cancels the mixed moments and the three spatial squares share unit sum equally. Thus the second moment is
+
+$$
+P=\mathbb E[vv^{\mathsf T}]
+=\operatorname{diag}(1/2,1/6,1/6,1/6).
+$$
+
+The section of the closed conical hull at time coordinate one is the unit ball, since every point of the ball lies between two opposite unit directions (**Emergent Light Cone** <Ref id="12.3.1" label="§12.3.1" />).
+
+**II. Imposing Nullity on the Whole Boundary**
+
+Set the spatial metric to $h=I_3$. The slope is $K_{\max}=1$. Require both $e_0+n$ and $e_0-n$ to be null for every spatial unit vector. For $n=e_1$ the two equations are (**Signature Selectivity** <Ref id="12.3.5" label="§12.3.5" />)
+
+$$
+g_{00}+2g_{01}+1=0,\qquad g_{00}-2g_{01}+1=0.
+$$
+
+Subtraction gives $g_{01}=0$ and addition gives $g_{00}=-1$. The other two axes give $g_{02}=g_{03}=0$. The resulting metric $\operatorname{diag}(-1,1,1,1)$ makes every boundary ray null. The positive second moment above has no negative eigenvalue.
+
+**III. Six Directions with Identical Moments**
+
+Give equal probability to $n=\pm e_1,\pm e_2,\pm e_3$. Each spatial square still averages to $1/3$ before the velocity normalization. The drift and $P$ stay fixed, but the section at time one is now the octahedron $|x_1|+|x_2|+|x_3|\le1$.
+
+The midpoint of two adjacent vertices lies on an octahedral edge. Its spacetime vector and squared length in the metric fixed by the six rays are
+
+$$
+z=e_0+\tfrac12(e_1+e_2),\qquad g(z,z)=-1+\tfrac14+\tfrac14=-\tfrac12.
+$$
+
+This boundary vector is timelike for the fitted metric. With the spatial block fixed, the six ray equations already determine every remaining coefficient. No adjustment can make the midpoint null as well. Matching drift, aperture and second moments therefore leaves the full null-boundary condition unresolved.
+
+### 12.3.5.2 Calculation: Signature Verification {#12.3.5.2}
 
 :::note[**Verification of the Lorentzian Signature via Ensemble Eigendecomposition**]
 :::
@@ -3484,7 +3611,7 @@ The ensemble analysis confirms the stability of the emergent causal structure. T
 
 The moment spectrum measures anisotropy for the sampled cone. The metric sign calculation separately imposes the full round boundary as null with positive spatial metric. With those inputs, $g_{00}=-\tan^2\Theta_c$ in the chosen spatial units, giving the displayed Lorentzian signature.
 
-### 12.3.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#12.3.5.2}
+### 12.3.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#12.3.5.3}
 
 :::note[**Lean 4 Encoding of Signature Selectivity via Exact Four-Dimensional Lorentzian Eigenspaces**]
 :::
@@ -3809,6 +3936,698 @@ The stage is now set with a smooth continuous manifold and coarse-grained fields
 | $\Theta_c$ | Causal aperture half-angle ($\arctan K_{\max}$) | [§12.3.4](/monograph/stage/reconstruction/12.3/#12.3.4) |
 | $P^{\mu\nu}$ | Second-moment causal propagator tensor | [§12.3.5](/monograph/stage/reconstruction/12.3/#12.3.5) |
 
+{/* LEAN-LIBRARY-DEPENDENCIES:START */}
+
+---
+
+### Lean Library Dependencies
+
+The following `QBD` and `QBDMathlib` modules are transitively imported by this chapter's Lean 4 formalizations and are not already printed in full in earlier subsections of this chapter.
+
+#### `QBDMathlib.Ch12.Defs` (`code/lean-mathlib/QBDMathlib/Ch12/Defs.lean`)
+
+```lean
+module
+
+public import Mathlib.Analysis.Normed.Group.Continuity
+public import Mathlib.Analysis.Normed.Group.Real
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
+
+open scoped BigOperators
+
+namespace QBDMathlib.Ch12
+
+structure WeightedGraph (V : Type*) where
+  adjacency : V → V → ℝ
+  symmetric : ∀ u v, adjacency u v = adjacency v u
+  nonneg : ∀ u v, 0 ≤ adjacency u v
+
+namespace WeightedGraph
+
+variable {V : Type*} [Fintype V] (G : WeightedGraph V)
+
+noncomputable def degree (u : V) : ℝ := ∑ v, G.adjacency u v
+noncomputable def totalDegree : ℝ := ∑ u, G.degree u
+
+noncomputable def transition [DecidableEq V] (u v : V) : ℝ :=
+  if G.degree u = 0 then if u = v then 1 else 0
+  else G.adjacency u v / G.degree u
+
+noncomputable def stationary (u : V) : ℝ := G.degree u / G.totalDegree
+
+noncomputable def diffusionScale (d : ℕ) (ell : ℝ) : ℝ := 2 * (d + 2) / ell ^ 2
+
+noncomputable def weightedLaplacian [DecidableEq V] (d : ℕ) (ell : ℝ)
+    (f : V → ℝ) (u : V) : ℝ :=
+  diffusionScale d ell * (f u - ∑ v, G.transition u v * f v)
+
+noncomputable def weightedInner (f g : V → ℝ) : ℝ :=
+  ∑ u, G.stationary u * (f u * g u)
+
+noncomputable def dirichletForm [DecidableEq V] (d : ℕ) (ell : ℝ) (f g : V → ℝ) : ℝ :=
+  G.weightedInner f (G.weightedLaplacian d ell g)
+
+end WeightedGraph
+
+end QBDMathlib.Ch12
+```
+
+#### `QBD.Ch11.Defs` (`code/lean/QBD/Ch11/Defs.lean`)
+
+```lean
+module
+
+public import Std
+
+@[expose] public section
+
+namespace QBD.Ch11
+
+structure CausalGraph (V : Type) where
+  edge : V → V → Prop
+  irrefl : ∀ u, ¬ edge u u
+  asymm : ∀ u v, edge u v → ¬ edge v u
+
+/-- A finite vertex enumeration, with each vertex counted exactly once. -/
+structure Enumeration (V : Type) where
+  vertices : List V
+  nodup : vertices.Nodup
+  complete : ∀ x : V, x ∈ vertices
+
+namespace CausalGraph
+
+variable {V : Type}
+
+def past (G : CausalGraph V) (u x : V) : Prop := G.edge x u
+
+def future (G : CausalGraph V) (u x : V) : Prop := G.edge u x
+
+theorem sectors_disjoint (G : CausalGraph V) (u x : V) :
+    (G.past u x → x ≠ u) ∧ (G.future u x → x ≠ u) ∧
+    (G.past u x → ¬ G.future u x) :=
+  ⟨fun h e => G.irrefl u (e ▸ h), fun h e => G.irrefl u (e ▸ h), G.asymm x u⟩
+
+def undirAdj (G : CausalGraph V) (u v : V) : Prop := G.edge u v ∨ G.edge v u
+
+/-- Walks suffice for shortest paths: any repeated segment can be omitted. -/
+inductive Walk (adj : V → V → Prop) : V → V → Nat → Prop
+  | nil (u) : Walk adj u u 0
+  | cons {u v w n} : adj u v → Walk adj v w n → Walk adj u w (n + 1)
+
+abbrev UndirPath (G : CausalGraph V) := Walk G.undirAdj
+abbrev DirPath (G : CausalGraph V) := Walk G.edge
+
+theorem exists_shortest {adj : V → V → Prop} {u v : V}
+    (h : ∃ n, Walk adj u v n) :
+    ∃ n, Walk adj u v n ∧ ∀ m, Walk adj u v m → n ≤ m := by
+  obtain ⟨n, hn⟩ := h
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
+    by_cases shorter : ∃ m, m < n ∧ Walk adj u v m
+    · obtain ⟨m, hm, hw⟩ := shorter
+      exact ih m hm hw
+    · exact ⟨n, hn, fun m hw => Nat.le_of_not_gt fun hm => shorter ⟨m, hm, hw⟩⟩
+
+open Classical in
+/-- The value `none` represents infinite distance between components. -/
+noncomputable def shortestDistance (adj : V → V → Prop) (u v : V) : Option Nat :=
+  if h : ∃ n, Walk adj u v n then some (Classical.choose (exists_shortest h)) else none
+
+noncomputable abbrev distance (G : CausalGraph V) := shortestDistance G.undirAdj
+
+theorem shortestDistance_eq_some {adj : V → V → Prop} {u v : V} {n : Nat} :
+    shortestDistance adj u v = some n ↔
+      Walk adj u v n ∧ ∀ m, Walk adj u v m → n ≤ m := by
+  classical
+  unfold shortestDistance
+  split
+  · rename_i h
+    have hs := Classical.choose_spec (exists_shortest h)
+    simp only [Option.some.injEq]
+    constructor
+    · rintro rfl
+      exact hs
+    · intro hn
+      exact Nat.le_antisymm (hs.2 n hn.1) (hn.2 _ hs.1)
+  · rename_i h
+    simp [show ¬ Walk adj u v n from fun hw => h ⟨n, hw⟩]
+
+theorem shortestDistance_eq_none {adj : V → V → Prop} {u v : V} :
+    shortestDistance adj u v = none ↔ ¬ ∃ n, Walk adj u v n := by
+  classical
+  unfold shortestDistance
+  split <;> simp_all
+
+end CausalGraph
+
+open Classical in
+noncomputable def neighbors (e : Enumeration V) (p : V → Prop) : List V :=
+  e.vertices.filter (fun x => decide (p x))
+
+open Classical in
+noncomputable def pointMass (u : V) (a : Rat) (x : V) : Rat :=
+  if x = u then a else 0
+
+open Classical in
+/-- An empty sector returns its entire weight to the center. -/
+noncomputable def sector (e : Enumeration V) (u : V) (p : V → Prop) (a : Rat) (x : V) :
+    Rat :=
+  if (neighbors e p).isEmpty then pointMass u a x
+  else if p x then a / ((neighbors e p).length : Rat) else 0
+
+noncomputable def lazyMeasure (G : CausalGraph V) (e : Enumeration V)
+    (alpha beta : Rat) (u x : V) : Rat :=
+  pointMass u alpha x + sector e u (G.past u) beta x + sector e u (G.future u) beta x
+
+end QBD.Ch11
+```
+
+#### `QBD.Ch11.L11_2_4_MeasureValidity` (`code/lean/QBD/Ch11/L11_2_4_MeasureValidity.lean`)
+
+```lean
+module
+
+public import QBD.Ch11.Defs
+
+@[expose] public section
+
+namespace QBD.Ch11
+
+open Classical in
+private theorem sum_indicator (l : List V) (p : V → Prop) (a : Rat) :
+    (l.map (fun x => if p x then a else 0)).sum =
+      ((l.filter (fun x => decide (p x))).length : Rat) * a := by
+  induction l with
+  | nil => simp
+  | cons x xs ih =>
+    by_cases hx : p x <;> simp [hx, ih] <;> grind
+
+open Classical in
+private theorem sum_pointMass (l : List V) (hn : l.Nodup) (u : V) (a : Rat) :
+    (l.map (pointMass u a)).sum = pointMass u a u * (if u ∈ l then 1 else 0) := by
+  induction l with
+  | nil => simp [pointMass]
+  | cons x xs ih =>
+    obtain ⟨hx, hxs⟩ := List.nodup_cons.mp hn
+    rw [List.map_cons, List.sum_cons, ih hxs]
+    by_cases he : x = u
+    · subst x
+      simp [pointMass, hx, Rat.add_zero]
+    · simp [pointMass, he, Ne.symm he, Rat.zero_add]
+
+open Classical in
+theorem sector_sum (e : Enumeration V) (u : V) (p : V → Prop) (a : Rat) :
+    (e.vertices.map (sector e u p a)).sum = a := by
+  unfold sector
+  split
+  · rw [sum_pointMass _ e.nodup]
+    simp [pointMass, e.complete]
+  · rename_i h
+    unfold neighbors at *
+    rw [sum_indicator]
+    have hn : (e.vertices.filter (fun x => decide (p x))).length ≠ 0 := by
+      intro hz
+      exact h (by rw [List.eq_nil_of_length_eq_zero hz]; rfl)
+    have hc : ((List.filter (fun x => decide (p x)) e.vertices).length : Rat) ≠ 0 := by
+      intro hz
+      apply hn
+      have hh := congrArg Rat.num hz
+      simpa using hh
+    calc
+      _ = a * ((List.filter (fun x => decide (p x)) e.vertices).length : Rat) /
+            ((List.filter (fun x => decide (p x)) e.vertices).length : Rat) := by grind
+      _ = a := Rat.mul_div_cancel hc
+
+private theorem sum_add (l : List V) (f g : V → Rat) :
+    (l.map (fun x => f x + g x)).sum = (l.map f).sum + (l.map g).sum := by
+  induction l with
+  | nil => simp [Rat.zero_add]
+  | cons x xs ih => simp [ih]; grind
+
+theorem lazyMeasure_valid (G : CausalGraph V) (e : Enumeration V)
+    {alpha beta : Rat} (ha : 0 < alpha) (hb : 0 < beta) (h : alpha + 2 * beta = 1) (u : V) :
+    (∀ x, 0 ≤ lazyMeasure G e alpha beta u x) ∧
+      (e.vertices.map (lazyMeasure G e alpha beta u)).sum = 1 := by
+  classical
+  constructor
+  · intro x
+    have hp (m : Rat) (hm : 0 ≤ m) : 0 ≤ pointMass u m x := by
+      unfold pointMass
+      split <;> grind
+    have hs (p : V → Prop) : 0 ≤ sector e u p beta x := by
+      unfold sector
+      split
+      · exact hp beta (by grind)
+      · split
+        · have hn : 0 < ((neighbors e p).length : Rat) := by
+            rw [Rat.lt_iff]
+            simp
+            rename_i h _
+            cases hh : neighbors e p with
+            | nil => simp [hh] at h
+            | cons => simp
+          exact Rat.le_of_lt ((Rat.lt_div_iff hn).2 (by simpa [Rat.zero_mul] using hb))
+        · exact Rat.le_refl
+    unfold lazyMeasure
+    have := hp alpha (by grind)
+    have := hs (G.past u)
+    have := hs (G.future u)
+    grind
+  · unfold lazyMeasure
+    rw [sum_add, sum_add, sum_pointMass _ e.nodup, sector_sum, sector_sum]
+    simp [pointMass, e.complete]
+    grind
+
+theorem triality_measure_valid (G : CausalGraph V) (e : Enumeration V) (u : V) :
+    (∀ x, 0 ≤ lazyMeasure G e (1/3) (1/3) u x) ∧
+      (e.vertices.map (lazyMeasure G e (1/3) (1/3) u)).sum = 1 :=
+  lazyMeasure_valid G e (by grind) (by grind) (by grind) u
+
+end QBD.Ch11
+```
+
+#### `QBD.Ch11.L11_2_6_MetricNecessity` (`code/lean/QBD/Ch11/L11_2_6_MetricNecessity.lean`)
+
+```lean
+module
+
+public import QBD.Ch11.Defs
+
+@[expose] public section
+
+namespace QBD.Ch11
+namespace CausalGraph
+
+variable {V : Type} {adj : V → V → Prop}
+
+theorem Walk.append {u v w : V} {m n : Nat}
+    (h : Walk adj u v m) (k : Walk adj v w n) : Walk adj u w (m + n) := by
+  induction h with
+  | nil => simpa using k
+  | cons e _ ih => simpa [Nat.succ_add] using Walk.cons e (ih k)
+
+theorem Walk.reverse {u v : V} {n : Nat} (symm : ∀ {x y}, adj x y → adj y x)
+    (h : Walk adj u v n) : Walk adj v u n := by
+  induction h with
+  | nil => exact .nil _
+  | cons e _ ih => exact ih.append (.cons (symm e) (.nil _))
+
+variable (G : CausalGraph V)
+
+theorem distance_symm (u v : V) : G.distance u v = G.distance v u := by
+  have rev {x y : V} {n : Nat} (h : G.UndirPath x y n) : G.UndirPath y x n :=
+    h.reverse Or.symm
+  cases h : G.distance u v with
+  | none =>
+    symm
+    apply shortestDistance_eq_none.mpr
+    intro ⟨n, hn⟩
+    exact shortestDistance_eq_none.mp h ⟨n, rev hn⟩
+  | some n =>
+    symm
+    obtain ⟨hw, hm⟩ := shortestDistance_eq_some.mp h
+    exact shortestDistance_eq_some.mpr ⟨rev hw, fun m hh => hm m (rev hh)⟩
+
+theorem distance_le_walk {u v : V} {n : Nat} (h : G.UndirPath u v n) :
+    ∃ m ≤ n, G.distance u v = some m := by
+  obtain ⟨m, hm, hmin⟩ := exists_shortest ⟨n, h⟩
+  exact ⟨m, hmin n h, shortestDistance_eq_some.mpr ⟨hm, hmin⟩⟩
+
+theorem distance_triangle {u v w : V} {m n : Nat}
+    (h : G.distance u v = some m) (k : G.distance v w = some n) :
+    ∃ l ≤ m + n, G.distance u w = some l :=
+  G.distance_le_walk ((shortestDistance_eq_some.mp h).1.append
+    (shortestDistance_eq_some.mp k).1)
+
+theorem distance_zero_iff (u v : V) : G.distance u v = some 0 ↔ u = v := by
+  constructor
+  · intro h
+    have hp := (shortestDistance_eq_some.mp h).1
+    cases hp
+    rfl
+  · rintro rfl
+    exact shortestDistance_eq_some.mpr ⟨.nil _, fun _ _ => Nat.zero_le _⟩
+
+theorem distance_adj {u v : V} (h : G.undirAdj u v) : G.distance u v = some 1 := by
+  refine shortestDistance_eq_some.mpr ⟨.cons h (.nil _), ?_⟩
+  intro m hw
+  cases hw with
+  | nil => exact False.elim (h.elim (G.irrefl _) (G.irrefl _))
+  | cons => omega
+
+theorem distance_edge {u v : V} (h : G.edge u v) : G.distance u v = some 1 :=
+  G.distance_adj (Or.inl h)
+
+open Classical in
+theorem support_walk (e : Enumeration V) (a b : Rat) (u x : V)
+    (h : lazyMeasure G e a b u x ≠ 0) : ∃ n ≤ 1, G.UndirPath u x n := by
+  by_cases he : x = u
+  · subst x
+    exact ⟨0, by decide, .nil _⟩
+  by_cases hp : G.past u x
+  · exact ⟨1, by decide, .cons (Or.inr hp) (.nil _)⟩
+  by_cases hf : G.future u x
+  · exact ⟨1, by decide, .cons (Or.inl hf) (.nil _)⟩
+  exfalso
+  apply h
+  have hz (p : V → Prop) (hn : ¬ p x) : sector e u p b x = 0 := by
+    unfold sector
+    split
+    · simp [pointMass, he]
+    · simp_all
+  simp [lazyMeasure, pointMass, he, hz _ hp, hz _ hf, Rat.zero_add]
+
+theorem support_distance_le_three (e : Enumeration V) (a b : Rat) {u v x y : V}
+    (huv : G.edge u v) (hx : lazyMeasure G e a b u x ≠ 0)
+    (hy : lazyMeasure G e a b v y ≠ 0) :
+    ∃ n ≤ 3, G.distance x y = some n := by
+  obtain ⟨i, hi, hxi⟩ := G.support_walk e a b u x hx
+  obtain ⟨j, hj, hyj⟩ := G.support_walk e a b v y hy
+  have mid : G.UndirPath u v 1 := .cons (Or.inl huv) (.nil v)
+  obtain ⟨n, hn, hd⟩ := G.distance_le_walk
+    ((hxi.reverse Or.symm).append (mid.append hyj))
+  exact ⟨n, by omega, hd⟩
+
+end CausalGraph
+
+def singleEdge : CausalGraph Bool where
+  edge u v := u = false ∧ v = true
+  irrefl := by intro u; cases u <;> simp
+  asymm := by intro u v h; rcases h with ⟨rfl, rfl⟩; simp
+
+theorem singleEdge_no_backward_path :
+    CausalGraph.shortestDistance singleEdge.edge true false = none := by
+  apply CausalGraph.shortestDistance_eq_none.mpr
+  rintro ⟨n, h⟩
+  cases h with
+  | cons h _ => exact Bool.noConfusion h.1
+
+end QBD.Ch11
+```
+
+#### `QBD.Ch11.L11_2_7_CompensationByCausalMeasures` (`code/lean/QBD/Ch11/L11_2_7_CompensationByCausalMeasures.lean`)
+
+```lean
+module
+
+public import QBD.Ch11.L11_2_4_MeasureValidity
+public import QBD.Ch11.L11_2_6_MetricNecessity
+
+@[expose] public section
+
+namespace QBD.Ch11
+
+def CausalGraph.reverse (G : CausalGraph V) : CausalGraph V where
+  edge u v := G.edge v u
+  irrefl := G.irrefl
+  asymm u v := G.asymm v u
+
+theorem reversal_preserves_measure (G : CausalGraph V) (e : Enumeration V)
+    (a b : Rat) (u x : V) :
+    lazyMeasure G.reverse e a b u x = lazyMeasure G e a b u x := by
+  unfold lazyMeasure
+  change _ + sector e u (G.future u) b x + sector e u (G.past u) b x =
+    _ + sector e u (G.past u) b x + sector e u (G.future u) b x
+  grind
+
+theorem reversal_preserves_distance (G : CausalGraph V) (u v : V) :
+    G.reverse.distance u v = G.distance u v := by
+  have h : G.reverse.undirAdj = G.undirAdj := by
+    funext x y
+    exact propext or_comm
+  unfold CausalGraph.distance
+  rw [h]
+
+open Classical in
+theorem future_sector_recovers_edge (G : CausalGraph V) (e : Enumeration V)
+    {b : Rat} (hb : 0 < b) {u x : V} (hx : x ≠ u) :
+    sector e u (G.future u) b x ≠ 0 ↔ G.edge u x := by
+  have hm (he : G.edge u x) : x ∈ neighbors e (G.future u) := by
+    simp [neighbors, e.complete, CausalGraph.future, he]
+  unfold sector
+  by_cases he : G.edge u x
+  · have hh : (neighbors e (G.future u)).isEmpty = false := by
+      cases h : neighbors e (G.future u) with
+      | nil => have := hm he; simp [h] at this
+      | cons => rfl
+    have hl : (neighbors e (G.future u)).length ≠ 0 := by
+      cases h : neighbors e (G.future u) with
+      | nil => have := hm he; simp [h] at this
+      | cons => simp
+    simp only [hh, Bool.false_eq_true, ite_false, CausalGraph.future, he, ite_true, iff_true]
+    have hc : ((neighbors e (G.future u)).length : Rat) ≠ 0 := by
+      intro hz
+      apply hl
+      simpa using congrArg Rat.num hz
+    intro hz
+    have heq := Rat.div_mul_cancel (a := b) hc
+    rw [hz, Rat.zero_mul] at heq
+    grind
+  · simp [CausalGraph.future, he, pointMass, hx]
+
+theorem measures_do_not_determine_direction (e : Enumeration Bool) :
+    singleEdge.edge ≠ singleEdge.reverse.edge ∧
+      lazyMeasure singleEdge e = lazyMeasure singleEdge.reverse e := by
+  constructor
+  · intro h
+    have hf : singleEdge.edge false true := ⟨rfl, rfl⟩
+    rw [h] at hf
+    exact Bool.noConfusion hf.1
+  · funext a b u x
+    exact (reversal_preserves_measure singleEdge e a b u x).symm
+
+/-- The directed three-vertex chain of §11.2.7.1. -/
+def threeChain : CausalGraph (Fin 3) where
+  edge u v := v.val = u.val + 1
+  irrefl := by intro u; omega
+  asymm := by intro u v h k; omega
+
+def threeVertices : Enumeration (Fin 3) where
+  vertices := [0, 1, 2]
+  nodup := by decide
+  complete x := by
+    have h : x = 0 ∨ x = 1 ∨ x = 2 := by
+      have hb := x.isLt
+      rcases (show x.val = 0 ∨ x.val = 1 ∨ x.val = 2 by omega) with h | h | h
+      · exact Or.inl (Fin.ext h)
+      · exact Or.inr (Or.inl (Fin.ext h))
+      · exact Or.inr (Or.inr (Fin.ext h))
+    rcases h with rfl | rfl | rfl <;> decide
+
+theorem threeChain_boundary_and_interior :
+    let μ := lazyMeasure threeChain threeVertices (1/3) (1/3)
+    (μ 0 0, μ 0 1, μ 0 2) = (2/3, 1/3, 0) ∧
+    (μ 1 0, μ 1 1, μ 1 2) = (1/3, 1/3, 1/3) := by
+  have h00 : neighbors threeVertices (threeChain.past 0) = [] := by
+    simp [neighbors, threeVertices, threeChain, CausalGraph.past]
+  have h01 : neighbors threeVertices (threeChain.future 0) = [1] := by
+    simp [neighbors, threeVertices, threeChain, CausalGraph.future]
+  have h10 : neighbors threeVertices (threeChain.past 1) = [0] := by
+    simp [neighbors, threeVertices, threeChain, CausalGraph.past]
+  have h11 : neighbors threeVertices (threeChain.future 1) = [2] := by
+    simp [neighbors, threeVertices, threeChain, CausalGraph.future]
+  simp only [lazyMeasure, sector, h00, h01, h10, h11]
+  simp [pointMass, CausalGraph.past, CausalGraph.future, threeChain]
+  grind
+
+end QBD.Ch11
+```
+
+#### `QBD.Ch11` (`code/lean/QBD/Ch11.lean`)
+
+```lean
+module
+
+public import QBD.Ch11.L11_2_4_MeasureValidity
+public import QBD.Ch11.L11_2_6_MetricNecessity
+public import QBD.Ch11.L11_2_7_CompensationByCausalMeasures
+```
+
+#### `QBDMathlib.Ch11.Defs` (`code/lean-mathlib/QBDMathlib/Ch11/Defs.lean`)
+
+```lean
+module
+
+public import QBD.Ch11
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Rat.BigOperators
+public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
+
+open scoped BigOperators
+open QBD.Ch11
+
+namespace QBDMathlib.Ch11
+
+variable {V : Type} [Fintype V]
+
+structure Distribution (V : Type) [Fintype V] where
+  mass : V → ℝ
+  nonneg : ∀ x, 0 ≤ mass x
+  total : ∑ x, mass x = 1
+
+theorem Distribution.ext_mass {μ ν : Distribution V} (h : μ.mass = ν.mass) : μ = ν := by
+  cases μ
+  cases ν
+  cases h
+  rfl
+
+structure Coupling (μ ν : Distribution V) where
+  mass : V → V → ℝ
+  nonneg : ∀ x y, 0 ≤ mass x y
+  left : ∀ x, ∑ y, mass x y = μ.mass x
+  right : ∀ y, ∑ x, mass x y = ν.mass y
+
+def Coupling.independent (μ ν : Distribution V) : Coupling μ ν where
+  mass x y := μ.mass x * ν.mass y
+  nonneg x y := mul_nonneg (μ.nonneg x) (ν.nonneg y)
+  left x := by simp [← Finset.mul_sum, ν.total]
+  right y := by simp [← Finset.sum_mul, μ.total]
+
+theorem Coupling.total {μ ν : Distribution V} (π : Coupling μ ν) :
+    ∑ x, ∑ y, π.mass x y = 1 := by simp [π.left, μ.total]
+
+def transportCost {μ ν : Distribution V} (d : V → V → ℝ) (π : Coupling μ ν) : ℝ :=
+  ∑ x, ∑ y, d x y * π.mass x y
+
+noncomputable def W1 (d : V → V → ℝ) (μ ν : Distribution V) : ℝ :=
+  ⨅ π : Coupling μ ν, transportCost d π
+
+theorem weak_duality {μ ν : Distribution V} {d : V → V → ℝ} {f : V → ℝ}
+    (hf : ∀ x y, f x - f y ≤ d x y) (π : Coupling μ ν) :
+    ∑ x, f x * (μ.mass x - ν.mass x) ≤ transportCost d π := by
+  calc
+    _ = (∑ x, f x * μ.mass x) - ∑ y, f y * ν.mass y := by
+      simp only [mul_sub, Finset.sum_sub_distrib]
+    _ = (∑ x, ∑ y, f x * π.mass x y) - ∑ y, ∑ x, f y * π.mass x y := by
+      simp only [← Finset.mul_sum, π.left, π.right]
+    _ = ∑ x, ∑ y, (f x - f y) * π.mass x y := by
+      rw [Finset.sum_comm (f := fun y x => f y * π.mass x y)]
+      simp only [sub_mul, Finset.sum_sub_distrib]
+    _ ≤ _ := Finset.sum_le_sum fun x _ =>
+      Finset.sum_le_sum fun y _ => mul_le_mul_of_nonneg_right (hf x y) (π.nonneg x y)
+
+theorem W1_le_cost {μ ν : Distribution V} {d : V → V → ℝ}
+    (hd : ∀ x y, 0 ≤ d x y) (π : Coupling μ ν) : W1 d μ ν ≤ transportCost d π :=
+by
+  apply ciInf_le _ π
+  refine ⟨0, ?_⟩
+  rintro _ ⟨ρ, rfl⟩
+  exact Finset.sum_nonneg fun x _ =>
+    Finset.sum_nonneg fun y _ => mul_nonneg (hd x y) (ρ.nonneg x y)
+
+theorem dual_le_W1 {μ ν : Distribution V} {d : V → V → ℝ} {f : V → ℝ}
+    (hf : ∀ x y, f x - f y ≤ d x y) :
+    ∑ x, f x * (μ.mass x - ν.mass x) ≤ W1 d μ ν := by
+  let : Nonempty (Coupling μ ν) := ⟨Coupling.independent μ ν⟩
+  exact le_ciInf fun π => weak_duality hf π
+
+theorem W1_eq_of_certificate {μ ν : Distribution V} {d : V → V → ℝ} {f : V → ℝ}
+    (hf : ∀ x y, f x - f y ≤ d x y) (π : Coupling μ ν)
+    (tight : ∀ x y, π.mass x y ≠ 0 → d x y = f x - f y) :
+    W1 d μ ν = ∑ x, f x * (μ.mass x - ν.mass x) := by
+  have hcost : transportCost d π = ∑ x, f x * (μ.mass x - ν.mass x) := by
+    unfold transportCost
+    calc
+      _ = ∑ x, ∑ y, (f x - f y) * π.mass x y := by
+        apply Finset.sum_congr rfl
+        intro x _
+        apply Finset.sum_congr rfl
+        intro y _
+        by_cases h : π.mass x y = 0
+        · simp [h]
+        · rw [tight x y h]
+      _ = _ := by
+        simp only [sub_mul, mul_sub, Finset.sum_sub_distrib]
+        rw [Finset.sum_comm (f := fun x y => f y * π.mass x y)]
+        simp only [← Finset.mul_sum, π.left, π.right]
+  refine le_antisymm ?_ (dual_le_W1 hf)
+  rw [← hcost]
+  apply ciInf_le _ π
+  refine ⟨∑ x, f x * (μ.mass x - ν.mass x), ?_⟩
+  rintro _ ⟨ρ, rfl⟩
+  exact weak_duality hf ρ
+
+theorem W1_congr_on_support (μ ν : Distribution V) {d d' : V → V → ℝ}
+    (h : ∀ x y, μ.mass x ≠ 0 → ν.mass y ≠ 0 → d x y = d' x y) :
+    W1 d μ ν = W1 d' μ ν := by
+  unfold W1
+  congr 1
+  funext π
+  unfold transportCost
+  apply Finset.sum_congr rfl
+  intro x _
+  apply Finset.sum_congr rfl
+  intro y _
+  by_cases hm : π.mass x y = 0
+  · simp [hm]
+  · have hp := lt_of_le_of_ne (π.nonneg x y) (Ne.symm hm)
+    have hleft : π.mass x y ≤ μ.mass x := by
+      rw [← π.left x]
+      exact Finset.single_le_sum (fun z _ => π.nonneg x z) (Finset.mem_univ y)
+    have hright : π.mass x y ≤ ν.mass y := by
+      rw [← π.right y]
+      exact Finset.single_le_sum (fun z _ => π.nonneg z y) (Finset.mem_univ x)
+    rw [h x y (hp.trans_le hleft).ne' (hp.trans_le hright).ne']
+
+noncomputable def curvature (d : V → V → ℝ) (μ : V → Distribution V) (u v : V) : ℝ :=
+  1 - W1 d (μ u) (μ v) / d u v
+
+open Classical in
+noncomputable def edgeSet (G : CausalGraph V) : Finset (V × V) :=
+  Finset.univ.filter (fun e => G.edge e.1 e.2)
+
+noncomputable def action (G : CausalGraph V) (d : V → V → ℝ)
+    (μ : V → Distribution V) : ℝ :=
+  ∑ e ∈ edgeSet G, curvature d μ e.1 e.2
+
+noncomputable def enumeration (V : Type) [Fintype V] : Enumeration V where
+  vertices := (Finset.univ : Finset V).toList
+  nodup := Finset.nodup_toList _
+  complete x := Finset.mem_toList.mpr (Finset.mem_univ x)
+
+noncomputable def causalDistribution (G : CausalGraph V) (u : V) : Distribution V where
+  mass x := (lazyMeasure G (enumeration V) (1/3) (1/3) u x : Rat)
+  nonneg x := by
+    exact_mod_cast (triality_measure_valid G (enumeration V) u).1 x
+  total := by
+    have h := congrArg (fun r : Rat => (r : ℝ))
+      (triality_measure_valid G (enumeration V) u).2
+    change (↑(((Finset.univ : Finset V).toList.map
+      (lazyMeasure G (enumeration V) (1/3) (1/3) u)).sum) : ℝ) = (↑(1 : Rat) : ℝ) at h
+    rw [Rat.cast_list_sum, List.map_map, Finset.toList, Multiset.sum_map_toList,
+      Rat.cast_one] at h
+    exact h
+
+/-- Real-valued cost on the finite-distance pairs. Across components the
+fallback value is immaterial for an edge's endpoint laws, whose product
+support is contained in one component. -/
+noncomputable def graphCost (G : CausalGraph V) (u v : V) : ℝ :=
+  ((G.distance u v).getD 0 : Nat)
+
+end QBDMathlib.Ch11
+```
+
+{/* LEAN-LIBRARY-DEPENDENCIES:END */}
+
 \newpage
 # References
 
@@ -3825,7 +4644,7 @@ This reference is indispensable for the continuum limit derivations of QBD. In C
 
 ---
 
-### 53. **Gilbarg, D., & Trudinger, N. S. (2001).** {#A.53}
+### 66. **Gilbarg, D., & Trudinger, N. S. (2001).** {#A.66}
 **"Elliptic Partial Differential Equations of Second Order"**
 - *Springer*
     * **Link:** [https://link.springer.com/book/10.1007/978-3-642-61798-0](https://link.springer.com/book/10.1007/978-3-642-61798-0)
@@ -3839,7 +4658,7 @@ This reference is necessary for the discrete field equations formulated in Chapt
 
 ---
 
-### 99. **Ollivier, Y. (2009).** {#A.99}
+### 135. **Ollivier, Y. (2009).** {#A.135}
 **"Ricci curvature of Markov chains on metric spaces"**
     * **Link:** [https://arxiv.org/pdf/math/0701886](https://arxiv.org/pdf/math/0701886)
 
@@ -3852,7 +4671,7 @@ Ollivier's metric curvature is the direct tool used to formulate the discrete fi
 
 ---
 
-### 111. **Portegies, J. W. (2016).** {#A.111}
+### 149. **Portegies, J. W. (2016).** {#A.149}
 **"Embeddings of Riemannian manifolds with heat kernels and eigenfunctions"**
 - *Communications on Pure and Applied Mathematics, 69, 478–518*
     * **Link:** [https://doi.org/10.1002/cpa.21565](https://doi.org/10.1002/cpa.21565)

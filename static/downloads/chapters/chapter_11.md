@@ -463,29 +463,25 @@ The proof proceeds via Direct Construction, establishing the normalization and w
 │
 ├── 11.2.4 Lemma: Measure Validity
 │   ├── 11.2.4.1 Proof: Measure Validity
-│   ├── 11.2.4.2 Calculation: Measure Verification
-│   ├── 11.2.4.3 Validation: Lean 4 Core
-│   └── 11.2.4.4 Commentary: Conservation of Probability
+│   ├── 11.2.4.2 Validation: Lean 4 Core
+│   └── 11.2.4.3 Commentary: Conservation of Probability
 │
 ├── 11.2.5 Lemma: Entropy Maximization
 │   ├── 11.2.5.1 Proof: Entropy Maximization
-│   ├── 11.2.5.2 Calculation: Entropy Maximization
-│   ├── 11.2.5.3 Validation: Lean 4 and Mathlib
-│   ├── 11.2.5.4 Diagram: Entropic Triality
-│   └── 11.2.5.5 Commentary: Universal Constant Alpha
+│   ├── 11.2.5.2 Validation: Lean 4 and Mathlib
+│   ├── 11.2.5.3 Diagram: Entropic Triality
+│   └── 11.2.5.4 Commentary: Universal Constant Alpha
 │
 ├── 11.2.6 Lemma: Metric Necessity
 │   ├── 11.2.6.1 Proof: Metric Necessity
-│   ├── 11.2.6.2 Calculation: Metric Verification
-│   ├── 11.2.6.3 Validation: Lean 4 Core
-│   └── 11.2.6.4 Commentary: Avoiding Singularities
+│   ├── 11.2.6.2 Validation: Lean 4 Core
+│   └── 11.2.6.3 Commentary: Avoiding Singularities
 │
 ├── 11.2.7 Lemma: Compensation by Causal Measures
 │   ├── 11.2.7.1 Proof: Compensation by Causal Measures
-│   ├── 11.2.7.2 Calculation: Compensation Verification
-│   ├── 11.2.7.3 Validation: Lean 4 Core
-│   ├── 11.2.7.4 Diagram: Compensation Mechanism
-│   └── 11.2.7.5 Commentary: Arrow of Time in Static Geometry
+│   ├── 11.2.7.2 Validation: Lean 4 Core
+│   ├── 11.2.7.3 Diagram: Compensation Mechanism
+│   └── 11.2.7.4 Commentary: Arrow of Time in Static Geometry
 │
 ├── 11.2.8 Lemma: Combinatorial Reifenberg Flatness
 │   ├── 11.2.8.1 Proof: Combinatorial Reifenberg Flatness
@@ -493,7 +489,8 @@ The proof proceeds via Direct Construction, establishing the normalization and w
 │   └── 11.2.8.3 Commentary: Physical Significance
 │
 └── 11.2.9 Proof: Causal Geometry Construction
-    └── 11.2.9.1 Validation: Lean 4 and Mathlib
+    ├── 11.2.9.1 Example: One Reversed Arrow on a Five-Vertex Tree
+    └── 11.2.9.2 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -552,112 +549,7 @@ In all valid topological configurations, the summation yields exactly 1. Non-neg
 
 Q.E.D.
 
-### 11.2.4.2 Calculation: Measure Verification {#11.2.4.2}
-
-:::note[**Validation of Measure Normalization via Directed Chain Simulation**]
-:::
-
-Verification of the probability measure validity established in **Measure Validity** <Ref id="11.2.4.1" label="§11.2.4.1" /> is based on the measure properties verified in **Lazy Causal Measure** <Ref id="11.2.1" label="§11.2.1" />. This verification utilizes the following protocols is based on the following protocols:
-
-1.  **Lattice Generation:** The algorithm constructs a representative directed chain graph representing the sparse causal regime.
-2.  **Neighborhood Evaluation:** The protocol applies the lazy causal measure formula to the vertices under the four exhaustive topological configurations.
-3.  **Normalization Verification:** The metric confirms that the sum of the measure equals exactly 1.0 in every instance, ensuring mass conservation.
-
-```python
-import numpy as np
-import networkx as nx
-
-def lazy_mu(u, G, alpha=1/3, beta=1/3):
-    """
-    Compute lazy causal measure μ_u for vertex u.
-    Handles empty neighborhoods via mass reassignment (Laziness).
-    """
-    N_plus = list(G.successors(u))
-    N_minus = list(G.predecessors(u))
-    n_plus = len(N_plus)
-    n_minus = len(N_minus)
-    
-    # Initial allocation to Present
-    mu = {u: alpha}
-    
-    # Future Allocation
-    if n_plus == 0:
-        mu[u] += beta  # Reabsorb
-    else:
-        for w in N_plus:
-            mu[w] = beta / n_plus
-            
-    # Past Allocation
-    if n_minus == 0:
-        mu[u] += beta  # Reabsorb
-    else:
-        for w in N_minus:
-            mu[w] = beta / n_minus
-            
-    return mu, sum(mu.values())
-
-def print_case(name, mu, total):
-    # Format for clean console output
-    formatted_mu = {k: round(v, 4) for k, v in mu.items()}
-    print(f"Case: {name}")
-    print(f"  Map: {formatted_mu}")
-    print(f"  Sum: {total:.4f}\n")
-
-# --- Simulation Setup ---
-
-# 1. Standard Chain: 0 -> 1 -> 2
-G_chain = nx.DiGraph()
-G_chain.add_edges_from([(0,1), (1,2)])
-
-# Case 1: Balanced (u=1, has both past and future)
-mu1, sum1 = lazy_mu(1, G_chain)
-print_case("Balanced Topology (u=1)", mu1, sum1)
-
-# Case 2: Empty Past (u=0, has future but no past)
-mu0, sum0 = lazy_mu(0, G_chain)
-print_case("Empty Past (u=0)", mu0, sum0)
-
-# 2. Reverse Chain: 0 <- 1 <- 2
-G_rev = nx.DiGraph()
-G_rev.add_edges_from([(1,0), (2,1)])
-
-# Case 3: Empty Future (u=0, has past but no future)
-mu_sink, sum_sink = lazy_mu(0, G_rev)
-print_case("Empty Future (u=0)", mu_sink, sum_sink)
-
-# 3. Isolated Node
-G_iso = nx.DiGraph()
-G_iso.add_node(99)
-
-# Case 4: Isolated Singularity
-mu_iso, sum_iso = lazy_mu(99, G_iso)
-print_case("Isolated Singularity (u=99)", mu_iso, sum_iso)
-```
-
-**Simulation Results:**
-
-```text
-Case: Balanced Topology (u=1)
-  Map: {1: 0.3333, 2: 0.3333, 0: 0.3333}
-  Sum: 1.0000
-
-Case: Empty Past (u=0)
-  Map: {0: 0.6667, 1: 0.3333}
-  Sum: 1.0000
-
-Case: Empty Future (u=0)
-  Map: {0: 0.6667, 1: 0.3333}
-  Sum: 1.0000
-
-Case: Isolated Singularity (u=99)
-  Map: {99: 1.0}
-  Sum: 1.0000
-```
-
-**Conclusion:**
-The results confirm exact conservation. The balanced case distributes mass evenly (1/3) across the triad (past, present, future). The semi-vacuous cases (empty past or future) correctly reallocate the missing $\beta$ portion to the self-mass, raising it to $2/3$. The isolated case concentrates the entire probability mass ($\alpha + 2\beta = 1.0$) onto the vertex itself. This confirms that the measure remains well-posed even in the highly sparse, disconnected regimes often encountered during the initial phases of the universe simulation.
-
-### 11.2.4.3 Type-Theoretic Validation via Lean 4 Core {#11.2.4.3}
+### 11.2.4.2 Type-Theoretic Validation via Lean 4 Core {#11.2.4.2}
 
 :::note[**Lean 4 Encoding of Measure Validity via Finite Sector Normalization**]
 :::
@@ -774,7 +666,7 @@ end QBD.Ch11
 
 The Lean 4 Core kernel verifies by exact finite summation that empty-sector fallback preserves every sector weight and forces total mass to equal one identically. Both the general normalized parameter family and the symmetric triality measure are certified non-negative and normalized at every vertex. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Measure Validity** <Ref id="11.2.4" label="§11.2.4" />.
 
-### 11.2.4.4 Commentary: Conservation of Probability {#11.2.4.4}
+### 11.2.4.3 Commentary: Conservation of Probability {#11.2.4.3}
 
 :::info[**Necessity of Laziness for Numerical Stability**]
 :::
@@ -897,114 +789,7 @@ Maximizing the uncertainty of the temporal locus necessitates the exact equipart
 
 Q.E.D.
 
-### 11.2.5.2 Calculation: Entropy Maximization {#11.2.5.2}
-
-:::note[**Maximization of Allocation Entropy via Bounded Numerical Optimization**]
-:::
-
-Verification of the entropic equilibrium parameters established by **Entropy Maximization** <Ref id="11.2.5.1" label="§11.2.5.1" /> is based on the following protocols:
-
-1.  **Entropy Computation:** The algorithm optimizes the allocation entropy $h(\alpha)$. In the balanced fixture with one vertex per past and future sector, the sector entropy equals the vertex entropy. The sensitivity comparison varies the vertex-level multiplicities.
-2.  **Derivative Evaluation:** The protocol executes a derivative check at the critical laziness value $\alpha = 1/3$ to verify that the theoretical derivative is zero within machine precision tolerance.
-3.  **Sensitivity Analysis:** The metric tracks the shift of optimal laziness under structural sparsity to evaluate entropic pressure.
-
-```python
-import numpy as np
-import matplotlib.pyplot as plt
-from scipy.optimize import minimize_scalar
-
-def h_balanced(alpha):
-    """
-    Computes allocation entropy h(α) for balanced degrees (d=1).
-    Returns -inf at boundaries to enforce strict (0,1) domain.
-    """
-    if alpha <= 1e-9 or alpha >= (1 - 1e-9):
-        return -np.inf
-    beta = (1.0 - alpha) / 2.0
-    return -alpha * np.log(alpha) - 2 * beta * np.log(beta)
-
-def h_prime_analytical(alpha):
-    """
-    Computes the exact first derivative h'(α) = log(β/α).
-    """
-    beta = (1.0 - alpha) / 2.0
-    return np.log(beta / alpha)
-
-def h_double_prime_analytical(alpha):
-    """
-    Computes the exact second derivative h''(α).
-    """
-    return -1.0 / (1.0 - alpha) - 1.0 / alpha
-
-def h_unbalanced(alpha, d_plus=1.0, d_minus=1.0):
-    """
-    Computes total entropy for unbalanced neighborhood sizes.
-    """
-    if alpha <= 1e-9 or alpha >= (1 - 1e-9):
-        return -np.inf
-    beta = (1.0 - alpha) / 2.0
-    term_self = -alpha * np.log(alpha)
-    term_future = -beta * np.log(beta / d_plus)
-    term_past = -beta * np.log(beta / d_minus)
-    return term_self + term_future + term_past
-
-# 1. Optimization for Balanced Case
-res = minimize_scalar(lambda a: -h_balanced(a), 
-                      bounds=(0.01, 0.99), 
-                      method='bounded', 
-                      options={'xatol': 1e-12})
-max_alpha = res.x
-max_entropy = -res.fun
-
-# 2. Derivative Checks at Theoretical Critical Point
-alpha_theory = 1.0/3.0
-val_h_prime = h_prime_analytical(alpha_theory)
-val_h_double_prime = h_double_prime_analytical(alpha_theory)
-
-# Check against Machine Epsilon to prove 0.0
-machine_epsilon = np.finfo(float).eps
-is_zero_within_precision = abs(val_h_prime) <= machine_epsilon
-
-# 3. Sensitivity Check
-res_sparse = minimize_scalar(lambda a: -h_unbalanced(a, d_plus=1.0, d_minus=0.087), 
-                             bounds=(0.01, 0.99), 
-                             method='bounded',
-                             options={'xatol': 1e-12})
-max_alpha_sparse = res_sparse.x
-
-# --- Console Output ---
-print(f"--- Balanced Case (d=1) ---")
-print(f"Numerical Max α:    {max_alpha:.8f}")
-print(f"Max Entropy h(α):   {max_entropy:.8f} (Theoretical log(3) ≈ 1.0986)")
-print(f"h'(1/3) Residual:   {val_h_prime:.4e}")
-print(f"  > Valid Zero?     {is_zero_within_precision} (Residual <= Machine Epsilon {machine_epsilon:.2e})")
-print(f"h''(1/3):           {val_h_double_prime:.4f} (Expected: -4.5)")
-print(f"\n--- Unbalanced Sensitivity ---")
-print(f"Sparse Max α (d-=0.087): {max_alpha_sparse:.4f}")
-```
-
-**Simulation Results:**
-
-```text
---- Balanced Case (d=1) ---
-Numerical Max α:    0.33333333
-Max Entropy h(α):   1.09861229 (Theoretical log(3) ≈ 1.0986)
-h'(1/3) Residual:   2.2204e-16
-  > Valid Zero?     True (Residual <= Machine Epsilon 2.22e-16)
-h''(1/3):           -4.5000 (Expected: -4.5)
-
---- Unbalanced Sensitivity ---
-Sparse Max α (d-=0.087): 0.6290
-```
-
-**Conclusion:**
-The verification matches the proof within floating-point precision. The optimization identifies the entropy maximum at $\alpha = 0.33333333$, aligning with the theoretical fraction $1/3$ to eight decimal places.
-
-The first derivative check returns a residual of $2.2204 \times 10^{-16}$. This residual is **machine epsilon** ($\epsilon_{mach}$): the smallest difference between $1.0$ and the next representable binary floating-point number. Because $0.333\ldots$ cannot be stored exactly, this residual is the numerical equivalent of a zero at double precision. The boolean check in the code confirms the derivative vanishes within that limit.
-
-The sensitivity analysis further reveals that in the sparse regime ($d_- \approx 0.087$), the entropic pressure shifts the optimal laziness to $\alpha \approx 0.63$. This occurs because a nearly-empty past neighborhood offers less "space" to store information (lower configurational entropy), forcing the system to store more information in the present (increasing $\alpha$) to compensate. However, the vacuum re-absorption mechanism defined in **Measure Validity** <Ref id="11.2.4" label="§11.2.4" /> effectively renormalizes these degrees back toward unity in the measure's definition, preserving the $\alpha=1/3$ equilibrium as the robust structural baseline.
-
-### 11.2.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#11.2.5.3}
+### 11.2.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#11.2.5.2}
 
 :::note[**Lean 4 Encoding of Entropy Maximization via Strict Gibbs Inequality**]
 :::
@@ -1019,9 +804,10 @@ Type-theoretic certification of the unique maximization of the three-sector Shan
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.LinearCombination
 
 @[expose] public section
 
@@ -1075,6 +861,181 @@ theorem entropy_maximization {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
       norm_num at hid
       linarith
 
+-- Univariate balanced allocation entropy h(α) = -α log α - 2 β log β with β = (1 - α)/2.
+noncomputable def hBalanced (a : ℝ) : ℝ :=
+  entropy a ((1 - a) / 2)
+
+-- Exact first derivative h'(α) = log((1 - α) / (2α)) on (0, 1).
+noncomputable def hBalancedPrime (a : ℝ) : ℝ :=
+  Real.log ((1 - a) / (2 * a))
+
+-- Exact second derivative h''(α) = -1/(1 - α) - 1/α on (0, 1).
+noncomputable def hBalancedDoublePrime (a : ℝ) : ℝ :=
+  -1 / (1 - a) - 1 / a
+
+/-- On `(0, 1)`, `hBalanced` has derivative `hBalancedPrime a = log((1 - a) / (2a))`. -/
+theorem hasDerivAt_hBalanced {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) :
+    HasDerivAt hBalanced (hBalancedPrime a) a := by
+  have h1a : 0 < 1 - a := by linarith
+  have hb : 0 < (1 - a) / 2 := by linarith
+  have h_id : HasDerivAt (fun x : ℝ ↦ x) 1 a := hasDerivAt_id a
+  have h_sub : HasDerivAt (fun x : ℝ ↦ 1 - x) (-1) a := by
+    simpa using (hasDerivAt_id a).const_sub (1 : ℝ)
+  have h_beta : HasDerivAt (fun x : ℝ ↦ (1 - x) / 2) (-1 / 2) a := h_sub.div_const 2
+  have h_log_a : HasDerivAt Real.log a⁻¹ a := Real.hasDerivAt_log ha0.ne'
+  have h_log_b : HasDerivAt (fun x : ℝ ↦ Real.log ((1 - x) / 2))
+      ((-1 / 2) / ((1 - a) / 2)) a :=
+    h_beta.log hb.ne'
+  have h_term1 : HasDerivAt (fun x : ℝ ↦ -x * Real.log x)
+      ((-1) * Real.log a + (-a) * a⁻¹) a := h_id.neg.mul h_log_a
+  have h_term2 : HasDerivAt (fun x : ℝ ↦ 2 * ((1 - x) / 2) * Real.log ((1 - x) / 2))
+      ((2 * (-1 / 2)) * Real.log ((1 - a) / 2) +
+        (2 * ((1 - a) / 2)) * ((-1 / 2) / ((1 - a) / 2))) a :=
+    (h_beta.const_mul 2).mul h_log_b
+  have h_raw : HasDerivAt (fun x : ℝ ↦ -x * Real.log x -
+        2 * ((1 - x) / 2) * Real.log ((1 - x) / 2))
+      ((-1) * Real.log a + (-a) * a⁻¹ -
+        ((2 * (-1 / 2)) * Real.log ((1 - a) / 2) +
+          (2 * ((1 - a) / 2)) * ((-1 / 2) / ((1 - a) / 2)))) a :=
+    h_term1.sub h_term2
+  change HasDerivAt (fun x : ℝ ↦ -x * Real.log x -
+        2 * ((1 - x) / 2) * Real.log ((1 - x) / 2)) (hBalancedPrime a) a
+  convert h_raw using 1
+  unfold hBalancedPrime
+  rw [show (1 - a) / (2 * a) = ((1 - a) / 2) / a by ring,
+    Real.log_div hb.ne' ha0.ne']
+  field_simp [ha0.ne', h1a.ne']
+  ring
+
+/-- On `(0, 1)`, `hBalancedPrime` has derivative `hBalancedDoublePrime a = -1/(1-a) - 1/a`. -/
+theorem hasDerivAt_hBalancedPrime {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) :
+    HasDerivAt hBalancedPrime (hBalancedDoublePrime a) a := by
+  have h1a : 0 < 1 - a := by linarith
+  have h_num : HasDerivAt (fun x : ℝ ↦ 1 - x) (-1) a := by
+    simpa using (hasDerivAt_id a).const_sub (1 : ℝ)
+  have h_den : HasDerivAt (fun x : ℝ ↦ 2 * x) 2 a := by
+    simpa using (hasDerivAt_id a).const_mul 2
+  have h_quot : HasDerivAt (fun x : ℝ ↦ (1 - x) / (2 * x))
+      ((-1 * (2 * a) - (1 - a) * 2) / (2 * a) ^ 2) a :=
+    h_num.div h_den (by linarith)
+  have h_pos : (1 - a) / (2 * a) ≠ 0 := (div_pos h1a (by linarith)).ne'
+  have h_raw : HasDerivAt hBalancedPrime
+      (((-1 * (2 * a) - (1 - a) * 2) / (2 * a) ^ 2) / ((1 - a) / (2 * a))) a :=
+    h_quot.log h_pos
+  convert h_raw using 1
+  unfold hBalancedDoublePrime
+  field_simp [ha0.ne', h1a.ne']
+
+/-- At the balanced critical point `α = 1/3`, `h'(1/3) = 0` and `h''(1/3) = -9/2`. -/
+theorem hBalanced_critical_point :
+    HasDerivAt hBalanced 0 (1/3) ∧
+      HasDerivAt hBalancedPrime (-9/2) (1/3) := by
+  have h1 : hBalancedPrime (1/3) = 0 := by
+    unfold hBalancedPrime
+    norm_num
+  have h2 : hBalancedDoublePrime (1/3) = -9/2 := by
+    unfold hBalancedDoublePrime
+    norm_num
+  exact ⟨h1 ▸ hasDerivAt_hBalanced (by norm_num) (by norm_num),
+    h2 ▸ hasDerivAt_hBalancedPrime (by norm_num) (by norm_num)⟩
+
+-- Unbalanced allocation entropy for neighborhood degrees d_plus, d_minus > 0.
+noncomputable def hUnbalanced (dPlus dMinus a : ℝ) : ℝ :=
+  -a * Real.log a - ((1 - a) / 2) * Real.log (((1 - a) / 2) / dPlus) -
+    ((1 - a) / 2) * Real.log (((1 - a) / 2) / dMinus)
+
+-- Closed-form maximizer α* = 1 / (1 + 2 √(d_plus · d_minus)).
+noncomputable def alphaStar (dPlus dMinus : ℝ) : ℝ :=
+  1 / (1 + 2 * Real.sqrt (dPlus * dMinus))
+
+private theorem kl_term {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
+    x * Real.log (y / x) ≤ y - x := by
+  have h := mul_le_mul_of_nonneg_left
+    (Real.log_le_sub_one_of_pos (div_pos hy hx)) hx.le
+  calc
+    _ ≤ x * (y / x - 1) := h
+    _ = _ := by field_simp
+
+private theorem kl_term_strict {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (he : x ≠ y) :
+    x * Real.log (y / x) < y - x := by
+  have hd : y / x ≠ 1 := by
+    intro h
+    have := (div_eq_iff hx.ne').mp h
+    exact he (by linarith)
+  calc
+    _ < x * (y / x - 1) := mul_lt_mul_of_pos_left
+      (Real.log_lt_sub_one_of_pos (div_pos hy hx) hd) hx
+    _ = _ := by field_simp
+
+/-- For positive degrees `dPlus, dMinus > 0`, `hUnbalanced dPlus dMinus` on `(0, 1)` attains
+its unique global maximum `log (1 + 2 √(dPlus * dMinus))` at `alphaStar dPlus dMinus`. -/
+theorem hUnbalanced_maximization {dPlus dMinus a : ℝ}
+    (hp : 0 < dPlus) (hm : 0 < dMinus) (ha0 : 0 < a) (ha1 : a < 1) :
+    let z := 1 + 2 * Real.sqrt (dPlus * dMinus)
+    hUnbalanced dPlus dMinus a ≤ Real.log z ∧
+      (hUnbalanced dPlus dMinus a = Real.log z ↔ a = alphaStar dPlus dMinus) := by
+  set s := Real.sqrt (dPlus * dMinus)
+  set z := 1 + 2 * s
+  have hs : 0 < s := Real.sqrt_pos.mpr (mul_pos hp hm)
+  have hz : 0 < z := by linarith
+  have hb : 0 < (1 - a) / 2 := by linarith
+  have haStar : 0 < alphaStar dPlus dMinus := div_pos one_pos hz
+  have hbStar : 0 < s / z := div_pos hs hz
+  have hlog_prod : Real.log (dPlus * dMinus) = 2 * Real.log s := by
+    have hsq : dPlus * dMinus = s ^ 2 := (Real.sq_sqrt (mul_pos hp hm).le).symm
+    rw [hsq, Real.log_pow]
+    ring
+  have hid : hUnbalanced dPlus dMinus a - Real.log z =
+      a * Real.log (alphaStar dPlus dMinus / a) +
+        2 * ((1 - a) / 2) * Real.log ((s / z) / ((1 - a) / 2)) := by
+    unfold hUnbalanced alphaStar
+    rw [Real.log_div hb.ne' hp.ne', Real.log_div hb.ne' hm.ne',
+      Real.log_div (div_pos one_pos hz).ne' ha0.ne',
+      Real.log_div (div_pos hs hz).ne' hb.ne',
+      one_div, Real.log_inv, Real.log_div hs.ne' hz.ne']
+    have hdm : Real.log dPlus + Real.log dMinus = 2 * Real.log s := by
+      rw [← Real.log_mul hp.ne' hm.ne', hlog_prod]
+    linear_combination ((1 - a) / 2) * hdm
+  have h₁ := kl_term ha0 haStar
+  have h₂ := kl_term hb hbStar
+  have hsum : alphaStar dPlus dMinus + 2 * (s / z) = 1 := by
+    unfold alphaStar
+    field_simp [hz.ne']
+    ring
+  constructor
+  · linarith
+  · constructor
+    · intro he
+      by_contra hne
+      linarith [kl_term_strict ha0 haStar hne]
+    · intro he
+      rw [he] at hid ⊢
+      have hbeq : (1 - alphaStar dPlus dMinus) / 2 = s / z := by linarith
+      rw [hbeq, div_self haStar.ne', div_self hbStar.ne', Real.log_one] at hid
+      linarith
+
+/-- Numerical bracket for the sparse unbalanced maximizer (`d+ = 1, d- = 87/1000`):
+`0.6289 < alphaStar 1 (87/1000) < 0.6291`. -/
+theorem alphaStar_sparse_bracket :
+    (6289 : ℝ) / 10000 < alphaStar 1 (87 / 1000) ∧
+      alphaStar 1 (87 / 1000) < (6291 : ℝ) / 10000 := by
+  unfold alphaStar
+  have hs_lo : (3709 : ℝ) / 12582 < Real.sqrt (1 * (87 / 1000)) :=
+    Real.lt_sqrt_of_sq_lt (by norm_num)
+  have hs_hi : Real.sqrt (1 * (87 / 1000)) < (3711 : ℝ) / 12578 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have hz_pos : 0 < 1 + 2 * Real.sqrt (1 * (87 / 1000)) := by linarith
+  constructor
+  · rw [lt_div_iff₀ hz_pos]
+    linarith
+  · rw [div_lt_iff₀ hz_pos]
+    linarith
+
+#print axioms hBalanced_critical_point
+#print axioms hUnbalanced_maximization
+#print axioms alphaStar_sparse_bracket
+
 end QBDMathlib.Ch11
 ```
 
@@ -1082,7 +1043,7 @@ end QBDMathlib.Ch11
 
 The Lean 4 kernel with Mathlib certifies the sharp upper bound $\ln 3$ on the three-sector Shannon entropy and proves that the uniform point $\alpha = \beta = 1/3$ is its unique maximizer. All real-logarithm inequalities are verified symbolically without numerical approximation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Entropy Maximization** <Ref id="11.2.5" label="§11.2.5" />.
 
-### 11.2.5.4 Diagram: Entropic Triality {#11.2.5.4}
+### 11.2.5.3 Diagram: Entropic Triality {#11.2.5.3}
 
 :::note[**Representation via Entropic Balance among the Tripartite Temporal Modes**]
 :::
@@ -1112,7 +1073,7 @@ MAXIMUM ENTROPY STATE (α = 1/3)
                    Information spreads optimally.
 ```
 
-### 11.2.5.5 Commentary: Universal Constant Alpha {#11.2.5.5}
+### 11.2.5.4 Commentary: Universal Constant Alpha {#11.2.5.4}
 
 :::info[**Necessity of Entropic Equilibrium for Geometric Stability via Tripartite Weights**]
 :::
@@ -1171,132 +1132,7 @@ $$
 
 Q.E.D.
 
-### 11.2.6.2 Calculation: Metric Verification {#11.2.6.2}
-
-:::note[**Evaluation of Transport Costs via Linear Programming**]
-:::
-
-Verification of the undirected metric requirement established by **Metric Necessity** <Ref id="11.2.6.1" label="§11.2.6.1" /> is based on the validity criteria verified in **Measure Validity** <Ref id="11.2.4" label="§11.2.4" /> is based on the following protocols:
-
-1.  **Metric Construction:** The algorithm constructs shortest-path distance matrices for a representative chain graph under both directed and undirected metrics.
-2.  **Wasserstein Resolution:** The protocol solves the optimal transport problem using a linear programming solver to evaluate forward and reverse transport costs.
-3.  **Divergence Verification:** The metric tracks the divergence of reverse transport under the directed metric to confirm the necessity of metric relaxation.
-
-```python
-import numpy as np
-from scipy.optimize import linprog
-
-def w1_linprog(mu_source, mu_target, dist_dict, nodes):
-    """
-    Computes W_1 via Linear Programming (Min Cost Flow).
-    - dist_dict: Must represent SHORTEST PATH distances (metric).
-    - Returns np.inf if the transport problem is infeasible.
-    """
-    n = len(nodes)
-    c = []
-    inf_indices = []
-    idx = 0
-    
-    # 1. Construct Cost Vector
-    # Infinite distance: assign a finite proxy; restrict flow to 0 later.
-    for i, x in enumerate(nodes):
-        for j, y in enumerate(nodes):
-            d = dist_dict.get((x, y), np.inf)
-            if np.isinf(d):
-                inf_indices.append(idx)
-                c.append(1e6) 
-            else:
-                c.append(d)
-            idx += 1
-    c = np.array(c)
-    
-    # 2. Equality Constraints (Marginals)
-    A_eq = np.zeros((2*n, n**2))
-    b_eq = np.zeros(2*n)
-    
-    # Check mass conservation
-    s_sum = sum(mu_source.values())
-    t_sum = sum(mu_target.values())
-    if not np.isclose(s_sum, t_sum):
-        # Normalization to prevent numerical infeasibility
-        mu_source = {k: v/s_sum for k,v in mu_source.items()}
-        mu_target = {k: v/t_sum for k,v in mu_target.items()}
-
-    # Source constraints
-    for i in range(n):
-        for j in range(n):
-            A_eq[i, i*n + j] = 1
-        b_eq[i] = mu_source.get(nodes[i], 0)
-        
-    # Target constraints
-    for k in range(n):
-        for i in range(n):
-            A_eq[n + k, i*n + k] = 1
-        b_eq[n + k] = mu_target.get(nodes[k], 0)
-        
-    # 3. Bounds: Forbid flow on infinite edges
-    bounds = []
-    for k in range(n**2):
-        if k in inf_indices:
-            bounds.append((0, 0)) # Constrain invalid paths to zero flow
-        else:
-            bounds.append((0, None))
-    
-    # 4. Solve
-    res = linprog(c, A_eq=A_eq, b_eq=b_eq, bounds=bounds, method='highs')
-    
-    if not res.success:
-        return np.inf
-        
-    return res.fun
-
-# --- Setup ---
-nodes = [0, 1, 2]
-# Use exact fractions to ensure Sum(A) == Sum(B)
-mu_A = {0: 2.0/3.0, 1: 1.0/3.0, 2: 0.0}       # Past-heavy (Source)
-mu_B = {0: 1.0/3.0, 1: 1.0/3.0, 2: 1.0/3.0}   # Balanced (Target)
-
-# --- Metrics (Geodesic Distances) ---
-# Undirected: All connected. d(0,2) = 2.
-d_undir = {
-    (0,0):0, (0,1):1, (0,2):2, 
-    (1,0):1, (1,1):0, (1,2):1, 
-    (2,0):2, (2,1):1, (2,2):0
-}
-
-# Directed: Forward finite, Reverse infinite.
-d_dir = {
-    (0,0):0, (0,1):1, (0,2):2,       # 0->2 is valid path
-    (1,0):np.inf, (1,1):0, (1,2):1,  # 1->0 impossible
-    (2,0):np.inf, (2,1):np.inf, (2,2):0
-}
-
-# --- Computations ---
-val_undir = w1_linprog(mu_A, mu_B, d_undir, nodes)
-val_dir_fwd = w1_linprog(mu_A, mu_B, d_dir, nodes)   # A -> B
-val_dir_rev = w1_linprog(mu_B, mu_A, d_dir, nodes)   # B -> A
-
-# --- Output ---
-print(f"Undirected W1 (A -> B):   {val_undir:.4f}")
-print(f"Directed Fwd W1 (A -> B): {val_dir_fwd:.4f}")
-print(f"Directed Rev W1 (B -> A): {val_dir_rev}")
-```
-
-**Simulation Results:**
-
-```text
-Undirected W1 (A -> B):   0.6667
-Directed Fwd W1 (A -> B): 0.6667
-Directed Rev W1 (B -> A): inf
-```
-
-**Conclusion:**
-
-The verification demonstrates the operational divergence of directed metrics in causal graphs, yielding the following outcomes.
-Undirected Case: The transport cost converges to a finite value of approximately $0.6667$. The optimal coupling plan $\pi$ shifts the excess mass from node 0 (in $\mu_A$) to node 2 (in $\mu_B$) across a metric distance of 2. The weighted cost is $(1/3) \times 2 \approx 0.67$.; Directed Forward Case: Since the mass moves "downstream" ($0 \to 2$) aligned with the direction of the edges, the directed metric coincides with the undirected metric ($d_{\text{dir}}(0,2) = 2$). The cost remains $0.6667$.; Directed Reverse Case: The transport fails ($W_1 = \infty$). The target measure $\mu_A$ requires mass at node 0, but the source $\mu_B$ possesses mass at node 2. Moving mass from $2 \to 0$ requires traversing edges against the causal arrow. Since $d_{\text{dir}}(2,0) = \infty$, no finite coupling exists.
-This confirms that directed metrics render the Wasserstein distance ill-posed for any pair of measures requiring reverse-time transport, a frequent occurrence in fluctuating graph topologies.
-
-### 11.2.6.3 Type-Theoretic Validation via Lean 4 Core {#11.2.6.3}
+### 11.2.6.2 Type-Theoretic Validation via Lean 4 Core {#11.2.6.2}
 
 :::note[**Lean 4 Encoding of Metric Necessity via Undirected Shortest-Path Walks**]
 :::
@@ -1428,7 +1264,7 @@ end QBD.Ch11
 
 The Lean 4 Core kernel verifies all metric axioms for the undirected shortest-path distance and proves that adjacent lazy-measure supports lie within diameter three. It also exhibits an explicit directed edge with no backward directed path, certifying why symmetrization is required for a finite ground metric. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Metric Necessity** <Ref id="11.2.6" label="§11.2.6" />.
 
-### 11.2.6.4 Commentary: Avoiding Singularities {#11.2.6.4}
+### 11.2.6.3 Commentary: Avoiding Singularities {#11.2.6.3}
 
 :::info[**Necessity of Metric Robustness for Geometric Continuity**]
 :::
@@ -1540,140 +1376,7 @@ The computed mass difference distinguishes the boundary vertex from the interior
 
 Q.E.D.
 
-### 11.2.7.2 Calculation: Compensation Verification {#11.2.7.2}
-
-:::note[**Verification of Causal Encoding via Asymmetric Optimal Transport**]
-:::
-
-The fixture checks boundary and interior masses in the lazy law (**Compensation by Causal Measures** <Ref id="11.2.7.1" label="§11.2.7.1" />). The transport uses the undirected ground cost (**Metric Necessity** <Ref id="11.2.6" label="§11.2.6" />). The protocols are as follows. This numerical verification is based on the following protocols:
-
-1.  **Measure Initialization:** The algorithm dynamically calculates the lazy causal measures for a directed chain graph, explicitly enforcing boundary conditions.
-2.  **Wasserstein Solution:** The protocol solves the linear programming optimal transport problem to compute the exact Wasserstein distance between adjacent measures.
-3.  **Mass Balance Analysis:** The metric evaluates the excess mass vector to confirm the directional transport requirements identified in the proof.
-
-```python
-import numpy as np
-from scipy.optimize import linprog
-import networkx as nx
-
-def lazy_mu_dynamic(u, G, alpha=1.0/3.0, beta=1.0/3.0):
-    """
-    Computes μ_u dynamically based on graph topology.
-    Implements the Re-absorption Logic (Measure Validity §11.2.4).
-    """
-    N_plus = list(G.successors(u))
-    N_minus = list(G.predecessors(u))
-    n_plus = len(N_plus)
-    n_minus = len(N_minus)
-    
-    # Initialize dictionary
-    mu = {n: 0.0 for n in G.nodes()}
-    
-    # Self-mass (Present)
-    mu[u] += alpha
-    
-    # Future mass
-    if n_plus == 0:
-        mu[u] += beta
-    else:
-        for v in N_plus:
-            mu[v] += beta / n_plus
-            
-    # Past mass
-    if n_minus == 0:
-        mu[u] += beta
-    else:
-        for v in N_minus:
-            mu[v] += beta / n_minus
-            
-    return mu
-
-def w1_solve(mu1, mu2, dist_matrix, nodes):
-    """
-    Solves Optimal Transport problem given two measure dicts and distance matrix.
-    Returns the transport cost.
-    """
-    n = len(nodes)
-    c = dist_matrix.flatten()
-    
-    # Equality constraints (Marginals)
-    A_eq = np.zeros((2*n, n*n))
-    b_eq = np.zeros(2*n)
-    
-    # Source constraints
-    for i in range(n):
-        for j in range(n):
-            A_eq[i, i*n + j] = 1
-        b_eq[i] = mu1[nodes[i]]
-        
-    # Target constraints
-    for j in range(n):
-        for i in range(n):
-            A_eq[n+j, i*n + j] = 1
-        b_eq[n+j] = mu2[nodes[j]]
-        
-    bounds = [(0, None) for _ in range(n*n)]
-    
-    res = linprog(c, A_eq=A_eq, b_eq=b_eq, bounds=bounds, method='highs')
-    return res.fun
-
-def format_dict(d):
-    return {k: float(f"{v:.4f}") for k, v in d.items()}
-
-# --- Setup ---
-G = nx.DiGraph()
-G.add_edges_from([(0,1), (1,2)]) # 0=A, 1=B, 2=C
-nodes = [0, 1, 2]
-
-# Compute Measures
-mu_A = lazy_mu_dynamic(0, G)
-mu_B = lazy_mu_dynamic(1, G)
-
-# Compute Distance Matrix (Undirected Shortest Path)
-# d(A,B)=1, d(B,C)=1, d(A,C)=2
-dist_matrix = np.array([
-    [0, 1, 2],
-    [1, 0, 1],
-    [2, 1, 0]
-], dtype=float)
-
-# Solve
-w1_val = w1_solve(mu_A, mu_B, dist_matrix, nodes)
-K_val = 1 - w1_val
-
-# Verify Excess Mass (Proof Step IV)
-# Excess = mu_A - mu_B. Positive means "Source has extra", Negative means "Target needs mass".
-excess = {n: mu_A[n] - mu_B[n] for n in nodes}
-
-# --- Output ---
-print(f"Measure A (Origin): {format_dict(mu_A)}")
-print(f"Measure B (Center): {format_dict(mu_B)}")
-print(f"Excess Mass (A-B):  {format_dict(excess)}")
-print(f"Transport Cost W1:  {w1_val:.4f}")
-print(f"Curvature K(A,B):   {K_val:.4f}")
-
-# Verification Logic
-transport_verified = np.isclose(w1_val, 2.0/3.0)
-print(f"Verification Pass:  {transport_verified}")
-```
-
-**Simulation Results:**
-
-```text
-Measure A (Origin): {0: 0.6667, 1: 0.3333, 2: 0.0}
-Measure B (Center): {0: 0.3333, 1: 0.3333, 2: 0.3333}
-Excess Mass (A-B):  {0: 0.3333, 1: 0.0, 2: -0.3333}
-Transport Cost W1:  0.6667
-Curvature K(A,B):   0.3333
-Verification Pass:  True
-```
-
-**Conclusion:**
-
-The simulation provides exact confirmation of the analytical proof.
-Measures: `Measure A` shows the predicted heavy self-bias ($0.6667$) due to the empty past. `Measure B` is perfectly balanced.; Excess Mass: The explicit calculation of Excess Mass confirms Proof Step IV: there is a surplus of $+0.3333$ at Node 0 (A) and a deficit of $-0.3333$ at Node 2 (C). Node 1 (B) is balanced ($0.0$).; Cost: The solver confirms that moving this specific surplus to this specific deficit over a distance of 2 yields a total cost of $0.6667$.This checks the effect of different boundary and interior masses on the symmetric ground transport cost.
-
-### 11.2.7.3 Type-Theoretic Validation via Lean 4 Core {#11.2.7.3}
+### 11.2.7.2 Type-Theoretic Validation via Lean 4 Core {#11.2.7.2}
 
 :::note[**Lean 4 Encoding of Compensation by Causal Measures via Sector Recovery and Reversal Symmetry**]
 :::
@@ -1794,7 +1497,7 @@ end QBD.Ch11
 
 The Lean 4 Core kernel certifies that the labeled future sector uniquely identifies every directed edge while full edge reversal leaves the combined lazy measure and undirected metric strictly invariant. The explicit three-vertex chain calculation further confirms boundary-versus-interior weight asymmetry. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Compensation by Causal Measures** <Ref id="11.2.7" label="§11.2.7" />.
 
-### 11.2.7.4 Diagram: Compensation Mechanism {#11.2.7.4}
+### 11.2.7.3 Diagram: Compensation Mechanism {#11.2.7.3}
 
 :::note[**Illustration of the Directional Compensation Mechanism between Metric Symmetry as Measure Asymmetry**]
 :::
@@ -1830,7 +1533,7 @@ the traffic is forced one way by the population (measures).
 This encodes the Arrow of Time.
 ```
 
-### 11.2.7.5 Commentary: Arrow of Time in Static Geometry {#11.2.7.5}
+### 11.2.7.4 Commentary: Arrow of Time in Static Geometry {#11.2.7.4}
 
 :::info[**Emergence of Directed Physics from Undirected Metrics**]
 :::
@@ -2191,7 +1894,50 @@ The construction is well-posed. The resulting scalar curvature $K(u,v)$ serves a
 
 Q.E.D.
 
-### 11.2.9.1 Type-Theoretic Validation via Lean 4 and Mathlib {#11.2.9.1}
+### 11.2.9.1 Example: One Reversed Arrow on a Five-Vertex Tree {#11.2.9.1}
+
+:::tip[**A Local Reversal Changes Transport while Global Reversal Preserves It**]
+:::
+
+**I. Two Incoming Leaves**
+
+Take exactly the edges $a\to u$, $c\to u$, $u\to v$ and $v\to b$. Use the undirected unit-edge distance and $\alpha=\beta=1/3$. At $u$ the two incoming leaves split the past third equally. At the source $a$ the empty past sector returns its third to $a$ (**Lazy Causal Measure** <Ref id="11.2.1" label="§11.2.1" />).
+
+| Center | $a$ | $c$ | $u$ | $v$ | $b$ |
+| --- | --- | --- | --- | --- | --- |
+| $a$ | $2/3$ | $0$ | $1/3$ | $0$ | $0$ |
+| $u$ | $1/6$ | $1/6$ | $1/3$ | $1/3$ | $0$ |
+| $v$ | $0$ | $0$ | $1/3$ | $1/3$ | $1/3$ |
+
+**II. The Cost along the Central Edge**
+
+To transport $\mu_u$ to $\mu_v$, leave the common masses at $u$ and $v$ in place. Send $1/6$ from each leaf to $b$ over three edges. Each leaf edge must carry $1/6$ toward $u$, and the cuts at $uv$ and $vb$ each require $1/3$ to cross. The plan attains this lower bound (**Causal Ollivier-Ricci Curvature** <Ref id="11.2.2" label="§11.2.2" />).
+
+$$
+W_1=\tfrac16+\tfrac16+\tfrac13+\tfrac13=1,\qquad K(u,v)=0.
+$$
+
+**III. Reversing Only the Arrow at $c$**
+
+Replace $c\to u$ by $u\to c$. The past third at $u$ now goes entirely to $a$, while $c$ and $v$ split the future third. In the same column order,
+
+$$
+\mu'_u=(1/3,1/6,1/3,1/6,0),\qquad \mu'_v=\mu_v.
+$$
+
+Send $1/3$ from $a$ to $b$ and $1/6$ from $c$ to $v$. The four required cut flows in the previous order are now $1/3,1/6,1/2,1/3$. Their sum again equals the plan cost.
+
+$$
+W'_1=3\cdot\tfrac13+2\cdot\tfrac16=\tfrac43,\qquad K'(u,v)=-\tfrac13.
+$$
+
+With directed distances the mass at the sink $c$ cannot reach either deficit. No finite directed plan exists for these marginals (**Metric Necessity** <Ref id="11.2.6" label="§11.2.6" />).
+
+**IV. Reversing Every Arrow**
+
+Return to the original tree and reverse all four arrows together. Each center exchanges its entire past and future sectors. Their equal weights leave every row unchanged, including the empty-sector contribution at $a$. The central edge now runs from $v$ to $u$. Transposing the original plan preserves its undirected cost, so $K_{\mathrm{rev}}(v,u)=0$. The scalar alone cannot recover the original time orientation (**Causal Geometry Construction** <Ref id="11.2.9" label="§11.2.9" />).
+
+### 11.2.9.2 Type-Theoretic Validation via Lean 4 and Mathlib {#11.2.9.2}
 
 :::note[**Lean 4 Encoding of Causal Geometry Construction via Wasserstein Transport Bounds**]
 :::
@@ -2375,12 +2121,12 @@ The proof proceeds by construction on the double-star ground metric on the full 
 │
 ├── 11.3.6 Lemma: Action-Complexity Proportionality
 │   ├── 11.3.6.1 Proof: Action-Complexity Proportionality
-│   ├── 11.3.6.2 Calculation: Monotonicity Verification
-│   ├── 11.3.6.3 Validation: Lean 4 and Mathlib
-│   └── 11.3.6.4 Commentary: Geometric Quantum
+│   ├── 11.3.6.2 Validation: Lean 4 and Mathlib
+│   └── 11.3.6.3 Commentary: Geometric Quantum
 │
 └── 11.3.7 Proof: Curvature Monotonicity
-    └── 11.3.7.1 Validation: Lean 4 and Mathlib
+    ├── 11.3.7.1 Example: A Curvature Gain with Three Neighboring Losses
+    └── 11.3.7.2 Validation: Lean 4 and Mathlib
 ```
 
 ### 11.3.2.2 Diagram: Monotonicity Proof {#11.3.2.2}
@@ -3178,7 +2924,7 @@ public import QBDMathlib.Ch11.L11_3_3_MeasureDilution
 public import QBDMathlib.Ch11.L11_3_4_TransportFeasibility
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.FinCases
 
 @[expose] public section
 
@@ -3473,177 +3219,7 @@ The formula is bounded above by $7/3$ since $a,b\le1/3$ and $pa=1/3-a$, $qb=1/3-
 
 Q.E.D.
 
-### 11.3.6.2 Calculation: Monotonicity Verification {#11.3.6.2}
-
-:::note[**Verification of Curvature Monotonicity via Graph Augmentation and Linear Programming**]
-:::
-
-Verification of the curvature monotonicity and scaling laws established by **Action-Complexity Proportionality** <Ref id="11.3.6.1" label="§11.3.6.1" /> is based on the following protocols:
-
-1.  **Measure Dilution Check:** The algorithm computes the lazy causal measures on the augmented graph to confirm positive shared mass across the added 3-cycle.
-2.  **Cost Contraction Check:** The protocol solves the optimal transport problem using linear programming to confirm a strict decrease in Wasserstein distance upon augmentation.
-3.  **Scaling Exponent Check:** The metric estimates the proportionality constant and scaling behavior in the sparse causal regime to validate the curvature monotonicity bounds.
-
-```python
-import numpy as np
-from scipy.optimize import linprog
-import networkx as nx
-
-def lazy_mu(u, G, alpha=1/3, beta=1/3):
-    """
-    Lazy causal measure μ_u (Measure Dilution (Phase 1) §11.3.3).
-    Reassigns β if empty; dilution post-add (n^-=n_u^- +1).
-    """
-    N_plus = list(G.successors(u))
-    N_minus = list(G.predecessors(u))
-    n_plus = len(N_plus)
-    n_minus = len(N_minus)
-    mu = {u: alpha}
-    if n_plus == 0:
-        mu[u] += beta
-    else:
-        for w in N_plus:
-            mu[w] = beta / n_plus
-    if n_minus == 0:
-        mu[u] += beta
-    else:
-        for w in N_minus:
-            mu[w] = beta / n_minus
-    return mu
-
-def w1_linprog(mu_source, mu_target, dist_dict, nodes):
-    """
-    W_1 via linprog (Cost Contraction (Phase 3) §11.3.5: Cost Contraction).
-    """
-    n = len(nodes)
-    c = []
-    inf_indices = []
-    idx = 0
-    # Construct cost vector
-    for i, x in enumerate(nodes):
-        for j, y in enumerate(nodes):
-            d = dist_dict.get((x, y), np.inf)
-            if np.isinf(d):
-                inf_indices.append(idx)
-                c.append(1e6)
-            else:
-                c.append(d)
-            idx += 1
-    c = np.array(c)
-    
-    # Equality constraints for marginals
-    A_eq = np.zeros((2*n, n**2))
-    b_eq = np.zeros(2*n)
-    for i in range(n):
-        for j in range(n):
-            A_eq[i, i*n + j] = 1
-        b_eq[i] = mu_source.get(nodes[i], 0)
-    for k in range(n):
-        for i in range(n):
-            A_eq[n + k, i*n + k] = 1
-        b_eq[n + k] = mu_target.get(nodes[k], 0)
-        
-    bounds = [(0, None) for _ in range(n**2)]
-    
-    # Infinite distance constraints (if any)
-    if inf_indices:
-        A_ub = np.zeros((len(inf_indices), n**2))
-        for row, col in enumerate(inf_indices):
-            A_ub[row, col] = 1
-        b_ub = np.zeros(len(inf_indices))
-    else:
-        A_ub, b_ub = None, None
-        
-    res = linprog(c, A_eq=A_eq, b_eq=b_eq, bounds=bounds, A_ub=A_ub, b_ub=b_ub, method='highs')
-    
-    if not res.success: return np.inf
-    return res.fun
-
-def format_dict(d):
-    return {k: round(v, 4) for k, v in d.items()}
-
-# --- Simulation Setup ---
-alpha = 1/3
-beta = 1/3
-nodes = [0,1,2]
-
-# G0: Chain 0→1→2 
-# (Measure Dilution (Phase 1) §11.3.3 Pre-state: Disjoint neighborhoods)
-G0 = nx.DiGraph([(0,1), (1,2)])
-mu0_pre = lazy_mu(0, G0)
-mu1_pre = lazy_mu(1, G0)
-dist = {(0,0):0, (0,1):1, (0,2):2, (1,0):1, (1,1):0, (1,2):1, (2,0):2, (2,1):1, (2,2):0}
-w1_pre = w1_linprog(mu0_pre, mu1_pre, dist, nodes)
-K_pre = 1 - w1_pre
-
-# G1: Add cycle 2→0 
-# (Measure Dilution (Phase 1) §11.3.3 Post-state: Shared mass at node 2)
-G1 = G0.copy()
-G1.add_edge(2, 0)
-mu0_post = lazy_mu(0, G1)
-mu1_post = lazy_mu(1, G1)
-w1_post = w1_linprog(mu0_post, mu1_post, dist, nodes)
-K_post = 1 - w1_post
-
-# --- Verification Logic ---
-# 1. Verify Shared Mass (Measure Dilution (Phase 1) §11.3.3)
-m_w = min(mu0_post.get(2,0), mu1_post.get(2,0))
-dilution_verified = (m_w > 0)
-
-# 2. Verify Strict Inequality (Cost Contraction (Phase 3) §11.3.5)
-contraction_verified = (w1_post < w1_pre - 1e-6) # explicit tolerance
-
-# 3. Verify Sparse Scaling (Corollary 11.3.6)
-m_w_sparse = beta / (0.087 + 1)  # Ch. 5 deg≈0.087 dilution
-delta_k_sparse = m_w_sparse * 1.2  # Est save ~1.2 avg \bar{d}
-
-# --- Output ---
-print(f"--- State G0 (Pre-Nucleation) ---")
-print(f"μ_u (0): {format_dict(mu0_pre)}")
-print(f"μ_v (1): {format_dict(mu1_pre)}")
-print(f"W1_pre:  {w1_pre:.4f}")
-print(f"K_pre:   {K_pre:.4f}\n")
-
-print(f"--- State G1 (Post-Nucleation) ---")
-print(f"μ_u (0): {format_dict(mu0_post)}")
-print(f"μ_v (1): {format_dict(mu1_post)}")
-print(f"W1_post: {w1_post:.4f}")
-print(f"K_post:  {K_post:.4f}\n")
-
-print(f"--- Verification Results ---")
-print(f"1. Measure Dilution (Phase 1) (§11.3.3) (Shared Mass > 0):   {dilution_verified} (m_w = {m_w:.4f})")
-print(f"2. Cost Contraction (Phase 3) (§11.3.5) (W1_post < W1_pre):  {contraction_verified} (ΔK = {K_post - K_pre:.4f})")
-print(f"3. Corollary 11.3.6 (Sparse Scaling): c ≈ {delta_k_sparse:.4f} (per cycle)")
-```
-
-**Simulation Results:**
-
-```text
---- State G0 (Pre-Nucleation) ---
-μ_u (0): {0: 0.6667, 1: 0.3333}
-μ_v (1): {1: 0.3333, 2: 0.3333, 0: 0.3333}
-W1_pre:  0.6667
-K_pre:   0.3333
-
---- State G1 (Post-Nucleation) ---
-μ_u (0): {0: 0.3333, 1: 0.3333, 2: 0.3333}
-μ_v (1): {1: 0.3333, 2: 0.3333, 0: 0.3333}
-W1_post: 0.0000
-K_post:  1.0000
-
---- Verification Results ---
-1. Measure Dilution (Phase 1) (§11.3.3) (Shared Mass > 0):   True (m_w = 0.3333)
-2. Cost Contraction (Phase 3) (§11.3.5) (W1_post < W1_pre):  True (ΔK = 0.6667)
-3. Corollary 11.3.6 (Sparse Scaling): c ≈ 0.3680 (per cycle)
-```
-
-**Conclusion:**
-
-The fixture closes the existing chain $0\to1\to2$ with $2\to0$. The two post-update laws are equal, so the Wasserstein cost on the tracked edge drops from $2/3$ to zero and its curvature increases by $2/3$.
-
-The separate sparse estimate uses the assigned dilution and transport factors, giving $1.2(1/3)/(1+0.087)\simeq0.3680$. The action comparison would additionally require the contributions of the other affected edges (**Action-Complexity Proportionality** <Ref id="11.3.6" label="§11.3.6" />). The numerical results validate the derivation in the Proof.
-
-### 11.3.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#11.3.6.3}
+### 11.3.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#11.3.6.2}
 
 :::note[**Lean 4 Encoding of Action-Complexity Proportionality via Oriented Double-Star Action Increment**]
 :::
@@ -3908,14 +3484,14 @@ end QBDMathlib.Ch11
 
 The Lean 4 kernel with Mathlib verifies the exact curvature contributions of the two new edges and all adjacent leaf edges, proving that the net discrete Einstein-Hilbert action increment exceeds $2/3$ for every $(p, q)$. Measure-theoretic integration further certifies that the strict $2/3$ lower bound persists over arbitrary probability ensembles. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Action-Complexity Proportionality** <Ref id="11.3.6" label="§11.3.6" />.
 
-### 11.3.6.4 Commentary: Geometric Quantum {#11.3.6.4}
+### 11.3.6.3 Commentary: Geometric Quantum {#11.3.6.3}
 
 :::info[**Identification of the 3-Cycle via Action-Complexity Proportionality**]
 :::
 
 The action sums the edge curvatures (**Causal Ollivier-Ricci Curvature** <Ref id="11.2.2" label="§11.2.2" />). Each edge calculation uses the full past, center, and future weights (**Lazy Causal Measure** <Ref id="11.2.1" label="§11.2.1" />). Conditioning the sector choice on the center and future would instead use weights $\alpha/(\alpha+\beta)$ and $\beta/(\alpha+\beta)$, with the empty future sector returned to the center. That choice defines a separate comparison on the same undirected ground metric.
 
-Both worked updates adjoin a fresh $w$ and add $v\to w$ and $w\to u$ around the retained edge $u\to v$. The scheduler example instead begins with the two-path $v\to w\to u$ and adds the single return edge $u\to v$ (**Monotonicity Verification** <Ref id="11.3.6.2" label="§11.3.6.2" />). The fresh-vertex update changes the vertex set and two edge slots. The scheduler closure changes a single edge slot on the existing vertex set.
+Both worked updates adjoin a fresh $w$ and add $v\to w$ and $w\to u$ around the retained edge $u\to v$. The scheduler example instead begins with the two-path $v\to w\to u$ and adds the single return edge $u\to v$ (**Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="11.3.6.2" label="§11.3.6.2" />). The fresh-vertex update changes the vertex set and two edge slots. The scheduler closure changes a single edge slot on the existing vertex set.
 
 Each of the two worked fresh-vertex updates creates one directed triangle. The single-edge example changes the action by $7/3$, and the chain example changes it by $5/3$. Both begin with action $2/3$. The distinction comes from the endpoint laws and the contributions of old incident edges, which enter the total action along with the two new edges.
 
@@ -3975,7 +3551,64 @@ $$
 
 Q.E.D.
 
-### 11.3.7.1 Type-Theoretic Validation via Lean 4 and Mathlib {#11.3.7.1}
+### 11.3.7.1 Example: A Curvature Gain with Three Neighboring Losses {#11.3.7.1}
+
+:::tip[**Unequal Dilution on a New Triangle and the Full Action Increment**]
+:::
+
+**I. A Double Star with Unequal Branch Counts**
+
+Start with $a\to u$, $c\to u$, $u\to v$ and $v\to b$ and no other edges. Use $\alpha=\beta=1/3$ and undirected unit lengths. The old endpoint laws agree at $u,v$. The remaining mass $1/3$ travels from $a,c$ to $b$ over three edges, giving $W_1^{(0)}=1$ and $K_0(u,v)=0$.
+
+Adjoin a fresh vertex $w$ with exactly $v\to w$ and $w\to u$. The past third at $u$ now splits three ways and the future third at $v$ splits two ways (**Measure Dilution (Phase 1)** <Ref id="11.3.3" label="§11.3.3" />).
+
+| Scaled law | $a$ | $c$ | $u$ | $v$ | $b$ | $w$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| $18\mu_u^{(1)}$ | 2 | 2 | 6 | 6 | 0 | 2 |
+| $18\mu_v^{(1)}$ | 0 | 0 | 6 | 6 | 3 | 3 |
+| $18\mu_w^{(1)}$ | 0 | 0 | 6 | 6 | 0 | 6 |
+
+**II. An Optimal Plan in Eighteenths**
+
+Keep the common mass in place, including two units at $w$. Send two units from $a$ to $b$, one from $c$ to $b$ and one from $c$ to $w$. Both leaves lie three hops from $b$ and two from $w$. After cancellation of common mass these distances fix the cost of every residual assignment. Cancellation cannot increase cost because the triangle inequality permits direct shipment through any common site.
+
+$$
+W_1^{(1)}=\frac{3\cdot3+1\cdot2}{18}=\frac{11}{18},
+\qquad K_1(u,v)-K_0(u,v)=\frac7{18}.
+$$
+
+The contraction formula gives the same gain. The shared mass is the smaller of the two new entries, while both old sectors are nonempty (**Curvature Monotonicity** <Ref id="11.3.7" label="§11.3.7" />).
+
+$$
+m_w+a_u+a_v=\frac{2+2+3}{18}=\frac7{18}.
+$$
+
+**III. Counting the Other Five Edges**
+
+The leaf laws stay fixed. Each leaf keeps $2/3$ and assigns $1/3$ to its neighbor. On $a\to u$ the residual mass at $a$ rises from $1/2$ to $5/9$, all traveling two hops. The same holds at $c$. On $v\to b$ the residual demand at $b$ rises from $1/3$ to $1/2$, again at distance two.
+
+For $v\to w$ the table leaves three units to move from $b$ to $w$. For $w\to u$ it leaves four units to move from $w$ to $a,c$. Each of these transfers costs two hops per unit. The resulting action change includes every directed edge (**Discrete Einstein-Hilbert Action** <Ref id="11.3.1" label="§11.3.1" />).
+
+| Edge | Old curvature | New curvature |
+| --- | --- | --- |
+| $u\to v$ | $0$ | $7/18$ |
+| $a\to u$ and $c\to u$, each | $0$ | $-1/9$ |
+| $v\to b$ | $1/3$ | $0$ |
+| $v\to w$ | absent | $2/3$ |
+| $w\to u$ | absent | $5/9$ |
+
+$$
+\Delta\mathcal S=\frac7{18}-\frac29-\frac13+\frac23+\frac59
+=\frac{19}{18}.
+$$
+
+Counting only the central gain and the two new edges overstates the increment by $5/9$.
+
+**IV. An Old Triangle in Place of the Tree**
+
+Start instead with only $u\to v\to b\to u$. Both endpoint laws are uniform on the three vertices. After the same fresh insertion, both assign $1/3$ each to $u,v$ and $1/6$ each to $b,w$. Thus $W_1$ stays zero and $K(u,v)$ stays one. The old common neighbor $b$ violates the double-star premise. Positive shared mass at $w$ alone cannot force strict improvement.
+
+### 11.3.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#11.3.7.2}
 
 :::note[**Lean 4 Encoding of Curvature Monotonicity via End-to-End Oriented Double-Star Nucleation**]
 :::
@@ -4247,3 +3880,888 @@ We now possess a fully defined geometric spacetime that arises directly from dis
 | $m_w$ | Zero-cost shared mass at vertex $w$ | [§11.3.3.1](/monograph/stage/discrete/11.3/#11.3.3.1) |
 | $\Delta \mathcal{S}$ | Variation in total action | [§11.3.6](/monograph/stage/discrete/11.3/#11.3.6) |
 | $c_\pi$ | Mean action increment per 3-cycle | [§11.3.6](/monograph/stage/discrete/11.3/#11.3.6) |
+
+{/* LEAN-LIBRARY-DEPENDENCIES:START */}
+
+---
+
+### Lean Library Dependencies
+
+The following `QBD` and `QBDMathlib` modules are transitively imported by this chapter's Lean 4 formalizations and are not already printed in full in earlier subsections of this chapter.
+
+#### `QBD.Ch11.Defs` (`code/lean/QBD/Ch11/Defs.lean`)
+
+```lean
+module
+
+public import Std
+
+@[expose] public section
+
+namespace QBD.Ch11
+
+structure CausalGraph (V : Type) where
+  edge : V → V → Prop
+  irrefl : ∀ u, ¬ edge u u
+  asymm : ∀ u v, edge u v → ¬ edge v u
+
+/-- A finite vertex enumeration, with each vertex counted exactly once. -/
+structure Enumeration (V : Type) where
+  vertices : List V
+  nodup : vertices.Nodup
+  complete : ∀ x : V, x ∈ vertices
+
+namespace CausalGraph
+
+variable {V : Type}
+
+def past (G : CausalGraph V) (u x : V) : Prop := G.edge x u
+
+def future (G : CausalGraph V) (u x : V) : Prop := G.edge u x
+
+theorem sectors_disjoint (G : CausalGraph V) (u x : V) :
+    (G.past u x → x ≠ u) ∧ (G.future u x → x ≠ u) ∧
+    (G.past u x → ¬ G.future u x) :=
+  ⟨fun h e => G.irrefl u (e ▸ h), fun h e => G.irrefl u (e ▸ h), G.asymm x u⟩
+
+def undirAdj (G : CausalGraph V) (u v : V) : Prop := G.edge u v ∨ G.edge v u
+
+/-- Walks suffice for shortest paths: any repeated segment can be omitted. -/
+inductive Walk (adj : V → V → Prop) : V → V → Nat → Prop
+  | nil (u) : Walk adj u u 0
+  | cons {u v w n} : adj u v → Walk adj v w n → Walk adj u w (n + 1)
+
+abbrev UndirPath (G : CausalGraph V) := Walk G.undirAdj
+abbrev DirPath (G : CausalGraph V) := Walk G.edge
+
+theorem exists_shortest {adj : V → V → Prop} {u v : V}
+    (h : ∃ n, Walk adj u v n) :
+    ∃ n, Walk adj u v n ∧ ∀ m, Walk adj u v m → n ≤ m := by
+  obtain ⟨n, hn⟩ := h
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
+    by_cases shorter : ∃ m, m < n ∧ Walk adj u v m
+    · obtain ⟨m, hm, hw⟩ := shorter
+      exact ih m hm hw
+    · exact ⟨n, hn, fun m hw => Nat.le_of_not_gt fun hm => shorter ⟨m, hm, hw⟩⟩
+
+open Classical in
+/-- The value `none` represents infinite distance between components. -/
+noncomputable def shortestDistance (adj : V → V → Prop) (u v : V) : Option Nat :=
+  if h : ∃ n, Walk adj u v n then some (Classical.choose (exists_shortest h)) else none
+
+noncomputable abbrev distance (G : CausalGraph V) := shortestDistance G.undirAdj
+
+theorem shortestDistance_eq_some {adj : V → V → Prop} {u v : V} {n : Nat} :
+    shortestDistance adj u v = some n ↔
+      Walk adj u v n ∧ ∀ m, Walk adj u v m → n ≤ m := by
+  classical
+  unfold shortestDistance
+  split
+  · rename_i h
+    have hs := Classical.choose_spec (exists_shortest h)
+    simp only [Option.some.injEq]
+    constructor
+    · rintro rfl
+      exact hs
+    · intro hn
+      exact Nat.le_antisymm (hs.2 n hn.1) (hn.2 _ hs.1)
+  · rename_i h
+    simp [show ¬ Walk adj u v n from fun hw => h ⟨n, hw⟩]
+
+theorem shortestDistance_eq_none {adj : V → V → Prop} {u v : V} :
+    shortestDistance adj u v = none ↔ ¬ ∃ n, Walk adj u v n := by
+  classical
+  unfold shortestDistance
+  split <;> simp_all
+
+end CausalGraph
+
+open Classical in
+noncomputable def neighbors (e : Enumeration V) (p : V → Prop) : List V :=
+  e.vertices.filter (fun x => decide (p x))
+
+open Classical in
+noncomputable def pointMass (u : V) (a : Rat) (x : V) : Rat :=
+  if x = u then a else 0
+
+open Classical in
+/-- An empty sector returns its entire weight to the center. -/
+noncomputable def sector (e : Enumeration V) (u : V) (p : V → Prop) (a : Rat) (x : V) :
+    Rat :=
+  if (neighbors e p).isEmpty then pointMass u a x
+  else if p x then a / ((neighbors e p).length : Rat) else 0
+
+noncomputable def lazyMeasure (G : CausalGraph V) (e : Enumeration V)
+    (alpha beta : Rat) (u x : V) : Rat :=
+  pointMass u alpha x + sector e u (G.past u) beta x + sector e u (G.future u) beta x
+
+end QBD.Ch11
+```
+
+#### `QBD.Ch11` (`code/lean/QBD/Ch11.lean`)
+
+```lean
+module
+
+public import QBD.Ch11.L11_2_4_MeasureValidity
+public import QBD.Ch11.L11_2_6_MetricNecessity
+public import QBD.Ch11.L11_2_7_CompensationByCausalMeasures
+```
+
+#### `QBDMathlib.Ch11.Defs` (`code/lean-mathlib/QBDMathlib/Ch11/Defs.lean`)
+
+```lean
+module
+
+public import QBD.Ch11
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Rat.BigOperators
+public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
+
+open scoped BigOperators
+open QBD.Ch11
+
+namespace QBDMathlib.Ch11
+
+variable {V : Type} [Fintype V]
+
+structure Distribution (V : Type) [Fintype V] where
+  mass : V → ℝ
+  nonneg : ∀ x, 0 ≤ mass x
+  total : ∑ x, mass x = 1
+
+theorem Distribution.ext_mass {μ ν : Distribution V} (h : μ.mass = ν.mass) : μ = ν := by
+  cases μ
+  cases ν
+  cases h
+  rfl
+
+structure Coupling (μ ν : Distribution V) where
+  mass : V → V → ℝ
+  nonneg : ∀ x y, 0 ≤ mass x y
+  left : ∀ x, ∑ y, mass x y = μ.mass x
+  right : ∀ y, ∑ x, mass x y = ν.mass y
+
+def Coupling.independent (μ ν : Distribution V) : Coupling μ ν where
+  mass x y := μ.mass x * ν.mass y
+  nonneg x y := mul_nonneg (μ.nonneg x) (ν.nonneg y)
+  left x := by simp [← Finset.mul_sum, ν.total]
+  right y := by simp [← Finset.sum_mul, μ.total]
+
+theorem Coupling.total {μ ν : Distribution V} (π : Coupling μ ν) :
+    ∑ x, ∑ y, π.mass x y = 1 := by simp [π.left, μ.total]
+
+def transportCost {μ ν : Distribution V} (d : V → V → ℝ) (π : Coupling μ ν) : ℝ :=
+  ∑ x, ∑ y, d x y * π.mass x y
+
+noncomputable def W1 (d : V → V → ℝ) (μ ν : Distribution V) : ℝ :=
+  ⨅ π : Coupling μ ν, transportCost d π
+
+theorem weak_duality {μ ν : Distribution V} {d : V → V → ℝ} {f : V → ℝ}
+    (hf : ∀ x y, f x - f y ≤ d x y) (π : Coupling μ ν) :
+    ∑ x, f x * (μ.mass x - ν.mass x) ≤ transportCost d π := by
+  calc
+    _ = (∑ x, f x * μ.mass x) - ∑ y, f y * ν.mass y := by
+      simp only [mul_sub, Finset.sum_sub_distrib]
+    _ = (∑ x, ∑ y, f x * π.mass x y) - ∑ y, ∑ x, f y * π.mass x y := by
+      simp only [← Finset.mul_sum, π.left, π.right]
+    _ = ∑ x, ∑ y, (f x - f y) * π.mass x y := by
+      rw [Finset.sum_comm (f := fun y x => f y * π.mass x y)]
+      simp only [sub_mul, Finset.sum_sub_distrib]
+    _ ≤ _ := Finset.sum_le_sum fun x _ =>
+      Finset.sum_le_sum fun y _ => mul_le_mul_of_nonneg_right (hf x y) (π.nonneg x y)
+
+theorem W1_le_cost {μ ν : Distribution V} {d : V → V → ℝ}
+    (hd : ∀ x y, 0 ≤ d x y) (π : Coupling μ ν) : W1 d μ ν ≤ transportCost d π :=
+by
+  apply ciInf_le _ π
+  refine ⟨0, ?_⟩
+  rintro _ ⟨ρ, rfl⟩
+  exact Finset.sum_nonneg fun x _ =>
+    Finset.sum_nonneg fun y _ => mul_nonneg (hd x y) (ρ.nonneg x y)
+
+theorem dual_le_W1 {μ ν : Distribution V} {d : V → V → ℝ} {f : V → ℝ}
+    (hf : ∀ x y, f x - f y ≤ d x y) :
+    ∑ x, f x * (μ.mass x - ν.mass x) ≤ W1 d μ ν := by
+  let : Nonempty (Coupling μ ν) := ⟨Coupling.independent μ ν⟩
+  exact le_ciInf fun π => weak_duality hf π
+
+theorem W1_eq_of_certificate {μ ν : Distribution V} {d : V → V → ℝ} {f : V → ℝ}
+    (hf : ∀ x y, f x - f y ≤ d x y) (π : Coupling μ ν)
+    (tight : ∀ x y, π.mass x y ≠ 0 → d x y = f x - f y) :
+    W1 d μ ν = ∑ x, f x * (μ.mass x - ν.mass x) := by
+  have hcost : transportCost d π = ∑ x, f x * (μ.mass x - ν.mass x) := by
+    unfold transportCost
+    calc
+      _ = ∑ x, ∑ y, (f x - f y) * π.mass x y := by
+        apply Finset.sum_congr rfl
+        intro x _
+        apply Finset.sum_congr rfl
+        intro y _
+        by_cases h : π.mass x y = 0
+        · simp [h]
+        · rw [tight x y h]
+      _ = _ := by
+        simp only [sub_mul, mul_sub, Finset.sum_sub_distrib]
+        rw [Finset.sum_comm (f := fun x y => f y * π.mass x y)]
+        simp only [← Finset.mul_sum, π.left, π.right]
+  refine le_antisymm ?_ (dual_le_W1 hf)
+  rw [← hcost]
+  apply ciInf_le _ π
+  refine ⟨∑ x, f x * (μ.mass x - ν.mass x), ?_⟩
+  rintro _ ⟨ρ, rfl⟩
+  exact weak_duality hf ρ
+
+theorem W1_congr_on_support (μ ν : Distribution V) {d d' : V → V → ℝ}
+    (h : ∀ x y, μ.mass x ≠ 0 → ν.mass y ≠ 0 → d x y = d' x y) :
+    W1 d μ ν = W1 d' μ ν := by
+  unfold W1
+  congr 1
+  funext π
+  unfold transportCost
+  apply Finset.sum_congr rfl
+  intro x _
+  apply Finset.sum_congr rfl
+  intro y _
+  by_cases hm : π.mass x y = 0
+  · simp [hm]
+  · have hp := lt_of_le_of_ne (π.nonneg x y) (Ne.symm hm)
+    have hleft : π.mass x y ≤ μ.mass x := by
+      rw [← π.left x]
+      exact Finset.single_le_sum (fun z _ => π.nonneg x z) (Finset.mem_univ y)
+    have hright : π.mass x y ≤ ν.mass y := by
+      rw [← π.right y]
+      exact Finset.single_le_sum (fun z _ => π.nonneg z y) (Finset.mem_univ x)
+    rw [h x y (hp.trans_le hleft).ne' (hp.trans_le hright).ne']
+
+noncomputable def curvature (d : V → V → ℝ) (μ : V → Distribution V) (u v : V) : ℝ :=
+  1 - W1 d (μ u) (μ v) / d u v
+
+open Classical in
+noncomputable def edgeSet (G : CausalGraph V) : Finset (V × V) :=
+  Finset.univ.filter (fun e => G.edge e.1 e.2)
+
+noncomputable def action (G : CausalGraph V) (d : V → V → ℝ)
+    (μ : V → Distribution V) : ℝ :=
+  ∑ e ∈ edgeSet G, curvature d μ e.1 e.2
+
+noncomputable def enumeration (V : Type) [Fintype V] : Enumeration V where
+  vertices := (Finset.univ : Finset V).toList
+  nodup := Finset.nodup_toList _
+  complete x := Finset.mem_toList.mpr (Finset.mem_univ x)
+
+noncomputable def causalDistribution (G : CausalGraph V) (u : V) : Distribution V where
+  mass x := (lazyMeasure G (enumeration V) (1/3) (1/3) u x : Rat)
+  nonneg x := by
+    exact_mod_cast (triality_measure_valid G (enumeration V) u).1 x
+  total := by
+    have h := congrArg (fun r : Rat => (r : ℝ))
+      (triality_measure_valid G (enumeration V) u).2
+    change (↑(((Finset.univ : Finset V).toList.map
+      (lazyMeasure G (enumeration V) (1/3) (1/3) u)).sum) : ℝ) = (↑(1 : Rat) : ℝ) at h
+    rw [Rat.cast_list_sum, List.map_map, Finset.toList, Multiset.sum_map_toList,
+      Rat.cast_one] at h
+    exact h
+
+/-- Real-valued cost on the finite-distance pairs. Across components the
+fallback value is immaterial for an edge's endpoint laws, whose product
+support is contained in one component. -/
+noncomputable def graphCost (G : CausalGraph V) (u v : V) : ℝ :=
+  ((G.distance u v).getD 0 : Nat)
+
+end QBDMathlib.Ch11
+```
+
+#### `QBDMathlib.Ch11.OrientedDoubleStar` (`code/lean-mathlib/QBDMathlib/Ch11/OrientedDoubleStar.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch11.L11_3_6_ActionComplexityProportionality
+public import Mathlib.Data.Fintype.Option
+
+@[expose] public section
+
+open QBD.Ch11
+open scoped BigOperators
+
+namespace QBDMathlib.Ch11
+
+inductive DoubleStarVertex (p q : ℕ)
+  | leftCenter
+  | rightCenter
+  | inLeaf (i : Fin p)
+  | outLeaf (j : Fin q)
+  deriving DecidableEq
+
+namespace DoubleStarVertex
+
+def vertexEquiv (p q : ℕ) : (Unit ⊕ (Unit ⊕ (Fin p ⊕ Fin q))) ≃ DoubleStarVertex p q where
+  toFun
+    | .inl _ => .leftCenter
+    | .inr (.inl _) => .rightCenter
+    | .inr (.inr (.inl i)) => .inLeaf i
+    | .inr (.inr (.inr j)) => .outLeaf j
+  invFun
+    | .leftCenter => .inl ()
+    | .rightCenter => .inr (.inl ())
+    | .inLeaf i => .inr (.inr (.inl i))
+    | .outLeaf j => .inr (.inr (.inr j))
+  left_inv := by rintro (_ | _ | _ | _) <;> rfl
+  right_inv := by intro x; cases x <;> rfl
+
+instance (p q : ℕ) : Fintype (DoubleStarVertex p q) :=
+  Fintype.ofEquiv _ (vertexEquiv p q)
+
+theorem sum_vertices {p q : ℕ} {M : Type*} [AddCommMonoid M] (f : DoubleStarVertex p q → M) :
+    ∑ x, f x = f .leftCenter + f .rightCenter + (∑ i, f (.inLeaf i)) + ∑ j, f (.outLeaf j) := by
+  rw [← (vertexEquiv p q).sum_comp f]
+  simp only [Fintype.sum_sum_type, vertexEquiv, Equiv.coe_fn_mk, Fintype.sum_unique]
+  ac_rfl
+
+def oldSite {p q : ℕ} : DoubleStarVertex p q → Fin 5
+  | .leftCenter => 0
+  | .rightCenter => 1
+  | .inLeaf _ => 3
+  | .outLeaf _ => 4
+
+def newSite {p q : ℕ} : Option (DoubleStarVertex p q) → Fin 5
+  | none => 2
+  | some x => oldSite x
+
+end DoubleStarVertex
+
+open DoubleStarVertex
+
+def orientedDoubleStar (p q : ℕ) : CausalGraph (DoubleStarVertex p q) where
+  edge
+    | .inLeaf _, .leftCenter => True
+    | .leftCenter, .rightCenter => True
+    | .rightCenter, .outLeaf _ => True
+    | _, _ => False
+  irrefl := by intro x; cases x <;> exact id
+  asymm := by intro x y; cases x <;> cases y <;> simp
+
+theorem centerEdge (p q : ℕ) : (orientedDoubleStar p q).edge .leftCenter .rightCenter :=
+  trivial
+
+abbrev nucleatedDoubleStar (p q : ℕ) := nucleate (orientedDoubleStar p q) (centerEdge p q)
+
+open Classical in
+noncomputable def starLength {V : Type} (site : V → Fin 5) (x y : V) : ℕ :=
+  if x = y then 0 else
+    leafDepth (site x) + leafDepth (site y) +
+      (if siteCenter (site x) = siteCenter (site y) then 0 else 1)
+
+theorem cast_starLength {V : Type} (site : V → Fin 5) (x y : V) :
+    (starLength site x y : ℝ) = doubleStarCost site x y := by
+  classical
+  by_cases h : x = y <;> simp [starLength, doubleStarCost, h]
+
+private theorem old_starWalk (p q : ℕ) (x y : DoubleStarVertex p q) :
+    (orientedDoubleStar p q).UndirPath x y (starLength oldSite x y) := by
+  classical
+  cases x <;> cases y
+  case leftCenter.leftCenter => simpa [starLength] using CausalGraph.Walk.nil (adj := (orientedDoubleStar p q).undirAdj) .leftCenter
+  case leftCenter.rightCenter =>
+    simpa [starLength, oldSite, leafDepth, siteCenter, Matrix.cons_val_zero, Matrix.cons_val_succ] using
+      (CausalGraph.Walk.cons (show (orientedDoubleStar p q).undirAdj .leftCenter .rightCenter from Or.inl trivial)
+        (CausalGraph.Walk.nil (adj := (orientedDoubleStar p q).undirAdj) .rightCenter))
+  case leftCenter.inLeaf j =>
+    simpa [starLength, oldSite, leafDepth, siteCenter, Matrix.cons_val_zero, Matrix.cons_val_succ] using
+      (CausalGraph.Walk.cons (show (orientedDoubleStar p q).undirAdj .leftCenter (.inLeaf j) from Or.inr trivial)
+        (CausalGraph.Walk.nil (adj := (orientedDoubleStar p q).undirAdj) (.inLeaf j)))
+  case leftCenter.outLeaf j =>
+    simpa [starLength, oldSite, leafDepth, siteCenter, Matrix.cons_val_zero, Matrix.cons_val_succ] using
+      (CausalGraph.Walk.cons (show (orientedDoubleStar p q).undirAdj .leftCenter .rightCenter from Or.inl trivial)
+        (CausalGraph.Walk.cons (show (orientedDoubleStar p q).undirAdj .rightCenter (.outLeaf j) from Or.inl trivial)
+        (CausalGraph.Walk.nil (adj := (orientedDoubleStar p q).undirAdj) (.outLeaf j))))
+  case rightCenter.leftCenter =>
+    simpa [starLength, oldSite, leafDepth, siteCenter, Matrix.cons_val_zero, Matrix.cons_val_succ] using
+      (CausalGraph.Walk.cons (show (orientedDoubleStar p q).undirAdj .rightCenter .leftCenter from Or.inr trivial)
+        (CausalGraph.Walk.nil (adj := (orientedDoubleStar p q).undirAdj) .leftCenter))
+  case rightCenter.rightCenter => simpa [starLength] using CausalGraph.Walk.nil (adj := (orientedDoubleStar p q).undirAdj) .rightCenter
+  case rightCenter.inLeaf j =>
+    simpa [starLength, oldSite, leafDepth, siteCenter, Matrix.cons_val_zero, Matrix.cons_val_succ] using
+      (CausalGraph.Walk.cons (show (orientedDoubleStar p q).undirAdj .rightCenter .leftCenter from Or.inr trivial)
+        (CausalGraph.Walk.cons (show (orientedDoubleStar p q).undirAdj .leftCenter (.inLeaf j) from Or.inr trivial)
+        (CausalGraph.Walk.nil (adj := (orientedDoubleStar p q).undirAdj) (.inLeaf j))))
+  case rightCenter.outLeaf j =>
+    simpa [starLength, oldSite, leafDepth, siteCenter, Matrix.cons_val_zero, Matrix.cons_val_succ] using
+      (CausalGraph.Walk.cons (show (orientedDoubleStar p q).undirAdj .rightCenter (.outLeaf j) from Or.inl trivial)
+        (CausalGraph.Walk.nil (adj := (orientedDoubleStar p q).undirAdj) (.outLeaf j)))
+  case inLeaf.leftCenter i =>
+    simpa [starLength, oldSite, leafDepth, siteCenter, Matrix.cons_val_zero, Matrix.cons_val_succ] using
+      (CausalGraph.Walk.cons (show (orientedDoubleStar p q).undirAdj (.inLeaf i) .leftCenter from Or.inl trivial)
+        (CausalGraph.Walk.nil (adj := (orientedDoubleStar p q).undirAdj) .leftCenter))
+  case inLeaf.rightCenter i =>
+    simpa [starLength, oldSite, leafDepth, siteCenter, Matrix.cons_val_zero, Matrix.cons_val_succ] using
+      (CausalGraph.Walk.cons (show (orientedDoubleStar p q).undirAdj (.inLeaf i) .leftCenter from Or.inl trivial)
+        (CausalGraph.Walk.cons (show (orientedDoubleStar p q).undirAdj .leftCenter .rightCenter from Or.inl trivial)
+        (CausalGraph.Walk.nil (adj := (orientedDoubleStar p q).undirAdj) .rightCenter)))
+  case inLeaf.inLeaf i j =>
+    by_cases he : i = j
+    · subst j
+      simpa [starLength] using CausalGraph.Walk.nil (adj := (orientedDoubleStar p q).undirAdj) (.inLeaf i)
+    · simpa [starLength, oldSite, leafDepth, siteCenter, Matrix.cons_val_zero, Matrix.cons_val_succ, he] using
+        (CausalGraph.Walk.cons (show (orientedDoubleStar p q).undirAdj (.inLeaf i) .leftCenter from Or.inl trivial)
+        (CausalGraph.Walk.cons (show (orientedDoubleStar p q).undirAdj .leftCenter (.inLeaf j) from Or.inr trivial)
+        (CausalGraph.Walk.nil (adj := (orientedDoubleStar p q).undirAdj) (.inLeaf j))))
+  case inLeaf.outLeaf i j =>
+    simpa [starLength, oldSite, leafDepth, siteCenter, Matrix.cons_val_zero, Matrix.cons_val_succ] using
+      (CausalGraph.Walk.cons (show (orientedDoubleStar p q).undirAdj (.inLeaf i) .leftCenter from Or.inl trivial)
+        (CausalGraph.Walk.cons (show (orientedDoubleStar p q).undirAdj .leftCenter .rightCenter from Or.inl trivial)
+        (CausalGraph.Walk.cons (show (orientedDoubleStar p q).undirAdj .rightCenter (.outLeaf j) from Or.inl trivial)
+        (CausalGraph.Walk.nil (adj := (orientedDoubleStar p q).undirAdj) (.outLeaf j)))))
+  case outLeaf.leftCenter i =>
+    simpa [starLength, oldSite, leafDepth, siteCenter, Matrix.cons_val_zero, Matrix.cons_val_succ] using
+      (CausalGraph.Walk.cons (show (orientedDoubleStar p q).undirAdj (.outLeaf i) .rightCenter from Or.inr trivial)
+        (CausalGraph.Walk.cons (show (orientedDoubleStar p q).undirAdj .rightCenter .leftCenter from Or.inr trivial)
+        (CausalGraph.Walk.nil (adj := (orientedDoubleStar p q).undirAdj) .leftCenter)))
+  case outLeaf.rightCenter i =>
+    simpa [starLength, oldSite, leafDepth, siteCenter, Matrix.cons_val_zero, Matrix.cons_val_succ] using
+      (CausalGraph.Walk.cons (show (orientedDoubleStar p q).undirAdj (.outLeaf i) .rightCenter from Or.inr trivial)
+        (CausalGraph.Walk.nil (adj := (orientedDoubleStar p q).undirAdj) .rightCenter))
+  case outLeaf.inLeaf i j =>
+    simpa [starLength, oldSite, leafDepth, siteCenter, Matrix.cons_val_zero, Matrix.cons_val_succ] using
+      (CausalGraph.Walk.cons (show (orientedDoubleStar p q).undirAdj (.outLeaf i) .rightCenter from Or.inr trivial)
+        (CausalGraph.Walk.cons (show (orientedDoubleStar p q).undirAdj .rightCenter .leftCenter from Or.inr trivial)
+        (CausalGraph.Walk.cons (show (orientedDoubleStar p q).undirAdj .leftCenter (.inLeaf j) from Or.inr trivial)
+        (CausalGraph.Walk.nil (adj := (orientedDoubleStar p q).undirAdj) (.inLeaf j)))))
+  case outLeaf.outLeaf i j =>
+    by_cases he : i = j
+    · subst j
+      simpa [starLength] using CausalGraph.Walk.nil (adj := (orientedDoubleStar p q).undirAdj) (.outLeaf i)
+    · simpa [starLength, oldSite, leafDepth, siteCenter, Matrix.cons_val_zero, Matrix.cons_val_succ, he] using
+        (CausalGraph.Walk.cons (show (orientedDoubleStar p q).undirAdj (.outLeaf i) .rightCenter from Or.inr trivial)
+        (CausalGraph.Walk.cons (show (orientedDoubleStar p q).undirAdj .rightCenter (.outLeaf j) from Or.inl trivial)
+        (CausalGraph.Walk.nil (adj := (orientedDoubleStar p q).undirAdj) (.outLeaf j))))
+
+private theorem old_starEdge_cost {p q : ℕ} {x y : DoubleStarVertex p q}
+    (h : (orientedDoubleStar p q).undirAdj x y) : doubleStarCost oldSite x y = 1 := by
+  classical
+  cases x <;> cases y <;>
+    simp_all [CausalGraph.undirAdj, orientedDoubleStar, doubleStarCost, oldSite, leafDepth,
+      siteCenter, Matrix.cons_val_zero]
+
+theorem orientedDoubleStar_distance (p q : ℕ) (x y : DoubleStarVertex p q) :
+    (orientedDoubleStar p q).distance x y = some (starLength oldSite x y) := by
+  apply CausalGraph.shortestDistance_eq_some.mpr
+  refine ⟨old_starWalk p q x y, ?_⟩
+  intro n h
+  have hl : doubleStarCost oldSite x y ≤ (n : ℝ) := by
+    induction h with
+    | nil => simp [doubleStarCost_self]
+    | cons e _ ih =>
+      rw [Nat.cast_add, Nat.cast_one]
+      exact (doubleStarCost_triangle oldSite _ _ _).trans
+        (by rw [old_starEdge_cost e]; linarith)
+  rw [← cast_starLength] at hl
+  exact_mod_cast hl
+
+theorem orientedDoubleStar_cost (p q : ℕ) :
+    graphCost (orientedDoubleStar p q) = doubleStarCost oldSite := by
+  funext x y
+  unfold graphCost
+  rw [orientedDoubleStar_distance]
+  exact cast_starLength _ _ _
+
+theorem nucleatedDoubleStar_cost (p q : ℕ) :
+    graphCost (nucleatedDoubleStar p q) = doubleStarCost newSite := by
+  have hf (x : DoubleStarVertex p q) :
+      graphCost (nucleatedDoubleStar p q) none (some x) = doubleStarCost newSite none (some x) := by
+    unfold graphCost
+    rw [nucleation_fresh_distance _ (centerEdge p q) x
+      (orientedDoubleStar_distance p q .leftCenter x) (orientedDoubleStar_distance p q .rightCenter x)]
+    classical
+    cases x <;> norm_num [starLength, newSite, oldSite, doubleStarCost, leafDepth, siteCenter,
+      Matrix.cons_val_zero, Matrix.cons_val_succ]
+  funext x y
+  cases x with
+  | none =>
+    cases y with
+    | none =>
+      rw [doubleStarCost_self]
+      unfold graphCost
+      rw [((nucleatedDoubleStar p q).distance_zero_iff none none).2 rfl]
+      simp
+    | some y => exact hf y
+  | some x =>
+    cases y with
+    | none =>
+      unfold graphCost
+      rw [(nucleatedDoubleStar p q).distance_symm (some x) none, doubleStarCost_symm]
+      exact hf x
+    | some y =>
+      unfold graphCost
+      rw [nucleation_preserves_old_distance _ (centerEdge p q), orientedDoubleStar_distance]
+      classical
+      by_cases h : x = y
+      · simp [starLength, doubleStarCost, h]
+      · by_cases hc : siteCenter (oldSite x) = siteCenter (oldSite y) <;>
+          simp [starLength, doubleStarCost, newSite, h, hc]
+
+end QBDMathlib.Ch11
+```
+
+#### `QBDMathlib.Ch11.OrientedDoubleStarMeasures` (`code/lean-mathlib/QBDMathlib/Ch11/OrientedDoubleStarMeasures.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch11.OrientedDoubleStar
+
+@[expose] public section
+
+open QBD.Ch11
+open scoped BigOperators
+
+namespace QBDMathlib.Ch11
+
+open DoubleStarVertex
+
+open Classical in
+noncomputable def neighborCount {V : Type} [Fintype V] (p : V → Prop) : ℕ :=
+  ∑ x, if p x then 1 else 0
+
+theorem neighbors_length_eq_count {V : Type} [Fintype V] (p : V → Prop) :
+    (neighbors (enumeration V) p).length = neighborCount p := by
+  classical
+  let l := neighbors (enumeration V) p
+  have hn : l.Nodup := (enumeration V).nodup.filter _
+  have he : l.toFinset = Finset.univ.filter p := by
+    ext x
+    simp [l, neighbors, (enumeration V).complete]
+  rw [← List.toFinset_card_of_nodup hn, he, neighborCount, Finset.sum_boole]
+  rfl
+
+open Classical in
+private noncomputable def sectorMass {V : Type} (c x : V) (p : V → Prop) (n : ℕ) : ℝ :=
+  if n = 0 then (if x = c then 1/3 else 0) else (if p x then (1/3)/n else 0)
+
+private theorem real_sector {V : Type} [Fintype V] (c x : V) (p : V → Prop) :
+    (sector (enumeration V) c p (1/3) x : ℝ) = sectorMass c x p (neighborCount p) := by
+  classical
+  have he : (neighbors (enumeration V) p).isEmpty ↔ neighborCount p = 0 := by
+    rw [List.isEmpty_iff_length_eq_zero, neighbors_length_eq_count]
+  unfold sector sectorMass
+  simp only [neighbors_length_eq_count, he]
+  by_cases h : neighborCount p = 0
+  · simp [h, pointMass, apply_ite]
+  · by_cases hx : p x <;> simp [h, hx]
+
+open Classical in
+private theorem real_lazy_mass {V : Type} [Fintype V] (G : CausalGraph V) (c x : V) :
+    (causalDistribution G c).mass x = (if x = c then 1/3 else 0) +
+      sectorMass c x (G.past c) (neighborCount (G.past c)) +
+      sectorMass c x (G.future c) (neighborCount (G.future c)) := by
+  change (↑(lazyMeasure G (enumeration V) (1/3) (1/3) c x) : ℝ) = _
+  rw [lazyMeasure, Rat.cast_add, Rat.cast_add, real_sector, real_sector]
+  simp [pointMass, apply_ite]
+
+theorem old_past_count {p q : ℕ} (c : DoubleStarVertex p q) :
+    neighborCount ((orientedDoubleStar p q).past c) =
+      match c with | .leftCenter => p | .rightCenter => 1 | .inLeaf _ => 0 | .outLeaf _ => 1 := by
+  classical
+  cases c <;> simp [neighborCount, sum_vertices, CausalGraph.past, orientedDoubleStar]
+
+theorem old_future_count {p q : ℕ} (c : DoubleStarVertex p q) :
+    neighborCount ((orientedDoubleStar p q).future c) =
+      match c with | .leftCenter => 1 | .rightCenter => q | .inLeaf _ => 1 | .outLeaf _ => 0 := by
+  classical
+  cases c <;> simp [neighborCount, sum_vertices, CausalGraph.future, orientedDoubleStar]
+
+theorem new_past_count {p q : ℕ} (c : Option (DoubleStarVertex p q)) :
+    neighborCount ((nucleatedDoubleStar p q).past c) =
+      match c with
+      | none => 1 | some .leftCenter => p+1 | some .rightCenter => 1
+      | some (.inLeaf _) => 0 | some (.outLeaf _) => 1 := by
+  classical
+  rcases c with (_ | _ | _ | _) <;>
+    simp [neighborCount, Fintype.sum_option, sum_vertices, CausalGraph.past,
+      nucleatedDoubleStar, nucleate, orientedDoubleStar, add_comm]
+
+theorem new_future_count {p q : ℕ} (c : Option (DoubleStarVertex p q)) :
+    neighborCount ((nucleatedDoubleStar p q).future c) =
+      match c with
+      | none => 1 | some .leftCenter => 1 | some .rightCenter => q+1
+      | some (.inLeaf _) => 1 | some (.outLeaf _) => 0 := by
+  classical
+  rcases c with (_ | _ | _ | _) <;>
+    simp [neighborCount, Fintype.sum_option, sum_vertices, CausalGraph.future,
+      nucleatedDoubleStar, nucleate, orientedDoubleStar, add_comm]
+
+noncomputable def emptyBonus (n : ℕ) : ℝ := if n = 0 then 1/3 else 0
+
+noncomputable def oldLeafMass (n : ℕ) : ℝ := (1/3)/n
+
+open Classical in
+noncomputable def oldStarMass {p q : ℕ} : DoubleStarVertex p q → DoubleStarVertex p q → ℝ
+  | .leftCenter, .leftCenter => 1/3 + emptyBonus p
+  | .rightCenter, .rightCenter => 1/3 + emptyBonus q
+  | .leftCenter, .rightCenter | .rightCenter, .leftCenter => 1/3
+  | .leftCenter, .inLeaf _ => oldLeafMass p
+  | .rightCenter, .outLeaf _ => oldLeafMass q
+  | .inLeaf _, .leftCenter | .outLeaf _, .rightCenter => 1/3
+  | .inLeaf i, .inLeaf j => if j = i then 2/3 else 0
+  | .outLeaf i, .outLeaf j => if j = i then 2/3 else 0
+  | _, _ => 0
+
+open Classical in
+noncomputable def newStarMass {p q : ℕ} :
+    Option (DoubleStarVertex p q) → Option (DoubleStarVertex p q) → ℝ
+  | none, none | none, some .leftCenter | none, some .rightCenter => 1/3
+  | some .leftCenter, none | some .leftCenter, some (.inLeaf _) => addedMass p
+  | some .rightCenter, none | some .rightCenter, some (.outLeaf _) => addedMass q
+  | some .leftCenter, some .leftCenter | some .rightCenter, some .rightCenter => 1/3
+  | some c, some x => oldStarMass c x
+  | _, _ => 0
+
+theorem old_star_mass {p q : ℕ} (c x : DoubleStarVertex p q) :
+    (causalDistribution (orientedDoubleStar p q) c).mass x = oldStarMass c x := by
+  rw [real_lazy_mass, old_past_count, old_future_count]
+  cases c <;> cases x <;>
+    norm_num [sectorMass, CausalGraph.past, CausalGraph.future, orientedDoubleStar,
+      oldStarMass, emptyBonus, oldLeafMass] <;> (try split_ifs) <;> norm_num <;> simp_all
+
+theorem new_star_mass {p q : ℕ} (c x : Option (DoubleStarVertex p q)) :
+    (causalDistribution (nucleatedDoubleStar p q) c).mass x = newStarMass c x := by
+  rw [real_lazy_mass, new_past_count, new_future_count]
+  rcases c with (_ | _ | _ | _) <;> rcases x with (_ | _ | _ | _) <;>
+    norm_num [sectorMass, CausalGraph.past, CausalGraph.future, nucleatedDoubleStar,
+      nucleate, orientedDoubleStar, newStarMass, oldStarMass, addedMass] <;>
+    split_ifs <;> norm_num
+
+end QBDMathlib.Ch11
+```
+
+#### `QBDMathlib.Ch11.OrientedDoubleStarAction` (`code/lean-mathlib/QBDMathlib/Ch11/OrientedDoubleStarAction.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch11.OrientedDoubleStarMeasures
+
+@[expose] public section
+
+open QBD.Ch11
+open scoped BigOperators
+
+namespace QBDMathlib.Ch11
+
+open DoubleStarVertex
+
+private theorem oldLeafMass_le {n : ℕ} (i : Fin n) : oldLeafMass n ≤ 1/3 := by
+  unfold oldLeafMass
+  exact div_le_self (by norm_num) (by exact_mod_cast (show 1 ≤ n by have := i.isLt; omega))
+
+private theorem occupied_bonus_zero {n : ℕ} (i : Fin n) : emptyBonus n = 0 := by
+  have h : n ≠ 0 := by have := i.isLt; omega
+  simp [emptyBonus, h]
+
+private theorem oldLeafMass_nonneg' (n : ℕ) : 0 ≤ oldLeafMass n := by
+  unfold oldLeafMass
+  positivity
+
+theorem orientedDoubleStar_fresh_curvatures (p q : ℕ) :
+    let G := nucleatedDoubleStar p q
+    curvature (graphCost G) (causalDistribution G) (some .rightCenter) none = 1 - 2*q*addedMass q ∧
+    curvature (graphCost G) (causalDistribution G) none (some .leftCenter) = 1 - 2*p*addedMass p := by
+  dsimp only
+  rw [nucleatedDoubleStar_cost]
+  have hp := addedMass_le p
+  have hq := addedMass_le q
+  have hp₀ := (addedMass_pos p).le
+  have hq₀ := (addedMass_pos q).le
+  refine new_edge_curvatures _ _ (some .leftCenter) (some .rightCenter) none
+    (doubleStarCost_self newSite) (doubleStarCost_triangle newSite)
+    (doubleStarCost_nonneg newSite) (doubleStarCost_symm newSite) ?_ ?_ ?_ ?_ ?_ ?_
+  · norm_num [doubleStarCost, newSite, oldSite, leafDepth, siteCenter, Matrix.cons_val_zero, Matrix.cons_val_succ]
+  · norm_num [doubleStarCost, newSite, oldSite, leafDepth, siteCenter, Matrix.cons_val_zero, Matrix.cons_val_succ]
+  · intro c hc x hx
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hc
+    rcases hc with rfl | rfl <;> rcases x with (_ | _ | _ | _) <;>
+      simp [new_star_mass, newStarMass, oldStarMass] at hx ⊢ <;> linarith
+  · intro c hc x hx
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hc
+    rcases hc with rfl | rfl <;> rcases x with (_ | _ | _ | _) <;>
+      simp [new_star_mass, newStarMass, oldStarMass, doubleStarCost, newSite, oldSite, leafDepth,
+        siteCenter] at hx ⊢ <;> linarith
+  · simpa [new_star_mass, newStarMass] using (leaves_mass p).symm
+  · simpa [new_star_mass, newStarMass] using (leaves_mass q).symm
+
+private theorem old_inLeaf_cost (p q : ℕ) (i : Fin p) :
+    let G := orientedDoubleStar p q
+    W1 (graphCost G) (causalDistribution G (.inLeaf i)) (causalDistribution G .leftCenter) =
+      2 * (2/3 - oldLeafMass p) := by
+  classical
+  dsimp only
+  rw [orientedDoubleStar_cost]
+  have hbound : oldLeafMass p ≤ 1/3 := oldLeafMass_le i
+  have hbonus := occupied_bonus_zero i
+  have hnonneg := oldLeafMass_nonneg' p
+  rw [two_hop_cost _ _ _ (.inLeaf i) (doubleStarCost_self oldSite) (doubleStarCost_triangle oldSite)]
+  · norm_num [old_star_mass, oldStarMass]
+  · intro x hx
+    cases x <;> simp [old_star_mass, oldStarMass] at hx ⊢ <;>
+      (try split_ifs at hx ⊢) <;> first | linarith | solve_by_elim [Ne.symm]
+  · intro x hx
+    cases x <;> simp [old_star_mass, oldStarMass, doubleStarCost, oldSite,
+      leafDepth, siteCenter, Matrix.cons_val_zero] at hx ⊢ <;>
+      (try split_ifs at hx ⊢) <;> first | linarith | solve_by_elim [Ne.symm]
+
+private theorem new_inLeaf_cost (p q : ℕ) (i : Fin p) :
+    let G := nucleatedDoubleStar p q
+    W1 (graphCost G) (causalDistribution G (some (.inLeaf i))) (causalDistribution G (some .leftCenter)) =
+      2 * (2/3 - addedMass p) := by
+  classical
+  dsimp only
+  rw [nucleatedDoubleStar_cost]
+  have hbound : addedMass p ≤ 1/3 := addedMass_le p
+  have hnonneg := (addedMass_pos p).le
+  
+  rw [two_hop_cost _ _ _ (some (.inLeaf i)) (doubleStarCost_self newSite) (doubleStarCost_triangle newSite)]
+  · norm_num [new_star_mass, newStarMass, oldStarMass]
+  · intro x hx
+    rcases x with (_ | _ | _ | _) <;> simp [new_star_mass, newStarMass, oldStarMass] at hx ⊢ <;>
+      (try split_ifs at hx ⊢) <;> first | linarith | solve_by_elim [Ne.symm]
+  · intro x hx
+    rcases x with (_ | _ | _ | _) <;> simp [new_star_mass, newStarMass, oldStarMass, doubleStarCost, newSite, oldSite,
+      leafDepth, siteCenter, Matrix.cons_val_zero] at hx ⊢
+    split_ifs at hx ⊢ <;> first | linarith | solve_by_elim [Ne.symm]
+
+private theorem old_outLeaf_cost (p q : ℕ) (i : Fin q) :
+    let G := orientedDoubleStar p q
+    W1 (graphCost G) (causalDistribution G (.outLeaf i)) (causalDistribution G .rightCenter) =
+      2 * (2/3 - oldLeafMass q) := by
+  classical
+  dsimp only
+  rw [orientedDoubleStar_cost]
+  have hbound : oldLeafMass q ≤ 1/3 := oldLeafMass_le i
+  have hbonus := occupied_bonus_zero i
+  have hnonneg := oldLeafMass_nonneg' q
+  rw [two_hop_cost _ _ _ (.outLeaf i) (doubleStarCost_self oldSite) (doubleStarCost_triangle oldSite)]
+  · norm_num [old_star_mass, oldStarMass]
+  · intro x hx
+    cases x <;> simp [old_star_mass, oldStarMass] at hx ⊢ <;>
+      (try split_ifs at hx ⊢) <;> first | linarith | solve_by_elim [Ne.symm]
+  · intro x hx
+    cases x <;> simp [old_star_mass, oldStarMass, doubleStarCost, oldSite,
+      leafDepth, siteCenter, Matrix.cons_val_zero] at hx ⊢ <;>
+      (try split_ifs at hx ⊢) <;> first | linarith | solve_by_elim [Ne.symm]
+
+private theorem new_outLeaf_cost (p q : ℕ) (i : Fin q) :
+    let G := nucleatedDoubleStar p q
+    W1 (graphCost G) (causalDistribution G (some (.outLeaf i))) (causalDistribution G (some .rightCenter)) =
+      2 * (2/3 - addedMass q) := by
+  classical
+  dsimp only
+  rw [nucleatedDoubleStar_cost]
+  have hbound : addedMass q ≤ 1/3 := addedMass_le q
+  have hnonneg := (addedMass_pos q).le
+  
+  rw [two_hop_cost _ _ _ (some (.outLeaf i)) (doubleStarCost_self newSite) (doubleStarCost_triangle newSite)]
+  · norm_num [new_star_mass, newStarMass, oldStarMass]
+  · intro x hx
+    rcases x with (_ | _ | _ | _) <;> simp [new_star_mass, newStarMass, oldStarMass] at hx ⊢ <;>
+      (try split_ifs at hx ⊢) <;> first | linarith | solve_by_elim [Ne.symm]
+  · intro x hx
+    rcases x with (_ | _ | _ | _) <;> simp [new_star_mass, newStarMass, oldStarMass, doubleStarCost, newSite, oldSite,
+      leafDepth, siteCenter, Matrix.cons_val_zero] at hx ⊢
+    split_ifs at hx ⊢ <;> first | linarith | solve_by_elim [Ne.symm]
+
+private theorem graphCost_edge_unit {V : Type} (G : CausalGraph V) {u v : V}
+    (he : G.edge u v) : graphCost G u v = 1 := by
+  simp [graphCost, G.distance_edge he]
+
+private theorem graphCost_nonneg' {V : Type} (G : CausalGraph V) (u v : V) :
+    0 ≤ graphCost G u v := Nat.cast_nonneg _
+
+private theorem graphCost_symm' {V : Type} (G : CausalGraph V) (u v : V) :
+    graphCost G u v = graphCost G v u := by
+  unfold graphCost
+  rw [G.distance_symm u v]
+
+private theorem sum_leaf_delta (n : ℕ) :
+    (∑ _ : Fin n, 2 * (addedMass n - oldLeafMass n)) =
+      -2 * nonemptyIndicator n * addedMass n := by
+  by_cases h : n = 0
+  · subst n
+    simp [nonemptyIndicator]
+  · have hn : (n : ℝ) ≠ 0 := by exact_mod_cast h
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+      nonemptyIndicator, ite_eq_right h]
+    calc
+      _ = 2 * ((n : ℝ)*addedMass n) - 2/3 := by unfold oldLeafMass; field_simp
+      _ = _ := by rw [leaves_mass]; ring
+
+theorem orientedDoubleStar_incoming_increment (p q : ℕ) :
+    let G₀ := orientedDoubleStar p q
+    let G₁ := nucleatedDoubleStar p q
+    (∑ i : Fin p, (curvature (graphCost G₁) (causalDistribution G₁) (some (.inLeaf i)) (some .leftCenter) -
+      curvature (graphCost G₀) (causalDistribution G₀) (.inLeaf i) .leftCenter)) =
+    -2 * nonemptyIndicator p * addedMass p := by
+  dsimp only
+  rw [← sum_leaf_delta p]
+  apply Finset.sum_congr rfl
+  intro i _
+  unfold curvature
+  rw [graphCost_edge_unit _ (show (orientedDoubleStar p q).edge (.inLeaf i) .leftCenter from trivial),
+    graphCost_edge_unit _ (show (nucleatedDoubleStar p q).edge (some (.inLeaf i)) (some .leftCenter) from trivial),
+    div_one, div_one, old_inLeaf_cost, new_inLeaf_cost]
+  ring
+
+theorem orientedDoubleStar_outgoing_increment (p q : ℕ) :
+    let G₀ := orientedDoubleStar p q
+    let G₁ := nucleatedDoubleStar p q
+    (∑ j : Fin q, (curvature (graphCost G₁) (causalDistribution G₁) (some .rightCenter) (some (.outLeaf j)) -
+      curvature (graphCost G₀) (causalDistribution G₀) .rightCenter (.outLeaf j))) =
+    -2 * nonemptyIndicator q * addedMass q := by
+  dsimp only
+  rw [← sum_leaf_delta q]
+  apply Finset.sum_congr rfl
+  intro j _
+  unfold curvature
+  rw [graphCost_edge_unit _ (show (orientedDoubleStar p q).edge .rightCenter (.outLeaf j) from trivial),
+    graphCost_edge_unit _ (show (nucleatedDoubleStar p q).edge (some .rightCenter) (some (.outLeaf j)) from trivial),
+    div_one, div_one,
+    W1_symm _ _ _ (graphCost_nonneg' (nucleatedDoubleStar p q)) (graphCost_symm' (nucleatedDoubleStar p q)),
+    W1_symm _ _ _ (graphCost_nonneg' (orientedDoubleStar p q)) (graphCost_symm' (orientedDoubleStar p q)),
+    old_outLeaf_cost, new_outLeaf_cost]
+  ring
+
+theorem orientedDoubleStar_old_action (p q : ℕ) (k : DoubleStarVertex p q → DoubleStarVertex p q → ℝ) :
+    (∑ e ∈ edgeSet (orientedDoubleStar p q), k e.1 e.2) =
+      k .leftCenter .rightCenter + (∑ i : Fin p, k (.inLeaf i) .leftCenter) +
+      ∑ j : Fin q, k .rightCenter (.outLeaf j) := by
+  classical
+  rw [edgeSet, Finset.sum_filter, Fintype.sum_prod_type]
+  simp [sum_vertices, orientedDoubleStar]
+  ac_rfl
+
+theorem orientedDoubleStar_new_action (p q : ℕ)
+    (k : Option (DoubleStarVertex p q) → Option (DoubleStarVertex p q) → ℝ) :
+    (∑ e ∈ edgeSet (nucleatedDoubleStar p q), k e.1 e.2) =
+      k (some .leftCenter) (some .rightCenter) + (∑ i : Fin p, k (some (.inLeaf i)) (some .leftCenter)) +
+      (∑ j : Fin q, k (some .rightCenter) (some (.outLeaf j))) +
+      k (some .rightCenter) none + k none (some .leftCenter) := by
+  classical
+  rw [edgeSet, Finset.sum_filter, Fintype.sum_prod_type]
+  simp [Fintype.sum_option, sum_vertices, nucleatedDoubleStar, nucleate, orientedDoubleStar]
+  ac_rfl
+
+end QBDMathlib.Ch11
+```
+
+{/* LEAN-LIBRARY-DEPENDENCIES:END */}

@@ -56,17 +56,11 @@ A[\mathcal T]=\sum_{p\in\mathcal T^{(2)}}a_p,\qquad
 a_p=\int_p\mathrm{d}\mu_{g_p}.
 $$
 
-The excerpt gives directed paths and the positive constant-cost path model used in the minimum-action comparison. The swept charged mesh and its signed cell action and area have no corresponding Lean definition.
+The excerpt gives directed paths, as core walks on the graph with adjacency `edge`, and the positive constant-cost path model used in the minimum-action comparison. The swept charged mesh and its signed cell action and area have no corresponding Lean definition.
 
 **Lean 4 (`QBD.Ch18.Defs`):**
 ```lean
-inductive DirectedPath {V : Type u} (edge : V → V → Prop) : V → V → Type u
-  | nil (v : V) : DirectedPath edge v v
-  | cons : edge s u → DirectedPath edge u t → DirectedPath edge s t
-
-def DirectedPath.length : DirectedPath edge s t → Nat
-  | .nil _ => 0
-  | .cons _ p => p.length + 1
+abbrev DirectedPath {V : Type u} (edge : V → V → Prop) (a b : V) := Walk ⟨edge⟩ a b
 
 def pathAction (μ : Nat) (p : DirectedPath edge s t) : Nat := μ * p.length
 ```
@@ -129,32 +123,33 @@ Suppose an admitted family of causal tubes has nondegenerate Lorentzian induced 
 The proof proceeds by limits, establishing directed path dominance, linear flux-tube confinement, and cellwise auxiliary-metric elimination before taking the continuum limit of calibrated graph update counts to the Nambu-Goto worldsheet action.
 
 ```text
-• 17.1.2 Theorem Action Equivalence (Nambu-Goto)  [by limits]
+• 18.1.2 Theorem Action Equivalence (Nambu-Goto)  [by limits]
 │
-├── 17.1.3 Lemma: Minimum-Action Directed Paths
-│   ├── 17.1.3.1 Proof: Minimum-Action Directed Paths
-│   ├── 17.1.3.2 Validation: Lean 4 Core
-│   ├── 17.1.3.3 Validation: Lean 4 and Mathlib
-│   └── 17.1.3.4 Commentary: Shortest Rope in the Large-Gap Regime
+├── 18.1.3 Lemma: Minimum-Action Directed Paths
+│   ├── 18.1.3.1 Proof: Minimum-Action Directed Paths
+│   ├── 18.1.3.2 Validation: Lean 4 Core
+│   ├── 18.1.3.3 Validation: Lean 4 and Mathlib
+│   └── 18.1.3.4 Commentary: Shortest Rope in the Large-Gap Regime
 │
-├── 17.1.4 Lemma: Linear Flux-Tube Confinement Bounds
-│   ├── 17.1.4.1 Proof: Linear Flux-Tube Confinement Bounds
-│   ├── 17.1.4.2 Validation: Lean 4 and Mathlib
-│   └── 17.1.4.3 Commentary: Rubber Band Universe
+├── 18.1.4 Lemma: Linear Flux-Tube Confinement Bounds
+│   ├── 18.1.4.1 Proof: Linear Flux-Tube Confinement Bounds
+│   ├── 18.1.4.2 Validation: Lean 4 and Mathlib
+│   └── 18.1.4.3 Commentary: Rubber Band Universe
 │
-├── 17.1.5 Lemma: Auxiliary Metric Elimination
-│   ├── 17.1.5.1 Proof: Auxiliary Metric Elimination
-│   ├── 17.1.5.2 Validation: Lean 4 and Mathlib
-│   └── 17.1.5.3 Commentary: Auxiliary Worldsheet Metric
+├── 18.1.5 Lemma: Auxiliary Metric Elimination
+│   ├── 18.1.5.1 Proof: Auxiliary Metric Elimination
+│   ├── 18.1.5.2 Validation: Lean 4 and Mathlib
+│   └── 18.1.5.3 Commentary: Auxiliary Worldsheet Metric
 │
-├── 17.1.6 Lemma: Calibrated Update-Count Area Limit
-│   ├── 17.1.6.1 Proof: Calibrated Update-Count Area Limit
-│   ├── 17.1.6.2 Validation: Lean 4 and Mathlib
-│   └── 17.1.6.3 Commentary: Tension Scale as Action per Area
+├── 18.1.6 Lemma: Calibrated Update-Count Area Limit
+│   ├── 18.1.6.1 Proof: Calibrated Update-Count Area Limit
+│   ├── 18.1.6.2 Validation: Lean 4 and Mathlib
+│   └── 18.1.6.3 Commentary: Tension Scale as Action per Area
 │
-└── 17.1.7 Proof: Action Equivalence (Nambu-Goto)
-    ├── 17.1.7.1 Calculation: Disordered-Lattice Flux-Tube Benchmark
-    └── 17.1.7.2 Validation: Lean 4 and Mathlib
+└── 18.1.7 Proof: Action Equivalence (Nambu-Goto)
+    ├── 18.1.7.1 Example: Accumulated Error on a Refining Worldsheet
+    ├── 18.1.7.2 Calculation: Disordered-Lattice Flux-Tube Benchmark
+    └── 18.1.7.3 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -1001,7 +996,49 @@ Under the stated calibration and quadrature, the signed update action converges 
 
 Q.E.D.
 
-### 18.1.7.1 Calculation: Disordered-Lattice Flux-Tube Benchmark {#18.1.7.1}
+### 18.1.7.1 Example: Accumulated Error on a Refining Worldsheet {#18.1.7.1}
+
+:::tip[**A Vanishing Cell Error with a Finite Action Shift**]
+:::
+
+**I. Area on a Nonuniform Sheet**
+
+Take the unit square in coordinates $(t,x)$ with induced metric $g=\operatorname{diag}(-1,(1+x)^2)$ and tension $T_0=2$. Choose the auxiliary metric $h=g/3$. The inverse metric contributes a factor of three in the contraction, while the volume density contributes its reciprocal (**Auxiliary Metric Elimination** <Ref id="18.1.5" label="§18.1.5" />).
+
+$$
+-\frac{T_0}{2}\sqrt{-\det h}\,h^{ab}g_{ab}
+=-\frac{1+x}{3}\cdot6=-2(1+x).
+$$
+
+The area is $A=\int_0^1(1+x)\,\mathrm dx=3/2$, so the target action is $-3$.
+
+**II. Two Errors at Finite Resolution**
+
+Partition each coordinate into $n$ equal intervals. In column $i=0,\ldots,n-1$ sample the density at the left endpoint. Each of the $n$ cells in that column has area $a_i=(1+i/n)/n^2$. Hence
+
+$$
+A_n=n\sum_{i=0}^{n-1}a_i
+=1+\frac{n(n-1)}{2n^2}=\frac32-\frac1{2n}.
+$$
+
+Charge each cell $\epsilon_i=2a_i+1/(2n^3)$. The aggregate calibration error is $n^2/(2n^3)=1/(2n)$. With the negative sign for the action, the calibration and quadrature errors partly cancel (**Calibrated Update-Count Area Limit** <Ref id="18.1.6" label="§18.1.6" />).
+
+$$
+S_n=-2A_n-\frac1{2n}=-3+\frac1{2n}.
+$$
+
+**III. A Bias Proportional to Cell Size**
+
+Keep the same area samples and change the excess cost to $1/(2n^2)$ per cell. This excess still tends to zero on every cell. Summing over the sheet gives
+
+$$
+S_n=-2A_n-n^2\frac1{2n^2}=-3+\frac1n-\frac12
+\longrightarrow-\frac72.
+$$
+
+At $n=2$ the second rule gives the exact target $-3$ because the two errors cancel. Further refinement removes the quadrature error while the total excess cost stays at $1/2$. Agreement on that mesh therefore conceals the wrong limiting action.
+
+### 18.1.7.2 Calculation: Disordered-Lattice Flux-Tube Benchmark {#18.1.7.2}
 
 :::note[**Estimation of the Linear Cost Coefficient from Shortest Paths on Disordered Grids**]
 :::
@@ -1018,8 +1055,8 @@ import numpy as np
 from scipy.optimize import curve_fit
 
 def fit_weighted_paths():
-    """§18.1.7.1: Fit mean weighted-path costs to sigma L + V0 - gamma/L."""
-    print("Disordered-Lattice Weighted-Path Benchmark (Section 18.1.7.1)")
+    """§18.1.7.2: Fit mean weighted-path costs to sigma L + V0 - gamma/L."""
+    print("Disordered-Lattice Weighted-Path Benchmark (Section 18.1.7.2)")
     print("=" * 80)
 
     separations = [2, 4, 6, 8, 10, 12, 16, 20, 24]
@@ -1087,7 +1124,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 
 ```text
-Disordered-Lattice Weighted-Path Benchmark (Section 18.1.7.1)
+Disordered-Lattice Weighted-Path Benchmark (Section 18.1.7.2)
 ================================================================================
 Separation (L)     | Mean Path Cost       | Mean Cost / L        | Status
 -------------------------------------------------------------------------------------
@@ -1116,7 +1153,7 @@ checks:
 **Conclusion:**
 The cost at separation 24 is 24.0523, and the fit gives $\sigma=0.9966$, $V_0=0.0434$, and $\gamma=0.1324$. The fitted linear coefficient is positive, as in the cost-growth estimate of **Linear Flux-Tube Confinement Bounds** <Ref id="18.1.4.1" label="§18.1.4.1" />. The sampled minima corroborate the proof's linear growth comparison over the tested separations.
 
-### 18.1.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#18.1.7.2}
+### 18.1.7.3 Type-Theoretic Validation via Lean 4 and Mathlib {#18.1.7.3}
 
 :::note[**Lean 4 Encoding of Action Equivalence (Nambu-Goto) via Cellwise Metric Elimination and Continuum Convergence**]
 :::
@@ -1300,27 +1337,27 @@ Suppose a free spatial compact-boson sector has $p_L=n/R+wR/\alpha'$ and $p_R=n/
 The proof proceeds by construction, decomposing compact circle excitations into commuting kinetic and winding sectors, decoupling the chiral Virasoro mass and level-matching equations under reciprocal radius exchange, and separating the heterotic thermal winding threshold.
 
 ```text
-• 17.2.2 Theorem Spectral Invariance (T-Duality)  [by construction]
+• 18.2.2 Theorem Spectral Invariance (T-Duality)  [by construction]
 │
-├── 17.2.3 Lemma: Translation-Winding Joint Decomposition
-│   ├── 17.2.3.1 Proof: Translation-Winding Joint Decomposition
-│   ├── 17.2.3.2 Validation: Lean 4 and Mathlib
-│   └── 17.2.3.3 Commentary: Two Clocks of a Compact Universe
+├── 18.2.3 Lemma: Translation-Winding Joint Decomposition
+│   ├── 18.2.3.1 Proof: Translation-Winding Joint Decomposition
+│   ├── 18.2.3.2 Validation: Lean 4 and Mathlib
+│   └── 18.2.3.3 Commentary: Two Clocks of a Compact Universe
 │
-├── 17.2.4 Lemma: Free Compact Boson Virasoro Decoupling
-│   ├── 17.2.4.1 Proof: Free Compact Boson Virasoro Decoupling
-│   ├── 17.2.4.2 Validation: Lean 4 and Mathlib
-│   └── 17.2.4.3 Commentary: Cancellation of Mass Cross Terms
+├── 18.2.4 Lemma: Free Compact Boson Virasoro Decoupling
+│   ├── 18.2.4.1 Proof: Free Compact Boson Virasoro Decoupling
+│   ├── 18.2.4.2 Validation: Lean 4 and Mathlib
+│   └── 18.2.4.3 Commentary: Cancellation of Mass Cross Terms
 │
-├── 17.2.5 Lemma: Heterotic Thermal Winding Instability
-│   ├── 17.2.5.1 Proof: Heterotic Thermal Winding Instability
-│   ├── 17.2.5.2 Validation: Lean 4 and Mathlib
-│   └── 17.2.5.3 Commentary: Self-Dual Radius vs Hagedorn Instability
+├── 18.2.5 Lemma: Heterotic Thermal Winding Instability
+│   ├── 18.2.5.1 Proof: Heterotic Thermal Winding Instability
+│   ├── 18.2.5.2 Validation: Lean 4 and Mathlib
+│   └── 18.2.5.3 Commentary: Self-Dual Radius vs Hagedorn Instability
 │
-└── 17.2.6 Proof: Spectral Invariance (T-Duality)
-    ├── 17.2.6.1 Calculation: T-Duality Verification
-    ├── 17.2.6.2 Validation: Lean 4 Core
-    └── 17.2.6.3 Validation: Lean 4 and Mathlib
+└── 18.2.6 Proof: Spectral Invariance (T-Duality)
+    ├── 18.2.6.1 Example: A Momentum Filter under Radius Inversion
+    ├── 18.2.6.2 Validation: Lean 4 Core
+    └── 18.2.6.3 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -1844,7 +1881,7 @@ The Lean 4 kernel with Mathlib factors the heterotic thermal winding mass exactl
 
 Compactifying Euclidean time on a thermal circle of radius $\beta/(2\pi)$ introduces winding modes with masses depending on temperature. In the heterotic comparison the admitted unit-winding ground mode also carries half a unit of thermal momentum. This term changes the polynomial for its massless point and produces two positive roots. Starting at low temperature selects the larger radius as the first instability encountered on heating.
 
-The winding contribution grows at large thermal radius, and the half-integer momentum contribution grows at small radius. The negative intercept can then produce an unstable interval between the two roots. The reciprocal-radius fixed point instead gives the circumference $\beta_{\mathrm{sd}}=2\pi\sqrt{\alpha'}$, equal to $2\pi\ell_P$ under the Planck-scale identification <Cite id="A.92" label="(Mertens et al., 2014)" />. For the Type-II unit-winding ground mode with zero momentum and two half-unit intercepts, the radius term balances $2/\alpha'$ at $\beta_{\mathrm{II}}=2\pi\sqrt{2\alpha'}$. Each massless point diagnoses the onset of an instability for its specified mode, without determining the resulting phase.
+The winding contribution grows at large thermal radius, and the half-integer momentum contribution grows at small radius. The negative intercept can then produce an unstable interval between the two roots. The reciprocal-radius fixed point instead gives the circumference $\beta_{\mathrm{sd}}=2\pi\sqrt{\alpha'}$, equal to $2\pi\ell_P$ under the Planck-scale identification <Cite id="A.126" label="(Mertens et al., 2014)" />. For the Type-II unit-winding ground mode with zero momentum and two half-unit intercepts, the radius term balances $2/\alpha'$ at $\beta_{\mathrm{II}}=2\pi\sqrt{2\alpha'}$. Each massless point diagnoses the onset of an instability for its specified mode, without determining the resulting phase.
 
 ---
 
@@ -1909,93 +1946,44 @@ Spatial radius inversion with momentum-winding exchange gives a mass-preserving 
 
 Q.E.D.
 
-### 18.2.6.1 Calculation: T-Duality Verification {#18.2.6.1}
+### 18.2.6.1 Example: A Momentum Filter under Radius Inversion {#18.2.6.1}
 
-:::note[**Verification of Spatial Radius Exchange by a Finite Symmetric Lattice Sum**]
+:::tip[**Preservation of Both Mass Equations and Loss of a Projected State**]
 :::
 
-Verification of the reciprocal-radius spatial sum in **Spectral Invariance (T-Duality)** <Ref id="18.2.6" label="§18.2.6" /> is based on the following protocols:
+**I. A Matched Pair of Levels**
 
-1.  **Spatial Modulus:** The imaginary modular parameter is fixed at $\tau=i$ and the radii are 0.20, 0.50, 1, 2, and 5 in units with $\alpha'=1$.
-2.  **Symmetric Lattice Sum:** Both momentum and winding range over the integers from minus twenty to twenty. The chiral momenta $p_{L,R}=n/R\pm wR$ give the weight $q^{(p_L^2+p_R^2)/4}$, with a common oscillator prefactor.
-3.  **Radius Exchange:** The sum at each radius is compared with the sum at its reciprocal. The symmetric cutoff admits exchange of the two integer labels, and the calculation checks each residual against $10^{-10}$.
+Take a free spatial circle with $\alpha'=1$, $R=3$, momentum number $n=2$ and winding number $w=1$. Choose equal intercepts $a_L=a_R=1$ and oscillator levels $N_L=1$, $N_R=3$. The compact momenta are $p_L=n/R+wR=11/3$ and $p_R=n/R-wR=-7/3$. The level difference is $nw+N_L-N_R=2+1-3=0$ (**Free Compact Boson Virasoro Decoupling** <Ref id="18.2.4" label="§18.2.4" />). Both mass equations give the same value,
 
-```python
-import numpy as np
+$$
+M_L^2=p_L^2+4(N_L-a_L)=\frac{121}{9},\qquad
+M_R^2=p_R^2+4(N_R-a_R)=\frac{49}{9}+8=\frac{121}{9}.
+$$
 
-def verify_t_duality_invariance():
-    """§18.2.6.1: Check radius exchange of a spatial lattice sum at tau=i."""
-    print("§18.2.6.1 T-Duality Verification")
-    print("=" * 80)
+**II. Transport of the Selection Rule**
 
-    radii = [0.2, 0.5, 1.0, 2.0, 5.0]
-    tau2 = 1.0  # Imaginary modular parameter tau = i * tau2
-    cutoff = 20  # Summation cutoff for n, w
+Let $D$ exchange the charges and reflect the right compact oscillators. Reflection preserves their number operators. At $R'=1/3$ the new labels $(n',w')=(1,2)$ give
 
-    print(f"{'Radius R':<12} | {'Dual Radius 1/R':<16} | {'Partition Z(R)':<18} | {'Partition Z(1/R)':<18} | {'Residual |Z(R)-Z(1/R)|'}")
-    print("-" * 88)
+$$
+p_L'=3+\frac23=\frac{11}3,\qquad
+p_R'=3-\frac23=\frac73 .
+$$
 
-    def compute_partition_function(R, tau2):
-        q_val = np.exp(-2.0 * np.pi * tau2)
-        z_sum = 0.0
+Both squared momenta survive. Now impose an illustrative even-momentum filter $P$ on the source. Its transported filter $P'$ selects even winding because $w'=n$. For the chosen unit state $\psi$, the two orders of selection and exchange agree (**Spectral Invariance (T-Duality)** <Ref id="18.2.2" label="§18.2.2" />).
 
-        for n in range(-cutoff, cutoff + 1):
-            for w in range(-cutoff, cutoff + 1):
-                p_L = n / R + w * R
-                p_R = n / R - w * R
-                weight = q_val ** (0.25 * (p_L**2 + p_R**2))
-                z_sum += weight
+$$
+P'D\psi=D\psi=DP\psi .
+$$
 
-        # Dedekind eta function approximation: eta(i tau2) = q^(1/24) * prod(1 - q^k)
-        k_vec = np.arange(1, 50)
-        eta_factor = (q_val**(1.0/24.0)) * np.prod(1.0 - q_val**k_vec)
-        z_total = z_sum / (eta_factor**24)
-        return z_total
+**III. The Same Filter at Both Radii**
 
-    for R in radii:
-        R_dual = 1.0 / R
+Instead let $\widehat P$ select even momentum at the target. The new momentum number is odd, so
 
-        Z_R = compute_partition_function(R, tau2)
-        Z_dual = compute_partition_function(R_dual, tau2)
+$$
+\widehat P D\psi=0,\qquad \lVert\widehat P D\psi-DP\psi\rVert=1.
+$$
 
-        diff = np.abs(Z_R - Z_dual)
-        assert diff <= 1e-10, (R, R_dual, diff)
-
-        print(f"{R:<12.2f} | {R_dual:<16.2f} | {Z_R:<18.6e} | {Z_dual:<18.6e} | {diff:.2e}")
-
-    print("-" * 88)
-    print("checks:")
-    print("1. Dedekind Eta Modular Pre-factor    : pass (|eta(i)|^-24 Regularized)")
-    print("2. Momentum-Winding Lattice Summation : pass (Finite symmetric sum)")
-    print("3. Radius-label exchange            : pass (paired finite sums agree)")
-    print("=" * 80)
-
-if __name__ == "__main__":
-    verify_t_duality_invariance()
-```
-
-**Simulation Results:**
-
-```text
-§18.2.6.1 T-Duality Verification
-================================================================================
-Radius R     | Dual Radius 1/R  | Partition Z(R)     | Partition Z(1/R)   | Residual |Z(R)-Z(1/R)|
-----------------------------------------------------------------------------------------
-0.20         | 5.00             | 2.800540e+03       | 2.800540e+03       | 0.00e+00
-0.50         | 2.00             | 1.120232e+03       | 1.120232e+03       | 2.27e-13
-1.00         | 1.00             | 6.611183e+02       | 6.611183e+02       | 0.00e+00
-2.00         | 0.50             | 1.120232e+03       | 1.120232e+03       | 2.27e-13
-5.00         | 0.20             | 2.800540e+03       | 2.800540e+03       | 0.00e+00
-----------------------------------------------------------------------------------------
-checks:
-1. Dedekind Eta Modular Pre-factor    : pass (|eta(i)|^-24 Regularized)
-2. Momentum-Winding Lattice Summation : pass (Finite symmetric sum)
-3. Radius-label exchange            : pass (paired finite sums agree)
-================================================================================
-```
-
-**Conclusion:**
-The weights use the chiral momenta and normalization of **Free Compact Boson Virasoro Decoupling** <Ref id="18.2.4.1" label="§18.2.4.1" />. The sums at radii 0.20 and 5.00 both round to $2.800540\times10^3$, and all listed reciprocal pairs agree within $10^{-10}$. These residuals confirm the exchange of momentum and winding in the proof's finite spatial sum.
+The exchange loses this state from the selected sector despite exact agreement of the two mass equations. This test of the projector hypothesis leaves open whether another state supplies the same mass. The parity filters here serve only as model projections.
 
 ### 18.2.6.2 Type-Theoretic Validation via Lean 4 Core {#18.2.6.2}
 
@@ -2190,49 +2178,49 @@ Suppose a represented closed worldsheet has kinematic product $\mathcal H_L\otim
 The proof proceeds by construction, balancing bosonic and superstring matter-ghost central charges to lock BRST nilpotency at twenty-six left-moving and ten right-moving modes, then applying zero-point intercepts, level matching, and the right GSO projection.
 
 ```text
-• 17.3.1 Theorem Chiral Critical Dimensions  [by construction]
+• 18.3.1 Theorem Chiral Critical Dimensions  [by construction]
 │
-├── 17.3.2 Lemma: Real Clifford Modules & Spin(8) Triality
-│   ├── 17.3.2.1 Proof: Real Clifford Modules & Spin(8) Triality
-│   ├── 17.3.2.2 Validation: Lean 4 Core
-│   ├── 17.3.2.3 Validation: Lean 4 and Mathlib
-│   └── 17.3.2.4 Commentary: Topological Origin of "8"
+├── 18.3.2 Lemma: Real Clifford Modules & Spin(8) Triality
+│   ├── 18.3.2.1 Proof: Real Clifford Modules & Spin(8) Triality
+│   ├── 18.3.2.2 Validation: Lean 4 Core
+│   ├── 18.3.2.3 Validation: Lean 4 and Mathlib
+│   └── 18.3.2.4 Commentary: Topological Origin of "8"
 │
-├── 17.3.3 Lemma: Tripartite Mode-Space Saturation
-│   ├── 17.3.3.1 Proof: Tripartite Mode-Space Saturation
-│   ├── 17.3.3.2 Validation: Lean 4 and Mathlib
-│   └── 17.3.3.3 Commentary: Thicker Vacuum
+├── 18.3.3 Lemma: Tripartite Mode-Space Saturation
+│   ├── 18.3.3.1 Proof: Tripartite Mode-Space Saturation
+│   ├── 18.3.3.2 Validation: Lean 4 and Mathlib
+│   └── 18.3.3.3 Commentary: Thicker Vacuum
 │
-├── 17.3.4 Lemma: Bosonic BRST Operator Nilpotency
-│   ├── 17.3.4.1 Proof: Bosonic BRST Operator Nilpotency
-│   ├── 17.3.4.2 Validation: Lean 4 Core
-│   ├── 17.3.4.3 Validation: Lean 4 and Mathlib
-│   └── 17.3.4.4 Commentary: Bosonic BRST Cohomology
+├── 18.3.4 Lemma: Bosonic BRST Operator Nilpotency
+│   ├── 18.3.4.1 Proof: Bosonic BRST Operator Nilpotency
+│   ├── 18.3.4.2 Validation: Lean 4 Core
+│   ├── 18.3.4.3 Validation: Lean 4 and Mathlib
+│   └── 18.3.4.4 Commentary: Bosonic BRST Cohomology
 │
-├── 17.3.5 Lemma: Superstring BRST Nilpotency
-│   ├── 17.3.5.1 Proof: Superstring BRST Nilpotency
-│   ├── 17.3.5.2 Validation: Lean 4 and Mathlib
-│   └── 17.3.5.3 Commentary: Super-Virasoro & Superghost Cancellation
+├── 18.3.5 Lemma: Superstring BRST Nilpotency
+│   ├── 18.3.5.1 Proof: Superstring BRST Nilpotency
+│   ├── 18.3.5.2 Validation: Lean 4 and Mathlib
+│   └── 18.3.5.3 Commentary: Super-Virasoro & Superghost Cancellation
 │
-├── 17.3.6 Lemma: Chiral Zero-Point Energies
-│   ├── 17.3.6.1 Proof: Chiral Zero-Point Energies
-│   ├── 17.3.6.2 Validation: Lean 4 and Mathlib
-│   └── 17.3.6.3 Commentary: Regularized Casimir Intercepts
+├── 18.3.6 Lemma: Chiral Zero-Point Energies
+│   ├── 18.3.6.1 Proof: Chiral Zero-Point Energies
+│   ├── 18.3.6.2 Validation: Lean 4 and Mathlib
+│   └── 18.3.6.3 Commentary: Regularized Casimir Intercepts
 │
-├── 17.3.7 Lemma: Heterotic Level Matching & GSO Projection
-│   ├── 17.3.7.1 Proof: Heterotic Level Matching & GSO Projection
-│   ├── 17.3.7.2 Validation: Lean 4 Core
-│   ├── 17.3.7.3 Validation: Lean 4 and Mathlib
-│   └── 17.3.7.4 Commentary: Consistent 10D Massless Spectrum
+├── 18.3.7 Lemma: Heterotic Level Matching & GSO Projection
+│   ├── 18.3.7.1 Proof: Heterotic Level Matching & GSO Projection
+│   ├── 18.3.7.2 Validation: Lean 4 Core
+│   ├── 18.3.7.3 Validation: Lean 4 and Mathlib
+│   └── 18.3.7.4 Commentary: Consistent 10D Massless Spectrum
 │
-├── 17.3.8 Lemma: Diagonal Clifford Phases & the T Gate
-│   ├── 17.3.8.1 Proof: Diagonal Clifford Phases & the T Gate
-│   ├── 17.3.8.2 Validation: Lean 4 and Mathlib
-│   └── 17.3.8.3 Commentary: Magic of Matter (Circuit Correspondence)
+├── 18.3.8 Lemma: Diagonal Clifford Phases & the T Gate
+│   ├── 18.3.8.1 Proof: Diagonal Clifford Phases & the T Gate
+│   ├── 18.3.8.2 Validation: Lean 4 and Mathlib
+│   └── 18.3.8.3 Commentary: Magic of Matter (Circuit Correspondence)
 │
-└── 17.3.9 Proof: Chiral Critical Dimensions
-    ├── 17.3.9.1 Calculation: Weight-Derived Central Charge Closure
-    └── 17.3.9.2 Validation: Lean 4 and Mathlib
+└── 18.3.9 Proof: Chiral Critical Dimensions
+    ├── 18.3.9.1 Example: Opposite Chiral Anomalies at Zero Total Charge
+    └── 18.3.9.2 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -2269,7 +2257,7 @@ A vanishing linear combination of ordered Clifford monomials therefore sends $1$
 
 **II. Real Clifford Classification**
 
-The real Clifford algebra classification gives the following list for indices $j=0,\ldots,8$ <Cite id="A.13" label="(Atiyah et al., 1964)" />.
+The real Clifford algebra classification gives the following list for indices $j=0,\ldots,8$ <Cite id="A.14" label="(Atiyah et al., 1964)" />.
 
 | $j$ | $Cl_{0,j}$ | $\dim_{\mathbb R}S_{\min}$ |
 | ---: | --- | ---: |
@@ -2787,8 +2775,10 @@ Type-theoretic certification of the exact integer ghost central charges $c_{bc} 
 
 ```lean
 module
+
 public import QBD.Ch18.Defs
-import Lean
+public import Lean
+
 @[expose] public section
 
 namespace QBD.Ch18
@@ -2926,7 +2916,7 @@ The commuting pair contributes $11$ and the independent reparametrization ghosts
 
 **II. Decomposition of the Charge**
 
-Plane conformal normal ordering is used, with $G_m(z)G_m(w)\sim 2c_{\mathrm{mat}}/(3u^3)+2T_m(w)/u$ for the matter supercurrent $G_m$. In this normalization the standard RNS BRST charge has the decomposition below, with $\oint$ including the factor $1/(2\pi\mathrm{i})$, $T_* =T_m+T_{\beta\gamma}$ and $F=:\gamma^2:$ <Cite id="A.47" label="(Friedan et al., 1986)" />.
+Plane conformal normal ordering is used, with $G_m(z)G_m(w)\sim 2c_{\mathrm{mat}}/(3u^3)+2T_m(w)/u$ for the matter supercurrent $G_m$. In this normalization the standard RNS BRST charge has the decomposition below, with $\oint$ including the factor $1/(2\pi\mathrm{i})$, $T_* =T_m+T_{\beta\gamma}$ and $F=:\gamma^2:$ <Cite id="A.60" label="(Friedan et al., 1986)" />.
 
 $$
 A=\oint\bigl(cT_*+:bc\partial c:\bigr),\qquad
@@ -3469,6 +3459,7 @@ Type-theoretic certification of the exact multiplicative orders $8$ and $4$ of t
 
 ```lean
 module
+public import QBDMathlib.Core.QuantumGates
 public import QBDMathlib.Ch18.Defs
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.Analysis.SpecialFunctions.Exponential
@@ -3476,6 +3467,7 @@ public import Mathlib.RingTheory.RootsOfUnity.Complex
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 @[expose] public section
 
+open QBDMathlib.Core.QuantumGates
 open Complex Matrix
 
 namespace QBDMathlib.Ch18
@@ -3487,11 +3479,6 @@ def phase (z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ := diagonal ![1, z]
 def tGate : Matrix (Fin 2) (Fin 2) ℂ := phase (exp (2*(Real.pi : ℂ)*I/8))
 
 def sGate : Matrix (Fin 2) (Fin 2) ℂ := phase I
-
-def pauliZ : Matrix (Fin 2) (Fin 2) ℂ := diagonal ![1, -1]
-
-def hadamard : Matrix (Fin 2) (Fin 2) ℂ :=
-  ((Real.sqrt 2 : ℂ)⁻¹) • !![1, 1; 1, -1]
 
 theorem phase_power (z : ℂ) (k : ℕ) : phase z ^ k = phase (z ^ k) := by
   rw [phase, diagonal_pow]
@@ -3526,7 +3513,10 @@ theorem sGate_power_iff (k : ℕ) : sGate ^ k = 1 ↔ 4 ∣ k := by
 
 theorem axial_rotation :
     exp ((Real.pi : ℂ)*I/8) • NormedSpace.exp ((-(Real.pi : ℂ)*I/8 : ℂ) • pauliZ) = tGate := by
-  rw [pauliZ, ← diagonal_smul, Matrix.exp_diagonal, tGate, phase]
+  have hZ : pauliZ = diagonal ![1, -1] := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [pauliZ, Matrix.diagonal]
+  rw [hZ, ← diagonal_smul, Matrix.exp_diagonal, tGate, phase]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [← Complex.exp_eq_exp_ℂ, ← Complex.exp_add]
   · rw [show (Real.pi : ℂ) * I / 8 + (-((Real.pi : ℂ) * I) / 8) = 0 by ring, exp_zero]
@@ -3536,21 +3526,21 @@ theorem axial_rotation :
 /-- The determinant test exhibits the two eigenvalues and their projective ratio. -/
 theorem hadamard_phase_spectrum :
     ∃ eigen₁ eigen₂ : ℂ, eigen₂ ≠ 0 ∧
-      (hadamard * sGate - eigen₁ • (1 : Matrix (Fin 2) (Fin 2) ℂ)).det = 0 ∧
-      (hadamard * sGate - eigen₂ • (1 : Matrix (Fin 2) (Fin 2) ℂ)).det = 0 ∧
+      (QBDMathlib.Core.QuantumGates.hadamard * sGate - eigen₁ • (1 : Matrix (Fin 2) (Fin 2) ℂ)).det = 0 ∧
+      (QBDMathlib.Core.QuantumGates.hadamard * sGate - eigen₂ • (1 : Matrix (Fin 2) (Fin 2) ℂ)).det = 0 ∧
       eigen₁ / eigen₂ = exp (2*(Real.pi : ℂ)*I/3) ∧ (eigen₁ / eigen₂)^4 ≠ 1 := by
   let q : ℂ := (Real.sqrt 2 : ℂ)⁻¹
   let ω : ℂ := q * (1-I)
   have hw : ω ≠ 0 := by
-    apply mul_ne_zero (inv_ne_zero (by exact_mod_cast Real.sqrt_ne_zero'.2 (by norm_num))) 
+    apply mul_ne_zero (inv_ne_zero (by exact_mod_cast Real.sqrt_ne_zero'.2 (by norm_num)))
     intro h
     have := congrArg Complex.re h
     norm_num at this
   have hdet (μ : ℂ) (hμ : μ^2 - μ + 1 = 0) :
-      (hadamard * sGate - (ω*μ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)).det = 0 := by
-    have hmat : hadamard * sGate = !![q, q*I; q, -q*I] := by
+      (QBDMathlib.Core.QuantumGates.hadamard * sGate - (ω*μ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)).det = 0 := by
+    have hmat : QBDMathlib.Core.QuantumGates.hadamard * sGate = !![q, q*I; q, -q*I] := by
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [hadamard, sGate, phase, q, Matrix.mul_diagonal]
+      fin_cases i <;> fin_cases j <;> simp [QBDMathlib.Core.QuantumGates.hadamard, sGate, phase, q, Matrix.mul_diagonal]
     rw [hmat, Matrix.det_fin_two]
     simp [ω]
     linear_combination q^2 * (1-I)^2 * hμ - q^2 * Complex.I_sq
@@ -3663,63 +3653,42 @@ The separate cancellations require $(D_L,D_R)=(26,10)$. The closed-string level 
 
 Q.E.D.
 
-### 18.3.9.1 Calculation: Weight-Derived Central Charge Closure {#18.3.9.1}
+### 18.3.9.1 Example: Opposite Chiral Anomalies at Zero Total Charge {#18.3.9.1}
 
-:::note[**Verification of Ghost Central Terms from Their Conformal Weights**]
+:::tip[**Two Dimension Assignments with the Same Sum of Central Charges**]
 :::
 
-Verification of the specified ghost central terms in **Chiral Critical Dimensions** <Ref id="18.3.9" label="§18.3.9" /> is based on the following protocols:
+**I. A Compensated Change of Field Content**
 
-1.  **Ghost Weights:** The reparametrization pair has first conformal weight two; the superghost pair has first weight three halves.
-2.  **Central Charges:** The quadratic central-charge expression is evaluated with the sign appropriate to anticommuting and commuting first-order fields.
-3.  **Mode Check:** At Virasoro index two, the matter and ghost coefficients are compared separately in the bosonic and RNS chiral balances.
+Count one unit of matter central charge per free scalar and one half per real fermion. The left sector has $D_L$ scalars and ghost charge $-26$. The right sector has $D_R$ scalar-fermion pairs and ghost charge $-26+11=-15$. Keep the left intercept at one and the conventional right spin-sector ordering (**Chiral Critical Dimensions** <Ref id="18.3.1" label="§18.3.1" />).
 
-```python
-"""Check Virasoro central coefficients for standard heterotic ghost weights."""
+| $(D_L,D_R)$ | $c_L=D_L-26$ | $c_R=3D_R/2-15$ | $c_L+c_R$ |
+| --- | --- | --- | --- |
+| $(26,10)$ | $0$ | $0$ | $0$ |
+| $(29,8)$ | $3$ | $-3$ | $0$ |
 
+Adding three left scalars compensates numerically for removing two right pairs. The second row tests the anomaly equations before imposing any physical state conditions.
 
-def ghost_charge(weight, commuting=False):
-    charge = 1 - 3 * (2 * weight - 1) ** 2
-    return -charge if commuting else charge
+**II. A Mode That Detects the Difference**
 
+For the left Virasoro modes $m,-m$ the central remainder at intercept one is $A_L(m)=c_L(m^3-m)/12$ (**Bosonic BRST Operator Nilpotency** <Ref id="18.3.4" label="§18.3.4" />). Mode one gives zero in both rows. Mode two distinguishes them,
 
-def verify_central_charges():
-    bc = ghost_charge(2)
-    beta_gamma = ghost_charge(1.5, commuting=True)
-    left_matter = 26
-    right_matter = 10 + 10 / 2
-    mode = 2
-    central_factor = mode * (mode**2 - 1) / 12
-    print("Central charge from ghost conformal weights (Section 18.3.9.1)")
-    print(f"b,c (weight 2): {bc:+g}")
-    print(f"beta,gamma (weight 3/2): {beta_gamma:+g}")
-    print(f"Left central coefficient at m=2: {(left_matter + bc) * central_factor:g}")
-    print(
-        "Right central coefficient at m=2: "
-        f"{right_matter * central_factor:g} {bc * central_factor:+g} "
-        f"{beta_gamma * central_factor:+g} = "
-        f"{(right_matter + bc + beta_gamma) * central_factor:g}"
-    )
-    assert bc == -26 and beta_gamma == 11
-    assert left_matter + bc == right_matter + bc + beta_gamma == 0
+$$
+A_L(2)\big|_{26}=\frac{0}{12}(8-2)=0,\qquad
+A_L(2)\big|_{29}=\frac{3}{12}(8-2)=\frac32 .
+$$
 
+The right Virasoro central term at mode two in the second row is $-3/2$. The left commutator uses only left generators, so its central remainder stays $3/2$ on the tensor product. The right term occurs in a separate commutator.
 
-if __name__ == "__main__":
-    verify_central_charges()
-```
+**III. Attempted Repair by an Intercept Shift**
 
-**Simulation Results:**
+Allow a trial left intercept $a$ while retaining the 29 scalars. The extra term $2(a-1)m$ changes both tests,
 
-```text
-Central charge from ghost conformal weights (Section 18.3.9.1)
-b,c (weight 2): -26
-beta,gamma (weight 3/2): +11
-Left central coefficient at m=2: 0
-Right central coefficient at m=2: 7.5 -13 +5.5 = 0
-```
+$$
+A_L(2)=\frac32+4(a-1),\qquad A_L(1)=2(a-1).
+$$
 
-**Conclusion:**
-The weight formulas in **Superstring BRST Nilpotency** <Ref id="18.3.5.1" label="§18.3.5.1" /> give $-26$ for the reparametrization pair and $11$ for the superghost pair. At $m=2$ the left coefficient vanishes, and the right contributions give $7.5-13+5.5=0$. These values verify the proof's two chiral central-charge cancellations at the tested mode.
+Canceling mode two requires $a=5/8$, which gives $A_L(1)=-3/4$. Restoring mode one forces $a=1$ and restores the mode-two obstruction. Neither the opposite right anomaly nor this intercept adjustment produces a nilpotent left charge.
 
 ### 18.3.9.2 Type-Theoretic Validation via Lean 4 and Mathlib {#18.3.9.2}
 
@@ -3916,37 +3885,37 @@ is modular invariant with respect to $\mathrm{d}^2\tau/(\operatorname{Im}\tau)^2
 The proof proceeds by exclusion, using modular translation, modular inversion, and an orthogonal rank-eight split to eliminate every non-even, non-unimodular, or glued rank-sixteen candidate before verifying full genus-one modular invariance through Eisenstein and oscillator factors.
 
 ```text
-• 17.4.2 Theorem Emergence of the E8 x E8 Lattice (Genus-One)  [by exclusion]
+• 18.4.2 Theorem Emergence of the E8 x E8 Lattice (Genus-One)  [by exclusion]
 │
-├── 17.4.3 Lemma: Evenness from Modular T-Invariance
-│   ├── 17.4.3.1 Proof: Evenness from Modular T-Invariance
-│   ├── 17.4.3.2 Validation: Lean 4 and Mathlib
-│   └── 17.4.3.3 Commentary: Integer Norms & Polarization
+├── 18.4.3 Lemma: Evenness from Modular T-Invariance
+│   ├── 18.4.3.1 Proof: Evenness from Modular T-Invariance
+│   ├── 18.4.3.2 Validation: Lean 4 and Mathlib
+│   └── 18.4.3.3 Commentary: Integer Norms & Polarization
 │
-├── 17.4.4 Lemma: Self-Duality from Modular S-Invariance
-│   ├── 17.4.4.1 Proof: Self-Duality from Modular S-Invariance
-│   ├── 17.4.4.2 Validation: Lean 4 Core
-│   ├── 17.4.4.3 Validation: Lean 4 and Mathlib
-│   └── 17.4.4.4 Commentary: Rank-16 Even Unimodular Classification
+├── 18.4.4 Lemma: Self-Duality from Modular S-Invariance
+│   ├── 18.4.4.1 Proof: Self-Duality from Modular S-Invariance
+│   ├── 18.4.4.2 Validation: Lean 4 Core
+│   ├── 18.4.4.3 Validation: Lean 4 and Mathlib
+│   └── 18.4.4.4 Commentary: Rank-16 Even Unimodular Classification
 │
-├── 17.4.5 Lemma: Orthogonal Rank-Eight Lattice Splitting
-│   ├── 17.4.5.1 Proof: Orthogonal Rank-Eight Lattice Splitting
-│   ├── 17.4.5.2 Validation: Lean 4 and Mathlib
-│   └── 17.4.5.3 Commentary: Exclusion of Lattice Glue Vectors
+├── 18.4.5 Lemma: Orthogonal Rank-Eight Lattice Splitting
+│   ├── 18.4.5.1 Proof: Orthogonal Rank-Eight Lattice Splitting
+│   ├── 18.4.5.2 Validation: Lean 4 and Mathlib
+│   └── 18.4.5.3 Commentary: Exclusion of Lattice Glue Vectors
 │
-├── 17.4.6 Lemma: Eisenstein Identification
-│   ├── 17.4.6.1 Proof: Eisenstein Identification
-│   ├── 17.4.6.2 Validation: Lean 4 and Mathlib
-│   └── 17.4.6.3 Commentary: Weight-4 Modularity & Jacobi Cosets
+├── 18.4.6 Lemma: Eisenstein Identification
+│   ├── 18.4.6.1 Proof: Eisenstein Identification
+│   ├── 18.4.6.2 Validation: Lean 4 and Mathlib
+│   └── 18.4.6.3 Commentary: Weight-4 Modularity & Jacobi Cosets
 │
-├── 17.4.7 Lemma: Left-Moving Oscillator T-Cancellation
-│   ├── 17.4.7.1 Proof: Left-Moving Oscillator T-Cancellation
-│   ├── 17.4.7.2 Validation: Lean 4 and Mathlib
-│   └── 17.4.7.3 Commentary: Full SL(2, Z) Sector Balance
+├── 18.4.7 Lemma: Left-Moving Oscillator T-Cancellation
+│   ├── 18.4.7.1 Proof: Left-Moving Oscillator T-Cancellation
+│   ├── 18.4.7.2 Validation: Lean 4 and Mathlib
+│   └── 18.4.7.3 Commentary: Full SL(2, Z) Sector Balance
 │
-└── 17.4.8 Proof: Emergence of the E8 x E8 Lattice (Genus-One)
-    ├── 17.4.8.1 Calculation: E8 Gram-Matrix Unimodularity & Evenness Suite
-    └── 17.4.8.2 Validation: Lean 4 and Mathlib
+└── 18.4.8 Proof: Emergence of the E8 x E8 Lattice (Genus-One)
+    ├── 18.4.8.1 Example: Two Lattices with 480 Roots
+    └── 18.4.8.2 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -4200,7 +4169,7 @@ Hence the two lattices coincide.
 
 **III. Rank-Sixteen Root Count**
 
-For an even unimodular lattice of rank sixteen, $\langle v,v\rangle/2\in\mathbb Z$ gives invariance under $\tau\mapsto\tau+1$. The Gaussian bound on $\operatorname{Im}\tau\ge y_0>0$ gives uniform convergence there, so the theta function is holomorphic in the upper half-plane. Its nonnegative integral exponents give holomorphy at the cusp and constant term one. Under inversion the assumed factor $(-\mathrm{i}\tau)^8$ equals $\tau^8$. These two transformations generate the full modular group, giving weight eight. The valence formula bounds the cusp order of a nonzero holomorphic modular form of weight $k$ by $k/12$, since the other orders are nonnegative <Cite id="A.121" label="(Serre, 1973)" />. The difference $\Theta_\Gamma-E_4^2$ has weight eight and vanishing constant term. If nonzero it would have cusp order at least one, in conflict with $8/12<1$. Thus $\Theta_\Gamma=E_4^2$. The expansion $E_4=1+240\sum_{n\ge1}(\sum_{d\mid n}d^3)q^n$ gives coefficient $240\cdot1^3$ at $q=e^{2\pi\mathrm{i}\tau}$, and hence
+For an even unimodular lattice of rank sixteen, $\langle v,v\rangle/2\in\mathbb Z$ gives invariance under $\tau\mapsto\tau+1$. The Gaussian bound on $\operatorname{Im}\tau\ge y_0>0$ gives uniform convergence there, so the theta function is holomorphic in the upper half-plane. Its nonnegative integral exponents give holomorphy at the cusp and constant term one. Under inversion the assumed factor $(-\mathrm{i}\tau)^8$ equals $\tau^8$. These two transformations generate the full modular group, giving weight eight. The valence formula bounds the cusp order of a nonzero holomorphic modular form of weight $k$ by $k/12$, since the other orders are nonnegative <Cite id="A.165" label="(Serre, 1973)" />. The difference $\Theta_\Gamma-E_4^2$ has weight eight and vanishing constant term. If nonzero it would have cusp order at least one, in conflict with $8/12<1$. Thus $\Theta_\Gamma=E_4^2$. The expansion $E_4=1+240\sum_{n\ge1}(\sum_{d\mid n}d^3)q^n$ gives coefficient $240\cdot1^3$ at $q=e^{2\pi\mathrm{i}\tau}$, and hence
 
 $$
 \Theta_\Gamma=(1+240q+O(q^2))^2=1+2(240)q+O(q^2)=1+480q+O(q^2).
@@ -4576,7 +4545,7 @@ Every $u_i\in\Gamma_i$ lies in $\Gamma$ via the inclusion, so evenness gives $\l
 
 **II. Norm-Two Roots in Each Factor**
 
-Poisson summation and evenness give a holomorphic theta series of weight $8/2=4$ with constant term one. The difference from the normalized $E_4$ would be a cusp form of weight four, and the valence bound gives cusp order at most $4/12<1$ for a nonzero form <Cite id="A.121" label="(Serre, 1973)" />. Thus
+Poisson summation and evenness give a holomorphic theta series of weight $8/2=4$ with constant term one. The difference from the normalized $E_4$ would be a cusp form of weight four, and the valence bound gives cusp order at most $4/12<1$ for a nonzero form <Cite id="A.165" label="(Serre, 1973)" />. Thus
 
 $$
 \Theta_{\Gamma_i}=E_4=1+240q+O(q^2),\qquad
@@ -4952,7 +4921,7 @@ $$
 
 **III. Modular Form Identification**
 
-Poisson covariance and evenness make the resulting series a holomorphic weight-four form with constant term one. The valence formula forbids a nonzero weight-four cusp form because $1>4/12$, so subtraction of the constant-normalized $E_4$ gives zero <Cite id="A.121" label="(Serre, 1973)" />.
+Poisson covariance and evenness make the resulting series a holomorphic weight-four form with constant term one. The valence formula forbids a nonzero weight-four cusp form because $1>4/12$, so subtraction of the constant-normalized $E_4$ gives zero <Cite id="A.165" label="(Serre, 1973)" />.
 
 **IV. Theta Identity**
 
@@ -5299,7 +5268,7 @@ $$
 \overline{\frac{\theta_3(\tau)^4-\theta_4(\tau)^4-\theta_2(\tau)^4}{2\eta(\tau)^{12}}} .
 $$
 
-The factor $(\operatorname{Im}\tau)^{-4}$ comes from eight noncompact Gaussian integrations, each proportional to $(\operatorname{Im}\tau)^{-1/2}$. The left denominator counts 16 internal plus eight transverse oscillators. The right denominator has eight from the transverse bosons and four from the eight real fermions paired into four complex fermions. The three numerator terms and their signs are the specified right GSO vacuum sum <Cite id="A.60" label="(Gross et al., 1985)" />.
+The factor $(\operatorname{Im}\tau)^{-4}$ comes from eight noncompact Gaussian integrations, each proportional to $(\operatorname{Im}\tau)^{-1/2}$. The left denominator counts 16 internal plus eight transverse oscillators. The right denominator has eight from the transverse bosons and four from the eight real fermions paired into four complex fermions. The three numerator terms and their signs are the specified right GSO vacuum sum <Cite id="A.77" label="(Gross et al., 1985)" />.
 
 **III. Modular Translation**
 
@@ -5346,82 +5315,45 @@ With the stipulated split the internal lattice is $E_8\oplus E_8$ and its theta 
 
 Q.E.D.
 
-### 18.4.8.1 Calculation: E8 Gram-Matrix Unimodularity & Evenness Suite {#18.4.8.1}
+### 18.4.8.1 Example: Two Lattices with 480 Roots {#18.4.8.1}
 
-:::note[**Verification of E8 Evenness and Unimodularity by Exact Gram Arithmetic**]
+:::tip[**A Test for Orthogonal Splitting beyond the First Theta Coefficient**]
 :::
 
-Verification of the exact exceptional Gram matrix in **Emergence of the E8 x E8 Lattice (Genus-One)** <Ref id="18.4.8" label="§18.4.8" /> is based on the following protocols:
+**I. Two Choices of Half-Integer Shift**
 
-1.  **Lattice Basis:** Doubled coordinates encode an eight-vector basis with integer arithmetic, including the half-integer coset representative.
-2.  **Gram Matrix:** The pairings are divided by four and exact elimination computes the determinant. Integral off-diagonal entries and even diagonal entries test the parity of every lattice norm.
-3.  **Root Multiplicity:** Integer vectors with two nonzero entries and half-integer vectors with even sign parity enumerate the norm-two shell.
+In orthonormal coordinates let $D_r$ consist of integral vectors with even coordinate sum. Write $s_r=(1/2,\ldots,1/2)$ and $D_r^+=D_r\cup(s_r+D_r)$. Compare the two rank-sixteen possibilities (**Self-Duality from Modular S-Invariance** <Ref id="18.4.4" label="§18.4.4" />),
 
-```python
-"""Check the integral E8 Gram matrix and its minimum nonzero norm."""
+$$
+\Gamma_A=D_8^+\oplus D_8^+=E_8\oplus E_8,\qquad
+\Gamma_B=D_{16}^+ .
+$$
 
-from fractions import Fraction
-from itertools import combinations, product
+In $\Gamma_A$ the two blocks admit independent shifts. In $\Gamma_B$ the shift acts on all sixteen coordinates at once. A root has squared norm two and contributes one unit to the coefficient of $q$ in $\Theta_\Gamma=\sum_{v\in\Gamma}q^{\lVert v\rVert^2/2}$.
 
+**II. Equal Shell Sizes**
 
-def determinant(matrix):
-    entries = [[Fraction(value) for value in row] for row in matrix]
-    result = Fraction(1)
-    for i, row in enumerate(entries):
-        pivot = row[i]
-        result *= pivot
-        for other in entries[i + 1 :]:
-            scale = other[i] / pivot
-            other[i:] = [value - scale * basis for value, basis in zip(other[i:], row[i:])]
-    return result
+Each integral root has two entries $\pm1$ and all others zero. In eight coordinates a shifted root has eight entries $\pm1/2$, since these already contribute $8/4=2$. Even parity requires an even number of minus signs, so the first seven signs determine the eighth. In sixteen coordinates the minimum shifted squared norm is $16/4=4$.
 
+$$
+\begin{aligned}
+[q]\Theta_{\Gamma_A}&=2\left(4\binom82+2^7\right)=2(112+128)=480,\\
+[q]\Theta_{\Gamma_B}&=4\binom{16}2=480 .
+\end{aligned}
+$$
 
-def verify_lattice():
-    units = [tuple(2 * (i == j) for j in range(8)) for i in range(8)]
-    basis = [
-        tuple(a - b for a, b in zip(units[i], units[i + 1])) for i in range(6)
-    ]
-    basis.append(tuple(a + b for a, b in zip(units[5], units[6])))
-    basis.append((-1,) * 8)
-    doubled_products = [[sum(a * b for a, b in zip(x, y)) for y in basis] for x in basis]
-    assert all(value % 4 == 0 for row in doubled_products for value in row)
-    gram = [[value // 4 for value in row] for row in doubled_products]
-    assert all(gram[i][i] == 2 for i in range(8))
-    det = determinant(gram)
-    assert det == 1
-    # An integral Gram matrix with even diagonal gives even norms for all integer combinations.
-    integer_roots = [
-        tuple(first if k == i else second if k == j else 0 for k in range(8))
-        for i, j in combinations(range(8), 2)
-        for first, second in product((-2, 2), repeat=2)
-    ]
-    spinor_roots = [v for v in product((-1, 1), repeat=8) if v.count(-1) % 2 == 0]
-    roots = integer_roots + spinor_roots
-    assert len(set(roots)) == 240
-    assert all(sum(value * value for value in root) == 8 for root in roots)
-    print("E8 integral Gram matrix (Section 18.4.8.1)")
-    print(f"Exact determinant: {det}")
-    print("Integral Gram matrix with even diagonal: pass")
-    print(f"Norm-two root multiplicity: {len(roots)}")
-    print("Minimum nonzero lattice norm squared: 2")
+A root in the orthogonal product occupies just one block because each nonzero component costs at least two units of squared norm.
 
+**III. A Chain across the Two Blocks**
 
-if __name__ == "__main__":
-    verify_lattice()
-```
+In $\Gamma_B$ take $r_i=e_i-e_{i+1}$ for $1\le i\le15$. These integral roots satisfy
 
-**Simulation Results:**
+$$
+r_7\cdot r_8=r_8\cdot r_9=-1,\qquad
+r_i\cdot r_{i+1}=-1\quad(1\le i<15).
+$$
 
-```text
-E8 integral Gram matrix (Section 18.4.8.1)
-Exact determinant: 1
-Integral Gram matrix with even diagonal: pass
-Norm-two root multiplicity: 240
-Minimum nonzero lattice norm squared: 2
-```
-
-**Conclusion:**
-The unit dual index used in **Self-Duality from Modular S-Invariance** <Ref id="18.4.4.1" label="§18.4.4.1" /> corresponds here to Gram determinant one. The Gram entries are integral with even diagonal, and the norm-two shell has 240 roots. The exact determinant, parity, and count verify the rank-eight arithmetic used in the proof's exceptional factors.
+The bridge $r_8$ has odd coordinate sum in each eight-coordinate block, so it lies outside $\Gamma_A$. A change of basis cannot rescue a split of $\Gamma_B$ either. In any orthogonal lattice split each summand is even, hence every root lies in one summand. Nonzero successive pairings force the entire chain into that same summand. Its fifteen vectors are independent, as the first fifteen coordinates give a triangular matrix with unit diagonal. No rank-eight summand contains them. This distinguishes the splitting hypothesis even when the root counts agree (**Orthogonal Rank-Eight Lattice Splitting** <Ref id="18.4.5" label="§18.4.5" />).
 
 ### 18.4.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#18.4.8.2}
 
@@ -5612,29 +5544,30 @@ $$
 The proof proceeds by construction, factorizing the ten-dimensional anomaly polynomial for Green-Schwarz cancellation, tracing the maximal exceptional subgroup chain down to the Standard Model algebra, and computing discrete Wilson-line centralizers.
 
 ```text
-• 17.5.1 Theorem Heterotic Anomalies & Gauge Embedding  [by construction]
+• 18.5.1 Theorem Heterotic Anomalies & Gauge Embedding  [by construction]
 │
-├── 17.5.2 Lemma: Green-Schwarz 10D Anomaly Factorization
-│   ├── 17.5.2.1 Proof: Green-Schwarz 10D Anomaly Factorization
-│   ├── 17.5.2.2 Validation: Lean 4 and Mathlib
-│   ├── 17.5.2.3 Diagram: Local Anomaly Descent
-│   └── 17.5.2.4 Commentary: Gravitational + Gauge Anomaly Cancel
+├── 18.5.2 Lemma: Green-Schwarz 10D Anomaly Factorization
+│   ├── 18.5.2.1 Proof: Green-Schwarz 10D Anomaly Factorization
+│   ├── 18.5.2.2 Validation: Lean 4 and Mathlib
+│   ├── 18.5.2.3 Diagram: Local Anomaly Descent
+│   └── 18.5.2.4 Commentary: Gravitational + Gauge Anomaly Cancel
 │
-├── 17.5.3 Lemma: Exceptional Branching Chain
-│   ├── 17.5.3.1 Proof: Exceptional Branching Chain
-│   ├── 17.5.3.2 Calculation: E8 Root Brackets & Jacobi Check
-│   ├── 17.5.3.3 Validation: Lean 4 Core
-│   ├── 17.5.3.4 Validation: Lean 4 and Mathlib
-│   └── 17.5.3.5 Commentary: Branching & Chiral Index Generations
+├── 18.5.3 Lemma: Exceptional Branching Chain
+│   ├── 18.5.3.1 Proof: Exceptional Branching Chain
+│   ├── 18.5.3.2 Calculation: E8 Root Brackets & Jacobi Check
+│   ├── 18.5.3.3 Validation: Lean 4 Core
+│   ├── 18.5.3.4 Validation: Lean 4 and Mathlib
+│   └── 18.5.3.5 Commentary: Branching & Chiral Index Generations
 │
-├── 17.5.4 Lemma: Discrete Wilson-Line Symmetry Breaking
-│   ├── 17.5.4.1 Proof: Discrete Wilson-Line Symmetry Breaking
-│   ├── 17.5.4.2 Validation: Lean 4 and Mathlib
-│   ├── 17.5.4.3 Diagram: Exceptional Branching and Holonomy
-│   └── 17.5.4.4 Commentary: Code of the Constants
+├── 18.5.4 Lemma: Discrete Wilson-Line Symmetry Breaking
+│   ├── 18.5.4.1 Proof: Discrete Wilson-Line Symmetry Breaking
+│   ├── 18.5.4.2 Validation: Lean 4 and Mathlib
+│   ├── 18.5.4.3 Diagram: Exceptional Branching and Holonomy
+│   └── 18.5.4.4 Commentary: Code of the Constants
 │
-└── 17.5.5 Proof: Heterotic Anomalies & Gauge Embedding
-    └── 17.5.5.1 Validation: Lean 4 and Mathlib
+└── 18.5.5 Proof: Heterotic Anomalies & Gauge Embedding
+    ├── 18.5.5.1 Example: Wilson Lines of Order Two in SU(5)
+    └── 18.5.5.2 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -5793,7 +5726,7 @@ $$
 \end{aligned}
 $$
 
-If the resulting local quantum variation is $\kappa\int X_2^{(1)}\wedge X_8$ in the matched convention, the transform $\delta B=X_2^{(1)}$ gives $\delta[-\kappa\int B\wedge X_8]=-\kappa\int X_2^{(1)}\wedge X_8$ because $\delta X_8=0$. The sum is zero pointwise at the level of the ten-form integrands. The common coefficient is fixed by the normalized factorization and local descent <Cite id="A.58" label="(Green & Schwarz, 1984)" />.
+If the resulting local quantum variation is $\kappa\int X_2^{(1)}\wedge X_8$ in the matched convention, the transform $\delta B=X_2^{(1)}$ gives $\delta[-\kappa\int B\wedge X_8]=-\kappa\int X_2^{(1)}\wedge X_8$ because $\delta X_8=0$. The sum is zero pointwise at the level of the ten-form integrands. The common coefficient is fixed by the normalized factorization and local descent <Cite id="A.75" label="(Green & Schwarz, 1984)" />.
 
 **IV. Local Descent Cancellation**
 
@@ -6068,7 +6001,7 @@ $$
 
 Conversely the six residues $t=\pi j/3$ for $j=0,\ldots,5$ produce six kernel elements. They are powers of the $j=1$ element and distinct by their circle coordinates. To see surjectivity, take any $(U_3,U_2)$ with $\det U_3\det U_2=1$. For $t$ satisfying $e^{-6it}=\det U_3$, define $A=e^{2it}U_3$ and $B=e^{-3it}U_2$. Their determinants satisfy $\det A=e^{6it}\det U_3=1$ and $\det B=e^{-6it}\det U_2=1$. Thus $(U_3,U_2)$ is in the image.
 
-The adjoint branching contains equal formal multiplicities of each conjugate pair. Net four-dimensional chirality requires the difference of zero-mode multiplicities of the compactification Dirac operator or the specified projection. For a twisted Dirac operator on a compact smooth spin six-manifold this difference is $\operatorname{ind}D_E=\int[\widehat A(TX)\operatorname{ch}(E)]_6$, depending on the chosen bundle. It is not a count of summands in the unprojected adjoint <Cite id="A.29" label="(Candelas et al., 1985)" />.
+The adjoint branching contains equal formal multiplicities of each conjugate pair. Net four-dimensional chirality requires the difference of zero-mode multiplicities of the compactification Dirac operator or the specified projection. For a twisted Dirac operator on a compact smooth spin six-manifold this difference is $\operatorname{ind}D_E=\int[\widehat A(TX)\operatorname{ch}(E)]_6$, depending on the chosen bundle. It is not a count of summands in the unprojected adjoint <Cite id="A.36" label="(Candelas et al., 1985)" />.
 
 **IV. Exceptional Embedding**
 
@@ -6721,7 +6654,42 @@ The admitted ten-dimensional spectrum has a cancelable local perturbative anomal
 
 Q.E.D.
 
-### 18.5.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#18.5.5.1}
+### 18.5.5.1 Example: Wilson Lines of Order Two in SU(5) {#18.5.5.1}
+
+:::tip[**Different Unbroken Algebras from Holonomies of the Same Order**]
+:::
+
+**I. A Cyclic Holonomy in the Gauge Subgroup**
+
+Restrict attention to the $SU(5)$ subgroup in the exceptional branching chain (**Exceptional Branching Chain** <Ref id="18.5.3" label="§18.5.3" />). Take a flat connection with fundamental group $\mathbb Z_2$ and assign its generator the matrix
+
+$$
+W=\operatorname{diag}(1,1,1,-1,-1).
+$$
+
+The two negative entries give determinant one and $W^2=I_5$. For a matrix unit $E_{ij}$ and diagonal entries $w_i$, conjugation gives $WE_{ij}W^{-1}=w_iw_j^{-1}E_{ij}$. Thus $E_{12}$ survives and $E_{14}$ changes sign. The same signs act on the real Lie algebra generators $E_{ij}-E_{ji}$ and $\mathrm i(E_{ij}+E_{ji})$ for $i<j$.
+
+**II. Counting the Surviving Generators**
+
+Only entries within an eigenspace commute with $W$ (**Discrete Wilson-Line Symmetry Breaking** <Ref id="18.5.4" label="§18.5.4" />). The centralizer consists of blocks $A\in U(3)$ and $B\in U(2)$ with $\det A\det B=1$. The determinant condition removes one real dimension,
+
+$$
+\dim S(U(3)\times U(2))=3^2+2^2-1=12 .
+$$
+
+The traceless generators within the blocks contribute eight and three dimensions. The remaining direction is $\mathrm i\operatorname{diag}(2,2,2,-3,-3)$, whose trace vanishes since $3\cdot2-2\cdot3=0$. This gives the Standard Model Lie algebra inside the chosen subgroup. The six cross-block pairs account for the other twelve real directions of $\mathfrak{su}(5)$.
+
+**III. Changing Only the Multiplicities**
+
+Keep the same fundamental group and take $\widetilde W=\operatorname{diag}(1,-1,-1,-1,-1)$. Again the determinant is one and the order is two. Now $E_{12}$ changes sign while $E_{24}$ survives. The surviving dimension becomes
+
+$$
+\dim S(U(1)\times U(4))=1^2+4^2-1=16 .
+$$
+
+The two holonomies have different eigenvalue multiplicities and hence belong to distinct conjugacy classes. Their common order alone cannot select the unbroken algebra. The count concerns only the $SU(5)$ sector and leaves the full exceptional centralizer and the compactification index undetermined.
+
+### 18.5.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#18.5.5.2}
 
 :::note[**Lean 4 Encoding of Heterotic Anomalies & Gauge Embedding via Unified Factorization, SU(5) Embedding, and Wilson-Line Centralizer**]
 :::
@@ -6829,3 +6797,491 @@ Part 3 answers a foundational question of modern physics: how can a discrete rel
 Entanglement and holography then bind geometry permanently to quantum information. Bi-metric screening keeps sparse topological bridges hidden from macroscopic geodesics even as Bell stabilizers saturate the Tsirelson bound, optimal transport contracts across minimal throats, and no-signaling marginals police both teleportation and delayed-choice quantum erasure. Scaling that interface to entire boundaries turns causal tensor networks into Ryu-Takayanagi minimal surfaces, caps horizon entropy at $A/(4\ell_P^2)$ via calibrated binary plaquettes, shields bulk algebras through entanglement-wedge error correction, and locks the boundary entanglement first law directly to the linearized Einstein equations.
 
 Finally, propagating topological defects sweep out calibrated causal tubes whose continuum limit recovers the Nambu-Goto string action, T-duality, chiral critical dimensions $D_L = 26$ and $D_R = 10$, modular $E_8 \times E_8$ unification, Green-Schwarz anomaly cancellation, and Standard Model gauge embedding. With the stage fully built and its symmetries secured, Part 4 puts the entire framework to the cosmological test, beginning with the physics of the early universe in Chapter 19.
+
+{/* LEAN-LIBRARY-DEPENDENCIES:START */}
+
+---
+
+### Lean Library Dependencies
+
+The following `QBD` and `QBDMathlib` modules are transitively imported by this chapter's Lean 4 formalizations and are not already printed in full in earlier subsections of this chapter.
+
+#### `QBD.Core.Graph` (`code/lean/QBD/Core/Graph.lean`)
+
+```lean
+module
+
+@[expose] public section
+
+namespace QBD
+
+universe u
+
+/-- An ordered pair of vertices. -/
+abbrev Edge (V : Type u) := V × V
+
+/-- A directed graph on the vertex type `V`. -/
+structure DiGraph (V : Type u) where
+  Adj : V → V → Prop
+
+/-- A Boolean adjacency table on a fixed finite vertex set. -/
+abbrev FinDiGraph (n : Nat) := Edge (Fin n) → Bool
+
+def FinDiGraph.toDiGraph {n : Nat} (G : FinDiGraph n) : DiGraph (Fin n) :=
+  ⟨fun u v => G (u, v) = true⟩
+
+def DiGraph.HasEdge {V : Type u} (G : DiGraph V) (e : Edge V) : Prop := G.Adj e.1 e.2
+
+def DiGraph.Bipartite {V : Type u} (G : DiGraph V) : Prop :=
+  ∃ side : V → Bool, ∀ ⦃u v⦄, G.Adj u v → side u ≠ side v
+
+def DiGraph.TwoPath {V : Type u} (G : DiGraph V) (v w u : V) : Prop :=
+  v ≠ w ∧ w ≠ u ∧ v ≠ u ∧ G.Adj v w ∧ G.Adj w u
+
+def DiGraph.TwoCycle {V : Type u} (G : DiGraph V) (u v : V) : Prop :=
+  u ≠ v ∧ G.Adj u v ∧ G.Adj v u
+
+def DiGraph.ThreeCycle {V : Type u} (G : DiGraph V) (v w u : V) : Prop :=
+  G.TwoPath v w u ∧ G.Adj u v
+
+/-- Nonempty directed reachability for an arbitrary relation. -/
+inductive Reachable {V : Type u} (adj : V → V → Prop) : V → V → Prop where
+  | single {u v} : adj u v → Reachable adj u v
+  | tail {u v w} : Reachable adj u v → adj v w → Reachable adj u w
+
+/-- No nonempty directed walk returns to its start. -/
+def DiGraph.DAG {V : Type u} (G : DiGraph V) : Prop :=
+  ∀ v, ¬ Reachable G.Adj v v
+
+/-- The active adjacency excludes self-edges and opposite orientations. -/
+def CausalAdjacency {n : Nat} (G : FinDiGraph n) : Prop :=
+  (∀ x, G (x, x) = false) ∧ (∀ u v, G (u, v) = true → G (v, u) = false)
+
+/-- The ordered pairs of different vertices. -/
+structure OffDiagonal (N : Nat) where
+  source : Fin N
+  target : Fin N
+  different : target ≠ source
+
+abbrev LoopFreeAdjacency (N : Nat) := OffDiagonal N → Bool
+
+def OffDiagonal.reverse {N : Nat} (edge : OffDiagonal N) : OffDiagonal N :=
+  ⟨edge.target, edge.source, Ne.symm edge.different⟩
+
+/-- Replace a single coordinate of a function. -/
+def updateAt {α : Type u} {β : Type v} [DecidableEq α]
+    (f : α → β) (key : α) (value : β) : α → β :=
+  fun x => if x = key then value else f x
+
+-- The incoming neighbors of a vertex in ambient vertex order.
+def inNeighbors {N : Nat} (G : FinDiGraph N) (x : Fin N) : List (Fin N) :=
+  (List.finRange N).filter (fun y => G (y, x))
+
+-- The outgoing neighbors of a vertex in ambient vertex order.
+def outNeighbors {N : Nat} (G : FinDiGraph N) (x : Fin N) : List (Fin N) :=
+  (List.finRange N).filter (fun y => G (x, y))
+
+-- Incoming degree counts the sources of present incoming edges.
+def d_in {N : Nat} (G : FinDiGraph N) (x : Fin N) : Nat := (inNeighbors G x).length
+
+-- Outgoing degree counts the targets of present outgoing edges.
+def d_out {N : Nat} (G : FinDiGraph N) (x : Fin N) : Nat := (outNeighbors G x).length
+
+-- Total incidence degree is the sum of the incoming and outgoing degrees.
+def d_tot {N : Nat} (G : FinDiGraph N) (x : Fin N) : Nat := d_in G x + d_out G x
+
+-- An active vertex has positive total incidence degree.
+def V_act {N : Nat} (G : FinDiGraph N) (x : Fin N) : Prop := 0 < d_tot G x
+
+end QBD
+```
+
+#### `QBD.Core.Walk` (`code/lean/QBD/Core/Walk.lean`)
+
+```lean
+module
+
+public import QBD.Core.Graph
+
+@[expose] public section
+
+namespace QBD
+
+universe u
+
+theorem Reachable.trans {V : Type u} {adj : V → V → Prop} {a b c : V}
+    (first : Reachable adj a b) (second : Reachable adj b c) : Reachable adj a c := by
+  induction second with
+  | single step => exact .tail first step
+  | tail _ step ih => exact .tail ih step
+
+/-- A directed walk, including the length-zero walk at any vertex. -/
+inductive Walk {V : Type u} (G : DiGraph V) : V → V → Type u where
+  | nil (v : V) : Walk G v v
+  | cons {u v w : V} : G.Adj u v → Walk G v w → Walk G u w
+
+namespace Walk
+
+variable {V : Type u} {G : DiGraph V} {u v w : V}
+
+def length : {a b : V} → Walk G a b → Nat
+  | _, _, .nil _ => 0
+  | _, _, .cons _ rest => rest.length + 1
+
+def vertices : {a b : V} → Walk G a b → List V
+  | _, _, .nil x => [x]
+  | x, _, .cons _ rest => x :: rest.vertices
+
+def edges : {a b : V} → Walk G a b → List (Edge V)
+  | _, _, .nil _ => []
+  | x, _, @cons _ _ _ y _ _ rest => (x, y) :: rest.edges
+
+theorem edge_adj (path : Walk G u v) {e : Edge V} (member : e ∈ path.edges) :
+    G.Adj e.1 e.2 := by
+  induction path with
+  | nil => simp [edges] at member
+  | cons step rest ih =>
+    rcases List.mem_cons.mp member with rfl | tail
+    · exact step
+    · exact ih tail
+
+theorem length_edges (path : Walk G u v) : path.edges.length = path.length := by
+  induction path with
+  | nil => rfl
+  | cons step rest ih => simp [edges, length, ih]
+
+def append : {a b c : V} → Walk G a b → Walk G b c → Walk G a c
+  | _, _, _, .nil _, second => second
+  | _, _, _, .cons step rest, second => .cons step (rest.append second)
+
+theorem length_append (first : Walk G u v) (second : Walk G v w) :
+    (first.append second).length = first.length + second.length := by
+  induction first with
+  | nil => simp [append, length]
+  | cons step rest ih => simp only [append, length, ih]; omega
+
+def snoc (p : Walk G u v) (step : G.Adj v w) : Walk G u w :=
+  p.append (.cons step (.nil w))
+
+@[simp] theorem length_snoc (p : Walk G u v) (step : G.Adj v w) :
+    (p.snoc step).length = p.length + 1 := by simp [snoc, length_append, length]
+
+theorem vertices_length (p : Walk G u v) : p.vertices.length = p.length + 1 := by
+  induction p with
+  | nil => rfl
+  | cons _ _ ih => simp [vertices, length, ih]
+
+theorem start_mem (p : Walk G u v) : u ∈ p.vertices := by cases p <;> exact List.mem_cons_self ..
+
+theorem end_mem (p : Walk G u v) : v ∈ p.vertices := by
+  induction p with
+  | nil => exact List.mem_cons_self ..
+  | cons _ _ ih => exact List.mem_cons_of_mem _ ih
+
+theorem exists_snoc (p : Walk G u v) :
+    (∃ eq : u = v, p = (eq ▸ Walk.nil u : Walk G u v)) ∨
+      ∃ (mid : V) (q : Walk G u mid) (step : G.Adj mid v), p = q.snoc step := by
+  induction p with
+  | nil => exact Or.inl ⟨rfl, rfl⟩
+  | cons first rest ih =>
+    rcases ih with ⟨eq, rfl⟩ | ⟨mid, q, step, rfl⟩
+    · cases eq
+      exact Or.inr ⟨_, .nil _, first, rfl⟩
+    · exact Or.inr ⟨mid, .cons first q, step, rfl⟩
+
+def map {H : DiGraph V} (includeEdge : ∀ ⦃a b⦄, G.Adj a b → H.Adj a b) :
+    {a b : V} → Walk G a b → Walk H a b
+  | _, _, .nil x => .nil x
+  | _, _, .cons step rest => .cons (includeEdge step) (map includeEdge rest)
+
+theorem length_map {H : DiGraph V} (includeEdge : ∀ ⦃a b⦄, G.Adj a b → H.Adj a b)
+    (p : Walk G u v) : (p.map includeEdge).length = p.length := by
+  induction p with
+  | nil => rfl
+  | cons _ rest ih => exact congrArg (· + 1) ih
+
+theorem vertices_map {H : DiGraph V} (includeEdge : ∀ ⦃a b⦄, G.Adj a b → H.Adj a b)
+    (p : Walk G u v) : (p.map includeEdge).vertices = p.vertices := by
+  induction p with
+  | nil => rfl
+  | cons _ rest ih => exact congrArg (_ :: ·) ih
+
+def reverse (symm : ∀ ⦃a b⦄, G.Adj a b → G.Adj b a) : {a b : V} → Walk G a b → Walk G b a
+  | _, _, .nil x => .nil x
+  | _, _, .cons step rest => (reverse symm rest).snoc (symm step)
+
+theorem predecessor (p : Walk G u v) {z : V} (visited : z ∈ p.vertices) (notStart : z ≠ u) :
+    ∃ x ∈ p.vertices, G.Adj x z := by
+  induction p with
+  | nil => exact False.elim (notStart (List.mem_singleton.mp visited))
+  | @cons a b c step rest ih =>
+    have tail := (List.mem_cons.mp visited).resolve_left notStart
+    by_cases atHead : z = b
+    · exact ⟨a, List.mem_cons_self .., atHead.symm ▸ step⟩
+    · obtain ⟨x, inside, edge⟩ := ih tail atHead
+      exact ⟨x, List.mem_cons_of_mem _ inside, edge⟩
+
+theorem vertices_snoc (p : Walk G u v) (step : G.Adj v w) :
+    (p.snoc step).vertices = p.vertices ++ [w] := by
+  induction p with
+  | nil => rfl
+  | cons _ _ ih => simp only [snoc, append, vertices, List.cons_append]; exact congrArg (_ :: ·) (ih step)
+
+theorem closed_predecessor (p : Walk G u u) (positive : 0 < p.length) {z : V}
+    (visited : z ∈ p.vertices) : ∃ x ∈ p.vertices, G.Adj x z := by
+  by_cases equal : z = u
+  · subst z
+    rcases p.exists_snoc with ⟨eq, rfl⟩ | ⟨x, q, step, rfl⟩
+    · exact False.elim (Nat.lt_irrefl 0 positive)
+    · exact ⟨x, by rw [vertices_snoc]; exact List.mem_append_left _ q.end_mem, step⟩
+  · exact p.predecessor visited equal
+
+theorem suffix (p : Walk G u v) {z : V} (visited : z ∈ p.vertices) : Nonempty (Walk G z v) := by
+  induction p with
+  | nil => obtain rfl := List.mem_singleton.mp visited; exact ⟨.nil _⟩
+  | cons step rest ih =>
+    rcases List.mem_cons.mp visited with rfl | tail
+    · exact ⟨.cons step rest⟩
+    · exact ih tail
+
+theorem simple_suffix (p : Walk G u v) (simple : p.vertices.Nodup) {z : V} (visited : z ∈ p.vertices) :
+    ∃ q : Walk G z v, q.vertices.Nodup := by
+  induction p with
+  | nil => obtain rfl := List.mem_singleton.mp visited; exact ⟨.nil _, simple⟩
+  | cons step rest ih =>
+    rcases List.mem_cons.mp visited with rfl | tail
+    · exact ⟨.cons step rest, simple⟩
+    · exact ih (List.nodup_cons.mp simple).2 tail
+
+theorem simple_prefix (p : Walk G u v) (simple : p.vertices.Nodup) {z : V} (visited : z ∈ p.vertices) :
+    ∃ q : Walk G u z, q.vertices.Nodup ∧ q.vertices ⊆ p.vertices := by
+  induction p with
+  | nil => obtain rfl := List.mem_singleton.mp visited; exact ⟨.nil _, simple, fun _ h => h⟩
+  | cons step rest ih =>
+    rcases List.mem_cons.mp visited with rfl | tail
+    · exact ⟨.nil _, by simp [vertices], fun _ h => List.mem_singleton.mp h ▸ List.mem_cons_self ..⟩
+    · obtain ⟨q, distinct, sub⟩ := ih (List.nodup_cons.mp simple).2 tail
+      refine ⟨.cons step q, List.nodup_cons.mpr ⟨fun h => (List.nodup_cons.mp simple).1 (sub h), distinct⟩, ?_⟩
+      intro a member
+      exact (List.mem_cons.mp member).elim (fun eq => List.mem_cons.mpr (Or.inl eq))
+        (fun h => List.mem_cons_of_mem _ (sub h))
+
+theorem exists_simple (p : Walk G u v) : ∃ q : Walk G u v, q.vertices.Nodup := by
+  classical
+  induction p with
+  | nil => exact ⟨.nil _, by simp [vertices]⟩
+  | @cons a b c step _ ih =>
+    obtain ⟨q, distinct⟩ := ih
+    by_cases repeated : a ∈ q.vertices
+    · exact q.simple_suffix distinct repeated
+    · exact ⟨.cons step q, List.nodup_cons.mpr ⟨repeated, distinct⟩⟩
+
+def IsSimple (path : Walk G u v) : Prop := path.vertices.Nodup
+
+/-- The endpoint is repeated once to close the walk. -/
+def IsCycle (path : Walk G u u) : Prop := 0 < path.length ∧ path.vertices.dropLast.Nodup
+
+theorem reachable_of_positive_length (path : Walk G u v) (positive : 0 < path.length) :
+    Reachable G.Adj u v := by
+  induction path with
+  | nil => exact False.elim (Nat.lt_irrefl 0 positive)
+  | cons step rest ih =>
+    cases rest with
+    | nil => exact .single step
+    | cons next tail => exact (.single step : Reachable G.Adj _ _).trans (ih (Nat.zero_lt_succ _))
+
+theorem exists_positive_walk (path : Reachable G.Adj u v) :
+    ∃ walk : Walk G u v, 0 < walk.length := by
+  induction path with
+  | single step => exact ⟨.cons step (.nil _), Nat.zero_lt_succ _⟩
+  | tail _ step ih =>
+    obtain ⟨walk, _⟩ := ih
+    refine ⟨walk.append (.cons step (.nil _)), ?_⟩
+    rw [length_append]
+    exact Nat.zero_lt_succ _
+
+theorem dag_iff_no_closed_walk : G.DAG ↔ ∀ x (walk : Walk G x x), walk.length = 0 := by
+  constructor
+  · intro dag x walk
+    by_cases zero : walk.length = 0
+    · exact zero
+    · exact False.elim (dag x (walk.reachable_of_positive_length (Nat.zero_lt_of_ne_zero zero)))
+  · intro noClosedWalk x reachable
+    obtain ⟨walk, positive⟩ := exists_positive_walk reachable
+    rw [noClosedWalk x walk] at positive
+    exact Nat.lt_irrefl 0 positive
+
+theorem no_cycle_in_dag (dag : G.DAG) (walk : Walk G u u) : ¬ walk.IsCycle :=
+  fun cycle => dag u (walk.reachable_of_positive_length cycle.1)
+
+end Walk
+
+end QBD
+```
+
+#### `QBD.Ch18.Defs` (`code/lean/QBD/Ch18/Defs.lean`)
+
+```lean
+module
+public import Init
+public import QBD.Core.Walk
+@[expose] public section
+
+namespace QBD.Ch18
+
+/-- Directed paths are core walks on the graph with adjacency `edge`. -/
+abbrev DirectedPath {V : Type u} (edge : V → V → Prop) (a b : V) := Walk ⟨edge⟩ a b
+
+def pathAction (μ : Nat) (p : DirectedPath edge s t) : Nat := μ * p.length
+
+inductive Diamond
+  | s | u | v | t
+  deriving DecidableEq
+
+def diamond : Diamond → Diamond → Nat
+  | .s, .u | .s, .v | .u, .t | .v, .t => 1
+  | _, _ => 0
+
+def diamondMul (A B : Diamond → Diamond → Nat) (i j : Diamond) : Nat :=
+  A i .s * B .s j + A i .u * B .u j + A i .v * B .v j + A i .t * B .t j
+
+def chargeSwap (p : Int × Int) : Int × Int := (p.2, p.1)
+
+def cutoff (K : Nat) (p : Int × Int) : Prop :=
+  p.1.natAbs ≤ K ∧ p.2.natAbs ≤ K
+
+/-- Residues are indexed from rank one, as in the even Clifford table. -/
+def cliffordResidue (n : Nat) : Nat :=
+  match n with
+  | 0 => 1
+  | 1 => 2
+  | 2 | 3 => 4
+  | _ => 8
+
+def cliffordDim (N : Nat) : Nat :=
+  if N = 0 then 0 else 16 ^ ((N - 1) / 8) * cliffordResidue ((N - 1) % 8)
+
+def ghostCharge (weight : Int) : Int := -2 * (6 * weight^2 - 6 * weight + 1)
+
+def bosonicAnomaly (c a m : Int) : Int :=
+  (c - 26) * (m^3 - m) + 24 * (a - 1) * m
+
+/-- Twice the commuting ghost charge at weight k/2. -/
+def twiceSuperghostCharge (k : Int) : Int := 6 * k^2 - 12 * k + 4
+
+def nsParityProjector (fermions : Nat) (x : Int) : Int :=
+  if fermions % 2 = 1 then x else 0
+
+end QBD.Ch18
+```
+
+#### `QBD.Ch18` (`code/lean/QBD/Ch18.lean`)
+
+```lean
+module
+
+public import QBD.Ch18.Defs
+public import QBD.Ch18.L18_1_3_DirectedPathCore
+public import QBD.Ch18.L18_2_6_TDualityInvolutionCore
+public import QBD.Ch18.L18_3_2_CliffordPeriodicityCore
+public import QBD.Ch18.L18_3_4_BRSTPolynomialCore
+public import QBD.Ch18.L18_3_7_LevelMatchingCore
+public import QBD.Ch18.L18_4_4_ADERootRatioCore
+public import QBD.Ch18.L18_5_3_ExceptionalBranchingCore
+```
+
+#### `QBDMathlib.Ch18.Defs` (`code/lean-mathlib/QBDMathlib/Ch18/Defs.lean`)
+
+```lean
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NoncommRing
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import QBD.Ch18
+@[expose] public section
+
+open scoped BigOperators
+
+namespace QBDMathlib.Ch18
+
+noncomputable section
+
+def pLeft (R α n w : ℝ) : ℝ := n / R + w * R / α
+
+def pRight (R α n w : ℝ) : ℝ := n / R - w * R / α
+
+def compactMass (R α n w : ℝ) : ℝ := (n / R)^2 + (w * R / α)^2
+
+def massSquared (R α n w left right : ℝ) : ℝ :=
+  compactMass R α n w + 2 / α * (left + right)
+
+abbrev SymmetricMetric := ℝ × ℝ × ℝ
+
+namespace SymmetricMetric
+
+def det (h : SymmetricMetric) : ℝ := h.1 * h.2.2 - h.2.1^2
+
+def scale (c : ℝ) (h : SymmetricMetric) : SymmetricMetric :=
+  (c * h.1, c * h.2.1, c * h.2.2)
+
+def contraction (h g : SymmetricMetric) : ℝ :=
+  h.1 * g.1 + 2 * h.2.1 * g.2.1 + h.2.2 * g.2.2
+
+def inverse (h : SymmetricMetric) : SymmetricMetric :=
+  (h.2.2 / h.det, -h.2.1 / h.det, h.1 / h.det)
+
+def entry (h : SymmetricMetric) (i j : Fin 2) : ℝ :=
+  if i = 0 then (if j = 0 then h.1 else h.2.1) else (if j = 0 then h.2.1 else h.2.2)
+
+end SymmetricMetric
+
+def polyakov (T : ℝ) (h g : SymmetricMetric) : ℝ :=
+  -T / 2 * Real.sqrt (-h.det) * h.inverse.contraction g
+
+end
+
+end QBDMathlib.Ch18
+```
+
+#### `QBDMathlib.Core.QuantumGates` (`code/lean-mathlib/QBDMathlib/Core/QuantumGates.lean`)
+
+```lean
+module
+
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Analysis.Complex.Basic
+
+@[expose] public section
+
+namespace QBDMathlib.Core.QuantumGates
+
+/-- Pauli `X`: the bit-flip gate on a logical qubit. -/
+def pauliX : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]
+
+/-- Pauli `Z`: the phase-flip gate on a logical qubit. -/
+def pauliZ : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1]
+
+/-- The Hadamard gate on a logical qubit. -/
+noncomputable def hadamard : Matrix (Fin 2) (Fin 2) ℂ :=
+  ((Real.sqrt 2 : ℂ)⁻¹) • !![1, 1; 1, -1]
+
+/-- The `|+⟩` qubit state. -/
+noncomputable def ketPlus : Fin 2 → ℂ :=
+  ![((Real.sqrt 2 : ℂ)⁻¹), ((Real.sqrt 2 : ℂ)⁻¹)]
+
+/-- `i` times the Pauli `Y` matrix on a logical qubit. -/
+def iY : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; -1, 0]
+
+end QBDMathlib.Core.QuantumGates
+```
+
+{/* LEAN-LIBRARY-DEPENDENCIES:END */}

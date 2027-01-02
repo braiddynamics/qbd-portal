@@ -1,0 +1,11 @@
+§23.1.3.2 Doroshkevich Eigenvalue Monte Carlo
+N=100000 sigma_s=1.0 seed=42
+trace second moment=1.007438
+max absolute entry second moment error=0.001829
+D_f              C=0     C=1     C=2     C=3
+1.0            88713   10942     342       3
+2.0            46952   44496    8238     314
+5.0            19166   51770   26459    2605
+10.0           12857   48302   34185    4656
+sign limit      8120   42248   41724    7908
+status: pass

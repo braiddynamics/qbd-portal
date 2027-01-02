@@ -1,0 +1,8 @@
+depth 259 information bound (nats): 5.283630e-199
+root column: 41/128 3/32 7/256 1/128 1/512
+opposite leaves: 1/83968
+leaf mean: 0.7914934493
+row: 0.1860962643 0.0796758684 0.0021208635 0.0021208635
+leaf coefficient: 0.2700138598
+interior mean: 0.9859361580
+interior bound coefficient: 0.0375196366

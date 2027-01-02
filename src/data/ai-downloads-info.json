@@ -4,8 +4,8 @@
       "name": "Complete Monograph (Markdown)",
       "filename": "qbd_monograph_complete.md",
       "url": "/downloads/qbd_monograph_complete.md",
-      "file_size_bytes": 8960645,
-      "estimated_tokens": 3219875,
+      "file_size_bytes": 11579645,
+      "estimated_tokens": 4149439,
       "type": "markdown",
       "description": "The complete Quantum Braid Dynamics monograph in clean, standard Markdown format, starting with a Table of Contents and full book title. Best for direct copy-pasting or model ingestion."
     },
@@ -13,8 +13,8 @@
       "name": "Complete Monograph (Structured JSON)",
       "filename": "qbd_monograph_complete.json",
       "url": "/downloads/qbd_monograph_complete.json",
-      "file_size_bytes": 9358490,
-      "estimated_tokens": 3422930,
+      "file_size_bytes": 12027791,
+      "estimated_tokens": 4390439,
       "type": "json",
       "description": "Highly structured JSON representation of the entire text including Table of Contents. Segregated neatly into introduction, parts, chapters, and sections."
     },
@@ -22,8 +22,8 @@
       "name": "Complete Monograph (PDF)",
       "filename": "qbd_monograph_complete.pdf",
       "url": "/downloads/qbd_monograph_complete.pdf",
-      "file_size_bytes": 8015269,
-      "estimated_tokens": 3219875,
+      "file_size_bytes": 9839595,
+      "estimated_tokens": 4149439,
       "type": "pdf",
       "description": "Beautiful, publication-ready PDF containing the full monograph assembled (typeset professionally with Title page, Abstract, full Bibliography citations, and Footers)."
     }
@@ -34,96 +34,96 @@
       "name": "Part 1: The Foundational Principles (The Rules)",
       "filename": "qbd_part_1_the_foundational_principles_the_rules.md",
       "url": "/downloads/parts/qbd_part_1_the_foundational_principles_the_rules.md",
-      "file_size_bytes": 2462516,
-      "estimated_tokens": 884954,
+      "file_size_bytes": 3188208,
+      "estimated_tokens": 1141096,
       "type": "markdown",
       "description": "Contains the compiled text and equations for Part 1: The Foundational Principles (The Rules).",
       "json_url": "/downloads/parts/qbd_part_1_the_foundational_principles_the_rules.json",
-      "json_file_size_bytes": 2498416,
-      "json_estimated_tokens": 913012,
+      "json_file_size_bytes": 3225184,
+      "json_estimated_tokens": 1175217,
       "pdf_url": "/downloads/parts/qbd_part_1_the_foundational_principles_the_rules.pdf",
-      "pdf_file_size_bytes": 2625434,
-      "pdf_estimated_tokens": 884954
+      "pdf_file_size_bytes": 3122545,
+      "pdf_estimated_tokens": 1141096
     },
     {
       "part_number": 2,
       "name": "Part 2: Topological Nature of Matter (The Players)",
       "filename": "qbd_part_2_topological_nature_of_matter_the_players.md",
       "url": "/downloads/parts/qbd_part_2_topological_nature_of_matter_the_players.md",
-      "file_size_bytes": 1908637,
-      "estimated_tokens": 684903,
+      "file_size_bytes": 2538992,
+      "estimated_tokens": 907603,
       "type": "markdown",
       "description": "Contains the compiled text and equations for Part 2: Topological Nature of Matter (The Players).",
       "json_url": "/downloads/parts/qbd_part_2_topological_nature_of_matter_the_players.json",
-      "json_file_size_bytes": 1945902,
-      "json_estimated_tokens": 711929,
+      "json_file_size_bytes": 2576685,
+      "json_estimated_tokens": 940283,
       "pdf_url": "/downloads/parts/qbd_part_2_topological_nature_of_matter_the_players.pdf",
-      "pdf_file_size_bytes": 2119416,
-      "pdf_estimated_tokens": 684903
+      "pdf_file_size_bytes": 2562014,
+      "pdf_estimated_tokens": 907603
     },
     {
       "part_number": 3,
       "name": "Part 3: Emergent Reality (The Stage)",
       "filename": "qbd_part_3_emergent_reality_the_stage.md",
       "url": "/downloads/parts/qbd_part_3_emergent_reality_the_stage.md",
-      "file_size_bytes": 3071583,
-      "estimated_tokens": 1098672,
+      "file_size_bytes": 3786174,
+      "estimated_tokens": 1349085,
       "type": "markdown",
       "description": "Contains the compiled text and equations for Part 3: Emergent Reality (The Stage).",
       "json_url": "/downloads/parts/qbd_part_3_emergent_reality_the_stage.json",
-      "json_file_size_bytes": 3120473,
-      "json_estimated_tokens": 1136714,
+      "json_file_size_bytes": 3835763,
+      "json_estimated_tokens": 1393547,
       "pdf_url": "/downloads/parts/qbd_part_3_emergent_reality_the_stage.pdf",
-      "pdf_file_size_bytes": 3418079,
-      "pdf_estimated_tokens": 1098672
+      "pdf_file_size_bytes": 3933680,
+      "pdf_estimated_tokens": 1349085
     },
     {
       "part_number": 4,
       "name": "Part 4: Phenomenological Consequences (The Output)",
       "filename": "qbd_part_4_phenomenological_consequences_the_output.md",
       "url": "/downloads/parts/qbd_part_4_phenomenological_consequences_the_output.md",
-      "file_size_bytes": 1021015,
-      "estimated_tokens": 370540,
+      "file_size_bytes": 1523461,
+      "estimated_tokens": 553938,
       "type": "markdown",
       "description": "Contains the compiled text and equations for Part 4: Phenomenological Consequences (The Output).",
       "json_url": "/downloads/parts/qbd_part_4_phenomenological_consequences_the_output.json",
-      "json_file_size_bytes": 1042424,
-      "json_estimated_tokens": 384575,
+      "json_file_size_bytes": 1563519,
+      "json_estimated_tokens": 576853,
       "pdf_url": "/downloads/parts/qbd_part_4_phenomenological_consequences_the_output.pdf",
-      "pdf_file_size_bytes": 1334584,
-      "pdf_estimated_tokens": 370540
+      "pdf_file_size_bytes": 2207260,
+      "pdf_estimated_tokens": 553938
     },
     {
       "part_number": 5,
       "name": "Part 5: Applications and Synthesis (Conclusion)",
       "filename": "qbd_part_5_applications_and_synthesis_conclusion.md",
       "url": "/downloads/parts/qbd_part_5_applications_and_synthesis_conclusion.md",
-      "file_size_bytes": 408407,
-      "estimated_tokens": 148596,
+      "file_size_bytes": 446667,
+      "estimated_tokens": 162702,
       "type": "markdown",
       "description": "Contains the compiled text and equations for Part 5: Applications and Synthesis (Conclusion).",
       "json_url": "/downloads/parts/qbd_part_5_applications_and_synthesis_conclusion.json",
-      "json_file_size_bytes": 418614,
-      "json_estimated_tokens": 154287,
+      "json_file_size_bytes": 456142,
+      "json_estimated_tokens": 168153,
       "pdf_url": "/downloads/parts/qbd_part_5_applications_and_synthesis_conclusion.pdf",
-      "pdf_file_size_bytes": 601373,
-      "pdf_estimated_tokens": 148596
+      "pdf_file_size_bytes": 659201,
+      "pdf_estimated_tokens": 162702
     },
     {
       "part_number": 6,
       "name": "Part 6: Appendices",
       "filename": "qbd_part_6_appendices.md",
       "url": "/downloads/parts/qbd_part_6_appendices.md",
-      "file_size_bytes": 203118,
-      "estimated_tokens": 73977,
+      "file_size_bytes": 240495,
+      "estimated_tokens": 87521,
       "type": "markdown",
       "description": "Contains the compiled text and equations for Part 6: Appendices.",
       "json_url": "/downloads/parts/qbd_part_6_appendices.json",
-      "json_file_size_bytes": 204381,
-      "json_estimated_tokens": 75428,
+      "json_file_size_bytes": 242008,
+      "json_estimated_tokens": 89324,
       "pdf_url": "/downloads/parts/qbd_part_6_appendices.pdf",
-      "pdf_file_size_bytes": 334284,
-      "pdf_estimated_tokens": 73977
+      "pdf_file_size_bytes": 389449,
+      "pdf_estimated_tokens": 87521
     }
   ],
   "chapters": [
@@ -132,416 +132,448 @@
       "name": "Chapter 1: Substrate (Ontology)",
       "filename": "chapter_1.md",
       "url": "/downloads/chapters/chapter_1.md",
-      "file_size_bytes": 548160,
-      "estimated_tokens": 198142,
+      "file_size_bytes": 693253,
+      "estimated_tokens": 249947,
       "type": "markdown",
       "description": "Markdown source for Chapter 1.",
       "json_url": "/downloads/chapters/chapter_1.json",
-      "json_file_size_bytes": 550883,
-      "json_estimated_tokens": 201564,
+      "json_file_size_bytes": 696926,
+      "json_estimated_tokens": 254713,
       "pdf_url": "/downloads/chapters/chapter_1.pdf",
-      "pdf_file_size_bytes": 648545,
-      "pdf_estimated_tokens": 198142
+      "pdf_file_size_bytes": 780838,
+      "pdf_estimated_tokens": 249947
     },
     {
       "chapter_number": 2,
       "name": "Chapter 2: Constraints (Axioms)",
       "filename": "chapter_2.md",
       "url": "/downloads/chapters/chapter_2.md",
-      "file_size_bytes": 534802,
-      "estimated_tokens": 191602,
+      "file_size_bytes": 642547,
+      "estimated_tokens": 229749,
       "type": "markdown",
       "description": "Markdown source for Chapter 2.",
       "json_url": "/downloads/chapters/chapter_2.json",
-      "json_file_size_bytes": 538594,
-      "json_estimated_tokens": 196369,
+      "json_file_size_bytes": 646533,
+      "json_estimated_tokens": 235414,
       "pdf_url": "/downloads/chapters/chapter_2.pdf",
-      "pdf_file_size_bytes": 606245,
-      "pdf_estimated_tokens": 191602
+      "pdf_file_size_bytes": 689236,
+      "pdf_estimated_tokens": 229749
     },
     {
       "chapter_number": 3,
       "name": "Chapter 3: Object Model (Architecture)",
       "filename": "chapter_3.md",
       "url": "/downloads/chapters/chapter_3.md",
-      "file_size_bytes": 506709,
-      "estimated_tokens": 181762,
+      "file_size_bytes": 607864,
+      "estimated_tokens": 217346,
       "type": "markdown",
       "description": "Markdown source for Chapter 3.",
       "json_url": "/downloads/chapters/chapter_3.json",
-      "json_file_size_bytes": 510575,
-      "json_estimated_tokens": 186488,
+      "json_file_size_bytes": 611601,
+      "json_estimated_tokens": 222831,
       "pdf_url": "/downloads/chapters/chapter_3.pdf",
-      "pdf_file_size_bytes": 620952,
-      "pdf_estimated_tokens": 181762
+      "pdf_file_size_bytes": 668457,
+      "pdf_estimated_tokens": 217346
     },
     {
       "chapter_number": 4,
       "name": "Chapter 4: Operations (Dynamics)",
       "filename": "chapter_4.md",
       "url": "/downloads/chapters/chapter_4.md",
-      "file_size_bytes": 466959,
-      "estimated_tokens": 167740,
+      "file_size_bytes": 656246,
+      "estimated_tokens": 234239,
       "type": "markdown",
       "description": "Markdown source for Chapter 4.",
       "json_url": "/downloads/chapters/chapter_4.json",
-      "json_file_size_bytes": 471547,
-      "json_estimated_tokens": 172472,
+      "json_file_size_bytes": 660821,
+      "json_estimated_tokens": 240526,
       "pdf_url": "/downloads/chapters/chapter_4.pdf",
-      "pdf_file_size_bytes": 604485,
-      "pdf_estimated_tokens": 167740
+      "pdf_file_size_bytes": 726283,
+      "pdf_estimated_tokens": 234239
     },
     {
       "chapter_number": 5,
       "name": "Chapter 5: Geometrogenesis (Equilibrium)",
       "filename": "chapter_5.md",
       "url": "/downloads/chapters/chapter_5.md",
-      "file_size_bytes": 419380,
-      "estimated_tokens": 150653,
+      "file_size_bytes": 601792,
+      "estimated_tokens": 214761,
       "type": "markdown",
       "description": "Markdown source for Chapter 5.",
       "json_url": "/downloads/chapters/chapter_5.json",
-      "json_file_size_bytes": 423299,
-      "json_estimated_tokens": 154819,
+      "json_file_size_bytes": 605785,
+      "json_estimated_tokens": 220431,
       "pdf_url": "/downloads/chapters/chapter_5.pdf",
-      "pdf_file_size_bytes": 549042,
-      "pdf_estimated_tokens": 150653
+      "pdf_file_size_bytes": 675243,
+      "pdf_estimated_tokens": 214761
     },
     {
       "chapter_number": 6,
       "name": "Chapter 6: Tripartite Braid (Fermions)",
       "filename": "chapter_6.md",
       "url": "/downloads/chapters/chapter_6.md",
-      "file_size_bytes": 257451,
-      "estimated_tokens": 92686,
+      "file_size_bytes": 405503,
+      "estimated_tokens": 144966,
       "type": "markdown",
       "description": "Markdown source for Chapter 6.",
       "json_url": "/downloads/chapters/chapter_6.json",
-      "json_file_size_bytes": 260137,
-      "json_estimated_tokens": 95326,
+      "json_file_size_bytes": 408089,
+      "json_estimated_tokens": 148803,
       "pdf_url": "/downloads/chapters/chapter_6.pdf",
-      "pdf_file_size_bytes": 381726,
-      "pdf_estimated_tokens": 92686
+      "pdf_file_size_bytes": 480814,
+      "pdf_estimated_tokens": 144966
     },
     {
       "chapter_number": 7,
       "name": "Chapter 7: Quantum Numbers (Topology)",
       "filename": "chapter_7.md",
       "url": "/downloads/chapters/chapter_7.md",
-      "file_size_bytes": 234359,
-      "estimated_tokens": 84432,
+      "file_size_bytes": 368203,
+      "estimated_tokens": 131789,
       "type": "markdown",
       "description": "Markdown source for Chapter 7.",
       "json_url": "/downloads/chapters/chapter_7.json",
-      "json_file_size_bytes": 237166,
-      "json_estimated_tokens": 86978,
+      "json_file_size_bytes": 371188,
+      "json_estimated_tokens": 135577,
       "pdf_url": "/downloads/chapters/chapter_7.pdf",
-      "pdf_file_size_bytes": 346124,
-      "pdf_estimated_tokens": 84432
+      "pdf_file_size_bytes": 449625,
+      "pdf_estimated_tokens": 131789
     },
     {
       "chapter_number": 8,
       "name": "Chapter 8: Gauge Symmetries (Braids)",
       "filename": "chapter_8.md",
       "url": "/downloads/chapters/chapter_8.md",
-      "file_size_bytes": 424405,
-      "estimated_tokens": 152494,
+      "file_size_bytes": 638396,
+      "estimated_tokens": 228088,
       "type": "markdown",
       "description": "Markdown source for Chapter 8.",
       "json_url": "/downloads/chapters/chapter_8.json",
-      "json_file_size_bytes": 430519,
-      "json_estimated_tokens": 157770,
+      "json_file_size_bytes": 644416,
+      "json_estimated_tokens": 235170,
       "pdf_url": "/downloads/chapters/chapter_8.pdf",
-      "pdf_file_size_bytes": 571241,
-      "pdf_estimated_tokens": 152494
+      "pdf_file_size_bytes": 710559,
+      "pdf_estimated_tokens": 228088
     },
     {
       "chapter_number": 9,
       "name": "Chapter 9: Generations and Decay (Unification)",
       "filename": "chapter_9.md",
       "url": "/downloads/chapters/chapter_9.md",
-      "file_size_bytes": 487428,
-      "estimated_tokens": 174276,
+      "file_size_bytes": 594739,
+      "estimated_tokens": 212031,
       "type": "markdown",
       "description": "Markdown source for Chapter 9.",
       "json_url": "/downloads/chapters/chapter_9.json",
-      "json_file_size_bytes": 492124,
-      "json_estimated_tokens": 179593,
+      "json_file_size_bytes": 599389,
+      "json_estimated_tokens": 218344,
       "pdf_url": "/downloads/chapters/chapter_9.pdf",
-      "pdf_file_size_bytes": 596042,
-      "pdf_estimated_tokens": 174276
+      "pdf_file_size_bytes": 661000,
+      "pdf_estimated_tokens": 212031
     },
     {
       "chapter_number": 10,
       "name": "Chapter 10: Quantum Universality (Computation)",
       "filename": "chapter_10.md",
       "url": "/downloads/chapters/chapter_10.md",
-      "file_size_bytes": 515874,
-      "estimated_tokens": 184990,
+      "file_size_bytes": 543037,
+      "estimated_tokens": 194707,
       "type": "markdown",
       "description": "Markdown source for Chapter 10.",
       "json_url": "/downloads/chapters/chapter_10.json",
-      "json_file_size_bytes": 520742,
-      "json_estimated_tokens": 190334,
+      "json_file_size_bytes": 548389,
+      "json_estimated_tokens": 200460,
       "pdf_url": "/downloads/chapters/chapter_10.pdf",
-      "pdf_file_size_bytes": 658019,
-      "pdf_estimated_tokens": 184990
+      "pdf_file_size_bytes": 685142,
+      "pdf_estimated_tokens": 194707
     },
     {
       "chapter_number": 11,
       "name": "Chapter 11: Differential Geometry (Discrete)",
       "filename": "chapter_11.md",
       "url": "/downloads/chapters/chapter_11.md",
-      "file_size_bytes": 234793,
-      "estimated_tokens": 84136,
+      "file_size_bytes": 262504,
+      "estimated_tokens": 93874,
       "type": "markdown",
       "description": "Markdown source for Chapter 11.",
       "json_url": "/downloads/chapters/chapter_11.json",
-      "json_file_size_bytes": 236926,
-      "json_estimated_tokens": 86497,
+      "json_file_size_bytes": 264510,
+      "json_estimated_tokens": 96381,
       "pdf_url": "/downloads/chapters/chapter_11.pdf",
-      "pdf_file_size_bytes": 338733,
-      "pdf_estimated_tokens": 84136
+      "pdf_file_size_bytes": 332353,
+      "pdf_estimated_tokens": 93874
     },
     {
       "chapter_number": 12,
       "name": "Chapter 12: Continuum Limit (Convergence)",
       "filename": "chapter_12.md",
       "url": "/downloads/chapters/chapter_12.md",
-      "file_size_bytes": 222611,
-      "estimated_tokens": 79468,
+      "file_size_bytes": 254550,
+      "estimated_tokens": 90697,
       "type": "markdown",
       "description": "Markdown source for Chapter 12.",
       "json_url": "/downloads/chapters/chapter_12.json",
-      "json_file_size_bytes": 225523,
-      "json_estimated_tokens": 81976,
+      "json_file_size_bytes": 257586,
+      "json_estimated_tokens": 93554,
       "pdf_url": "/downloads/chapters/chapter_12.pdf",
-      "pdf_file_size_bytes": 347839,
-      "pdf_estimated_tokens": 79468
+      "pdf_file_size_bytes": 377009,
+      "pdf_estimated_tokens": 90697
     },
     {
       "chapter_number": 13,
       "name": "Chapter 13: Discrete Field Equations (Einstein)",
       "filename": "chapter_13.md",
       "url": "/downloads/chapters/chapter_13.md",
-      "file_size_bytes": 201243,
-      "estimated_tokens": 72041,
+      "file_size_bytes": 287084,
+      "estimated_tokens": 101995,
       "type": "markdown",
       "description": "Markdown source for Chapter 13.",
       "json_url": "/downloads/chapters/chapter_13.json",
-      "json_file_size_bytes": 203301,
-      "json_estimated_tokens": 74088,
+      "json_file_size_bytes": 289245,
+      "json_estimated_tokens": 104856,
       "pdf_url": "/downloads/chapters/chapter_13.pdf",
-      "pdf_file_size_bytes": 310475,
-      "pdf_estimated_tokens": 72041
+      "pdf_file_size_bytes": 377403,
+      "pdf_estimated_tokens": 101995
     },
     {
       "chapter_number": 14,
       "name": "Chapter 14: Lorentzian Reality (Time)",
       "filename": "chapter_14.md",
       "url": "/downloads/chapters/chapter_14.md",
-      "file_size_bytes": 353223,
-      "estimated_tokens": 125426,
+      "file_size_bytes": 554220,
+      "estimated_tokens": 195531,
       "type": "markdown",
       "description": "Markdown source for Chapter 14.",
       "json_url": "/downloads/chapters/chapter_14.json",
-      "json_file_size_bytes": 356389,
-      "json_estimated_tokens": 128828,
+      "json_file_size_bytes": 557456,
+      "json_estimated_tokens": 200641,
       "pdf_url": "/downloads/chapters/chapter_14.pdf",
-      "pdf_file_size_bytes": 448734,
-      "pdf_estimated_tokens": 125426
+      "pdf_file_size_bytes": 587103,
+      "pdf_estimated_tokens": 195531
     },
     {
       "chapter_number": 15,
       "name": "Chapter 15: Geometry of Entanglement (ER = EPR)",
       "filename": "chapter_15.md",
       "url": "/downloads/chapters/chapter_15.md",
-      "file_size_bytes": 358146,
-      "estimated_tokens": 127503,
+      "file_size_bytes": 383088,
+      "estimated_tokens": 136281,
       "type": "markdown",
       "description": "Markdown source for Chapter 15.",
       "json_url": "/downloads/chapters/chapter_15.json",
-      "json_file_size_bytes": 361828,
-      "json_estimated_tokens": 131117,
+      "json_file_size_bytes": 386930,
+      "json_estimated_tokens": 140193,
       "pdf_url": "/downloads/chapters/chapter_15.pdf",
-      "pdf_file_size_bytes": 471693,
-      "pdf_estimated_tokens": 127503
+      "pdf_file_size_bytes": 492272,
+      "pdf_estimated_tokens": 136281
     },
     {
       "chapter_number": 16,
       "name": "Chapter 16: Isomorphism Principle (Holography)",
       "filename": "chapter_16.md",
       "url": "/downloads/chapters/chapter_16.md",
-      "file_size_bytes": 631234,
-      "estimated_tokens": 226017,
+      "file_size_bytes": 669132,
+      "estimated_tokens": 239269,
       "type": "markdown",
       "description": "Markdown source for Chapter 16.",
       "json_url": "/downloads/chapters/chapter_16.json",
-      "json_file_size_bytes": 641041,
-      "json_estimated_tokens": 233720,
+      "json_file_size_bytes": 679163,
+      "json_estimated_tokens": 247409,
       "pdf_url": "/downloads/chapters/chapter_16.pdf",
-      "pdf_file_size_bytes": 795202,
-      "pdf_estimated_tokens": 226017
+      "pdf_file_size_bytes": 834682,
+      "pdf_estimated_tokens": 239269
     },
     {
       "chapter_number": 17,
       "name": "Chapter 17: Boundary Prediction & Recovery (Decoding)",
       "filename": "chapter_17.md",
       "url": "/downloads/chapters/chapter_17.md",
-      "file_size_bytes": 687579,
-      "estimated_tokens": 247232,
+      "file_size_bytes": 975314,
+      "estimated_tokens": 348435,
       "type": "markdown",
       "description": "Markdown source for Chapter 17.",
       "json_url": "/downloads/chapters/chapter_17.json",
-      "json_file_size_bytes": 696853,
-      "json_estimated_tokens": 255254,
+      "json_file_size_bytes": 984680,
+      "json_estimated_tokens": 358937,
       "pdf_url": "/downloads/chapters/chapter_17.pdf",
-      "pdf_file_size_bytes": 871048,
-      "pdf_estimated_tokens": 247232
+      "pdf_file_size_bytes": 1080444,
+      "pdf_estimated_tokens": 348435
     },
     {
       "chapter_number": 18,
       "name": "Chapter 18: String Limit (Worldsheets)",
       "filename": "chapter_18.md",
       "url": "/downloads/chapters/chapter_18.md",
-      "file_size_bytes": 389556,
-      "estimated_tokens": 139354,
+      "file_size_bytes": 407084,
+      "estimated_tokens": 145507,
       "type": "markdown",
       "description": "Markdown source for Chapter 18.",
       "json_url": "/downloads/chapters/chapter_18.json",
-      "json_file_size_bytes": 393556,
-      "json_estimated_tokens": 143363,
+      "json_file_size_bytes": 411137,
+      "json_estimated_tokens": 149705,
       "pdf_url": "/downloads/chapters/chapter_18.pdf",
-      "pdf_file_size_bytes": 540426,
-      "pdf_estimated_tokens": 139354
+      "pdf_file_size_bytes": 551319,
+      "pdf_estimated_tokens": 145507
     },
     {
       "chapter_number": 19,
       "name": "Chapter 19: Big Kindling (Inflation)",
       "filename": "chapter_19.md",
       "url": "/downloads/chapters/chapter_19.md",
-      "file_size_bytes": 230268,
-      "estimated_tokens": 83405,
+      "file_size_bytes": 359898,
+      "estimated_tokens": 130643,
       "type": "markdown",
       "description": "Markdown source for Chapter 19.",
       "json_url": "/downloads/chapters/chapter_19.json",
-      "json_file_size_bytes": 233660,
-      "json_estimated_tokens": 86210,
+      "json_file_size_bytes": 366884,
+      "json_estimated_tokens": 135317,
       "pdf_url": "/downloads/chapters/chapter_19.pdf",
-      "pdf_file_size_bytes": 369173,
-      "pdf_estimated_tokens": 83405
+      "pdf_file_size_bytes": 578201,
+      "pdf_estimated_tokens": 130643
     },
     {
       "chapter_number": 20,
       "name": "Chapter 20: Hot Universe (Nucleosynthesis)",
       "filename": "chapter_20.md",
       "url": "/downloads/chapters/chapter_20.md",
-      "file_size_bytes": 153390,
-      "estimated_tokens": 55673,
+      "file_size_bytes": 159370,
+      "estimated_tokens": 58052,
       "type": "markdown",
       "description": "Markdown source for Chapter 20.",
       "json_url": "/downloads/chapters/chapter_20.json",
-      "json_file_size_bytes": 155839,
-      "json_estimated_tokens": 57493,
+      "json_file_size_bytes": 163017,
+      "json_estimated_tokens": 60146,
       "pdf_url": "/downloads/chapters/chapter_20.pdf",
-      "pdf_file_size_bytes": 273577,
-      "pdf_estimated_tokens": 55673
+      "pdf_file_size_bytes": 306432,
+      "pdf_estimated_tokens": 58052
     },
     {
       "chapter_number": 21,
-      "name": "Chapter 21: Structured Universe (Cosmic Web)",
+      "name": "Chapter 21: Dark Sector (Relics)",
       "filename": "chapter_21.md",
       "url": "/downloads/chapters/chapter_21.md",
-      "file_size_bytes": 268952,
-      "estimated_tokens": 97680,
+      "file_size_bytes": 147242,
+      "estimated_tokens": 53644,
       "type": "markdown",
       "description": "Markdown source for Chapter 21.",
       "json_url": "/downloads/chapters/chapter_21.json",
-      "json_file_size_bytes": 273300,
-      "json_estimated_tokens": 100858,
+      "json_file_size_bytes": 150895,
+      "json_estimated_tokens": 55678,
       "pdf_url": "/downloads/chapters/chapter_21.pdf",
-      "pdf_file_size_bytes": 435556,
-      "pdf_estimated_tokens": 97680
+      "pdf_file_size_bytes": 287478,
+      "pdf_estimated_tokens": 53644
     },
     {
       "chapter_number": 22,
-      "name": "Chapter 22: Dark Sector (Relics)",
+      "name": "Chapter 22: Linear Cosmology and the Matter Spectrum (Perturbations)",
       "filename": "chapter_22.md",
       "url": "/downloads/chapters/chapter_22.md",
-      "file_size_bytes": 148865,
-      "estimated_tokens": 54047,
+      "file_size_bytes": 262999,
+      "estimated_tokens": 95575,
       "type": "markdown",
       "description": "Markdown source for Chapter 22.",
       "json_url": "/downloads/chapters/chapter_22.json",
-      "json_file_size_bytes": 151475,
-      "json_estimated_tokens": 55856,
+      "json_file_size_bytes": 268391,
+      "json_estimated_tokens": 99013,
       "pdf_url": "/downloads/chapters/chapter_22.pdf",
-      "pdf_file_size_bytes": 254207,
-      "pdf_estimated_tokens": 54047
+      "pdf_file_size_bytes": 477646,
+      "pdf_estimated_tokens": 95575
     },
     {
       "chapter_number": 23,
-      "name": "Chapter 23: Singularities & Condensates (Extremes)",
+      "name": "Chapter 23: Nonlinear Structure and the Cosmic Web (Astrophysics)",
       "filename": "chapter_23.md",
       "url": "/downloads/chapters/chapter_23.md",
-      "file_size_bytes": 223416,
-      "estimated_tokens": 81162,
+      "file_size_bytes": 269806,
+      "estimated_tokens": 98165,
       "type": "markdown",
       "description": "Markdown source for Chapter 23.",
       "json_url": "/downloads/chapters/chapter_23.json",
-      "json_file_size_bytes": 226954,
-      "json_estimated_tokens": 83717,
+      "json_file_size_bytes": 276338,
+      "json_estimated_tokens": 101970,
       "pdf_url": "/downloads/chapters/chapter_23.pdf",
-      "pdf_file_size_bytes": 369666,
-      "pdf_estimated_tokens": 81162
+      "pdf_file_size_bytes": 462906,
+      "pdf_estimated_tokens": 98165
     },
     {
       "chapter_number": 24,
-      "name": "Chapter 24: Operational Verification (Universality)",
+      "name": "Chapter 24: Gravitational Extremes (Gravity)",
       "filename": "chapter_24.md",
       "url": "/downloads/chapters/chapter_24.md",
-      "file_size_bytes": 159352,
-      "estimated_tokens": 58020,
+      "file_size_bytes": 194255,
+      "estimated_tokens": 70612,
       "type": "markdown",
       "description": "Markdown source for Chapter 24.",
       "json_url": "/downloads/chapters/chapter_24.json",
-      "json_file_size_bytes": 162442,
-      "json_estimated_tokens": 59940,
+      "json_file_size_bytes": 197905,
+      "json_estimated_tokens": 73015,
       "pdf_url": "/downloads/chapters/chapter_24.pdf",
-      "pdf_file_size_bytes": 289213,
-      "pdf_estimated_tokens": 58020
+      "pdf_file_size_bytes": 378489,
+      "pdf_estimated_tokens": 70612
     },
     {
       "chapter_number": 25,
-      "name": "Chapter 25: Non-Perturbative Foundations & The Mass Gap (Derivations)",
+      "name": "Chapter 25: Quantum Condensates (Condensed Matter)",
       "filename": "chapter_25.md",
       "url": "/downloads/chapters/chapter_25.md",
-      "file_size_bytes": 186308,
-      "estimated_tokens": 67740,
+      "file_size_bytes": 136051,
+      "estimated_tokens": 49516,
       "type": "markdown",
       "description": "Markdown source for Chapter 25.",
       "json_url": "/downloads/chapters/chapter_25.json",
-      "json_file_size_bytes": 190449,
-      "json_estimated_tokens": 70242,
+      "json_file_size_bytes": 138863,
+      "json_estimated_tokens": 51262,
       "pdf_url": "/downloads/chapters/chapter_25.pdf",
-      "pdf_file_size_bytes": 324318,
-      "pdf_estimated_tokens": 67740
+      "pdf_file_size_bytes": 279641,
+      "pdf_estimated_tokens": 49516
     },
     {
       "chapter_number": 26,
-      "name": "Chapter 26: Architectural Synthesis (Synthesis)",
+      "name": "Chapter 26: Operational Verification (Universality)",
       "filename": "chapter_26.md",
       "url": "/downloads/chapters/chapter_26.md",
-      "file_size_bytes": 63956,
-      "estimated_tokens": 23282,
+      "file_size_bytes": 170326,
+      "estimated_tokens": 62084,
       "type": "markdown",
       "description": "Markdown source for Chapter 26.",
       "json_url": "/downloads/chapters/chapter_26.json",
-      "json_file_size_bytes": 64515,
-      "json_estimated_tokens": 23659,
+      "json_file_size_bytes": 174008,
+      "json_estimated_tokens": 64212,
       "pdf_url": "/downloads/chapters/chapter_26.pdf",
-      "pdf_file_size_bytes": 154882,
-      "pdf_estimated_tokens": 23282
+      "pdf_file_size_bytes": 310767,
+      "pdf_estimated_tokens": 62084
+    },
+    {
+      "chapter_number": 27,
+      "name": "Chapter 27: Non-Perturbative Foundations & The Mass Gap (Derivations)",
+      "filename": "chapter_27.md",
+      "url": "/downloads/chapters/chapter_27.md",
+      "file_size_bytes": 210513,
+      "estimated_tokens": 76648,
+      "type": "markdown",
+      "description": "Markdown source for Chapter 27.",
+      "json_url": "/downloads/chapters/chapter_27.json",
+      "json_file_size_bytes": 215468,
+      "json_estimated_tokens": 79491,
+      "pdf_url": "/downloads/chapters/chapter_27.pdf",
+      "pdf_file_size_bytes": 368661,
+      "pdf_estimated_tokens": 76648
+    },
+    {
+      "chapter_number": 28,
+      "name": "Chapter 28: Architectural Synthesis (Synthesis)",
+      "filename": "chapter_28.md",
+      "url": "/downloads/chapters/chapter_28.md",
+      "file_size_bytes": 64876,
+      "estimated_tokens": 23620,
+      "type": "markdown",
+      "description": "Markdown source for Chapter 28.",
+      "json_url": "/downloads/chapters/chapter_28.json",
+      "json_file_size_bytes": 65458,
+      "json_estimated_tokens": 24005,
+      "pdf_url": "/downloads/chapters/chapter_28.pdf",
+      "pdf_file_size_bytes": 154990,
+      "pdf_estimated_tokens": 23620
     }
   ],
   "codebase": {
@@ -557,7 +589,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch01.lean",
         "file_size_bytes": 788,
-        "estimated_tokens": 292,
+        "estimated_tokens": 285,
         "type": "code",
         "description": "Lean 4 (Core) formalization module QBD.Ch01."
       },
@@ -572,7 +604,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02.lean",
         "file_size_bytes": 1962,
-        "estimated_tokens": 726,
+        "estimated_tokens": 712,
         "type": "code",
         "description": "Lean 4 (Core) formalization module QBD.Ch02."
       },
@@ -587,7 +619,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03.lean",
         "file_size_bytes": 2218,
-        "estimated_tokens": 804,
+        "estimated_tokens": 805,
         "type": "code",
         "description": "Lean 4 (Core) formalization module QBD.Ch03."
       },
@@ -647,7 +679,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch07.lean",
         "file_size_bytes": 390,
-        "estimated_tokens": 143,
+        "estimated_tokens": 144,
         "type": "code",
         "description": "Lean 4 (Core) formalization module QBD.Ch07."
       },
@@ -827,7 +859,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Core/EdgePath.lean",
         "file_size_bytes": 4412,
-        "estimated_tokens": 1590,
+        "estimated_tokens": 1591,
         "type": "code",
         "description": "Ordered edge lists retain the endpoints of a directed walk."
       },
@@ -842,7 +874,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Core/Finite.lean",
         "file_size_bytes": 25918,
-        "estimated_tokens": 9240,
+        "estimated_tokens": 9239,
         "type": "code",
         "description": "Enumerate all lists of entries from a finite alphabet up to a length bound."
       },
@@ -872,9 +904,54 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Core/Walk.lean",
         "file_size_bytes": 8737,
-        "estimated_tokens": 3135,
+        "estimated_tokens": 3137,
         "type": "code",
         "description": "A directed walk, including the length-zero walk at any vertex."
+      },
+      {
+        "name": "QBDMathlib.Ch01",
+        "filename": "Ch01.lean",
+        "package": "mathlib",
+        "chapter": "Core",
+        "kind": "support",
+        "section": "",
+        "url": "/downloads/code/lean-mathlib/QBDMathlib/Ch01.lean",
+        "output_url": null,
+        "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch01.lean",
+        "file_size_bytes": 190,
+        "estimated_tokens": 68,
+        "type": "code",
+        "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch01."
+      },
+      {
+        "name": "QBDMathlib.Ch02",
+        "filename": "Ch02.lean",
+        "package": "mathlib",
+        "chapter": "Core",
+        "kind": "support",
+        "section": "",
+        "url": "/downloads/code/lean-mathlib/QBDMathlib/Ch02.lean",
+        "output_url": null,
+        "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch02.lean",
+        "file_size_bytes": 134,
+        "estimated_tokens": 48,
+        "type": "code",
+        "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch02."
+      },
+      {
+        "name": "QBDMathlib.Ch03",
+        "filename": "Ch03.lean",
+        "package": "mathlib",
+        "chapter": "Core",
+        "kind": "support",
+        "section": "",
+        "url": "/downloads/code/lean-mathlib/QBDMathlib/Ch03.lean",
+        "output_url": null,
+        "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch03.lean",
+        "file_size_bytes": 251,
+        "estimated_tokens": 90,
+        "type": "code",
+        "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch03."
       },
       {
         "name": "QBDMathlib.Ch04",
@@ -887,7 +964,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch04.lean",
         "file_size_bytes": 1343,
-        "estimated_tokens": 487,
+        "estimated_tokens": 488,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch04."
       },
@@ -902,7 +979,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch05.lean",
         "file_size_bytes": 268,
-        "estimated_tokens": 98,
+        "estimated_tokens": 99,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch05."
       },
@@ -932,7 +1009,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch07.lean",
         "file_size_bytes": 255,
-        "estimated_tokens": 93,
+        "estimated_tokens": 94,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch07."
       },
@@ -947,7 +1024,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch08.lean",
         "file_size_bytes": 2037,
-        "estimated_tokens": 739,
+        "estimated_tokens": 741,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch08."
       },
@@ -962,7 +1039,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch09.lean",
         "file_size_bytes": 1453,
-        "estimated_tokens": 531,
+        "estimated_tokens": 532,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch09."
       },
@@ -1082,7 +1159,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch17.lean",
         "file_size_bytes": 4151,
-        "estimated_tokens": 1518,
+        "estimated_tokens": 1517,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch17."
       },
@@ -1102,6 +1179,21 @@
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch18."
       },
       {
+        "name": "QBDMathlib.Core",
+        "filename": "Core.lean",
+        "package": "mathlib",
+        "chapter": "Core",
+        "kind": "support",
+        "section": "",
+        "url": "/downloads/code/lean-mathlib/QBDMathlib/Core.lean",
+        "output_url": null,
+        "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Core.lean",
+        "file_size_bytes": 131,
+        "estimated_tokens": 46,
+        "type": "code",
+        "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Core."
+      },
+      {
         "name": "QBDMathlib.Core.Entropy",
         "filename": "Entropy.lean",
         "package": "mathlib",
@@ -1117,66 +1209,6 @@
         "description": "A finite outcome law with real probabilities."
       },
       {
-        "name": "QBDMathlib.Ch01",
-        "filename": "Ch01.lean",
-        "package": "mathlib",
-        "chapter": "Core",
-        "kind": "support",
-        "section": "",
-        "url": "/downloads/code/lean-mathlib/QBDMathlib/Ch01.lean",
-        "output_url": null,
-        "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch01.lean",
-        "file_size_bytes": 190,
-        "estimated_tokens": 68,
-        "type": "code",
-        "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch01."
-      },
-      {
-        "name": "QBDMathlib.Ch02",
-        "filename": "Ch02.lean",
-        "package": "mathlib",
-        "chapter": "Core",
-        "kind": "support",
-        "section": "",
-        "url": "/downloads/code/lean-mathlib/QBDMathlib/Ch02.lean",
-        "output_url": null,
-        "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch02.lean",
-        "file_size_bytes": 134,
-        "estimated_tokens": 48,
-        "type": "code",
-        "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch02."
-      },
-      {
-        "name": "QBDMathlib.Ch03",
-        "filename": "Ch03.lean",
-        "package": "mathlib",
-        "chapter": "Core",
-        "kind": "support",
-        "section": "",
-        "url": "/downloads/code/lean-mathlib/QBDMathlib/Ch03.lean",
-        "output_url": null,
-        "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch03.lean",
-        "file_size_bytes": 251,
-        "estimated_tokens": 90,
-        "type": "code",
-        "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch03."
-      },
-      {
-        "name": "QBDMathlib.Core",
-        "filename": "Core.lean",
-        "package": "mathlib",
-        "chapter": "Core",
-        "kind": "support",
-        "section": "",
-        "url": "/downloads/code/lean-mathlib/QBDMathlib/Core.lean",
-        "output_url": null,
-        "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Core.lean",
-        "file_size_bytes": 131,
-        "estimated_tokens": 47,
-        "type": "code",
-        "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Core."
-      },
-      {
         "name": "QBDMathlib.Core.Matrix",
         "filename": "Matrix.lean",
         "package": "mathlib",
@@ -1187,7 +1219,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Core/Matrix.lean",
         "file_size_bytes": 527,
-        "estimated_tokens": 188,
+        "estimated_tokens": 189,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Core.Matrix."
       },
@@ -1202,9 +1234,9 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Core/QuantumGates.lean",
         "file_size_bytes": 925,
-        "estimated_tokens": 330,
+        "estimated_tokens": 331,
         "type": "code",
-        "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Core.QuantumGates."
+        "description": "Pauli `X`: the bit-flip gate on a logical qubit."
       },
       {
         "name": "QBD.Core.Timestamp",
@@ -1237,6 +1269,21 @@
         "description": "§1.2.3 Directed path, including paths of length zero."
       },
       {
+        "name": "QBD.Ch01.C1_5_8_SubstrateTrajectory",
+        "filename": "C1_5_8_SubstrateTrajectory.lean",
+        "package": "core",
+        "chapter": "Ch. 1",
+        "kind": "support",
+        "section": "",
+        "url": "/downloads/code/lean/QBD/Ch01/C1_5_8_SubstrateTrajectory.lean",
+        "output_url": null,
+        "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch01/C1_5_8_SubstrateTrajectory.lean",
+        "file_size_bytes": 17156,
+        "estimated_tokens": 6203,
+        "type": "code",
+        "description": "Read a Boolean adjacency at its off-diagonal coordinates."
+      },
+      {
         "name": "QBD.Ch01.L1_3_5_FiniteInformationSubstrate",
         "filename": "L1_3_5_FiniteInformationSubstrate.lean",
         "package": "core",
@@ -1247,7 +1294,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch01/L1_3_5_FiniteInformationSubstrate.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch01/L1_3_5_FiniteInformationSubstrate.lean",
         "file_size_bytes": 18292,
-        "estimated_tokens": 6480,
+        "estimated_tokens": 6479,
         "type": "code",
         "description": "Adding the pointwise inequality at each list element bounds the sum."
       },
@@ -1262,7 +1309,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch01/L1_3_6_BackwardAccumulation.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch01/L1_3_6_BackwardAccumulation.lean",
         "file_size_bytes": 10280,
-        "estimated_tokens": 3747,
+        "estimated_tokens": 3678,
         "type": "code",
         "description": "The appended ledger is duplicate-free, so no occurrence in the new increment is already present."
       },
@@ -1277,7 +1324,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch01/L1_3_7_FiniteStateRecurrence.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch01/L1_3_7_FiniteStateRecurrence.lean",
         "file_size_bytes": 5227,
-        "estimated_tokens": 1857,
+        "estimated_tokens": 1856,
         "type": "code",
         "description": "More observations than asymmetric loop-free adjacencies force a recurrent adjacency."
       },
@@ -1292,7 +1339,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch01/L1_3_8_SupertaskImpossibility.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch01/L1_3_8_SupertaskImpossibility.lean",
         "file_size_bytes": 2782,
-        "estimated_tokens": 974,
+        "estimated_tokens": 973,
         "type": "code",
         "description": "Each interval end is at least the observation start plus the accumulated duration floors. Applying the end bound at the last interval gives the result, with zero steps vacuous."
       },
@@ -1307,7 +1354,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch01/L1_3_9_FiniteHistoryCapacity.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch01/L1_3_9_FiniteHistoryCapacity.lean",
         "file_size_bytes": 4919,
-        "estimated_tokens": 1751,
+        "estimated_tokens": 1750,
         "type": "code",
         "description": "At the earlier of two distinct stop indices, that trace terminates and the other continues."
       },
@@ -1322,7 +1369,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch01/L1_4_6_TimestampIrreflexivity.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch01/L1_4_6_TimestampIrreflexivity.lean",
         "file_size_bytes": 4652,
-        "estimated_tokens": 1631,
+        "estimated_tokens": 1630,
         "type": "code",
         "description": "A self-loop's height is bounded by the incoming maximum and cannot equal its successor."
       },
@@ -1337,7 +1384,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch01/L1_4_7_TransitiveCausalMonotonicity.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch01/L1_4_7_TransitiveCausalMonotonicity.lean",
         "file_size_bytes": 5929,
-        "estimated_tokens": 2075,
+        "estimated_tokens": 2074,
         "type": "code",
         "description": "Induction on the later index gives a lower bound equal to the distance between positions."
       },
@@ -1352,7 +1399,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch01/L1_4_8_LeastAdmissibleHeight.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch01/L1_4_8_LeastAdmissibleHeight.lean",
         "file_size_bytes": 3632,
-        "estimated_tokens": 1270,
+        "estimated_tokens": 1269,
         "type": "code",
         "description": "Strong induction on birth tick compares the initialized height or its attaining predecessor with the corresponding admissible lower bound."
       },
@@ -1367,7 +1414,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch01/L1_5_5_RelationalVertexEmergence.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch01/L1_5_5_RelationalVertexEmergence.lean",
         "file_size_bytes": 16098,
-        "estimated_tokens": 5749,
+        "estimated_tokens": 5748,
         "type": "code",
         "description": "A vertex is active precisely when it is the source or target of some present directed edge."
       },
@@ -1397,7 +1444,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch01/L1_3_10_DepartureAfterInfiniteHold.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch01/L1_3_10_DepartureAfterInfiniteHold.lean",
         "file_size_bytes": 15948,
-        "estimated_tokens": 5610,
+        "estimated_tokens": 5615,
         "type": "code",
         "description": "The first `j + 1` observations in the window starting at `s - m`."
       },
@@ -1412,7 +1459,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch01/L1_3_5_ShannonEntropy.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch01/L1_3_5_ShannonEntropy.lean",
         "file_size_bytes": 19393,
-        "estimated_tokens": 6976,
+        "estimated_tokens": 6983,
         "type": "code",
         "description": "Shannon entropy in bits, using the convention that a zero mass contributes zero."
       },
@@ -1442,7 +1489,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch01/T1_3_4_TemporalFinitude.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch01/T1_3_4_TemporalFinitude.lean",
         "file_size_bytes": 2662,
-        "estimated_tokens": 948,
+        "estimated_tokens": 928,
         "type": "code",
         "description": "An injective present-state encoding bounds arbitrary histories, the comb depth, and the full continuing binary depth by their respective capacity inequalities."
       },
@@ -1457,7 +1504,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch01/T1_4_5_HistoryMonotonicity.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch01/T1_4_5_HistoryMonotonicity.lean",
         "file_size_bytes": 2561,
-        "estimated_tokens": 904,
+        "estimated_tokens": 886,
         "type": "code",
         "description": "The closure is a well-founded strict order under the height measure, and the source-maximum recurrence supplies the unique pointwise least admissible height."
       },
@@ -1472,7 +1519,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch01/T1_5_4_VacuumRepertoire.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch01/T1_5_4_VacuumRepertoire.lean",
         "file_size_bytes": 6868,
-        "estimated_tokens": 2451,
+        "estimated_tokens": 2452,
         "type": "code",
         "description": "A finite composition of elementary tasks, each checked on its own input."
       },
@@ -1487,7 +1534,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/Defs.lean",
         "file_size_bytes": 1990,
-        "estimated_tokens": 708,
+        "estimated_tokens": 709,
         "type": "code",
         "description": "§2.1.1 Axiom 1. Each active edge has distinct endpoints and excludes its reverse."
       },
@@ -1517,7 +1564,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/L2_2_2_PathologyOfSelfLoops.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/L2_2_2_PathologyOfSelfLoops.lean",
         "file_size_bytes": 2978,
-        "estimated_tokens": 1058,
+        "estimated_tokens": 1057,
         "type": "code",
         "description": "THEOREM 2: Asymmetry Implies Irreflexivity Proves the internal cohesion of Axiom 1: if a relation is asymmetric, it is topologically impossible for an event to act as its own antec..."
       },
@@ -1532,7 +1579,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/L2_2_3_ThermodynamicNullity.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/L2_2_3_ThermodynamicNullity.lean",
         "file_size_bytes": 2058,
-        "estimated_tokens": 722,
+        "estimated_tokens": 721,
         "type": "code",
         "description": "Adding a self-edge leaves every selected simple directed path unchanged."
       },
@@ -1547,7 +1594,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/L2_3_3_GeometricQuantum.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/L2_3_3_GeometricQuantum.lean",
         "file_size_bytes": 3528,
-        "estimated_tokens": 1245,
+        "estimated_tokens": 1244,
         "type": "code",
         "description": "A walk built from a starting vertex contributes one edge per later vertex."
       },
@@ -1562,7 +1609,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/L2_3_4_PrincipleOfUniqueCausality.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/L2_3_4_PrincipleOfUniqueCausality.lean",
         "file_size_bytes": 9094,
-        "estimated_tokens": 3197,
+        "estimated_tokens": 3196,
         "type": "code",
         "description": "Enumeration retains exactly the nonendpoint vertices with both directed support edges."
       },
@@ -1577,7 +1624,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/L2_3_5_LexicographicPotential.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/L2_3_5_LexicographicPotential.lean",
         "file_size_bytes": 3055,
-        "estimated_tokens": 1091,
+        "estimated_tokens": 1090,
         "type": "code",
         "description": "Cycle potential compares maximal length, then the number at that length."
       },
@@ -1592,7 +1639,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/L2_3_6_WellFoundedness.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/L2_3_6_WellFoundedness.lean",
         "file_size_bytes": 1631,
-        "estimated_tokens": 584,
+        "estimated_tokens": 583,
         "type": "code",
         "description": "THEOREM 1: Lexicographic Potential Relation is Well-Founded Formally establishes that Prod.Lex on Nat × Nat is well-founded, guaranteeing the existence of no infinite descending ch..."
       },
@@ -1612,6 +1659,21 @@
         "description": "Independent computations at the same source agree, including on overlapping proposals."
       },
       {
+        "name": "QBD.Ch02.L2_4_3_ChordlessnessOfIsolatedCycles",
+        "filename": "L2_4_3_ChordlessnessOfIsolatedCycles.lean",
+        "package": "core",
+        "chapter": "Ch. 2",
+        "kind": "lemma",
+        "section": "2.4.3",
+        "url": "/downloads/code/lean/QBD/Ch02/L2_4_3_ChordlessnessOfIsolatedCycles.lean",
+        "output_url": null,
+        "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/L2_4_3_ChordlessnessOfIsolatedCycles.lean",
+        "file_size_bytes": 14191,
+        "estimated_tokens": 5062,
+        "type": "code",
+        "description": "Successive displacements compose by adding their offsets before modular reduction."
+      },
+      {
         "name": "QBD.Ch02.L2_4_4_ReductionViaDeletion",
         "filename": "L2_4_4_ReductionViaDeletion.lean",
         "package": "core",
@@ -1622,7 +1684,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/L2_4_4_ReductionViaDeletion.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/L2_4_4_ReductionViaDeletion.lean",
         "file_size_bytes": 14378,
-        "estimated_tokens": 5108,
+        "estimated_tokens": 5107,
         "type": "code",
         "description": "Every list of allowed vertices appears at each bound at least as large as its length."
       },
@@ -1637,7 +1699,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/L2_4_5_DecreaseInParallelUpdates.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/L2_4_5_DecreaseInParallelUpdates.lean",
         "file_size_bytes": 5948,
-        "estimated_tokens": 2155,
+        "estimated_tokens": 2114,
         "type": "code",
         "description": "Its edge list has length n and the source coordinate recovers the perimeter index."
       },
@@ -1652,7 +1714,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/L2_4_6_SequentialConstructorDiamond.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/L2_4_6_SequentialConstructorDiamond.lean",
         "file_size_bytes": 10020,
-        "estimated_tokens": 3585,
+        "estimated_tokens": 3520,
         "type": "code",
         "description": "Every pair distinct from the inserted chord keeps its old membership and height."
       },
@@ -1667,7 +1729,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/L2_5_2_IndependenceCaseA.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/L2_5_2_IndependenceCaseA.lean",
         "file_size_bytes": 1483,
-        "estimated_tokens": 528,
+        "estimated_tokens": 527,
         "type": "code",
         "description": "The four distinct perimeter vertices close to the starting vertex."
       },
@@ -1697,7 +1759,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/L2_5_4_RawProposalIndependence.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/L2_5_4_RawProposalIndependence.lean",
         "file_size_bytes": 6373,
-        "estimated_tokens": 2237,
+        "estimated_tokens": 2236,
         "type": "code",
         "description": "On a raw proposal the freshness proof is supplied, so the geometric test is Axiom 2."
       },
@@ -1712,7 +1774,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/L2_6_2_EffectiveInfluence.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/L2_6_2_EffectiveInfluence.lean",
         "file_size_bytes": 8062,
-        "estimated_tokens": 2867,
+        "estimated_tokens": 2866,
         "type": "code",
         "description": "The final vertex occurs in the vertex list, including in the targets if there is an edge."
       },
@@ -1727,7 +1789,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/L2_6_3_StrictTimestamps.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/L2_6_3_StrictTimestamps.lean",
         "file_size_bytes": 3411,
-        "estimated_tokens": 1232,
+        "estimated_tokens": 1205,
         "type": "code",
         "description": "Every strictly increasing simple witness also witnesses nondecreasing mediation."
       },
@@ -1742,7 +1804,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/L2_6_4_FailureOfReflexivity.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/L2_6_4_FailureOfReflexivity.lean",
         "file_size_bytes": 941,
-        "estimated_tokens": 332,
+        "estimated_tokens": 331,
         "type": "code",
         "description": "The two perimeter halves witness mutual influence although direct mediated self-pairs are impossible."
       },
@@ -1757,7 +1819,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/L2_6_5_FailureOfAsymmetry.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/L2_6_5_FailureOfAsymmetry.lean",
         "file_size_bytes": 8952,
-        "estimated_tokens": 3209,
+        "estimated_tokens": 3208,
         "type": "code",
         "description": "The height map is present exactly when the target is the source's cyclic successor."
       },
@@ -1772,7 +1834,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/L2_6_6_CausalAcyclicityVsSpatialTriangulation.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/L2_6_6_CausalAcyclicityVsSpatialTriangulation.lean",
         "file_size_bytes": 2608,
-        "estimated_tokens": 917,
+        "estimated_tokens": 916,
         "type": "code",
         "description": "Every nonempty dependency chain remains inside the transitive strict order."
       },
@@ -1787,7 +1849,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/L2_6_7_LeastConstructiveCountermodel.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/L2_6_7_LeastConstructiveCountermodel.lean",
         "file_size_bytes": 22738,
-        "estimated_tokens": 8029,
+        "estimated_tokens": 8028,
         "type": "code",
         "description": "Dropping a prefix to a visited vertex leaves a simple path to the original endpoint."
       },
@@ -1802,7 +1864,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/L2_6_8_LeastStaticCountermodel.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/L2_6_8_LeastStaticCountermodel.lean",
         "file_size_bytes": 3400,
-        "estimated_tokens": 1212,
+        "estimated_tokens": 1211,
         "type": "code",
         "description": "Two constructor steps produce the butterfly at the source-maximum heights."
       },
@@ -1832,7 +1894,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/L2_7_4_BoundedReverseWitnessMisses.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/L2_7_4_BoundedReverseWitnessMisses.lean",
         "file_size_bytes": 15367,
-        "estimated_tokens": 5564,
+        "estimated_tokens": 5569,
         "type": "code",
         "description": "The cutoff used in the bounded reverse search."
       },
@@ -1877,7 +1939,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/L2_7_7_LoopErasureOfReverseWitnesses.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/L2_7_7_LoopErasureOfReverseWitnesses.lean",
         "file_size_bytes": 8595,
-        "estimated_tokens": 3042,
+        "estimated_tokens": 3041,
         "type": "code",
         "description": "Natural-number transitivity extends each adjacent comparison to all later edges."
       },
@@ -1892,7 +1954,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/L2_7_8_BatchCausalPreservation.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/L2_7_8_BatchCausalPreservation.lean",
         "file_size_bytes": 29167,
-        "estimated_tokens": 10536,
+        "estimated_tokens": 10350,
         "type": "code",
         "description": "Inclusion of relations preserves every original chain in the larger relation."
       },
@@ -1907,7 +1969,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/L2_7_9_FirstTickCausalityOnGradedGraphs.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/L2_7_9_FirstTickCausalityOnGradedGraphs.lean",
         "file_size_bytes": 8389,
-        "estimated_tokens": 3031,
+        "estimated_tokens": 2968,
         "type": "code",
         "description": "The only possible increasing witness uses exactly one old edge followed by one return chord, so the total grading change is one up and two down."
       },
@@ -1922,7 +1984,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch02/L2_2_3_ThermodynamicNullity.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch02/L2_2_3_ThermodynamicNullity.lean",
         "file_size_bytes": 4269,
-        "estimated_tokens": 1515,
+        "estimated_tokens": 1516,
         "type": "code",
         "description": "A self-loop gives a bijection on the selected simple paths and leaves every transported path distribution's entropy unchanged."
       },
@@ -1937,7 +1999,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch02/L2_7_4_MeasureUnionAndAsymptotics.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch02/L2_7_4_MeasureUnionAndAsymptotics.lean",
         "file_size_bytes": 9127,
-        "estimated_tokens": 3222,
+        "estimated_tokens": 3224,
         "type": "code",
         "description": "Each additional prefix constraint multiplies the probability bound by at most `p`."
       },
@@ -1952,7 +2014,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/T2_2_1_InsufficiencyOfAntisymmetry.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/T2_2_1_InsufficiencyOfAntisymmetry.lean",
         "file_size_bytes": 1604,
-        "estimated_tokens": 562,
+        "estimated_tokens": 561,
         "type": "code",
         "description": "THEOREM: Insufficiency of Antisymmetry Formal counter-model proving that order-theoretic antisymmetry is physically insufficient: the reflexive equality relation satisfies antisymm..."
       },
@@ -1982,7 +2044,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/T2_4_1_GeneralCycleDecomposition.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/T2_4_1_GeneralCycleDecomposition.lean",
         "file_size_bytes": 5196,
-        "estimated_tokens": 1873,
+        "estimated_tokens": 1874,
         "type": "code",
         "description": "Every pruned output of the chord-addition benchmark on at least five vertices satisfies Axiom 1."
       },
@@ -1997,7 +2059,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/T2_5_1_IndependenceOfAxioms1And2.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/T2_5_1_IndependenceOfAxioms1And2.lean",
         "file_size_bytes": 1707,
-        "estimated_tokens": 585,
+        "estimated_tokens": 586,
         "type": "code",
         "description": "Both directions of non-entailment hold on the same four-vertex universe with Axiom 3 imposed."
       },
@@ -2012,7 +2074,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/T2_6_1_InadequacyOfLocalAxioms.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/T2_6_1_InadequacyOfLocalAxioms.lean",
         "file_size_bytes": 1266,
-        "estimated_tokens": 451,
+        "estimated_tokens": 452,
         "type": "code",
         "description": "The two local axioms permit both mutual effective influence and a closure diagonal."
       },
@@ -2027,7 +2089,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch02/T2_7_2_CausalAdmissionOfChordBatches.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/T2_7_2_CausalAdmissionOfChordBatches.lean",
         "file_size_bytes": 3821,
-        "estimated_tokens": 1349,
+        "estimated_tokens": 1351,
         "type": "code",
         "description": "Axiom 3 makes the nonempty mediated closure a strict partial order."
       },
@@ -2057,7 +2119,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/BinaryPauli.lean",
         "file_size_bytes": 7868,
-        "estimated_tokens": 2802,
+        "estimated_tokens": 2801,
         "type": "code",
         "description": "A Pauli operator on n qubits is represented in the binary symplectic framework by a pair of binary vectors (x, z) ∈ F₂ⁿ × F₂ⁿ (quotiented by global phases U(1)). x specifies bit-fl..."
       },
@@ -2087,7 +2149,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch03/L3_1_11_ExclusionOfOddCycles.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_1_11_ExclusionOfOddCycles.lean",
         "file_size_bytes": 3003,
-        "estimated_tokens": 1067,
+        "estimated_tokens": 1066,
         "type": "code",
         "description": "The endpoint colors agree exactly when the walk has even length because every traversed edge flips the Boolean color."
       },
@@ -2102,9 +2164,84 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch03/L3_1_4_ExistenceAndFiniteness.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_1_4_ExistenceAndFiniteness.lean",
         "file_size_bytes": 3542,
-        "estimated_tokens": 1260,
+        "estimated_tokens": 1259,
         "type": "code",
         "description": "Every vacuum contains at least one vertex."
+      },
+      {
+        "name": "QBD.Ch03.L3_1_5_ExclusionOfCyclicPaths",
+        "filename": "L3_1_5_ExclusionOfCyclicPaths.lean",
+        "package": "core",
+        "chapter": "Ch. 3",
+        "kind": "lemma",
+        "section": "3.1.5",
+        "url": "/downloads/code/lean/QBD/Ch03/L3_1_5_ExclusionOfCyclicPaths.lean",
+        "output_url": null,
+        "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_1_5_ExclusionOfCyclicPaths.lean",
+        "file_size_bytes": 1460,
+        "estimated_tokens": 510,
+        "type": "code",
+        "description": "The first root-path edge entering a closed walk conflicts with an incoming edge from inside that walk. The argument applies to every positive-length closed walk."
+      },
+      {
+        "name": "QBD.Ch03.L3_1_6_ExclusionOfReflexivityAndReciprocity",
+        "filename": "L3_1_6_ExclusionOfReflexivityAndReciprocity.lean",
+        "package": "core",
+        "chapter": "Ch. 3",
+        "kind": "lemma",
+        "section": "3.1.6",
+        "url": "/downloads/code/lean/QBD/Ch03/L3_1_6_ExclusionOfReflexivityAndReciprocity.lean",
+        "output_url": null,
+        "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_1_6_ExclusionOfReflexivityAndReciprocity.lean",
+        "file_size_bytes": 896,
+        "estimated_tokens": 318,
+        "type": "code",
+        "description": "Lean 4 (Core) formalization module QBD.Ch03.L3_1_6_ExclusionOfReflexivityAndReciprocity."
+      },
+      {
+        "name": "QBD.Ch03.L3_1_7_GlobalConnectivity",
+        "filename": "L3_1_7_GlobalConnectivity.lean",
+        "package": "core",
+        "chapter": "Ch. 3",
+        "kind": "lemma",
+        "section": "3.1.7",
+        "url": "/downloads/code/lean/QBD/Ch03/L3_1_7_GlobalConnectivity.lean",
+        "output_url": null,
+        "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_1_7_GlobalConnectivity.lean",
+        "file_size_bytes": 955,
+        "estimated_tokens": 340,
+        "type": "code",
+        "description": "Reverse the root path to the first vertex, append the root path to the second vertex, and erase loops to obtain a simple undirected path."
+      },
+      {
+        "name": "QBD.Ch03.L3_1_8_PathUniquenessAndSparsity",
+        "filename": "L3_1_8_PathUniquenessAndSparsity.lean",
+        "package": "core",
+        "chapter": "Ch. 3",
+        "kind": "lemma",
+        "section": "3.1.8",
+        "url": "/downloads/code/lean/QBD/Ch03/L3_1_8_PathUniquenessAndSparsity.lean",
+        "output_url": null,
+        "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_1_8_PathUniquenessAndSparsity.lean",
+        "file_size_bytes": 6377,
+        "estimated_tokens": 2259,
+        "type": "code",
+        "description": "An ordered pair is enumerated precisely when the corresponding edge exists."
+      },
+      {
+        "name": "QBD.Ch03.L3_1_9_GlobalAcyclicity",
+        "filename": "L3_1_9_GlobalAcyclicity.lean",
+        "package": "core",
+        "chapter": "Ch. 3",
+        "kind": "lemma",
+        "section": "3.1.9",
+        "url": "/downloads/code/lean/QBD/Ch03/L3_1_9_GlobalAcyclicity.lean",
+        "output_url": null,
+        "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_1_9_GlobalAcyclicity.lean",
+        "file_size_bytes": 2039,
+        "estimated_tokens": 731,
+        "type": "code",
+        "description": "Every vertex has a depth between zero and the maximum simple-path length."
       },
       {
         "name": "QBD.Ch03.L3_2_11_QuantitativeSupremacy",
@@ -2117,7 +2254,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch03/L3_2_11_QuantitativeSupremacy.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_2_11_QuantitativeSupremacy.lean",
         "file_size_bytes": 5104,
-        "estimated_tokens": 1872,
+        "estimated_tokens": 1873,
         "type": "code",
         "description": "The six possible undirected edges of a four-vertex internal skeleton."
       },
@@ -2132,7 +2269,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch03/L3_2_13_SimplicialClosureConstraint.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_2_13_SimplicialClosureConstraint.lean",
         "file_size_bytes": 2638,
-        "estimated_tokens": 944,
+        "estimated_tokens": 943,
         "type": "code",
         "description": "Closing a fan two-path records its stem, middle vertex, and final child."
       },
@@ -2147,7 +2284,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch03/L3_2_14_ExtensiveLeafBoundary.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_2_14_ExtensiveLeafBoundary.lean",
         "file_size_bytes": 8751,
-        "estimated_tokens": 3126,
+        "estimated_tokens": 3125,
         "type": "code",
         "description": "An injective map preserves the absence of duplicates."
       },
@@ -2162,7 +2299,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch03/L3_2_15_FullTriangleIncidenceCheck.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_2_15_FullTriangleIncidenceCheck.lean",
         "file_size_bytes": 7559,
-        "estimated_tokens": 2682,
+        "estimated_tokens": 2681,
         "type": "code",
         "description": "Every choice of three vertices occurs in the Cartesian enumeration."
       },
@@ -2192,7 +2329,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch03/L3_2_4_ExclusionOfShortRangeLoops.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_2_4_ExclusionOfShortRangeLoops.lean",
         "file_size_bytes": 742,
-        "estimated_tokens": 257,
+        "estimated_tokens": 256,
         "type": "code",
         "description": "A self-loop violates irreflexivity, and a reciprocal pair violates asymmetry. This filter applies to arbitrary adjacency before imposing rooted topology."
       },
@@ -2222,7 +2359,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch03/L3_2_6_ExclusionOfRedundantDAGs.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_2_6_ExclusionOfRedundantDAGs.lean",
         "file_size_bytes": 1719,
-        "estimated_tokens": 610,
+        "estimated_tokens": 609,
         "type": "code",
         "description": "An indegree sum above the tree budget forces a vertex with multiple parents."
       },
@@ -2237,7 +2374,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch03/L3_2_7_SiteMaximality.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_2_7_SiteMaximality.lean",
         "file_size_bytes": 5756,
-        "estimated_tokens": 2056,
+        "estimated_tokens": 2054,
         "type": "code",
         "description": "The ordered triple occurs exactly when it traverses the two given directed edges."
       },
@@ -2252,7 +2389,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch03/L3_2_8_DegreeRegularity.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_2_8_DegreeRegularity.lean",
         "file_size_bytes": 4714,
-        "estimated_tokens": 1665,
+        "estimated_tokens": 1664,
         "type": "code",
         "description": "The sum preserves nonnegativity for a finite list."
       },
@@ -2267,7 +2404,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch03/L3_2_9_OrbitTransitivity.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_2_9_OrbitTransitivity.lean",
         "file_size_bytes": 22240,
-        "estimated_tokens": 8093,
+        "estimated_tokens": 7939,
         "type": "code",
         "description": "A nonroot address consists of one of three branches and a binary descent word."
       },
@@ -2282,7 +2419,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch03/L3_3_4_EquivarianceOfSiteDefinition.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_3_4_EquivarianceOfSiteDefinition.lean",
         "file_size_bytes": 2186,
-        "estimated_tokens": 765,
+        "estimated_tokens": 766,
         "type": "code",
         "description": "A geometric site has a unique simple support and a fresh return edge."
       },
@@ -2327,7 +2464,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch03/L3_3_7_ScalabilityOfScheduler.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_3_7_ScalabilityOfScheduler.lean",
         "file_size_bytes": 11410,
-        "estimated_tokens": 4156,
+        "estimated_tokens": 4160,
         "type": "code",
         "description": "Full rounds spend one unit of work per processor. Each remaining round spends a unit of span."
       },
@@ -2357,7 +2494,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch03/L3_4_2_TopologicalTunneling.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_4_2_TopologicalTunneling.lean",
         "file_size_bytes": 4954,
-        "estimated_tokens": 1777,
+        "estimated_tokens": 1746,
         "type": "code",
         "description": "Every new triangle contains an edge joining vertices of the same initial parity."
       },
@@ -2372,7 +2509,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch03/L3_4_3_NucleationOfCompliantSites.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_4_3_NucleationOfCompliantSites.lean",
         "file_size_bytes": 5224,
-        "estimated_tokens": 1886,
+        "estimated_tokens": 1887,
         "type": "code",
         "description": "At another root child, the two-path passes PUC, the return edge is fresh, and no strictly increasing reverse witness exists even without a cutoff."
       },
@@ -2387,7 +2524,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch03/L3_4_4_FirstGeometricQuantum.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_4_4_FirstGeometricQuantum.lean",
         "file_size_bytes": 2686,
-        "estimated_tokens": 977,
+        "estimated_tokens": 957,
         "type": "code",
         "description": "The chosen root-to-grandchild path on the initial tree."
       },
@@ -2402,7 +2539,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch03/L3_4_5_IgnitionProbability.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_4_5_IgnitionProbability.lean",
         "file_size_bytes": 3763,
-        "estimated_tokens": 1373,
+        "estimated_tokens": 1374,
         "type": "code",
         "description": "The four independent Bernoulli combinations crossed with the four deletion outcomes."
       },
@@ -2432,7 +2569,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch03/L3_5_3_ConfigurationSpaceValidity.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_5_3_ConfigurationSpaceValidity.lean",
         "file_size_bytes": 1746,
-        "estimated_tokens": 643,
+        "estimated_tokens": 642,
         "type": "code",
         "description": "One Boolean occupation per off-diagonal ordered pair, in the Core coordinate order."
       },
@@ -2462,9 +2599,9 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch03/L3_5_5_SyndromeClassificationForTriplets.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_5_5_SyndromeClassificationForTriplets.lean",
         "file_size_bytes": 4646,
-        "estimated_tokens": 1691,
+        "estimated_tokens": 1692,
         "type": "code",
-        "description": "Lean 4 (Core) formalization module QBD.Ch03.L3_5_5_SyndromeClassificationForTriplets."
+        "description": "The explicit inverse `(t ⊕ s₂, t ⊕ s₃, t ⊕ s₁)` recovers any triad from its syndrome."
       },
       {
         "name": "QBD.Ch03.L3_5_6_StabilizerCommutativity",
@@ -2492,7 +2629,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch03/L3_5_7_CodespaceNonTriviality.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_5_7_CodespaceNonTriviality.lean",
         "file_size_bytes": 1914,
-        "estimated_tokens": 689,
+        "estimated_tokens": 672,
         "type": "code",
         "description": "Lean 4 (Core) formalization module QBD.Ch03.L3_5_7_CodespaceNonTriviality."
       },
@@ -2507,7 +2644,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch03/L3_2_10_StructuralOptimalityMetric.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch03/L3_2_10_StructuralOptimalityMetric.lean",
         "file_size_bytes": 4690,
-        "estimated_tokens": 1666,
+        "estimated_tokens": 1667,
         "type": "code",
         "description": "The entropy is bounded by the logarithm of the orbit count, and hence of the vertex count."
       },
@@ -2522,9 +2659,9 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch03/L3_2_11_RealScoreGapAndLeafLimit.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch03/L3_2_11_RealScoreGapAndLeafLimit.lean",
         "file_size_bytes": 7325,
-        "estimated_tokens": 2644,
+        "estimated_tokens": 2591,
         "type": "code",
-        "description": "The gap at equal weights for the orbit lists specified in the task."
+        "description": "The gap exceeds three fifths throughout the range beginning at weight two fifths."
       },
       {
         "name": "QBDMathlib.Ch03.L3_3_8_MeasureUnionAndTail",
@@ -2537,7 +2674,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch03/L3_3_8_MeasureUnionAndTail.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch03/L3_3_8_MeasureUnionAndTail.lean",
         "file_size_bytes": 4986,
-        "estimated_tokens": 1760,
+        "estimated_tokens": 1761,
         "type": "code",
         "description": "Bound the diameter event by enumerating walks and contracting each conditional prefix chain."
       },
@@ -2567,7 +2704,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch03/T3_1_3_VacuumStructure.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/T3_1_3_VacuumStructure.lean",
         "file_size_bytes": 2924,
-        "estimated_tokens": 1023,
+        "estimated_tokens": 1024,
         "type": "code",
         "description": "The vacuum is a finite outward rooted tree with exact tree sparsity, a depth-parity bipartition, and no odd cycles or triangles."
       },
@@ -2582,7 +2719,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch03/T3_2_2_OptimalVacuum.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/T3_2_2_OptimalVacuum.lean",
         "file_size_bytes": 3550,
-        "estimated_tokens": 1269,
+        "estimated_tokens": 1245,
         "type": "code",
         "description": "Rooted candidate topology passes the structural exclusion filters of §3.2."
       },
@@ -2612,7 +2749,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch03/T3_4_1_SeededGeometrogenesis.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/T3_4_1_SeededGeometrogenesis.lean",
         "file_size_bytes": 4255,
-        "estimated_tokens": 1509,
+        "estimated_tokens": 1511,
         "type": "code",
         "description": "One root return creates the seed triangle and two guarded sites, with positive one-tick survival."
       },
@@ -2642,7 +2779,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch04/Defs.lean",
         "file_size_bytes": 6342,
-        "estimated_tokens": 2296,
+        "estimated_tokens": 2297,
         "type": "code",
         "description": "§4.1.1. Snapshot morphisms are typed directed edge lists."
       },
@@ -2657,7 +2794,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch04/Defs.lean",
         "file_size_bytes": 2593,
-        "estimated_tokens": 917,
+        "estimated_tokens": 918,
         "type": "code",
         "description": "§4.4. Dimensionless reference coordinates for the constitutive model."
       },
@@ -2687,7 +2824,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch04/FrozenTickKernel.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch04/FrozenTickKernel.lean",
         "file_size_bytes": 12690,
-        "estimated_tokens": 4502,
+        "estimated_tokens": 4503,
         "type": "code",
         "description": "The return chord proposed by a frozen addition site."
       },
@@ -2717,7 +2854,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch04/PerronExistence.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch04/PerronExistence.lean",
         "file_size_bytes": 11871,
-        "estimated_tokens": 4201,
+        "estimated_tokens": 4205,
         "type": "code",
         "description": "A positive matrix commuting with a nonnegative matrix makes every nonzero nonnegative residual strictly positive, which forces equality at the compact maximum."
       },
@@ -2732,7 +2869,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch04/PrimitiveSpectralGap.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch04/PrimitiveSpectralGap.lean",
         "file_size_bytes": 9339,
-        "estimated_tokens": 3304,
+        "estimated_tokens": 3306,
         "type": "code",
         "description": "A primitive matrix fixing a strictly positive vector has a strictly contracting Perron remainder when the projection fixes the same vector."
       },
@@ -2747,7 +2884,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch04/L4_1_4_TrajectoryMonotonicity.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch04/L4_1_4_TrajectoryMonotonicity.lean",
         "file_size_bytes": 2588,
-        "estimated_tokens": 927,
+        "estimated_tokens": 928,
         "type": "code",
         "description": "Lean 4 (Core) formalization module QBD.Ch04.L4_1_4_TrajectoryMonotonicity."
       },
@@ -2807,7 +2944,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch04/L4_2_3_AssociativityCaus.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch04/L4_2_3_AssociativityCaus.lean",
         "file_size_bytes": 424,
-        "estimated_tokens": 156,
+        "estimated_tokens": 157,
         "type": "code",
         "description": "Lean 4 (Core) formalization module QBD.Ch04.L4_2_3_AssociativityCaus."
       },
@@ -2882,7 +3019,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch04/L4_2_8_EffectiveInfluenceEncoding.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch04/L4_2_8_EffectiveInfluenceEncoding.lean",
         "file_size_bytes": 431,
-        "estimated_tokens": 147,
+        "estimated_tokens": 148,
         "type": "code",
         "description": "Lean 4 (Core) formalization module QBD.Ch04.L4_2_8_EffectiveInfluenceEncoding."
       },
@@ -2897,9 +3034,9 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch04/L4_2_9_PartialOrderProperty.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch04/L4_2_9_PartialOrderProperty.lean",
         "file_size_bytes": 7954,
-        "estimated_tokens": 2886,
+        "estimated_tokens": 2888,
         "type": "code",
-        "description": "Lean 4 (Core) formalization module QBD.Ch04.L4_2_9_PartialOrderProperty."
+        "description": "The 6-vertex counterexample satisfies acyclic effective causality."
       },
       {
         "name": "QBD.Ch04.L4_3_10_ComonadicPauliFrameTracking",
@@ -2957,7 +3094,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch04/L4_3_8_AxiomSatisfaction.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch04/L4_3_8_AxiomSatisfaction.lean",
         "file_size_bytes": 770,
-        "estimated_tokens": 280,
+        "estimated_tokens": 281,
         "type": "code",
         "description": "Lean 4 (Core) formalization module QBD.Ch04.L4_3_8_AxiomSatisfaction."
       },
@@ -2972,7 +3109,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch04/L4_3_9_AlgebraicRigidity.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch04/L4_3_9_AlgebraicRigidity.lean",
         "file_size_bytes": 1928,
-        "estimated_tokens": 710,
+        "estimated_tokens": 711,
         "type": "code",
         "description": "Lean 4 (Core) formalization module QBD.Ch04.L4_3_9_AlgebraicRigidity."
       },
@@ -3032,7 +3169,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch04/L4_6_6_ExactUnpumpedQuiescence.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch04/L4_6_6_ExactUnpumpedQuiescence.lean",
         "file_size_bytes": 2618,
-        "estimated_tokens": 911,
+        "estimated_tokens": 912,
         "type": "code",
         "description": "The support of the tick records which outcomes have positive weight."
       },
@@ -3062,7 +3199,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch04/L4_6_8_CommonHeightShiftEquivariance.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch04/L4_6_8_CommonHeightShiftEquivariance.lean",
         "file_size_bytes": 4198,
-        "estimated_tokens": 1513,
+        "estimated_tokens": 1514,
         "type": "code",
         "description": "Lean 4 (Core) formalization module QBD.Ch04.L4_6_8_CommonHeightShiftEquivariance."
       },
@@ -3137,7 +3274,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch04/L4_4_5_GeometricSelfEnergy.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch04/L4_4_5_GeometricSelfEnergy.lean",
         "file_size_bytes": 1188,
-        "estimated_tokens": 433,
+        "estimated_tokens": 434,
         "type": "code",
         "description": "Six independent fair binary trials, one at each interaction port."
       },
@@ -3167,7 +3304,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch04/L4_4_7_FrictionCoefficient.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch04/L4_4_7_FrictionCoefficient.lean",
         "file_size_bytes": 5271,
-        "estimated_tokens": 1896,
+        "estimated_tokens": 1897,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch04.L4_4_7_FrictionCoefficient."
       },
@@ -3197,7 +3334,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch04/L4_5_7_DeletionProbability.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch04/L4_5_7_DeletionProbability.lean",
         "file_size_bytes": 1863,
-        "estimated_tokens": 670,
+        "estimated_tokens": 671,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch04.L4_5_7_DeletionProbability."
       },
@@ -3212,7 +3349,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch04/L4_6_3_EuclideanTransitionMeasure.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch04/L4_6_3_EuclideanTransitionMeasure.lean",
         "file_size_bytes": 3953,
-        "estimated_tokens": 1410,
+        "estimated_tokens": 1411,
         "type": "code",
         "description": "Independent local trials on a dependent product of finite outcome spaces."
       },
@@ -3227,7 +3364,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch04/L4_6_4_ThermodynamicArrow.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch04/L4_6_4_ThermodynamicArrow.lean",
         "file_size_bytes": 7737,
-        "estimated_tokens": 2809,
+        "estimated_tokens": 2812,
         "type": "code",
         "description": "Log-sum inequality with the support condition for finite real KL."
       },
@@ -3242,7 +3379,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch04/L4_6_5_ConditionalTriangleDrift.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch04/L4_6_5_ConditionalTriangleDrift.lean",
         "file_size_bytes": 25336,
-        "estimated_tokens": 8995,
+        "estimated_tokens": 9003,
         "type": "code",
         "description": "The bounds use a sure-birth contribution and incidence upper bounds on the marginal sums."
       },
@@ -3257,7 +3394,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch04/L4_7_2_PerronCharacterizationQSD.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch04/L4_7_2_PerronCharacterizationQSD.lean",
         "file_size_bytes": 4292,
-        "estimated_tokens": 1513,
+        "estimated_tokens": 1514,
         "type": "code",
         "description": "Perron-Frobenius input for a finite active class, with its left vector normalized."
       },
@@ -3272,7 +3409,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch04/L4_7_3_GeometricLifetimeQSD.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch04/L4_7_3_GeometricLifetimeQSD.lean",
         "file_size_bytes": 1302,
-        "estimated_tokens": 465,
+        "estimated_tokens": 466,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch04.L4_7_3_GeometricLifetimeQSD."
       },
@@ -3287,7 +3424,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch04/L4_7_4_ConditionalSpectralConvergence.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch04/L4_7_4_ConditionalSpectralConvergence.lean",
         "file_size_bytes": 7738,
-        "estimated_tokens": 2702,
+        "estimated_tokens": 2704,
         "type": "code",
         "description": "The residual powers have the Gelfand rate in the matrix operator norm."
       },
@@ -3332,7 +3469,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch04/T4_3_5_AwarenessComonad.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch04/T4_3_5_AwarenessComonad.lean",
         "file_size_bytes": 2407,
-        "estimated_tokens": 861,
+        "estimated_tokens": 862,
         "type": "code",
         "description": "Lean 4 (Core) formalization module QBD.Ch04.T4_3_5_AwarenessComonad."
       },
@@ -3347,7 +3484,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch04/T4_4_1_InformationTheoreticFoundations.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch04/T4_4_1_InformationTheoreticFoundations.lean",
         "file_size_bytes": 1615,
-        "estimated_tokens": 586,
+        "estimated_tokens": 587,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch04.T4_4_1_InformationTheoreticFoundations."
       },
@@ -3362,7 +3499,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch04/T4_5_5_UniversalConstructor.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch04/T4_5_5_UniversalConstructor.lean",
         "file_size_bytes": 2520,
-        "estimated_tokens": 879,
+        "estimated_tokens": 880,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch04.T4_5_5_UniversalConstructor."
       },
@@ -3377,7 +3514,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch04/T4_6_2_EmergentDynamics.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch04/T4_6_2_EmergentDynamics.lean",
         "file_size_bytes": 3013,
-        "estimated_tokens": 1073,
+        "estimated_tokens": 1074,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch04.T4_6_2_EmergentDynamics."
       },
@@ -3392,7 +3529,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch04/T4_7_1_FiniteKernelQuasiStationarity.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch04/T4_7_1_FiniteKernelQuasiStationarity.lean",
         "file_size_bytes": 9402,
-        "estimated_tokens": 3321,
+        "estimated_tokens": 3322,
         "type": "code",
         "description": "An irreducible finite active class with a leaking row has a unique QSD and a geometric survival tail at a root strictly below one."
       },
@@ -3422,7 +3559,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch05/Defs.lean",
         "file_size_bytes": 1056,
-        "estimated_tokens": 382,
+        "estimated_tokens": 383,
         "type": "code",
         "description": "§5.2.1. The constitutive intensive fluxes and the separate damped deletion closure."
       },
@@ -3437,7 +3574,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch05/CommonCompactRealization.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch05/CommonCompactRealization.lean",
         "file_size_bytes": 4781,
-        "estimated_tokens": 1705,
+        "estimated_tokens": 1707,
         "type": "code",
         "description": "The successive optimal gluing construction used in Mathlib's completeness proof, restricted to the compact closure of the union of the embedded copies."
       },
@@ -3452,7 +3589,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch05/GaussianEntropy.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch05/GaussianEntropy.lean",
         "file_size_bytes": 10285,
-        "estimated_tokens": 3715,
+        "estimated_tokens": 3716,
         "type": "code",
         "description": "The centered Gaussian on coordinates with covariance factor L."
       },
@@ -3482,7 +3619,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch05/MeasuredLimit.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch05/MeasuredLimit.lean",
         "file_size_bytes": 19631,
-        "estimated_tokens": 6918,
+        "estimated_tokens": 6920,
         "type": "code",
         "description": "Ball bounds pass to a weak limit under convergence of the centers."
       },
@@ -3497,7 +3634,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch05/L5_2_8_InitialDepthChordBound.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch05/L5_2_8_InitialDepthChordBound.lean",
         "file_size_bytes": 986,
-        "estimated_tokens": 361,
+        "estimated_tokens": 351,
         "type": "code",
         "description": "A chord closing an original two-path in a depth-graded outward tree drops two levels."
       },
@@ -3542,7 +3679,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch05/L5_5_4_DistinctIncidentDeletionBound.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch05/L5_5_4_DistinctIncidentDeletionBound.lean",
         "file_size_bytes": 1696,
-        "estimated_tokens": 613,
+        "estimated_tokens": 614,
         "type": "code",
         "description": "Each distinct incident deletion can account for at most the given multiplicity of triangle selections. The list has one entry per deleted incident edge."
       },
@@ -3557,7 +3694,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch05/L5_1_2_SpatialClusterDecomposition.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch05/L5_1_2_SpatialClusterDecomposition.lean",
         "file_size_bytes": 6960,
-        "estimated_tokens": 2516,
+        "estimated_tokens": 2517,
         "type": "code",
         "description": "Finite Pinsker inequality in natural units. The product of block marginals satisfies the support premise whenever the joint law is positive."
       },
@@ -3572,7 +3709,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch05/L5_1_3_CorrelationDecay.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch05/L5_1_3_CorrelationDecay.lean",
         "file_size_bytes": 1812,
-        "estimated_tokens": 648,
+        "estimated_tokens": 649,
         "type": "code",
         "description": "Index zero stands for the first admissible length."
       },
@@ -3587,7 +3724,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch05/L5_1_4_GaussianMutualInformation.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch05/L5_1_4_GaussianMutualInformation.lean",
         "file_size_bytes": 12400,
-        "estimated_tokens": 4513,
+        "estimated_tokens": 4512,
         "type": "code",
         "description": "Log-determinant reduction once the Gaussian entropy and normalized Schur determinant identities are available."
       },
@@ -3602,7 +3739,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch05/L5_2_3_VacuumPermittivity.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch05/L5_2_3_VacuumPermittivity.lean",
         "file_size_bytes": 640,
-        "estimated_tokens": 227,
+        "estimated_tokens": 228,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch05.L5_2_3_VacuumPermittivity."
       },
@@ -3662,7 +3799,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch05/L5_2_7_KramersMoyalExpansion.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch05/L5_2_7_KramersMoyalExpansion.lean",
         "file_size_bytes": 2041,
-        "estimated_tokens": 724,
+        "estimated_tokens": 725,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch05.L5_2_7_KramersMoyalExpansion."
       },
@@ -3692,7 +3829,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch05/L5_4_4_CatalysisBounds.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch05/L5_4_4_CatalysisBounds.lean",
         "file_size_bytes": 1662,
-        "estimated_tokens": 604,
+        "estimated_tokens": 605,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch05.L5_4_4_CatalysisBounds."
       },
@@ -3722,7 +3859,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch05/L5_5_3_BoundedDegree.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch05/L5_5_3_BoundedDegree.lean",
         "file_size_bytes": 2470,
-        "estimated_tokens": 867,
+        "estimated_tokens": 868,
         "type": "code",
         "description": "For the same uniform draws, the retained count is dominated pointwise by the count from a common upper threshold."
       },
@@ -3737,7 +3874,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch05/L5_5_4_DistinctIncidentDeletionBound.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch05/L5_5_4_DistinctIncidentDeletionBound.lean",
         "file_size_bytes": 8282,
-        "estimated_tokens": 2954,
+        "estimated_tokens": 2956,
         "type": "code",
         "description": "The expected bound uses only marginal triangle selection rates. No independence among deletion trials is needed."
       },
@@ -3767,7 +3904,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch05/L5_5_6_UniformCurvatureBound.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch05/L5_5_6_UniformCurvatureBound.lean",
         "file_size_bytes": 2404,
-        "estimated_tokens": 851,
+        "estimated_tokens": 852,
         "type": "code",
         "description": "Transport costs of finite couplings with the given marginals."
       },
@@ -3782,7 +3919,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch05/L5_5_7_CorrelationDecay.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch05/L5_5_7_CorrelationDecay.lean",
         "file_size_bytes": 7149,
-        "estimated_tokens": 2507,
+        "estimated_tokens": 2510,
         "type": "code",
         "description": "Finite Chebyshev bound for a centered empirical average."
       },
@@ -3797,7 +3934,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch05/L5_5_8_LongCycleTail.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch05/L5_5_8_LongCycleTail.lean",
         "file_size_bytes": 5383,
-        "estimated_tokens": 1934,
+        "estimated_tokens": 1935,
         "type": "code",
         "description": "Given the fixed-support cycle count and per-cycle probability estimates, sum the expected contributions over lengths at least the cutoff."
       },
@@ -3812,7 +3949,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch05/L5_5_9_ConditionalBallGrowth.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch05/L5_5_9_ConditionalBallGrowth.lean",
         "file_size_bytes": 7456,
-        "estimated_tokens": 2627,
+        "estimated_tokens": 2628,
         "type": "code",
         "description": "The closed ball at rescaled radius r has the old integer radius floor(r/a)."
       },
@@ -3827,7 +3964,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch05/T5_1_1_ExtensiveEntropy.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch05/T5_1_1_ExtensiveEntropy.lean",
         "file_size_bytes": 9711,
-        "estimated_tokens": 3470,
+        "estimated_tokens": 3471,
         "type": "code",
         "description": "Marginal mass under projection to a single block."
       },
@@ -3872,7 +4009,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch05/T5_5_1_GeometricWellPosedness.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch05/T5_5_1_GeometricWellPosedness.lean",
         "file_size_bytes": 15576,
-        "estimated_tokens": 5496,
+        "estimated_tokens": 5498,
         "type": "code",
         "description": "The packing estimate for a family of disjoint balls, represented by their masses."
       },
@@ -3902,7 +4039,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch06/Defs.lean",
         "file_size_bytes": 1442,
-        "estimated_tokens": 515,
+        "estimated_tokens": 516,
         "type": "code",
         "description": "§6.3.1. Real crossing cost for a minimal Artin diagram."
       },
@@ -3917,7 +4054,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch06/BraidAlgebra.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch06/BraidAlgebra.lean",
         "file_size_bytes": 7447,
-        "estimated_tokens": 2699,
+        "estimated_tokens": 2700,
         "type": "code",
         "description": "The undirected edge between adjacent strand positions used by a crossing in the word."
       },
@@ -3932,7 +4069,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch06/L6_1_3_ReducibilityOfTrivialTopologies.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch06/L6_1_3_ReducibilityOfTrivialTopologies.lean",
         "file_size_bytes": 9507,
-        "estimated_tokens": 3452,
+        "estimated_tokens": 3455,
         "type": "code",
         "description": "Both the legacy edge-list deletion and legal graph-set deletion remove one entry."
       },
@@ -4007,7 +4144,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch06/L6_3_4_LinearScalingOfCrossings.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch06/L6_3_4_LinearScalingOfCrossings.lean",
         "file_size_bytes": 3318,
-        "estimated_tokens": 1206,
+        "estimated_tokens": 1207,
         "type": "code",
         "description": "Existence of a minimum follows by choosing a shortest equivalent word."
       },
@@ -4037,7 +4174,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch06/L6_4_3_LocalHorizon.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch06/L6_4_3_LocalHorizon.lean",
         "file_size_bytes": 1396,
-        "estimated_tokens": 501,
+        "estimated_tokens": 502,
         "type": "code",
         "description": "An overlap point is an endpoint shared by two consecutive support balls."
       },
@@ -4082,7 +4219,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch06/L6_1_5_TopologicalBarrier.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch06/L6_1_5_TopologicalBarrier.lean",
         "file_size_bytes": 1036,
-        "estimated_tokens": 372,
+        "estimated_tokens": 373,
         "type": "code",
         "description": "For a prescribed path, each pair records a conditional acceptance factor and its cost."
       },
@@ -4097,7 +4234,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch06/L6_2_5_ExclusionOfTwoRibbon.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch06/L6_2_5_ExclusionOfTwoRibbon.lean",
         "file_size_bytes": 1259,
-        "estimated_tokens": 457,
+        "estimated_tokens": 458,
         "type": "code",
         "description": "A continuous-multiplication Hausdorff target preserves commutativity upon taking the topological closure of the two-strand image."
       },
@@ -4127,7 +4264,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch06/L6_3_6_EntropyNegligibility.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch06/L6_3_6_EntropyNegligibility.lean",
         "file_size_bytes": 4220,
-        "estimated_tokens": 1512,
+        "estimated_tokens": 1513,
         "type": "code",
         "description": "A polynomial bound on multiplicity gives a subquadratic thermal correction. The offset can be negative because the denominator is eventually positive."
       },
@@ -4157,7 +4294,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch06/ThreeStrand.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch06/ThreeStrand.lean",
         "file_size_bytes": 6755,
-        "estimated_tokens": 2474,
+        "estimated_tokens": 2475,
         "type": "code",
         "description": "The output position of an input ribbon."
       },
@@ -4187,7 +4324,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch06/T6_2_2_TripartiteBraid.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch06/T6_2_2_TripartiteBraid.lean",
         "file_size_bytes": 2787,
-        "estimated_tokens": 1004,
+        "estimated_tokens": 1005,
         "type": "code",
         "description": "Three is the first nonabelian strand count and the unique Boltzmann-weight maximizer among nonabelian counts under the supplied formation-cost gaps."
       },
@@ -4217,7 +4354,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch06/T6_4_2_ArchitecturalStability.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch06/T6_4_2_ArchitecturalStability.lean",
         "file_size_bytes": 6173,
-        "estimated_tokens": 2186,
+        "estimated_tokens": 2187,
         "type": "code",
         "description": "Exact obstruction for protected words, alongside the independent reach bound on their chain of supports in a fixed reference metric."
       },
@@ -4232,7 +4369,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch07/Defs.lean",
         "file_size_bytes": 2068,
-        "estimated_tokens": 726,
+        "estimated_tokens": 727,
         "type": "code",
         "description": "§7.1.1. Eigenvalue of a Pauli Z factor on a computational basis bit."
       },
@@ -4262,7 +4399,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch07/L7_1_3_UnitaryTwistAnticommutation.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch07/L7_1_3_UnitaryTwistAnticommutation.lean",
         "file_size_bytes": 1966,
-        "estimated_tokens": 726,
+        "estimated_tokens": 727,
         "type": "code",
         "description": "An encoded X word flips exactly those rungs marked by its mask."
       },
@@ -4277,7 +4414,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch07/L7_1_4_ExchangeRotationEquivalence.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch07/L7_1_4_ExchangeRotationEquivalence.lean",
         "file_size_bytes": 1793,
-        "estimated_tokens": 650,
+        "estimated_tokens": 651,
         "type": "code",
         "description": "A quarter turn of an oriented two-rail frame, with the second bit tracking the sign."
       },
@@ -4322,7 +4459,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch07/L7_3_5_ConservationOfTotalWrithe.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch07/L7_3_5_ConservationOfTotalWrithe.lean",
         "file_size_bytes": 2021,
-        "estimated_tokens": 742,
+        "estimated_tokens": 743,
         "type": "code",
         "description": "An encoded protected task word preserves the Artin exponent sum."
       },
@@ -4397,7 +4534,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch07/L7_2_3_ForbiddenOccupancy.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch07/L7_2_3_ForbiddenOccupancy.lean",
         "file_size_bytes": 1019,
-        "estimated_tokens": 359,
+        "estimated_tokens": 360,
         "type": "code",
         "description": "Coefficients of the two-fermion exterior product in a common one-particle basis."
       },
@@ -4427,7 +4564,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch07/L7_3_4_GaugeSymmetry.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch07/L7_3_4_GaugeSymmetry.lean",
         "file_size_bytes": 3218,
-        "estimated_tokens": 1156,
+        "estimated_tokens": 1157,
         "type": "code",
         "description": "A diagonal phase action preserves the probability of every basis amplitude."
       },
@@ -4457,7 +4594,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch07/L7_3_6_PermutationFixedWrithe.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch07/L7_3_6_PermutationFixedWrithe.lean",
         "file_size_bytes": 1342,
-        "estimated_tokens": 485,
+        "estimated_tokens": 486,
         "type": "code",
         "description": "Fixed configurations are precisely the constant writhe vectors."
       },
@@ -4472,7 +4609,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch07/L7_3_7_FixedChargeUniqueness.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch07/L7_3_7_FixedChargeUniqueness.lean",
         "file_size_bytes": 910,
-        "estimated_tokens": 326,
+        "estimated_tokens": 327,
         "type": "code",
         "description": "A fixed label of integer charge k is exactly the constant vector k."
       },
@@ -4487,7 +4624,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch07/L7_3_8_LowComplexityLeptonSpectrum.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch07/L7_3_8_LowComplexityLeptonSpectrum.lean",
         "file_size_bytes": 1566,
-        "estimated_tokens": 559,
+        "estimated_tokens": 560,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch07.L7_3_8_LowComplexityLeptonSpectrum."
       },
@@ -4502,7 +4639,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch07/L7_3_9_QuarkChargeSolutions.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch07/L7_3_9_QuarkChargeSolutions.lean",
         "file_size_bytes": 13323,
-        "estimated_tokens": 4779,
+        "estimated_tokens": 4780,
         "type": "code",
         "description": "Total writhe of magnitude one has exactly the single-unit and mixed-sign orbits."
       },
@@ -4517,7 +4654,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch07/L7_4_3_ThermodynamicEquivalence.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch07/L7_4_3_ThermodynamicEquivalence.lean",
         "file_size_bytes": 3920,
-        "estimated_tokens": 1414,
+        "estimated_tokens": 1415,
         "type": "code",
         "description": "The thermal mass model evaluated at a real energy and multiplicity."
       },
@@ -4532,7 +4669,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch07/T7_1_2_TopologicalStatistics.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch07/T7_1_2_TopologicalStatistics.lean",
         "file_size_bytes": 3161,
-        "estimated_tokens": 1129,
+        "estimated_tokens": 1130,
         "type": "code",
         "description": "In the encoded model the odd X word reverses rung parity. The physical exchange, given the spinor bridge, is the negative of the output relabeling."
       },
@@ -4562,7 +4699,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch07/T7_3_3_EmergenceOfElectricCharge.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch07/T7_3_3_EmergenceOfElectricCharge.lean",
         "file_size_bytes": 5615,
-        "estimated_tokens": 1999,
+        "estimated_tokens": 2000,
         "type": "code",
         "description": "Integer and fractional eigencharges follow from the selected writhe labels. A writhe-preserving evolution respects the same global phase grading."
       },
@@ -4637,7 +4774,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch08/L8_1_2_BraidGroupIsomorphism.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch08/L8_1_2_BraidGroupIsomorphism.lean",
         "file_size_bytes": 3203,
-        "estimated_tokens": 1163,
+        "estimated_tokens": 1164,
         "type": "code",
         "description": "Group-valued data stated with the operations available in Lean Core."
       },
@@ -4712,7 +4849,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch08/L8_4_7_MirrorPUCViolation.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch08/L8_4_7_MirrorPUCViolation.lean",
         "file_size_bytes": 1183,
-        "estimated_tokens": 415,
+        "estimated_tokens": 416,
         "type": "code",
         "description": "The reflected proposal is rejected in the fixed background if a distinct short channel already exists."
       },
@@ -4727,7 +4864,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch08/L8_1_4_YangBaxterRelations.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch08/L8_1_4_YangBaxterRelations.lean",
         "file_size_bytes": 1008,
-        "estimated_tokens": 371,
+        "estimated_tokens": 372,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch08.L8_1_4_YangBaxterRelations."
       },
@@ -4772,7 +4909,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch08/L8_2_5_BasisIndependence.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch08/L8_2_5_BasisIndependence.lean",
         "file_size_bytes": 4468,
-        "estimated_tokens": 1621,
+        "estimated_tokens": 1622,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch08.L8_2_5_BasisIndependence."
       },
@@ -4847,7 +4984,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch08/L8_3_4_CommutatorGeneration.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch08/L8_3_4_CommutatorGeneration.lean",
         "file_size_bytes": 758,
-        "estimated_tokens": 274,
+        "estimated_tokens": 275,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch08.L8_3_4_CommutatorGeneration."
       },
@@ -4862,7 +4999,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch08/L8_3_5_AlgebraicClosure.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch08/L8_3_5_AlgebraicClosure.lean",
         "file_size_bytes": 351,
-        "estimated_tokens": 127,
+        "estimated_tokens": 128,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch08.L8_3_5_AlgebraicClosure."
       },
@@ -4892,7 +5029,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch08/L8_4_4_WeakAlgebraEmergence.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch08/L8_4_4_WeakAlgebraEmergence.lean",
         "file_size_bytes": 1592,
-        "estimated_tokens": 580,
+        "estimated_tokens": 581,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch08.L8_4_4_WeakAlgebraEmergence."
       },
@@ -4937,7 +5074,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch08/L8_5_2_ComputationalFrictionRatio.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch08/L8_5_2_ComputationalFrictionRatio.lean",
         "file_size_bytes": 1670,
-        "estimated_tokens": 575,
+        "estimated_tokens": 576,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch08.L8_5_2_ComputationalFrictionRatio."
       },
@@ -4952,7 +5089,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch08/L8_5_3_CouplingProbabilityCorrespondence.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch08/L8_5_3_CouplingProbabilityCorrespondence.lean",
         "file_size_bytes": 858,
-        "estimated_tokens": 296,
+        "estimated_tokens": 298,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch08.L8_5_3_CouplingProbabilityCorrespondence."
       },
@@ -4967,7 +5104,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch08/L8_5_4_TopologicalComplexityIdentification.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch08/L8_5_4_TopologicalComplexityIdentification.lean",
         "file_size_bytes": 4236,
-        "estimated_tokens": 1516,
+        "estimated_tokens": 1513,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch08.L8_5_4_TopologicalComplexityIdentification."
       },
@@ -4982,7 +5119,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch08/L8_6_2_ProbabilisticCouplingIdentity.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch08/L8_6_2_ProbabilisticCouplingIdentity.lean",
         "file_size_bytes": 3619,
-        "estimated_tokens": 1306,
+        "estimated_tokens": 1307,
         "type": "code",
         "description": "Closed-form coherent exchange on a doublet, with angle g t / 2."
       },
@@ -5027,7 +5164,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch08/L8_6_5_EntropicDimensionality.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch08/L8_6_5_EntropicDimensionality.lean",
         "file_size_bytes": 1382,
-        "estimated_tokens": 506,
+        "estimated_tokens": 505,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch08.L8_6_5_EntropicDimensionality."
       },
@@ -5057,7 +5194,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch08/L8_7_3_BosonMassPrediction.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch08/L8_7_3_BosonMassPrediction.lean",
         "file_size_bytes": 3980,
-        "estimated_tokens": 1449,
+        "estimated_tokens": 1448,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch08.L8_7_3_BosonMassPrediction."
       },
@@ -5087,7 +5224,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch08/L8_7_5_TopologicalYukawaIdentity.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch08/L8_7_5_TopologicalYukawaIdentity.lean",
         "file_size_bytes": 2503,
-        "estimated_tokens": 910,
+        "estimated_tokens": 911,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch08.L8_7_5_TopologicalYukawaIdentity."
       },
@@ -5102,7 +5239,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch08/L8_7_6_SensitivityAndErrorPropagation.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch08/L8_7_6_SensitivityAndErrorPropagation.lean",
         "file_size_bytes": 5519,
-        "estimated_tokens": 1980,
+        "estimated_tokens": 1981,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch08.L8_7_6_SensitivityAndErrorPropagation."
       },
@@ -5117,7 +5254,7 @@
         "output_url": "/downloads/code/lean/outputs/QBD/Ch08/T8_1_1_LieAlgebraGenerator.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch08/T8_1_1_LieAlgebraGenerator.lean",
         "file_size_bytes": 863,
-        "estimated_tokens": 315,
+        "estimated_tokens": 316,
         "type": "code",
         "description": "Lean 4 (Core) formalization module QBD.Ch08.T8_1_1_LieAlgebraGenerator."
       },
@@ -5147,7 +5284,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch08/T8_2_2_AdjacentGeneratorClosure.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch08/T8_2_2_AdjacentGeneratorClosure.lean",
         "file_size_bytes": 2168,
-        "estimated_tokens": 776,
+        "estimated_tokens": 777,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch08.T8_2_2_AdjacentGeneratorClosure."
       },
@@ -5162,7 +5299,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch08/T8_3_2_ColorSymmetryEmergence.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch08/T8_3_2_ColorSymmetryEmergence.lean",
         "file_size_bytes": 1421,
-        "estimated_tokens": 506,
+        "estimated_tokens": 507,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch08.T8_3_2_ColorSymmetryEmergence."
       },
@@ -5177,7 +5314,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch08/T8_4_2_ChiralSymmetryAndParityViolation.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch08/T8_4_2_ChiralSymmetryAndParityViolation.lean",
         "file_size_bytes": 1541,
-        "estimated_tokens": 559,
+        "estimated_tokens": 560,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch08.T8_4_2_ChiralSymmetryAndParityViolation."
       },
@@ -5192,7 +5329,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch08/T8_5_1_TopologicalWeinbergAngle.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch08/T8_5_1_TopologicalWeinbergAngle.lean",
         "file_size_bytes": 6148,
-        "estimated_tokens": 2163,
+        "estimated_tokens": 2165,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch08.T8_5_1_TopologicalWeinbergAngle."
       },
@@ -5207,7 +5344,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch08/T8_6_1_EmergentGaugeCoupling.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch08/T8_6_1_EmergentGaugeCoupling.lean",
         "file_size_bytes": 6359,
-        "estimated_tokens": 2285,
+        "estimated_tokens": 2287,
         "type": "code",
         "description": "A coupling computed from the registered per-channel weight and spherical measure."
       },
@@ -5237,7 +5374,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch09/Defs.lean",
         "file_size_bytes": 2607,
-        "estimated_tokens": 947,
+        "estimated_tokens": 944,
         "type": "code",
         "description": "Congruence generated by inverse cancellation and the Artin relations."
       },
@@ -5252,9 +5389,9 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch09/Defs.lean",
         "file_size_bytes": 2136,
-        "estimated_tokens": 782,
+        "estimated_tokens": 784,
         "type": "code",
-        "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch09.Defs."
+        "description": "Adjacent exchange generator, specialized from `QBDMathlib.Ch08.X`."
       },
       {
         "name": "QBD.Ch09.L9_2_5_DistantCommutativity",
@@ -5282,7 +5419,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch09/L9_2_6_YangBaxterRelations.lean",
         "file_size_bytes": 4829,
-        "estimated_tokens": 1740,
+        "estimated_tokens": 1741,
         "type": "code",
         "description": "Pull back coefficient functions by a register map. For a reversible gate, using the inverse map here gives its linear action on the configuration basis."
       },
@@ -5297,9 +5434,9 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch09/L9_2_7_DiagonalEncodedAction.lean",
         "file_size_bytes": 8765,
-        "estimated_tokens": 3214,
+        "estimated_tokens": 3217,
         "type": "code",
-        "description": "Lean 4 (Core) formalization module QBD.Ch09.L9_2_7_DiagonalEncodedAction."
+        "description": "Reading the active faces of the 35-vertex occupation graph recovers `occupationWord j`."
       },
       {
         "name": "QBD.Ch09.L9_2_8_DiagonalSectorPreservation",
@@ -5342,7 +5479,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch09/L9_3_3_TopologicalProtection.lean",
         "file_size_bytes": 15890,
-        "estimated_tokens": 5684,
+        "estimated_tokens": 5685,
         "type": "code",
         "description": "A crossing number realizes the minimum over all diagrams of the same knot."
       },
@@ -5372,7 +5509,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch09/L9_6_3_NeutralityVerification.lean",
         "file_size_bytes": 2054,
-        "estimated_tokens": 724,
+        "estimated_tokens": 725,
         "type": "code",
         "description": "Lean 4 (Core) formalization module QBD.Ch09.L9_6_3_NeutralityVerification."
       },
@@ -5432,7 +5569,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch09/L9_2_10_EncodedControlCorrespondence.lean",
         "file_size_bytes": 5634,
-        "estimated_tokens": 2004,
+        "estimated_tokens": 2005,
         "type": "code",
         "description": "The two derivatives are taken independently at zero, first in the left parameter and then in the right parameter."
       },
@@ -5447,9 +5584,9 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch09/L9_2_11_ClosedLieAlgebra.lean",
         "file_size_bytes": 50335,
-        "estimated_tokens": 18375,
+        "estimated_tokens": 18393,
         "type": "code",
-        "description": "Uniform conjugation, with no alternating sign."
+        "description": "Ordinary real skew-symmetric matrices, specialized to `n = 5`."
       },
       {
         "name": "QBDMathlib.Ch09.L9_2_12_AntiFundamentalMultiplet",
@@ -5582,7 +5719,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch09/L9_6_4_SeesawDynamics.lean",
         "file_size_bytes": 7518,
-        "estimated_tokens": 2683,
+        "estimated_tokens": 2685,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch09.L9_6_4_SeesawDynamics."
       },
@@ -5672,7 +5809,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch09/T9_2_4_TopologicalUnification.lean",
         "file_size_bytes": 4203,
-        "estimated_tokens": 1506,
+        "estimated_tokens": 1507,
         "type": "code",
         "description": "A coherent realization transports the three-factor relation to the encoded image of the five-register action."
       },
@@ -5687,7 +5824,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch09/T9_3_1_GenerationalMetastability.lean",
         "file_size_bytes": 3129,
-        "estimated_tokens": 1101,
+        "estimated_tokens": 1102,
         "type": "code",
         "description": "Generation indices start at zero. The cutoff is imposed on the assigned complexities, and the WKB bound applies to separately admitted escaping paths."
       },
@@ -5717,7 +5854,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch09/T9_5_1_ProtonStability.lean",
         "file_size_bytes": 4087,
-        "estimated_tokens": 1469,
+        "estimated_tokens": 1470,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch09.T9_5_1_ProtonStability."
       },
@@ -5732,9 +5869,9 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch09/T9_6_2_NeutrinoMassMechanism.lean",
         "file_size_bytes": 9350,
-        "estimated_tokens": 3315,
+        "estimated_tokens": 3318,
         "type": "code",
-        "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch09.T9_6_2_NeutrinoMassMechanism."
+        "description": "Strict rational enclosures for the low-Yukawa (`y = 0.01, 0.10`) benchmark light neutrino masses in eV, derived from the two-state seesaw sandwich."
       },
       {
         "name": "QBD.Ch10.Defs",
@@ -5747,7 +5884,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch10/Defs.lean",
         "file_size_bytes": 3443,
-        "estimated_tokens": 1246,
+        "estimated_tokens": 1243,
         "type": "code",
         "description": "A permutation of the three ribbon positions, with its inverse."
       },
@@ -5882,9 +6019,9 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch10/L10_3_3_SyndromeFlipping.lean",
         "file_size_bytes": 3617,
-        "estimated_tokens": 1305,
+        "estimated_tokens": 1306,
         "type": "code",
-        "description": "Signed check action and inner-product identities needed for the sector argument. The commutation sign is defined by the binary Pauli supports."
+        "description": "With the single check `Z0 Z1 Z2`, errors `X0` and `X1` both flip the syndrome while `I`, `Z0`, and `X0 X1` leave it unchanged."
       },
       {
         "name": "QBD.Ch10.L10_3_4_MinimumWeight",
@@ -6032,7 +6169,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch10/L10_1_5_StateControllability.lean",
         "file_size_bytes": 5647,
-        "estimated_tokens": 2009,
+        "estimated_tokens": 2011,
         "type": "code",
         "description": "The extension of a logical control by zero outside the encoded subspace."
       },
@@ -6182,7 +6319,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch10/L10_8_8_GateSetUniversality.lean",
         "file_size_bytes": 32430,
-        "estimated_tokens": 11405,
+        "estimated_tokens": 11408,
         "type": "code",
         "description": "With the diagonal circle available, the modulus of the lower-left entry determines membership in the subgroup. The other modulus follows from unitarity."
       },
@@ -6197,7 +6334,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch10/L10_9_2_CliffordGeneration.lean",
         "file_size_bytes": 7493,
-        "estimated_tokens": 2643,
+        "estimated_tokens": 2648,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch10.L10_9_2_CliffordGeneration."
       },
@@ -6227,7 +6364,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch10/T10_2_2_BraidCodeConsistency.lean",
         "file_size_bytes": 13894,
-        "estimated_tokens": 5026,
+        "estimated_tokens": 5025,
         "type": "code",
         "description": "Binary supports of products of the registered checks, with phases omitted."
       },
@@ -6302,7 +6439,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch10/T10_6_1_HadamardGate.lean",
         "file_size_bytes": 3631,
-        "estimated_tokens": 1301,
+        "estimated_tokens": 1305,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch10.T10_6_1_HadamardGate."
       },
@@ -6317,7 +6454,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch10/T10_7_1_ControlledZGate.lean",
         "file_size_bytes": 3146,
-        "estimated_tokens": 1116,
+        "estimated_tokens": 1117,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch10.T10_7_1_ControlledZGate."
       },
@@ -6347,7 +6484,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch10/T10_9_1_GroupClosure.lean",
         "file_size_bytes": 3969,
-        "estimated_tokens": 1407,
+        "estimated_tokens": 1409,
         "type": "code",
         "description": "If full single-site groups and the available entanglers generate the target register, dense local generators suffice. The continuous addressed embeddings send local approximants to..."
       },
@@ -6482,9 +6619,9 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch11/L11_2_5_EntropyMaximization.lean",
         "file_size_bytes": 9634,
-        "estimated_tokens": 3487,
+        "estimated_tokens": 3489,
         "type": "code",
-        "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch11.L11_2_5_EntropyMaximization."
+        "description": "On `(0, 1)`, `hBalanced` has derivative `hBalancedPrime a = log((1 - a) / (2a))`."
       },
       {
         "name": "QBDMathlib.Ch11.L11_2_8_CombinatorialReifenbergFlatness",
@@ -6542,7 +6679,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch11/L11_3_5_CostContraction.lean",
         "file_size_bytes": 6364,
-        "estimated_tokens": 2282,
+        "estimated_tokens": 2281,
         "type": "code",
         "description": "Site codes are the left center, right center, fresh center, left leaves, and right leaves, in that order. The pre-state leaves the fresh center unused."
       },
@@ -6647,7 +6784,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch12/L12_1_3_SpectralConvergence.lean",
         "file_size_bytes": 8670,
-        "estimated_tokens": 3049,
+        "estimated_tokens": 3052,
         "type": "code",
         "description": "Courant–Fischer comparison on a common family of test subspaces."
       },
@@ -7457,7 +7594,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch15/Defs.lean",
         "file_size_bytes": 4144,
-        "estimated_tokens": 1492,
+        "estimated_tokens": 1496,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch15.Defs."
       },
@@ -7502,7 +7639,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch15/L15_3_3_MinCutOptimalityCore.lean",
         "file_size_bytes": 1936,
-        "estimated_tokens": 678,
+        "estimated_tokens": 677,
         "type": "code",
         "description": "A walk records its edges as data, with its endpoints tracked in the type."
       },
@@ -7547,7 +7684,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch15/L15_1_5_BellStabilizerCertification.lean",
         "file_size_bytes": 8452,
-        "estimated_tokens": 3052,
+        "estimated_tokens": 3053,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch15.L15_1_5_BellStabilizerCertification."
       },
@@ -7607,7 +7744,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch15/L15_2_3_StabilizerMatchedCorrelation.lean",
         "file_size_bytes": 2329,
-        "estimated_tokens": 829,
+        "estimated_tokens": 830,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch15.L15_2_3_StabilizerMatchedCorrelation."
       },
@@ -7622,7 +7759,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch15/L15_2_4_LandauOperatorIdentity.lean",
         "file_size_bytes": 3351,
-        "estimated_tokens": 1176,
+        "estimated_tokens": 1177,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch15.L15_2_4_LandauOperatorIdentity."
       },
@@ -7637,7 +7774,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch15/L15_2_5_TsirelsonBound.lean",
         "file_size_bytes": 8583,
-        "estimated_tokens": 2952,
+        "estimated_tokens": 2954,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch15.L15_2_5_TsirelsonBound."
       },
@@ -7667,7 +7804,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch15/L15_3_3_MinCutOptimality.lean",
         "file_size_bytes": 1884,
-        "estimated_tokens": 655,
+        "estimated_tokens": 656,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch15.L15_3_3_MinCutOptimality."
       },
@@ -7712,7 +7849,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch15/L15_4_2_QuantumTeleportation.lean",
         "file_size_bytes": 4939,
-        "estimated_tokens": 1739,
+        "estimated_tokens": 1740,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch15.L15_4_2_QuantumTeleportation."
       },
@@ -7727,7 +7864,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch15/L15_4_3_NoSignalingMarginal.lean",
         "file_size_bytes": 3070,
-        "estimated_tokens": 1093,
+        "estimated_tokens": 1094,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch15.L15_4_3_NoSignalingMarginal."
       },
@@ -7772,7 +7909,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch15/L15_5_4_BoundaryConditionedFixedPoint.lean",
         "file_size_bytes": 5780,
-        "estimated_tokens": 2085,
+        "estimated_tokens": 2086,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch15.L15_5_4_BoundaryConditionedFixedPoint."
       },
@@ -7787,7 +7924,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch15/L15_5_5_SubEnsembleCorrelationSorting.lean",
         "file_size_bytes": 4370,
-        "estimated_tokens": 1554,
+        "estimated_tokens": 1555,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch15.L15_5_5_SubEnsembleCorrelationSorting."
       },
@@ -7832,7 +7969,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch15/T15_2_1_BellViolation.lean",
         "file_size_bytes": 7379,
-        "estimated_tokens": 2447,
+        "estimated_tokens": 2449,
         "type": "code",
         "description": "Four local conditional means evaluated against one setting-independent law."
       },
@@ -7877,7 +8014,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch15/T15_5_2_ConditionalStatePreparation.lean",
         "file_size_bytes": 2707,
-        "estimated_tokens": 932,
+        "estimated_tokens": 934,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch15.T15_5_2_ConditionalStatePreparation."
       },
@@ -7907,7 +8044,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch16/Defs.lean",
         "file_size_bytes": 1808,
-        "estimated_tokens": 618,
+        "estimated_tokens": 621,
         "type": "code",
         "description": "Two-power scalar expansion along the positive radial coordinate."
       },
@@ -7922,7 +8059,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch16/CutSectorDefs.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch16/CutSectorDefs.lean",
         "file_size_bytes": 2321,
-        "estimated_tokens": 814,
+        "estimated_tokens": 815,
         "type": "code",
         "description": "Bases for both ancillary factors are Schmidt bases. Local changes of basis are absorbed into W and V. Zero Schmidt slots are allowed."
       },
@@ -8237,7 +8374,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch16/L16_1_3_IsometricEncoding.lean",
         "file_size_bytes": 4138,
-        "estimated_tokens": 1456,
+        "estimated_tokens": 1457,
         "type": "code",
         "description": "Bundled factors can be tensored repeatedly over the resulting product indices."
       },
@@ -8267,7 +8404,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch16/L16_1_5_CodeModelEntropy.lean",
         "file_size_bytes": 11578,
-        "estimated_tokens": 4069,
+        "estimated_tokens": 4073,
         "type": "code",
         "description": "The density matrix of the normalized diagonal maximally entangled vector."
       },
@@ -8372,7 +8509,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch16/L16_2_7_CalibratedPlaquetteEntropy.lean",
         "file_size_bytes": 1949,
-        "estimated_tokens": 686,
+        "estimated_tokens": 687,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch16.L16_2_7_CalibratedPlaquetteEntropy."
       },
@@ -8402,7 +8539,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch16/L16_3_4_FiniteModeInversion.lean",
         "file_size_bytes": 12642,
-        "estimated_tokens": 4468,
+        "estimated_tokens": 4469,
         "type": "code",
         "description": "The positive-rank part of a rectangular SVD. U and V retain exactly the columns indexed by positive singular values, so zero singular slots contribute nothing."
       },
@@ -8417,7 +8554,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch16/L16_4_3_ComplementErasureDecoupling.lean",
         "file_size_bytes": 7203,
-        "estimated_tokens": 2530,
+        "estimated_tokens": 2531,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch16.L16_4_3_ComplementErasureDecoupling."
       },
@@ -8432,7 +8569,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch16/L16_4_4_WedgeOperatorPushing.lean",
         "file_size_bytes": 4360,
-        "estimated_tokens": 1522,
+        "estimated_tokens": 1523,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch16.L16_4_4_WedgeOperatorPushing."
       },
@@ -8687,7 +8824,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch16/L16_7_6_ProductEntropy.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch16/L16_7_6_ProductEntropy.lean",
         "file_size_bytes": 1020,
-        "estimated_tokens": 369,
+        "estimated_tokens": 370,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch16.L16_7_6_ProductEntropy."
       },
@@ -8762,7 +8899,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch16/L16_8_6_Replacement.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch16/L16_8_6_Replacement.lean",
         "file_size_bytes": 4406,
-        "estimated_tokens": 1595,
+        "estimated_tokens": 1596,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch16.L16_8_6_Replacement."
       },
@@ -8837,7 +8974,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch16/T16_4_2_SubregionDuality.lean",
         "file_size_bytes": 5660,
-        "estimated_tokens": 1969,
+        "estimated_tokens": 1970,
         "type": "code",
         "description": "The reference is included with the retained logical system before encoding."
       },
@@ -8882,7 +9019,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch16/T16_7_2_RecordedSectorEntropy.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch16/T16_7_2_RecordedSectorEntropy.lean",
         "file_size_bytes": 3679,
-        "estimated_tokens": 1322,
+        "estimated_tokens": 1323,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch16.T16_7_2_RecordedSectorEntropy."
       },
@@ -8912,7 +9049,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch17/AccessibleRateDefs.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch17/AccessibleRateDefs.lean",
         "file_size_bytes": 1425,
-        "estimated_tokens": 503,
+        "estimated_tokens": 502,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch17.AccessibleRateDefs."
       },
@@ -8927,7 +9064,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch17/BranchCompatibilityDefs.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch17/BranchCompatibilityDefs.lean",
         "file_size_bytes": 3677,
-        "estimated_tokens": 1305,
+        "estimated_tokens": 1304,
         "type": "code",
         "description": "G indexes just the legal snapshots in this layer. None means inactive. The accepted event set may depend on the entire snapshot."
       },
@@ -9137,7 +9274,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch17/RelayEntropyProduct.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch17/RelayEntropyProduct.lean",
         "file_size_bytes": 3001,
-        "estimated_tokens": 1084,
+        "estimated_tokens": 1085,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch17.RelayEntropyProduct."
       },
@@ -9227,7 +9364,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch17/L17_1_5_HermitianDetermination.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch17/L17_1_5_HermitianDetermination.lean",
         "file_size_bytes": 1703,
-        "estimated_tokens": 601,
+        "estimated_tokens": 600,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch17.L17_1_5_HermitianDetermination."
       },
@@ -9287,7 +9424,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch17/L17_2_6_OppositePerturbations.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch17/L17_2_6_OppositePerturbations.lean",
         "file_size_bytes": 3184,
-        "estimated_tokens": 1142,
+        "estimated_tokens": 1141,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch17.L17_2_6_OppositePerturbations."
       },
@@ -9317,7 +9454,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch17/L17_2_8_Superposition.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch17/L17_2_8_Superposition.lean",
         "file_size_bytes": 1309,
-        "estimated_tokens": 472,
+        "estimated_tokens": 471,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch17.L17_2_8_Superposition."
       },
@@ -9392,7 +9529,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch17/L17_3_7_GroupComposition.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch17/L17_3_7_GroupComposition.lean",
         "file_size_bytes": 1072,
-        "estimated_tokens": 379,
+        "estimated_tokens": 378,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch17.L17_3_7_GroupComposition."
       },
@@ -9407,7 +9544,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch17/L17_4_3_PureRestriction.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch17/L17_4_3_PureRestriction.lean",
         "file_size_bytes": 8479,
-        "estimated_tokens": 3022,
+        "estimated_tokens": 3019,
         "type": "code",
         "description": "Trace duality gives a projection intertwining all left multiplications from M."
       },
@@ -9422,7 +9559,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch17/L17_4_4_InitialDerivative.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch17/L17_4_4_InitialDerivative.lean",
         "file_size_bytes": 1878,
-        "estimated_tokens": 683,
+        "estimated_tokens": 684,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch17.L17_4_4_InitialDerivative."
       },
@@ -9452,7 +9589,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch17/L17_4_6_ExponentialConservation.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch17/L17_4_6_ExponentialConservation.lean",
         "file_size_bytes": 766,
-        "estimated_tokens": 280,
+        "estimated_tokens": 279,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch17.L17_4_6_ExponentialConservation."
       },
@@ -9467,7 +9604,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch17/L17_5_10_FirstOffset.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch17/L17_5_10_FirstOffset.lean",
         "file_size_bytes": 6770,
-        "estimated_tokens": 2439,
+        "estimated_tokens": 2441,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch17.L17_5_10_FirstOffset."
       },
@@ -9662,7 +9799,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch17/L17_6_7_TriangleRow.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch17/L17_6_7_TriangleRow.lean",
         "file_size_bytes": 3545,
-        "estimated_tokens": 1277,
+        "estimated_tokens": 1278,
         "type": "code",
         "description": "Lean 4 (Mathlib) formalization module QBDMathlib.Ch17.L17_6_7_TriangleRow."
       },
@@ -9962,7 +10099,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch17/T17_1_2_CompatibleIsometricLift.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch17/T17_1_2_CompatibleIsometricLift.lean",
         "file_size_bytes": 8926,
-        "estimated_tokens": 3205,
+        "estimated_tokens": 3204,
         "type": "code",
         "description": "Apply the criterion to the coherent sum over all accepted preimages."
       },
@@ -10037,7 +10174,7 @@
         "output_url": "/downloads/code/lean-mathlib/outputs/QBDMathlib/Ch17/T17_6_2_PredictableMovingMinimum.txt",
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch17/T17_6_2_PredictableMovingMinimum.lean",
         "file_size_bytes": 6047,
-        "estimated_tokens": 2169,
+        "estimated_tokens": 2168,
         "type": "code",
         "description": "Both ports carry the graph tag. The history may be blank."
       },
@@ -10097,9 +10234,9 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch18/Defs.lean",
         "file_size_bytes": 1533,
-        "estimated_tokens": 537,
+        "estimated_tokens": 538,
         "type": "code",
-        "description": "Paths record the directed edges traversed between fixed endpoints."
+        "description": "Directed paths are core walks on the graph with adjacency `edge`."
       },
       {
         "name": "QBDMathlib.Ch18.Defs",
@@ -10172,7 +10309,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch18/L18_3_4_BRSTPolynomialCore.lean",
         "file_size_bytes": 961,
-        "estimated_tokens": 332,
+        "estimated_tokens": 331,
         "type": "code",
         "description": "Lean 4 (Core) formalization module QBD.Ch18.L18_3_4_BRSTPolynomialCore."
       },
@@ -10427,7 +10564,7 @@
         "output_url": null,
         "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean-mathlib/QBDMathlib/Ch18/L18_3_8_DiagonalCliffordPhasesTGate.lean",
         "file_size_bytes": 5025,
-        "estimated_tokens": 1778,
+        "estimated_tokens": 1735,
         "type": "code",
         "description": "The determinant test exhibits the two eigenvalues and their projective ratio."
       },
@@ -10625,111 +10762,6 @@
         "estimated_tokens": 708,
         "type": "code",
         "description": "Anomaly factorization, cancellation of the descended variation, and the block embedding and global kernel for the indicated heterotic branch."
-      },
-      {
-        "name": "QBD.Ch01.C1_5_8_SubstrateTrajectory",
-        "filename": "C1_5_8_SubstrateTrajectory.lean",
-        "package": "core",
-        "chapter": "Ch. 1",
-        "kind": "support",
-        "section": "",
-        "url": "/downloads/code/lean/QBD/Ch01/C1_5_8_SubstrateTrajectory.lean",
-        "output_url": null,
-        "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch01/C1_5_8_SubstrateTrajectory.lean",
-        "file_size_bytes": 17156,
-        "estimated_tokens": 6197,
-        "type": "code",
-        "description": "Lean 4 (Core) formalization module QBD.Ch01.C1_5_8_SubstrateTrajectory."
-      },
-      {
-        "name": "QBD.Ch02.L2_4_3_ChordlessnessOfIsolatedCycles",
-        "filename": "L2_4_3_ChordlessnessOfIsolatedCycles.lean",
-        "package": "core",
-        "chapter": "Ch. 2",
-        "kind": "lemma",
-        "section": "2.4.3",
-        "url": "/downloads/code/lean/QBD/Ch02/L2_4_3_ChordlessnessOfIsolatedCycles.lean",
-        "output_url": null,
-        "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch02/L2_4_3_ChordlessnessOfIsolatedCycles.lean",
-        "file_size_bytes": 14191,
-        "estimated_tokens": 5160,
-        "type": "code",
-        "description": "Lean 4 (Core) formalization module QBD.Ch02.L2_4_3_ChordlessnessOfIsolatedCycles."
-      },
-      {
-        "name": "QBD.Ch03.L3_1_5_ExclusionOfCyclicPaths",
-        "filename": "L3_1_5_ExclusionOfCyclicPaths.lean",
-        "package": "core",
-        "chapter": "Ch. 3",
-        "kind": "lemma",
-        "section": "3.1.5",
-        "url": "/downloads/code/lean/QBD/Ch03/L3_1_5_ExclusionOfCyclicPaths.lean",
-        "output_url": null,
-        "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_1_5_ExclusionOfCyclicPaths.lean",
-        "file_size_bytes": 1460,
-        "estimated_tokens": 526,
-        "type": "code",
-        "description": "Lean 4 (Core) formalization module QBD.Ch03.L3_1_5_ExclusionOfCyclicPaths."
-      },
-      {
-        "name": "QBD.Ch03.L3_1_6_ExclusionOfReflexivityAndReciprocity",
-        "filename": "L3_1_6_ExclusionOfReflexivityAndReciprocity.lean",
-        "package": "core",
-        "chapter": "Ch. 3",
-        "kind": "lemma",
-        "section": "3.1.6",
-        "url": "/downloads/code/lean/QBD/Ch03/L3_1_6_ExclusionOfReflexivityAndReciprocity.lean",
-        "output_url": null,
-        "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_1_6_ExclusionOfReflexivityAndReciprocity.lean",
-        "file_size_bytes": 896,
-        "estimated_tokens": 329,
-        "type": "code",
-        "description": "Lean 4 (Core) formalization module QBD.Ch03.L3_1_6_ExclusionOfReflexivityAndReciprocity."
-      },
-      {
-        "name": "QBD.Ch03.L3_1_7_GlobalConnectivity",
-        "filename": "L3_1_7_GlobalConnectivity.lean",
-        "package": "core",
-        "chapter": "Ch. 3",
-        "kind": "lemma",
-        "section": "3.1.7",
-        "url": "/downloads/code/lean/QBD/Ch03/L3_1_7_GlobalConnectivity.lean",
-        "output_url": null,
-        "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_1_7_GlobalConnectivity.lean",
-        "file_size_bytes": 955,
-        "estimated_tokens": 349,
-        "type": "code",
-        "description": "Lean 4 (Core) formalization module QBD.Ch03.L3_1_7_GlobalConnectivity."
-      },
-      {
-        "name": "QBD.Ch03.L3_1_8_PathUniquenessAndSparsity",
-        "filename": "L3_1_8_PathUniquenessAndSparsity.lean",
-        "package": "core",
-        "chapter": "Ch. 3",
-        "kind": "lemma",
-        "section": "3.1.8",
-        "url": "/downloads/code/lean/QBD/Ch03/L3_1_8_PathUniquenessAndSparsity.lean",
-        "output_url": null,
-        "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_1_8_PathUniquenessAndSparsity.lean",
-        "file_size_bytes": 6377,
-        "estimated_tokens": 2311,
-        "type": "code",
-        "description": "Lean 4 (Core) formalization module QBD.Ch03.L3_1_8_PathUniquenessAndSparsity."
-      },
-      {
-        "name": "QBD.Ch03.L3_1_9_GlobalAcyclicity",
-        "filename": "L3_1_9_GlobalAcyclicity.lean",
-        "package": "core",
-        "chapter": "Ch. 3",
-        "kind": "lemma",
-        "section": "3.1.9",
-        "url": "/downloads/code/lean/QBD/Ch03/L3_1_9_GlobalAcyclicity.lean",
-        "output_url": null,
-        "github_url": "https://github.com/braiddynamics/qbd-portal/blob/main/code/lean/QBD/Ch03/L3_1_9_GlobalAcyclicity.lean",
-        "file_size_bytes": 2039,
-        "estimated_tokens": 750,
-        "type": "code",
-        "description": "Lean 4 (Core) formalization module QBD.Ch03.L3_1_9_GlobalAcyclicity."
       }
     ],
     "lean_bundles": [
@@ -11025,17 +11057,6 @@
       },
       {
         "folder": "repo/python",
-        "name": "10.9.5.1.py",
-        "url": "/downloads/code/repo/python/10.9.5.1.py",
-        "estimated_tokens": 4487,
-        "title": "Shor's Algorithm",
-        "description": "Shor's Algorithm",
-        "type": "code",
-        "file_size_bytes": 12131,
-        "output_url": "/downloads/code/repo/python/outputs/10.9.5.1.txt"
-      },
-      {
-        "folder": "repo/python",
         "name": "12.1.3.2.py",
         "url": "/downloads/code/repo/python/12.1.3.2.py",
         "estimated_tokens": 861,
@@ -11278,127 +11299,6 @@
       },
       {
         "folder": "repo/python",
-        "name": "19.1.7.py",
-        "url": "/downloads/code/repo/python/19.1.7.py",
-        "estimated_tokens": 2248,
-        "title": "Loop Nucleation Current",
-        "description": "Loop Nucleation Current",
-        "type": "code",
-        "file_size_bytes": 6258,
-        "output_url": "/downloads/code/repo/python/outputs/19.1.7.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "19.1.9.py",
-        "url": "/downloads/code/repo/python/19.1.9.py",
-        "estimated_tokens": 1999,
-        "title": "Bipartite Parity Phase Transition",
-        "description": "Bipartite Parity Phase Transition",
-        "type": "code",
-        "file_size_bytes": 5557,
-        "output_url": "/downloads/code/repo/python/outputs/19.1.9.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "19.2.6.py",
-        "url": "/downloads/code/repo/python/19.2.6.py",
-        "estimated_tokens": 1490,
-        "title": "Scale Factor Expansion",
-        "description": "Scale Factor Expansion",
-        "type": "code",
-        "file_size_bytes": 4144,
-        "output_url": "/downloads/code/repo/python/outputs/19.2.6.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "19.3.10.py",
-        "url": "/downloads/code/repo/python/19.3.10.py",
-        "estimated_tokens": 934,
-        "title": "de Sitter Scale Factor Growth",
-        "description": "de Sitter Scale Factor Growth",
-        "type": "code",
-        "file_size_bytes": 2603,
-        "output_url": "/downloads/code/repo/python/outputs/19.3.10.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "19.3.12.py",
-        "url": "/downloads/code/repo/python/19.3.12.py",
-        "estimated_tokens": 1093,
-        "title": "Hausdorff Dimension Flow",
-        "description": "Hausdorff Dimension Flow",
-        "type": "code",
-        "file_size_bytes": 3042,
-        "output_url": "/downloads/code/repo/python/outputs/19.3.12.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "19.3.14.py",
-        "url": "/downloads/code/repo/python/19.3.14.py",
-        "estimated_tokens": 1286,
-        "title": "Heat Kernel Spectral Walks",
-        "description": "Heat Kernel Spectral Walks",
-        "type": "code",
-        "file_size_bytes": 3582,
-        "output_url": "/downloads/code/repo/python/outputs/19.3.14.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "19.3.8.2.py",
-        "url": "/downloads/code/repo/python/19.3.8.2.py",
-        "estimated_tokens": 1144,
-        "title": "Relativistic Degrees of Freedom Counting",
-        "description": "Relativistic Degrees of Freedom Counting",
-        "type": "code",
-        "file_size_bytes": 3174,
-        "output_url": "/downloads/code/repo/python/outputs/19.3.8.2.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "19.4.6.py",
-        "url": "/downloads/code/repo/python/19.4.6.py",
-        "estimated_tokens": 1254,
-        "title": "Power Spectrum Numerical Integration",
-        "description": "Power Spectrum Numerical Integration",
-        "type": "code",
-        "file_size_bytes": 3486,
-        "output_url": "/downloads/code/repo/python/outputs/19.4.6.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "19.4.8.py",
-        "url": "/downloads/code/repo/python/19.4.8.py",
-        "estimated_tokens": 1258,
-        "title": "Langevin Slow-Roll Parameter Audit",
-        "description": "Langevin Slow-Roll Parameter Audit",
-        "type": "code",
-        "file_size_bytes": 3509,
-        "output_url": "/downloads/code/repo/python/outputs/19.4.8.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "19.5.10.py",
-        "url": "/downloads/code/repo/python/19.5.10.py",
-        "estimated_tokens": 1568,
-        "title": "Propagator Covariance Decay",
-        "description": "Propagator Covariance Decay",
-        "type": "code",
-        "file_size_bytes": 4359,
-        "output_url": "/downloads/code/repo/python/outputs/19.5.10.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "19.5.8.py",
-        "url": "/downloads/code/repo/python/19.5.8.py",
-        "estimated_tokens": 871,
-        "title": "Jacobian Eigenvalue Verification",
-        "description": "Jacobian Eigenvalue Verification",
-        "type": "code",
-        "file_size_bytes": 2426,
-        "output_url": "/downloads/code/repo/python/outputs/19.5.8.txt"
-      },
-      {
-        "folder": "repo/python",
         "name": "2.3.4.4.py",
         "url": "/downloads/code/repo/python/2.3.4.4.py",
         "estimated_tokens": 256,
@@ -11421,421 +11321,47 @@
       },
       {
         "folder": "repo/python",
-        "name": "20.1.2.2.py",
-        "url": "/downloads/code/repo/python/20.1.2.2.py",
-        "estimated_tokens": 986,
-        "title": "Steric Density Relaxation Kinetics",
-        "description": "Steric Density Relaxation Kinetics",
-        "type": "code",
-        "file_size_bytes": 2742,
-        "output_url": "/downloads/code/repo/python/outputs/20.1.2.2.txt"
-      },
-      {
-        "folder": "repo/python",
         "name": "20.1.3.2.py",
         "url": "/downloads/code/repo/python/20.1.3.2.py",
-        "estimated_tokens": 1046,
-        "title": "Topological Defect Nucleation Rate",
-        "description": "Topological Defect Nucleation Rate",
+        "estimated_tokens": 915,
+        "title": "Coupled Friedmann Reheating Integration",
+        "description": "Coupled Friedmann Reheating Integration",
         "type": "code",
-        "file_size_bytes": 2909,
+        "file_size_bytes": 2544,
         "output_url": "/downloads/code/repo/python/outputs/20.1.3.2.txt"
       },
       {
         "folder": "repo/python",
         "name": "20.2.2.2.py",
         "url": "/downloads/code/repo/python/20.2.2.2.py",
-        "estimated_tokens": 942,
+        "estimated_tokens": 287,
         "title": "Topological CP Phase Integration",
         "description": "Topological CP Phase Integration",
         "type": "code",
-        "file_size_bytes": 2617,
+        "file_size_bytes": 797,
         "output_url": "/downloads/code/repo/python/outputs/20.2.2.2.txt"
       },
       {
         "folder": "repo/python",
         "name": "20.2.4.2.py",
         "url": "/downloads/code/repo/python/20.2.4.2.py",
-        "estimated_tokens": 981,
+        "estimated_tokens": 373,
         "title": "Electroweak Sphaleron Chemical Equilibrium",
         "description": "Electroweak Sphaleron Chemical Equilibrium",
         "type": "code",
-        "file_size_bytes": 2727,
+        "file_size_bytes": 1041,
         "output_url": "/downloads/code/repo/python/outputs/20.2.4.2.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "20.3.5.1.py",
-        "url": "/downloads/code/repo/python/20.3.5.1.py",
-        "estimated_tokens": 1230,
-        "title": "Hadron Mass Splitting Kinetics",
-        "description": "Hadron Mass Splitting Kinetics",
-        "type": "code",
-        "file_size_bytes": 3413,
-        "output_url": "/downloads/code/repo/python/outputs/20.3.5.1.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "20.4.2.2.py",
-        "url": "/downloads/code/repo/python/20.4.2.2.py",
-        "estimated_tokens": 1084,
-        "title": "Weak Interaction Decoupling Scale",
-        "description": "Weak Interaction Decoupling Scale",
-        "type": "code",
-        "file_size_bytes": 3012,
-        "output_url": "/downloads/code/repo/python/outputs/20.4.2.2.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "20.4.3.2.py",
-        "url": "/downloads/code/repo/python/20.4.3.2.py",
-        "estimated_tokens": 737,
-        "title": "Freeze-Out Abundance Ratio",
-        "description": "Freeze-Out Abundance Ratio",
-        "type": "code",
-        "file_size_bytes": 2047,
-        "output_url": "/downloads/code/repo/python/outputs/20.4.3.2.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "20.4.4.2.py",
-        "url": "/downloads/code/repo/python/20.4.4.2.py",
-        "estimated_tokens": 877,
-        "title": "Deuterium Bottleneck Thermodynamics",
-        "description": "Deuterium Bottleneck Thermodynamics",
-        "type": "code",
-        "file_size_bytes": 2438,
-        "output_url": "/downloads/code/repo/python/outputs/20.4.4.2.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "20.4.5.2.py",
-        "url": "/downloads/code/repo/python/20.4.5.2.py",
-        "estimated_tokens": 870,
-        "title": "Free Neutron Survival Fraction",
-        "description": "Free Neutron Survival Fraction",
-        "type": "code",
-        "file_size_bytes": 2415,
-        "output_url": "/downloads/code/repo/python/outputs/20.4.5.2.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "20.4.6.2.py",
-        "url": "/downloads/code/repo/python/20.4.6.2.py",
-        "estimated_tokens": 939,
-        "title": "Weak Rate Normalization Operator",
-        "description": "Weak Rate Normalization Operator",
-        "type": "code",
-        "file_size_bytes": 2608,
-        "output_url": "/downloads/code/repo/python/outputs/20.4.6.2.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "20.4.7.1.py",
-        "url": "/downloads/code/repo/python/20.4.7.1.py",
-        "estimated_tokens": 1128,
-        "title": "Helium Abundance Prediction",
-        "description": "Helium Abundance Prediction",
-        "type": "code",
-        "file_size_bytes": 3139,
-        "output_url": "/downloads/code/repo/python/outputs/20.4.7.1.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "21.1.3.2.py",
-        "url": "/downloads/code/repo/python/21.1.3.2.py",
-        "estimated_tokens": 2605,
-        "title": "Ionization Fraction Evolution",
-        "description": "Ionization Fraction Evolution",
-        "type": "code",
-        "file_size_bytes": 7225,
-        "output_url": "/downloads/code/repo/python/outputs/21.1.3.2.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "21.1.5.2.py",
-        "url": "/downloads/code/repo/python/21.1.5.2.py",
-        "estimated_tokens": 2458,
-        "title": "Visibility Function Profile",
-        "description": "Visibility Function Profile",
-        "type": "code",
-        "file_size_bytes": 6822,
-        "output_url": "/downloads/code/repo/python/outputs/21.1.5.2.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "21.2.3.2.py",
-        "url": "/downloads/code/repo/python/21.2.3.2.py",
-        "estimated_tokens": 2065,
-        "title": "Sound Horizon Scale Integration",
-        "description": "Sound Horizon Scale Integration",
-        "type": "code",
-        "file_size_bytes": 5725,
-        "output_url": "/downloads/code/repo/python/outputs/21.2.3.2.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "21.2.6.2.py",
-        "url": "/downloads/code/repo/python/21.2.6.2.py",
-        "estimated_tokens": 1605,
-        "title": "Acoustic Peak Harmonic Extraction",
-        "description": "Acoustic Peak Harmonic Extraction",
-        "type": "code",
-        "file_size_bytes": 4454,
-        "output_url": "/downloads/code/repo/python/outputs/21.2.6.2.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "21.3.3.2.py",
-        "url": "/downloads/code/repo/python/21.3.3.2.py",
-        "estimated_tokens": 1880,
-        "title": "Mészáros Growth ODE Integration",
-        "description": "Mészáros Growth ODE Integration",
-        "type": "code",
-        "file_size_bytes": 5211,
-        "output_url": "/downloads/code/repo/python/outputs/21.3.3.2.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "21.3.5.2.py",
-        "url": "/downloads/code/repo/python/21.3.5.2.py",
-        "estimated_tokens": 1672,
-        "title": "Two-Fluid Baryon Infall ODE",
-        "description": "Two-Fluid Baryon Infall ODE",
-        "type": "code",
-        "file_size_bytes": 4654,
-        "output_url": "/downloads/code/repo/python/outputs/21.3.5.2.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "21.4.3.2.py",
-        "url": "/downloads/code/repo/python/21.4.3.2.py",
-        "estimated_tokens": 2301,
-        "title": "Doroshkevich Eigenvalue Monte Carlo",
-        "description": "Doroshkevich Eigenvalue Monte Carlo",
-        "type": "code",
-        "file_size_bytes": 6350,
-        "output_url": "/downloads/code/repo/python/outputs/21.4.3.2.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "21.5.3.2.py",
-        "url": "/downloads/code/repo/python/21.5.3.2.py",
-        "estimated_tokens": 1799,
-        "title": "Void Attractor Relaxation and Backreaction",
-        "description": "Void Attractor Relaxation and Backreaction",
-        "type": "code",
-        "file_size_bytes": 4982,
-        "output_url": "/downloads/code/repo/python/outputs/21.5.3.2.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "21.5.5.2.py",
-        "url": "/downloads/code/repo/python/21.5.5.2.py",
-        "estimated_tokens": 1740,
-        "title": "Spherical Cosmic Void Evacuation",
-        "description": "Spherical Cosmic Void Evacuation",
-        "type": "code",
-        "file_size_bytes": 4825,
-        "output_url": "/downloads/code/repo/python/outputs/21.5.5.2.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "21.6.3.2.py",
-        "url": "/downloads/code/repo/python/21.6.3.2.py",
-        "estimated_tokens": 2869,
-        "title": "Matter Power Spectrum and BAO",
-        "description": "Matter Power Spectrum and BAO",
-        "type": "code",
-        "file_size_bytes": 7949,
-        "output_url": "/downloads/code/repo/python/outputs/21.6.3.2.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "22.1.6.2.py",
-        "url": "/downloads/code/repo/python/22.1.6.2.py",
-        "estimated_tokens": 1385,
-        "title": "Relic Abundance Scaling",
-        "description": "Relic Abundance Scaling",
-        "type": "code",
-        "file_size_bytes": 3858,
-        "output_url": "/downloads/code/repo/python/outputs/22.1.6.2.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "22.2.5.2.py",
-        "url": "/downloads/code/repo/python/22.2.5.2.py",
-        "estimated_tokens": 1410,
-        "title": "Vacuum Creation Pressure",
-        "description": "Vacuum Creation Pressure",
-        "type": "code",
-        "file_size_bytes": 3915,
-        "output_url": "/downloads/code/repo/python/outputs/22.2.5.2.txt"
       },
       {
         "folder": "repo/python",
         "name": "22.3.5.2.py",
         "url": "/downloads/code/repo/python/22.3.5.2.py",
-        "estimated_tokens": 1369,
-        "title": "Super-GZK Relic Propagation Profile",
-        "description": "Super-GZK Relic Propagation Profile",
+        "estimated_tokens": 659,
+        "title": "Physical Jeans Scales",
+        "description": "Physical Jeans Scales",
         "type": "code",
-        "file_size_bytes": 3812,
+        "file_size_bytes": 1785,
         "output_url": "/downloads/code/repo/python/outputs/22.3.5.2.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "22.4.4.2.py",
-        "url": "/downloads/code/repo/python/22.4.4.2.py",
-        "estimated_tokens": 1434,
-        "title": "Coincidence Phase Portrait Integration",
-        "description": "Coincidence Phase Portrait Integration",
-        "type": "code",
-        "file_size_bytes": 3988,
-        "output_url": "/downloads/code/repo/python/outputs/22.4.4.2.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "23.1.9.1.py",
-        "url": "/downloads/code/repo/python/23.1.9.1.py",
-        "estimated_tokens": 1685,
-        "title": "Collapse Trajectory and Core Saturation Dynamics",
-        "description": "Collapse Trajectory and Core Saturation Dynamics",
-        "type": "code",
-        "file_size_bytes": 4683,
-        "output_url": "/downloads/code/repo/python/outputs/23.1.9.1.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "23.2.7.1.py",
-        "url": "/downloads/code/repo/python/23.2.7.1.py",
-        "estimated_tokens": 1223,
-        "title": "Horizon Syndrome Latency Dynamics",
-        "description": "Horizon Syndrome Latency Dynamics",
-        "type": "code",
-        "file_size_bytes": 3412,
-        "output_url": "/downloads/code/repo/python/outputs/23.2.7.1.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "23.3.7.1.py",
-        "url": "/downloads/code/repo/python/23.3.7.1.py",
-        "estimated_tokens": 1158,
-        "title": "Page Curve Integration Dynamics",
-        "description": "Page Curve Integration Dynamics",
-        "type": "code",
-        "file_size_bytes": 3216,
-        "output_url": "/downloads/code/repo/python/outputs/23.3.7.1.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "23.4.7.1.py",
-        "url": "/downloads/code/repo/python/23.4.7.1.py",
-        "estimated_tokens": 1714,
-        "title": "Discrete TOV Integration Dynamics",
-        "description": "Discrete TOV Integration Dynamics",
-        "type": "code",
-        "file_size_bytes": 4765,
-        "output_url": "/downloads/code/repo/python/outputs/23.4.7.1.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "23.5.8.1.py",
-        "url": "/downloads/code/repo/python/23.5.8.1.py",
-        "estimated_tokens": 1743,
-        "title": "Stabilizer Error Suppression Dynamics",
-        "description": "Stabilizer Error Suppression Dynamics",
-        "type": "code",
-        "file_size_bytes": 4833,
-        "output_url": "/downloads/code/repo/python/outputs/23.5.8.1.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "23.6.6.1.py",
-        "url": "/downloads/code/repo/python/23.6.6.1.py",
-        "estimated_tokens": 1481,
-        "title": "London Penetration Depth Dynamics",
-        "description": "London Penetration Depth Dynamics",
-        "type": "code",
-        "file_size_bytes": 4120,
-        "output_url": "/downloads/code/repo/python/outputs/23.6.6.1.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "24.1.7.1.py",
-        "url": "/downloads/code/repo/python/24.1.7.1.py",
-        "estimated_tokens": 1173,
-        "title": "Rydberg Vacuum Emulation Simulation",
-        "description": "Rydberg Vacuum Emulation Simulation",
-        "type": "code",
-        "file_size_bytes": 3255,
-        "output_url": "/downloads/code/repo/python/outputs/24.1.7.1.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "24.2.7.1.py",
-        "url": "/downloads/code/repo/python/24.2.7.1.py",
-        "estimated_tokens": 1216,
-        "title": "Trivalent Stabilizer MWPM Threshold Simulation",
-        "description": "Trivalent Stabilizer MWPM Threshold Simulation",
-        "type": "code",
-        "file_size_bytes": 3383,
-        "output_url": "/downloads/code/repo/python/outputs/24.2.7.1.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "24.3.7.1.py",
-        "url": "/downloads/code/repo/python/24.3.7.1.py",
-        "estimated_tokens": 1148,
-        "title": "Interferometric Phase Jitter Spectral Density",
-        "description": "Interferometric Phase Jitter Spectral Density",
-        "type": "code",
-        "file_size_bytes": 3190,
-        "output_url": "/downloads/code/repo/python/outputs/24.3.7.1.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "24.4.7.1.py",
-        "url": "/downloads/code/repo/python/24.4.7.1.py",
-        "estimated_tokens": 1492,
-        "title": "Gravitational Desynchronization Decoherence Rate",
-        "description": "Gravitational Desynchronization Decoherence Rate",
-        "type": "code",
-        "file_size_bytes": 4134,
-        "output_url": "/downloads/code/repo/python/outputs/24.4.7.1.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "25.2.6.1.py",
-        "url": "/downloads/code/repo/python/25.2.6.1.py",
-        "estimated_tokens": 910,
-        "title": "Transfer Matrix Gap and Trefoil Minimality",
-        "description": "Transfer Matrix Gap and Trefoil Minimality",
-        "type": "code",
-        "file_size_bytes": 2535,
-        "output_url": "/downloads/code/repo/python/outputs/25.2.6.1.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "25.3.5.1.py",
-        "url": "/downloads/code/repo/python/25.3.5.1.py",
-        "estimated_tokens": 865,
-        "title": "Poset Decimation Flow and Scale Transmutation",
-        "description": "Poset Decimation Flow and Scale Transmutation",
-        "type": "code",
-        "file_size_bytes": 2403,
-        "output_url": "/downloads/code/repo/python/outputs/25.3.5.1.txt"
-      },
-      {
-        "folder": "repo/python",
-        "name": "25.4.7.1.py",
-        "url": "/downloads/code/repo/python/25.4.7.1.py",
-        "estimated_tokens": 1080,
-        "title": "Wilson Loop Area Law and String Breaking",
-        "description": "Wilson Loop Area Law and String Breaking",
-        "type": "code",
-        "file_size_bytes": 3005,
-        "output_url": "/downloads/code/repo/python/outputs/25.4.7.1.txt"
       },
       {
         "folder": "repo/python",
@@ -11995,9 +11521,9 @@
     "repo_zip": {
       "filename": "qbd-python-sections.zip",
       "url": "/downloads/code/qbd-python-sections.zip",
-      "file_size_bytes": 144659,
+      "file_size_bytes": 62638,
       "name": "qbd-python-sections.zip",
-      "description": "All 90 Python section scripts."
+      "description": "All 44 Python section scripts."
     },
     "tests": [
       {
@@ -12110,7 +11636,7 @@
       "python": {
         "filename": "qbd-python.zip",
         "url": "/downloads/code/qbd-python.zip",
-        "file_size_bytes": 205923
+        "file_size_bytes": 123902
       },
       "engine": {
         "filename": "qbd-python-engine.zip",
@@ -12120,7 +11646,7 @@
       "sections": {
         "filename": "qbd-python-sections.zip",
         "url": "/downloads/code/qbd-python-sections.zip",
-        "file_size_bytes": 144659
+        "file_size_bytes": 62638
       }
     }
   },
@@ -12188,11 +11714,11 @@
   "indexes": {
     "definitions": {
       "url": "/data/definitions.json",
-      "count": 2275
+      "count": 2391
     },
     "references": {
       "url": "/data/references.json",
-      "count": 197
+      "count": 198
     }
   }
 }

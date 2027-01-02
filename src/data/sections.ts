@@ -27,7 +27,7 @@ export const monographSections = [
     part: "5",
     title: "5. Conclusion",
     subtitle: "Applications and Synthesis",
-    linkUrl: "/monograph/conclusion/universality/24.1",
+    linkUrl: "/monograph/conclusion/universality/26.1",
   },
   {
     part: "6",

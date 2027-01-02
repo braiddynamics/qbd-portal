@@ -23,7 +23,7 @@ sidebar_position: 0
 * [Chapter 2: Constraints (Axioms)](/monograph/category/2-axioms)
 * [Chapter 3: Object Model (Architecture)](/monograph/category/3-architecture)
 * [Chapter 4: Operations (Dynamics)](/monograph/category/4-dynamics)
-* [Chapter 5: Geometrogensis (Equilibrium)](/monograph/category/5-equilibrium)
+* [Chapter 5: Geometrogenesis (Equilibrium)](/monograph/category/5-equilibrium)
 
 ### 2. Topological Nature of Matter (The Players)
 * [Chapter 6: Tripartite Braid (Fermions)](/monograph/category/6-fermions)
@@ -45,14 +45,16 @@ sidebar_position: 0
 ### 4. Phenomenological Consequences (The Output)
 * [Chapter 19: Big Kindling (Inflation)](/monograph/category/19-inflation)
 * [Chapter 20: Hot Universe (Nucleosynthesis)](/monograph/category/20-nucleosynthesis)
-* [Chapter 21: Structured Universe (Cosmic Web)](/monograph/category/21-web)
-* [Chapter 22: Dark Sector (Relics)](/monograph/category/22-relics)
-* [Chapter 23: Singularities & Condensates (Extremes)](/monograph/category/23-extremes)
+* [Chapter 21: Dark Sector (Relics)](/monograph/category/21-relics)
+* [Chapter 22: Linear Cosmology and the Matter Spectrum (Perturbations)](/monograph/category/22-web)
+* [Chapter 23: Nonlinear Structure and the Cosmic Web (Astrophysics)](/monograph/category/23-structure)
+* [Chapter 24: Gravitational Extremes (Gravity)](/monograph/category/24-extremes)
+* [Chapter 25: Quantum Condensates (Condensed Matter)](/monograph/category/25-condensates)
 
 ### 5. Applications and Synthesis (Conclusion)
-* [Chapter 24: Operational Verification (Universality)](/monograph/category/24-universality)
-* [Chapter 25: Non-Perturbative Foundations & The Mass Gap (Derivations)](/monograph/category/25-derivations)
-* [Chapter 26: Architectural Synthesis (Synthesis)](/monograph/category/26-synthesis)
+* [Chapter 26: Operational Verification (Universality)](/monograph/category/26-universality)
+* [Chapter 27: Non-Perturbative Foundations & The Mass Gap (Derivations)](/monograph/category/27-derivations)
+* [Chapter 28: Architectural Synthesis (Synthesis)](/monograph/category/28-synthesis)
 
 ### Appendices
 * [A. External References Cited](/monograph/appendices/a-references)

@@ -69,7 +69,7 @@ The proof proceeds by exclusion, systematically disqualifying alternative algebr
 │   └── 9.1.4.3 Commentary: Candidate Elimination
 │
 └── 9.1.5 Proof: Minimal GUT Uniqueness
-    ├── 9.1.5.1 Calculation: Anomaly Check Verification
+    ├── 9.1.5.1 Example: A Diagonal Test That Misses a Cubic Anomaly
     └── 9.1.5.2 Validation: Lean 4 and Mathlib
 ```
 
@@ -280,7 +280,7 @@ Lean certifies the rank bound by extracting the imaginary diagonal entries of a 
 
 As established in **Rank Conditions** <Ref id="9.1.2" label="§9.1.2" />, a hard, non-negotiable lower bound is placed on the complexity of the unifying gauge group. In Lie algebra theory, the "rank" of a group corresponds directly to the number of mutually commuting generators. In physics terms this translates to the number of quantum numbers that can be simultaneously conserved and measured. The Standard Model requires the conservation of four distinct charges: the two diagonal generators of color ($T_3, T_8$), the third component of weak isospin ($T_3$), and the hypercharge ($Y$). This implies that the "diagonal bandwidth" of the unification group must be at least 4.
 
-This constraint is not merely an algebraic technicality; it is a topological constraint on the connectivity of the underlying braid. If the group had a rank of 3 (like $SU(4)$), it would be geometrically impossible to distinguish a quark from a lepton while simultaneously maintaining color conservation; the "address space" of the particle would be too small to encode all necessary information. <Cite id="A.117" label="(Sachs, 1962)" /> systematically explored the properties of graph spectra related to Lie algebras, providing the mathematical groundwork for linking the discrete connectivity of graphs to the continuous symmetries of rank-constrained groups. His work illustrates that the dimensionality of the "hole structure" in the graph (the rank) dictates the complexity of the symmetries it can support. Consequently, the minimal simple group that satisfies this rank-4 condition is $SU(5)$. This provides a group-theoretical justification for the 5-ribbon braid model: fewer than 5 ribbons cannot generate enough diagonal operators to label the particles of the Standard Model.
+This constraint is not merely an algebraic technicality; it is a topological constraint on the connectivity of the underlying braid. If the group had a rank of 3 (like $SU(4)$), it would be geometrically impossible to distinguish a quark from a lepton while simultaneously maintaining color conservation; the "address space" of the particle would be too small to encode all necessary information. <Cite id="A.161" label="(Sachs, 1962)" /> systematically explored the properties of graph spectra related to Lie algebras, providing the mathematical groundwork for linking the discrete connectivity of graphs to the continuous symmetries of rank-constrained groups. His work illustrates that the dimensionality of the "hole structure" in the graph (the rank) dictates the complexity of the symmetries it can support. Consequently, the minimal simple group that satisfies this rank-4 condition is $SU(5)$. This provides a group-theoretical justification for the 5-ribbon braid model: fewer than 5 ribbons cannot generate enough diagonal operators to label the particles of the Standard Model.
 
 The rank comparison applies to the compact gauge-group embedding stated in the argument. A finite central quotient of the Standard Model product changes its global topology but not its Lie-algebra rank, so the same lower bound remains available at that level. Rank sufficiency is only a necessary condition: it does not identify a unique target group, produce a chiral matter representation or establish anomaly cancellation for any proposed physical spectrum.
 
@@ -713,7 +713,7 @@ Lean certifies the Weyl-group criterion for each of the five classified types. S
 
 The selection rule concerns irreducible representations of compact groups. The rank-four list contains five simple Lie types. In the four eliminated cases the longest Weyl element acts by negation on the whole weight space, so dualization leaves every allowed highest weight unchanged. This covers both the real and pseudoreal possibilities, including the vector and spin representations in type $D_4$.
 
-For type $A_4$ the central action distinguishes the fundamental from its conjugate <Cite id="A.45" label="(Etingof, 2024)" />. That provides the required complex representation for the specified filter. The defining representation and its dual carry inverse characters of the center of $SU(5)$, which are distinct on a generator. Establishing a physical unification model further requires a matter assignment and a representation of microscopic dynamics. The filter isolates the rank-four candidate under that requirement (**Candidate Elimination** <Ref id="9.1.4" label="§9.1.4" />).
+For type $A_4$ the central action distinguishes the fundamental from its conjugate <Cite id="A.57" label="(Etingof, 2024)" />. That provides the required complex representation for the specified filter. The defining representation and its dual carry inverse characters of the center of $SU(5)$, which are distinct on a generator. Establishing a physical unification model further requires a matter assignment and a representation of microscopic dynamics. The filter isolates the rank-four candidate under that requirement (**Candidate Elimination** <Ref id="9.1.4" label="§9.1.4" />).
 
 ---
 
@@ -802,83 +802,45 @@ This boundary calculation and the low-energy running benchmark use different pre
 
 Q.E.D.
 
-### 9.1.5.1 Calculation: Anomaly Check Verification {#9.1.5.1}
+### 9.1.5.1 Example: A Diagonal Test That Misses a Cubic Anomaly {#9.1.5.1}
 
-:::note[**Computational Verification of Cubic Anomaly Cancellation due to SU(5) Representations**]
+:::tip[**Two Generators Distinguish a Canceled Trace from an Accidental Zero**]
 :::
 
-Verification of the anomaly freedom condition established in the **Minimal GUT Uniqueness** <Ref id="9.1.5" label="§9.1.5" /> is based on the following protocols:
+**I. The Same Zero for Two Matter Assignments**
 
-1.  **Coefficient Definition:** The algorithm defines the symbolic anomaly coefficients for $SU(N)$ representations, where the fundamental has weight $A=1$, the antifundamental $A=-1$, and the antisymmetric tensor $A = N-4$.
-2.  **Substitution:** The protocol substitutes $N=5$ into the symbolic expressions to derive the specific coefficients for the $\mathbf{\bar{5}}$ and $\mathbf{10}$ representations.
-3.  **Summation:** The simulation computes the total anomaly $\Sigma A = A(\mathbf{\bar{5}}) + A(\mathbf{10})$ to verify that the net result vanishes identically. This verifies the result established in  **Minimal GUT Uniqueness** <Ref id="9.1.5" label="§9.1.5" />.
+Compare $\overline{\mathbf5}\oplus\mathbf{10}$ with $\mathbf5\oplus\mathbf{10}$ for $SU(5)$. Use traceless Hermitian generators. For diagonal entries $x_i$ the fundamental weights evaluate to $x_i$, the conjugate weights to $-x_i$ and the exterior-square weights to $x_i+x_j$ for $i<j$. The cubic trace sums the cubes of these values (**Minimal GUT Uniqueness** <Ref id="9.1.5" label="§9.1.5" />).
 
-```python
-import sympy as sp
+Take $X=\operatorname{diag}(1,-1,0,0,0)$. The two nonzero fundamental entries cancel after cubing. In the exterior square each nonzero entry pairs with three zeros, while the pair $(1,-1)$ contributes zero. Hence
 
-def verify_su5_anomaly_cancellation():
-    """
-    Verification of Cubic Anomaly Cancellation in Minimal SU(5)
+$$
+\operatorname{Tr}_{\mathbf{10}}(X^3)=3(1)^3+3(-1)^3+4(0)^3=0 .
+$$
 
-    The anomaly coefficient A(R) for a representation R in SU(N) is:
-    - A(fund) = 1
-    - A(antifund) = -1
-    - A(antisymmetric 2-tensor) = N - 4
+All three individual traces vanish. This test gives the same answer for either choice of the five-dimensional representation.
 
-    For SU(5), the fermion generation fits into \bar{5} + 10.
-    We compute A(\bar{5}) + A(10) and confirm exact cancellation.
-    """
-    print("=" * 70)
-    print("COMPUTATIONAL VERIFICATION: SU(5) ANOMALY CANCELLATION")
-    print("Minimal Chiral Generation in \\bar{5} ⊕ 10 Representations")
-    print("=" * 70)
+**II. A Generator That Separates the Blocks**
 
-    # Symbolic definition
-    N = sp.symbols('N', integer=True, positive=True)
-    A_fund = 1
-    A_antifund = -sp.Integer(1)
-    A_antisym = N - 4
+Take $D=\operatorname{diag}(-2,-2,-2,3,3)$, with trace $-6+6=0$. The fundamental cubic trace is $3(-2)^3+2(3)^3=30$. Conjugation reverses its sign. Group the ten unordered pairs by the blocks containing their indices.
 
-    # Evaluate at N=5 (SU(5))
-    N_val = 5
-    A_5bar = A_antifund
-    A_10 = A_antisym.subs(N, N_val)
+| Pair | Multiplicity | Weight | Cubic contribution |
+| --- | --- | --- | --- |
+| Both in the first block | 3 | $-4$ | $-192$ |
+| One in each block | 6 | $1$ | $6$ |
+| Both in the second block | 1 | $6$ | $216$ |
 
-    total = A_5bar + A_10
+The exterior-square trace is $-192+6+216=30$.
 
-    print(f"\nAnomaly Coefficients (SU(5)):")
-    print(f"  A(\\bar{{5}})   = {A_5bar}")
-    print(f"  A(10)        =  {A_10}")
-    print(f"  Total        =  {total}")
-    print("-" * 50)
+**III. Reversing One Representation**
 
-    if total == 0:
-        print("RESULT: Exact cancellation confirmed.")
-    else:
-        print("RESULT: Anomaly detected – invalid unification.")
+Keep the generator and exterior square fixed. The combined cubic traces are
 
-if __name__ == "__main__":
-    verify_su5_anomaly_cancellation()
-```
+$$
+\mathcal A_{\overline{\mathbf5}\oplus\mathbf{10}}(D)=-30+30=0,\qquad
+\mathcal A_{\mathbf5\oplus\mathbf{10}}(D)=30+30=60 .
+$$
 
-**Simulation Results:**
-
-```text
-======================================================================
-COMPUTATIONAL VERIFICATION: SU(5) ANOMALY CANCELLATION
-Minimal Chiral Generation in \bar{5} ⊕ 10 Representations
-======================================================================
-
-Anomaly Coefficients (SU(5)):
-  A(\bar{5})   = -1
-  A(10)        =  1
-  Total        =  0
---------------------------------------------------
-RESULT: Exact cancellation confirmed.
-```
-
-**Conclusion:**
-The symbolic evaluation yields $A(\mathbf{\bar{5}}) = -1$ and $A(\mathbf{10}) = 1$. The summation results in a total anomaly of exactly 0. This confirms that the combination of the antifundamental and antisymmetric tensor representations in $SU(5)$ satisfies the renormalizability constraint without requiring additional mirror fermions.
+The generator $X$ hides the change of representation because its weights already occur in opposite pairs. A single nonzero value at $D$ rules out cancellation for the second assignment. Establishing cancellation for the first requires the identity for arbitrary generators in the proof.
 
 ### 9.1.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#9.1.5.2}
 
@@ -998,20 +960,20 @@ We introduce the **Penta-Ribbon Braid** and explicit candidate five-state encodi
 
 The **Penta-Ribbon Braid** is herein defined as the composite topological structure comprising exactly five interacting, framed world-tubes, denoted $\{R_1, R_2, R_3, R_4, R_5\}$, embedded within the four-dimensional causal graph $G_t$. The adjacent crossing structure is indexed by four local rewrite rules $\{\mathcal{R}_1, \mathcal{R}_2, \mathcal{R}_3, \mathcal{R}_4\}$, which correspond to the elementary crossing operations between adjacent ribbons. These operations are subject to the **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />, maintaining the global topological invariants of the Braid Group $B_5$ while the candidate five-state encoding and its physical control hypotheses are specified separately below.
 
-The excerpt formalizes the five-strand braid-word quotient. Framing, the graph embedding, and admission of the graph rewrites are additional data.
+The excerpt formalizes the five-strand braid-word quotient on the signed crossing words of `QBD.Ch06.Defs` specialized to five strands. Framing, the graph embedding, and admission of the graph rewrites are additional data.
 
 **Lean 4 (`QBD.Ch09.Defs`):**
 ```lean
 abbrev Generator := Fin 4
 
-abbrev BraidWord := List (Generator × Bool)
+abbrev BraidWord := Ch06.BraidWord 5
 
 inductive BraidEq : BraidWord → BraidWord → Prop
   | refl (w) : BraidEq w w
   | symm : BraidEq u v → BraidEq v u
   | trans : BraidEq u v → BraidEq v w → BraidEq u w
   | append : BraidEq u v → BraidEq x y → BraidEq (u ++ x) (v ++ y)
-  | cancel (i : Generator) (s : Bool) : BraidEq [(i,s), (i,!s)] []
+  | cancel (i : Generator) (s : Bool) : BraidEq [⟨i, s⟩, ⟨i, !s⟩] []
   | distant (i j) : Distant i j →
       BraidEq [positive i, positive j] [positive j, positive i]
   | adjacent (i : Fin 3) :
@@ -1067,7 +1029,7 @@ THE PENTA-RIBBON BRAID (SU(5) Topology)
 
 The five-strand braid supplies the topological setting for the candidate represented sector (**Penta-Ribbon** <Ref id="9.2.1" label="§9.2.1" />). The model proposes a common ribbon structure for the matter multiplets, but the five-coordinate representation and its physical interpretation require explicit encoding data. The four adjacency labels index neighboring exchange directions. The enlarged compact Lie algebra additionally requires the admitted diagonal imbalance controls; four symmetric exchanges alone have the smaller ten-dimensional closure.
 
-This approach resonates with the seminal work of <Cite id="A.145" label="(Witten, 1989)" />, who demonstrated how Chern-Simons theory on 3-manifolds (specifically the knot complement) generates the quantum invariants of knots. Witten effectively linked the topology of braids to the Hilbert spaces of quantum field theories. In QBD, this relationship is inverted: the "quantum field" is simply the local state of the graph, and the "knot invariants" (like crossing number and writhe) become the conserved quantum numbers of the particle (mass, charge, spin). By defining matter this way, the theory moves away from point particles to extended, relational structures. A "particle" is no longer a dimensionless dot; it is a specific, stable braiding pattern of this 5-strand cable. Through the **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />, this cable is prevented from tangling into acausal knots (closed timelike curves), preserving the logical consistency of the particle's history.
+This approach resonates with the seminal work of <Cite id="A.191" label="(Witten, 1989)" />, who demonstrated how Chern-Simons theory on 3-manifolds (specifically the knot complement) generates the quantum invariants of knots. Witten effectively linked the topology of braids to the Hilbert spaces of quantum field theories. In QBD, this relationship is inverted: the "quantum field" is simply the local state of the graph, and the "knot invariants" (like crossing number and writhe) become the conserved quantum numbers of the particle (mass, charge, spin). By defining matter this way, the theory moves away from point particles to extended, relational structures. A "particle" is no longer a dimensionless dot; it is a specific, stable braiding pattern of this 5-strand cable. Through the **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />, this cable is prevented from tangling into acausal knots (closed timelike curves), preserving the logical consistency of the particle's history.
 
 ---
 
@@ -1265,21 +1227,18 @@ The proof proceeds by construction, assembling the supporting results in their s
 │
 ├── 9.2.7 Lemma: Diagonal Encoded Action
 │   ├── 9.2.7.1 Proof: Diagonal Encoded Action
-│   ├── 9.2.7.2 Calculation: Diagonal Intertwining on Both Encodings
-│   ├── 9.2.7.3 Validation: Lean 4 Core
-│   └── 9.2.7.4 Commentary: Module Occupation Coordinates
+│   ├── 9.2.7.2 Validation: Lean 4 Core
+│   └── 9.2.7.3 Commentary: Module Occupation Coordinates
 │
 ├── 9.2.8 Lemma: Diagonal Sector Preservation
 │   ├── 9.2.8.1 Proof: Diagonal Sector Preservation
-│   ├── 9.2.8.2 Calculation: Zero Off-Code Action
-│   ├── 9.2.8.3 Validation: Lean 4 Core
-│   └── 9.2.8.4 Commentary: Exact Diagonal Invariance
+│   ├── 9.2.8.2 Validation: Lean 4 Core
+│   └── 9.2.8.3 Commentary: Exact Diagonal Invariance
 │
 ├── 9.2.9 Lemma: Constraint Compatibility
 │   ├── 9.2.9.1 Proof: Constraint Compatibility
-│   ├── 9.2.9.2 Calculation: Signed Stabilizer Commutation
-│   ├── 9.2.9.3 Validation: Lean 4 Core
-│   └── 9.2.9.4 Commentary: Validity and Signed Checks
+│   ├── 9.2.9.2 Validation: Lean 4 Core
+│   └── 9.2.9.3 Commentary: Validity and Signed Checks
 │
 ├── 9.2.10 Lemma: Encoded Control Correspondence
 │   ├── 9.2.10.1 Proof: Encoded Control Correspondence
@@ -1289,9 +1248,8 @@ The proof proceeds by construction, assembling the supporting results in their s
 │
 ├── 9.2.11 Lemma: Closed Lie Algebra
 │   ├── 9.2.11.1 Proof: Closed Lie Algebra
-│   ├── 9.2.11.2 Calculation: Exact SU(5) Closure
-│   ├── 9.2.11.3 Validation: Lean 4 and Mathlib
-│   └── 9.2.11.4 Commentary: Closure of Unified Force
+│   ├── 9.2.11.2 Validation: Lean 4 and Mathlib
+│   └── 9.2.11.3 Commentary: Closure of Unified Force
 │
 ├── 9.2.12 Lemma: Anti-Fundamental Multiplet
 │   ├── 9.2.12.1 Proof: Anti-Fundamental Multiplet
@@ -1305,7 +1263,8 @@ The proof proceeds by construction, assembling the supporting results in their s
 │   └── 9.2.13.3 Commentary: Matter Topology
 │
 └── 9.2.14 Proof: Topological Unification
-    └── 9.2.14.1 Validation: Lean 4 and Mathlib
+    ├── 9.2.14.1 Example: A Missing Exchange between States Three and Four
+    └── 9.2.14.2 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -1373,7 +1332,11 @@ Type-theoretic certification of the five-strand distant Artin commutativity and 
 3.  **Scope Boundary:** This Core module certifies discrete braid-word and register commutativity; commuting skew-Hermitian generators induced by commuting one-parameter unitary groups are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="9.2.10.2" label="§9.2.10.2" />.
 
 ```lean
-import QBD.Ch09.Defs
+module
+
+public import QBD.Ch09.Defs
+
+@[expose] public section
 
 namespace QBD.Ch09
 
@@ -1381,7 +1344,7 @@ def strandSwap (i : Generator) (x : Fin 5) : Fin 5 :=
   if x = i.castSucc then i.succ else if x = i.succ then i.castSucc else x
 
 def strandAction (w : BraidWord) : Fin 5 → Fin 5 :=
-  w.foldr (fun letter next x => strandSwap letter.1 (next x)) id
+  w.foldr (fun letter next x => strandSwap letter.index (next x)) id
 
 private theorem strandAction_append (u v : BraidWord) (x : Fin 5) :
     strandAction (u ++ v) x = strandAction u (strandAction v x) := by
@@ -1515,7 +1478,11 @@ Type-theoretic certification of the lifted five-strand Artin and Yang-Baxter rel
 3.  **Scope Boundary:** The Core proof covers reversible basis permutations and their linear action on register coefficients. Encoded complex matrix-unit commutation is verified in the Mathlib unification assembly.
 
 ```lean
-import QBD.Ch09.L9_2_5_DistantCommutativity
+module
+
+public import QBD.Ch09.L9_2_5_DistantCommutativity
+
+@[expose] public section
 
 namespace QBD.Ch09
 
@@ -1756,145 +1723,7 @@ $$
 
 Q.E.D.
 
-### 9.2.7.2 Calculation: Diagonal Intertwining on Both Encodings {#9.2.7.2}
-
-:::note[**Verification of Diagonal Intertwining on Both Encodings via Exact Arithmetic**]
-:::
-
-Verification of the relations established in the **Diagonal Encoded Action** <Ref id="9.2.7.1" label="§9.2.7.1" /> is based on the following protocols: The graph inputs are exactly the two defined candidate word families (**Candidate Ribbon Encoding** <Ref id="9.2.2" label="§9.2.2" />). This numerical verification is based on the following protocols:
-
-1.  **Encoding:** The standalone calculation builds the five $35$-vertex occupation patch graphs and the five $130$-vertex signed-rung graphs with active bits defined relative to the baseline `0x99`.
-2.  **Comparison:** Exact sparse matrix and rational evaluations check $\widehat N_r|G_j\rangle = \delta_{rj}|G_j\rangle$ and verify the intertwining identities $\widehat Z_k W = W Z_k$ across all four adjacent pairs $k = 1, \ldots, 4$.
-3.  **Certification:** The recorded counts confirm exact diagonal intertwining on both encodings while leaving physical Hamiltonian admission as a separate hypothesis.
-
-```python
-# §9.2.7.2  -  Diagonal action and intertwining on occupation and rung encodings
-# Checks: N_r |G_j> = delta_{rj} |G_j> and Z_hat_k W = W Z_k on both encodings.
-from fractions import Fraction
-import networkx as nx
-from sympy import SparseMatrix, zeros
-
-
-class RibbonPatch:
-    def background(self):
-        graph = nx.DiGraph()
-        graph.add_nodes_from(range(35))
-        graph.add_edges_from(
-            ((7 * r + t, 7 * r + t + 1) for r in range(5) for t in range(6)), H=0
-        )
-        graph.add_edges_from(((7 * r, 7 * (r + 1)) for r in range(4)), H=0)
-        return graph
-
-    def graph(self, mask):
-        graph = self.background()
-        faces = [(r, t) for r in range(5) for t in range(4)]
-        faces += [(r, 4) for r in range(5) if mask & (1 << r)]
-        for r, t in faces:
-            u, v = 7 * r + t + 2, 7 * r + t
-            stamp = 1 + max((d["H"] for _, _, d in graph.in_edges(u, data=True)), default=0)
-            graph.add_edge(u, v, H=stamp)
-        return graph
-
-
-def encode_five_states(marked):
-    graph = nx.DiGraph()
-    graph.add_nodes_from(range(130))
-    paths = {
-        0: (0, 10, 11),
-        1: (1, 12, 13),
-        2: (2, 14, 15, 16, 17, 18, 19),
-        3: (3, 20, 21, 22, 23, 24, 25),
-    }
-    local = [(2, 6), (6, 7), (7, 3), (6, 0), (6, 1), (7, 8), (8, 4), (7, 9), (9, 5)]
-    local += [(a, b) for path in paths.values() for a, b in zip(path, path[1:])]
-    for r in range(5):
-        off = 26 * r
-        graph.add_edges_from(((off + a, off + b) for a, b in local), H=0)
-        if r:
-            graph.add_edge(off - 26 + 6, off + 6, H=0)
-
-    def add(u, v):
-        stamp = 1 + max((d["H"] for _, _, d in graph.in_edges(u, data=True)), default=0)
-        graph.add_edge(u, v, H=stamp)
-
-    for r in range(5):
-        off = 26 * r
-        for u, v in ((3, 6), (7, 2), (4, 7), (5, 7)):
-            add(off + u, off + v)
-        for port in (1, 3):
-            path = paths[port]
-            for k in range(len(path) - 1, 1, -2):
-                add(off + path[k], off + path[k - 2])
-        for inputs, outputs in (((0, 1), (2, 3)), ((2, 3), (4, 5))):
-            targets = outputs[::-1] if r == marked else outputs
-            for u, v in zip(inputs, targets):
-                add(off + u, off + v)
-    return graph
-
-
-BASE_PATTERN = sum(0x99 << (8 * r) for r in range(5))
-ACTIVE_EDGES = tuple(
-    (26 * r + a, 26 * r + b)
-    for r in range(5)
-    for a, b in ((0, 2), (0, 3), (1, 2), (1, 3), (2, 4), (2, 5), (3, 4), (3, 5))
-)
-
-
-def rung_occupation(word, module):
-    return sum(
-        (
-            Fraction(1 - ((-1) ** ((BASE_PATTERN >> bit) & 1)) * ((-1) ** ((word >> bit) & 1)), 2)
-            for bit in range(8 * module, 8 * module + 8)
-        ),
-        Fraction(),
-    ) / 8
-
-
-patch = RibbonPatch()
-w_occ = SparseMatrix(32, 5, {(1 << r, r): 1 for r in range(5)})
-for j in range(5):
-    g_occ = patch.graph(1 << j)
-    assert g_occ.number_of_nodes() == 35
-    occ_vec = [int(g_occ.has_edge(7 * r + 6, 7 * r + 4)) for r in range(5)]
-    assert occ_vec == [int(r == j) for r in range(5)]
-
-for k in range(4):
-    nk = SparseMatrix(32, 32, {(w, w): 1 for w in range(32) if w & (1 << k)})
-    nk1 = SparseMatrix(32, 32, {(w, w): 1 for w in range(32) if w & (1 << (k + 1))})
-    z_mat = zeros(5)
-    z_mat[k, k], z_mat[k + 1, k + 1] = 1, -1
-    assert (nk - nk1) * w_occ == w_occ * z_mat
-
-rung_words = []
-for j in range(5):
-    g_rung = encode_five_states(j)
-    assert g_rung.number_of_nodes() == 130
-    word = sum(1 << bit for bit, edge in enumerate(ACTIVE_EDGES) if g_rung.has_edge(*edge))
-    assert (word ^ BASE_PATTERN) == (0xFF << (8 * j))
-    rung_words.append(word)
-    assert [rung_occupation(word, r) for r in range(5)] == [int(r == j) for r in range(5)]
-
-for k in range(4):
-    assert [rung_occupation(w, k) - rung_occupation(w, k + 1) for w in rung_words] == [
-        int(j == k) - int(j == k + 1) for j in range(5)
-    ]
-
-print("encoding   | vertices | selected states | intertwining pairs")
-print("occupation | 35       | 5               | 4")
-print("rung       | 130      | 5               | 4")
-```
-
-**Simulation Results:**
-```text
-encoding   | vertices | selected states | intertwining pairs
-occupation | 35       | 5               | 4
-rung       | 130      | 5               | 4
-```
-
-**Conclusion:**
-Both the $35$-vertex occupation family and the $130$-vertex signed-rung family exhibit exact occupation eigenvalues $\delta_{rj}$ across all five selected configurations and satisfy $\widehat Z_k W = W Z_k$ across all four adjacent pairs. The recorded exact values validate the diagonal intertwining derivation in the proof.
-
-### 9.2.7.3 Type-Theoretic Validation via Lean 4 Core {#9.2.7.3}
+### 9.2.7.2 Type-Theoretic Validation via Lean 4 Core {#9.2.7.2}
 
 :::note[**Lean 4 Encoding of Diagonal Encoded Action via Occupation and Rung-Word Intertwining**]
 :::
@@ -1906,7 +1735,11 @@ Type-theoretic certification of the diagonal occupation-number, rung-number, and
 3.  **Scope Boundary:** Intertwining is certified on the finite discrete occupation and rung basis states. Continuous complex phase exponentials are certified separately in the Mathlib control-correspondence module.
 
 ```lean
-import QBD.Ch09.Defs
+module
+
+public import QBD.Ch09.Defs
+
+@[expose] public section
 
 namespace QBD.Ch09
 
@@ -2001,6 +1834,118 @@ theorem diagonal_intertwining (e : Encoding Word) (k : Fin 4) (v : State (Fin 5)
     simp [diagonal, encode_apply, imbalance, logicalImbalance, e.occupancy_word]
   · simp [diagonal, encode, h]
 
+-- Directed edge predicate of the 35-vertex 5-ribbon occupation graph.
+def occEdge (j : Fin 5) (u v : Fin 35) : Bool :=
+  let r := u.val / 7
+  let t := u.val % 7
+  let bgChain := t < 6 && v.val == u.val + 1
+  let bgBridge := r < 4 && t == 0 && v.val == 7 * (r + 1)
+  let fixedFace := 2 ≤ t && t < 6 && v.val + 2 == u.val
+  let markedFace := r == j.val && t == 6 && v.val == 7 * r + 4
+  bgChain || bgBridge || fixedFace || markedFace
+
+-- Readout of the 5-bit occupation word from the active faces of a 35-vertex graph.
+def occReadout (e : Fin 35 → Fin 35 → Bool) : OccupationWord :=
+  fun r => e ⟨7 * r.val + 6, by omega⟩ ⟨7 * r.val + 4, by omega⟩
+
+-- Local background directed edges inside one 26-vertex rung gadget block.
+def rungLocalEdges : List (Nat × Nat) :=
+  [(2, 6), (6, 7), (7, 3), (6, 0), (6, 1), (7, 8), (8, 4), (7, 9), (9, 5),
+   (0, 10), (10, 11), (1, 12), (12, 13),
+   (2, 14), (14, 15), (15, 16), (16, 17), (17, 18), (18, 19),
+   (3, 20), (20, 21), (21, 22), (22, 23), (23, 24), (24, 25)]
+
+-- Fixed feedback directed edges inside one 26-vertex rung gadget block.
+def rungFeedbackEdges : List (Nat × Nat) :=
+  [(3, 6), (7, 2), (4, 7), (5, 7), (13, 1), (25, 23), (23, 21), (21, 3)]
+
+-- Active (switched) vertex pair inside a 26-vertex block for each rung readout bit.
+def rungActivePair : Fin 8 → Nat × Nat
+  | 0 => (0, 2) | 1 => (0, 3) | 2 => (1, 2) | 3 => (1, 3)
+  | 4 => (2, 4) | 5 => (2, 5) | 6 => (3, 4) | 7 => (3, 5)
+
+-- Directed edge predicate of the 130-vertex signed-rung graph for basis state j.
+def rungEdge (j : Fin 5) (u v : Fin 130) : Bool :=
+  let r := u.val / 26
+  let a := u.val % 26
+  let sameBlock := v.val / 26 == r
+  let b := v.val % 26
+  let bridge := r < 4 && a == 6 && v.val == 26 * (r + 1) + 6
+  let localOrFb := sameBlock &&
+    (rungLocalEdges.contains (a, b) || rungFeedbackEdges.contains (a, b))
+  let switched :=
+    if r == j.val then [(0, 3), (1, 2), (2, 5), (3, 4)]
+    else [(0, 2), (1, 3), (2, 4), (3, 5)]
+  let active := sameBlock && switched.contains (a, b)
+  bridge || localOrFb || active
+
+-- Readout of the 5x8-bit rung word from the active edges of a 130-vertex graph.
+def rungReadout (e : Fin 130 → Fin 130 → Bool) : RungWord :=
+  fun r m =>
+    have hp : (rungActivePair m).1 < 26 ∧ (rungActivePair m).2 < 26 := by
+      revert m; decide
+    e ⟨26 * r.val + (rungActivePair m).1, by omega⟩
+      ⟨26 * r.val + (rungActivePair m).2, by omega⟩
+
+/-- Reading the active faces of the 35-vertex occupation graph recovers `occupationWord j`. -/
+theorem occ_readout_eq (j : Fin 5) : occReadout (occEdge j) = occupationWord j := by
+  funext r
+  revert j r
+  decide
+
+/-- Reading the active edges of the 130-vertex signed-rung graph recovers `rungWord j`. -/
+theorem rung_readout_eq (j : Fin 5) : rungReadout (rungEdge j) = rungWord j := by
+  funext r m
+  revert j r m
+  decide
+
+/-- XORing the 130-vertex rung readout with the reference pattern `0x99` isolates state `j`. -/
+theorem rung_readout_xor_reference (j r : Fin 5) (m : Fin 8) :
+    xor (rungReadout (rungEdge j) r m) (referenceBit m) = marked r j := by
+  rw [rung_readout_eq, rungWord]
+  cases referenceBit m <;> cases marked r j <;> rfl
+
+/-- The occupation number operator acts as `δ_{r,j}` on the 35-vertex graph readout. -/
+theorem occ_graph_number (r j : Fin 5) :
+    occupationNumber r (occReadout (occEdge j)) = if r = j then 1 else 0 := by
+  rw [occ_readout_eq, occupation_number_word]
+
+/-- The rung number operator acts as `δ_{r,j}` on the 130-vertex graph readout. -/
+theorem rung_graph_number (r j : Fin 5) :
+    rungNumber r (rungReadout (rungEdge j)) = if r = j then 1 else 0 := by
+  rw [rung_readout_eq, rung_number_word]
+
+/-- Diagonal occupation action on the 35-vertex graph basis ket yields eigenvalue `δ_{r,j}`. -/
+theorem occ_graph_ket [DecidableEq OccupationWord] (r j : Fin 5) :
+    diagonal (occupationEncoding.occupancy r) (ket (occReadout (occEdge j))) =
+      fun w => (if r = j then 1 else 0) * ket (occReadout (occEdge j)) w := by
+  rw [occ_readout_eq]
+  exact occupation_ket occupationEncoding r j
+
+/-- Diagonal rung action on the 130-vertex graph basis ket yields eigenvalue `δ_{r,j}`. -/
+theorem rung_graph_ket [DecidableEq RungWord] (r j : Fin 5) :
+    diagonal (rungEncoding.occupancy r) (ket (rungReadout (rungEdge j))) =
+      fun w => (if r = j then 1 else 0) * ket (rungReadout (rungEdge j)) w := by
+  rw [rung_readout_eq]
+  exact occupation_ket rungEncoding r j
+
+/-- Imbalance on the 35-vertex graph readout matches the logical operator `Z_k`. -/
+theorem occ_graph_imbalance (k : Fin 4) (j : Fin 5) :
+    imbalance occupationEncoding k (occReadout (occEdge j)) = logicalImbalance k j := by
+  rw [occ_readout_eq]
+  simp [imbalance, logicalImbalance, occupationEncoding, occupation_number_word]
+
+/-- Imbalance on the 130-vertex graph readout matches the logical operator `Z_k`. -/
+theorem rung_graph_imbalance (k : Fin 4) (j : Fin 5) :
+    imbalance rungEncoding k (rungReadout (rungEdge j)) = logicalImbalance k j := by
+  rw [rung_readout_eq]
+  simp [imbalance, logicalImbalance, rungEncoding, rung_number_word]
+
+#print axioms occ_readout_eq
+#print axioms rung_readout_eq
+#print axioms occ_graph_ket
+#print axioms rung_graph_ket
+
 end QBD.Ch09
 ```
 
@@ -2008,7 +1953,7 @@ end QBD.Ch09
 
 The machine-checked proofs verify exact occupation-number and rung-number evaluations and establish diagonal intertwining between the occupation-word and rung-word encodings. Continuous complex phase-gate exponentials are certified via Mathlib. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the diagonal-action claims of **Diagonal Encoded Action** <Ref id="9.2.7" label="§9.2.7" />.
 
-### 9.2.7.4 Commentary: Module Occupation Coordinates {#9.2.7.4}
+### 9.2.7.3 Commentary: Module Occupation Coordinates {#9.2.7.3}
 
 :::info[**Interpretation of Module Occupation Coordinates in the Encoded Framework**]
 :::
@@ -2177,90 +2122,7 @@ $$
 
 Q.E.D.
 
-### 9.2.8.2 Calculation: Zero Off-Code Action {#9.2.8.2}
-
-:::note[**Verification of Zero Off-Code Action via Exact Arithmetic**]
-:::
-
-Verification of the relations established in the **Diagonal Sector Preservation** <Ref id="9.2.8.1" label="§9.2.8.1" /> is based on the following protocols: The zero-leakage calculation uses the same five selected words and isometry (**Candidate Ribbon Encoding** <Ref id="9.2.2" label="§9.2.2" />). This numerical verification is based on the following protocols:
-
-1.  **Encoding:** The standalone calculation fixes the $5$-state isometry $W$ and projector $P_5 = WW^\dagger$ over the $32$-dimensional occupation register alongside the five $40$-bit rung codewords.
-2.  **Comparison:** Exact symbolic arithmetic evaluates $(I - P_5)\widehat Z_k W = 0$, $[P_5, \widehat Z_k] = 0$, and $e^{it\widehat Z_k}W = W e^{itZ_k}$ on the occupation register, and verifies operator bounds and off-code orthogonality across single-bit flip perturbations of the rung codewords.
-3.  **Certification:** The recorded zero off-code leakage and unitary sector preservation confirm the invariance claim while leaving physical Hamiltonian admission as a separate hypothesis.
-
-```python
-# §9.2.8.2  -  Diagonal sector preservation and zero off-code action
-# Checks: W†W = I_5, (I - P_5) Z_hat_k W = 0, [P_5, Z_hat_k] = 0, and e^{it Z_hat_k} W = W e^{it Z_k}.
-from fractions import Fraction
-from sympy import I, Rational, SparseMatrix, diag, exp, eye, zeros
-
-w_occ = SparseMatrix(32, 5, {(1 << r, r): 1 for r in range(5)})
-assert w_occ.H * w_occ == eye(5)
-p5 = w_occ * w_occ.H
-assert p5 * p5 == p5 and p5.H == p5
-i32 = eye(32)
-assert (i32 - p5) * w_occ == zeros(32, 5)
-
-t_param = Rational(1, 3)
-for k in range(4):
-    z_hat = SparseMatrix(
-        32,
-        32,
-        {(w, w): ((w >> k) & 1) - ((w >> (k + 1)) & 1) for w in range(32)},
-    )
-    z_sub = zeros(5)
-    z_sub[k, k], z_sub[k + 1, k + 1] = 1, -1
-    assert (i32 - p5) * z_hat * w_occ == zeros(32, 5)
-    assert (i32 - p5) * z_hat * p5 == zeros(32, 32)
-    assert p5 * z_hat - z_hat * p5 == zeros(32, 32)
-    u_hat = diag(*[exp(I * t_param * z_hat[w, w]) for w in range(32)])
-    u_sub = diag(*[exp(I * t_param * z_sub[j, j]) for j in range(5)])
-    assert u_hat * w_occ == w_occ * u_sub
-    assert (i32 - p5) * u_hat * w_occ == zeros(32, 5)
-
-BASE = sum(0x99 << (8 * r) for r in range(5))
-codewords = [BASE ^ (0xFF << (8 * j)) for j in range(5)]
-assert len(set(codewords)) == 5
-
-
-def z_imb_eigenval(word, k):
-    def occ(mod):
-        return sum(
-            Fraction(1 - ((-1) ** (((BASE >> b) & 1) + ((word >> b) & 1))), 2)
-            for b in range(8 * mod, 8 * mod + 8)
-        ) / 8
-
-    res = occ(k) - occ(k + 1)
-    assert -1 <= res <= 1
-    return res
-
-
-for k in range(4):
-    for j, w in enumerate(codewords):
-        val = z_imb_eigenval(w, k)
-        assert val == int(j == k) - int(j == k + 1)
-        for bit in range(40):
-            # Off-code single-bit flip is orthogonal to every codeword; diagonal action vanishes.
-            off_word = w ^ (1 << bit)
-            assert off_word not in codewords
-            assert z_imb_eigenval(off_word, k) >= -1
-
-print("encoding   | adjacent imbalances | off-code leakage | unitary sector invariant")
-print("occupation | 4                   | 0                | true")
-print("rung       | 4                   | 0                | true")
-```
-
-**Simulation Results:**
-```text
-encoding   | adjacent imbalances | off-code leakage | unitary sector invariant
-occupation | 4                   | 0                | true
-rung       | 4                   | 0                | true
-```
-
-**Conclusion:**
-All four adjacent imbalances exhibit zero off-code leakage, commute with $P_5$, and preserve the encoded subspace under unitary evolution across both candidate families. The recorded exact values validate the sector-preservation derivation in the proof.
-
-### 9.2.8.3 Type-Theoretic Validation via Lean 4 Core {#9.2.8.3}
+### 9.2.8.2 Type-Theoretic Validation via Lean 4 Core {#9.2.8.2}
 
 :::note[**Lean 4 Encoding of Diagonal Sector Preservation via Idempotent Code Projection**]
 :::
@@ -2272,7 +2134,11 @@ Type-theoretic certification of the code-sector projector idempotence and off-co
 3.  **Scope Boundary:** Sector preservation is certified for diagonal encoded actions on finite discrete basis states. Off-diagonal exchange invariance within the full codespace is certified via Mathlib in the control-correspondence module.
 
 ```lean
-import QBD.Ch09.L9_2_7_DiagonalEncodedAction
+module
+
+public import QBD.Ch09.L9_2_7_DiagonalEncodedAction
+
+@[expose] public section
 
 namespace QBD.Ch09
 
@@ -2301,7 +2167,7 @@ end QBD.Ch09
 
 The machine-checked proofs confirm idempotence of the code-sector projector and prove exact vanishing of diagonal encoded operators off the logical codespace. Off-diagonal control compression is certified via Mathlib. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the sector-preservation claims of **Diagonal Sector Preservation** <Ref id="9.2.8" label="§9.2.8" />.
 
-### 9.2.8.4 Commentary: Exact Diagonal Invariance {#9.2.8.4}
+### 9.2.8.3 Commentary: Exact Diagonal Invariance {#9.2.8.3}
 
 :::info[**Interpretation of Exact Diagonal Invariance in the Encoded Framework**]
 :::
@@ -2410,53 +2276,7 @@ $$
 
 Q.E.D.
 
-### 9.2.9.2 Calculation: Signed Stabilizer Commutation {#9.2.9.2}
-
-:::note[**Verification of Signed Stabilizer Commutation via Exact Arithmetic**]
-:::
-
-Verification of the relations established in the **Constraint Compatibility** <Ref id="9.2.9.1" label="§9.2.9.1" /> is based on the following protocols: The reference signs and module words are fixed by the candidate data (**Candidate Ribbon Encoding** <Ref id="9.2.2" label="§9.2.2" />). This numerical verification is based on the following protocols:
-
-1.  **Encoding:** The standalone calculation fixes the five signed-rung codewords relative to `0x99` and constructs all $35$ signed stabilizer checks $S_{rm}$.
-2.  **Comparison:** Bitwise parity evaluation tests $S_{rm}|G_j\rangle = +|G_j\rangle$ across all five codewords and checks Pauli-$Z$ XOR commutativity across all $40$ edge bits.
-3.  **Certification:** The exact $+1$ eigenvalues and vanishing bitwise XOR commutators confirm stabilizer compatibility while leaving physical Hamiltonian admission as a separate hypothesis.
-
-```python
-# §9.2.9.2  -  Signed stabilizer eigenvalues and Z-character commutation
-# Checks: S_rm |G_j> = +|G_j> for all 35 signed checks and [S_rm, Z_hat_k] = 0 on all 40 bits.
-BASE = sum(0x99 << (8 * r) for r in range(5))
-CODEWORDS = [BASE ^ (0xFF << (8 * j)) for j in range(5)]
-CHECKS = tuple((1 << (8 * r)) | (1 << (8 * r + m)) for r in range(5) for m in range(1, 8))
-assert len(CHECKS) == 35
-
-
-def signed_check(word, row):
-    return (-1) ** ((BASE & row).bit_count() + (word & row).bit_count())
-
-
-for word in CODEWORDS:
-    assert all(signed_check(word, row) == 1 for row in CHECKS)
-
-# Z_hat_k spans single-bit Zs while S_rm is a signed pair Z_a Z_b.
-# Bitwise XOR commutativity across 40 bits gives [S_rm, Z_hat_k] = 0 on 2^40 states.
-for row in CHECKS:
-    for bit in range(40):
-        assert (row ^ (1 << bit)) == ((1 << bit) ^ row)
-
-print("signed_checks | codeword_eigenvalue | bit_xor_commutator | ambient_basis_scope")
-print(f"{len(CHECKS):<13} | +1                  | 0                  | all 2^40 words")
-```
-
-**Simulation Results:**
-```text
-signed_checks | codeword_eigenvalue | bit_xor_commutator | ambient_basis_scope
-35            | +1                  | 0                  | all 2^40 words
-```
-
-**Conclusion:**
-All $35$ signed checks yield eigenvalue $+1$ on every selected codeword and commute identically with single-edge Pauli-$Z$ factors across all $40$ bits, proving exact commutation with $\widehat Z_k$ on all $2^{40}$ basis states. The recorded exact values validate the compatibility derivation in the proof.
-
-### 9.2.9.3 Type-Theoretic Validation via Lean 4 Core {#9.2.9.3}
+### 9.2.9.2 Type-Theoretic Validation via Lean 4 Core {#9.2.9.2}
 
 :::note[**Lean 4 Encoding of Constraint Compatibility via Signed Rung-Check Commutation**]
 :::
@@ -2468,7 +2288,11 @@ Type-theoretic certification of the validity-predicate commutation and signed st
 3.  **Scope Boundary:** Compatibility is verified for discrete signed rung checks on the encoded five-ribbon basis. Hardware-level error rates under noisy physical gates remain outside this algebraic stabilizer certificate.
 
 ```lean
-import QBD.Ch09.L9_2_8_DiagonalSectorPreservation
+module
+
+public import QBD.Ch09.L9_2_8_DiagonalSectorPreservation
+
+@[expose] public section
 
 namespace QBD.Ch09
 
@@ -2506,7 +2330,7 @@ end QBD.Ch09
 
 The machine-checked proofs establish commutation of diagonal actions with validity predicates, confirm $+1$ signed-check eigenvalues on encoded rung words, and certify signed stabilizer compatibility. Physical noisy-channel error rates remain outside this discrete stabilizer module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the compatibility claims of **Constraint Compatibility** <Ref id="9.2.9" label="§9.2.9" />.
 
-### 9.2.9.4 Commentary: Validity and Signed Checks {#9.2.9.4}
+### 9.2.9.3 Commentary: Validity and Signed Checks {#9.2.9.3}
 
 :::info[**Interpretation of Validity and Signed Checks in the Encoded Framework**]
 :::
@@ -2633,6 +2457,8 @@ public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 
 namespace QBDMathlib.Ch09
 
+open QBDMathlib.Ch08 (E F)
+
 open Matrix
 open scoped Matrix Norms.Operator
 
@@ -2675,9 +2501,10 @@ theorem exchange_imbalance_commutator (k : Fin 4) :
       simp [E, Matrix.single_mul_single_same]
     · simp [E, hbc, Matrix.single_mul_single_of_ne (1 : ℂ) a b c hbc (1 : ℂ)]
   change (Complex.I • X k) * (Complex.I • Z k) - (Complex.I • Z k) * (Complex.I • X k) = _
-  simp only [Matrix.smul_mul, Matrix.mul_smul, smul_smul, Y, mul_neg,
+  simp only [Matrix.smul_mul, Matrix.mul_smul, smul_smul, Y, QBDMathlib.Ch08.Y, mul_neg,
     Complex.I_mul_I, neg_neg, one_smul, neg_one_smul]
-  simp [X, Z, F, Matrix.add_mul, Matrix.mul_add, Matrix.sub_mul, Matrix.mul_sub, mul, h, h.symm]
+  simp [X, Z, F, QBDMathlib.Ch08.X, QBDMathlib.Ch08.Z, Matrix.add_mul, Matrix.mul_add,
+    Matrix.sub_mul, Matrix.mul_sub, mul, h, h.symm]
   module
 
 section Exponential
@@ -2951,101 +2778,7 @@ $$
 
 Q.E.D.
 
-### 9.2.11.2 Calculation: Exact SU(5) Closure {#9.2.11.2}
-
-:::note[**Verification of Exact SU(5) Closure via Exact Arithmetic**]
-:::
-
-Verification of the relations established in the **Closed Lie Algebra** <Ref id="9.2.11.1" label="§9.2.11.1" /> is based on the following protocols: The input is the enlarged adjacent matrix family at five coordinates (**Adjacent Generator Family** <Ref id="8.2.1" label="§8.2.1" />). This numerical verification is based on the following protocols:
-
-1.  **Encoding:** The standalone calculation defines $A_1, \ldots, A_4$ and $C_1, \ldots, C_4$ in $M_5(\mathbb{C})$ and computes all nested commutators $B_k, F_{pq}, S_{pq}, H_p$ from the proof construction.
-2.  **Comparison:** Exact rational rank verification confirms $\dim_{\mathbb{R}} \operatorname{span}\{F_{pq}, S_{pq}, H_p\} = 24$ along with the $8 + 3 + 1 + 12$ block split and zero symbolic residual $R - M = 0$ for an arbitrary $M \in \mathfrak{su}(5)$.
-3.  **Certification:** The recorded ranks and vanishing symbolic residual confirm explicit $\mathfrak{su}(5)$ spanning while leaving physical control admission as a separate hypothesis.
-
-```python
-# §9.2.11.2  -  Explicit 5x5 su(5) nested-bracket spanning and symbolic reconstruction
-# Checks: nested commutators of A_1..4, C_1..4 produce F_pq, S_pq, H_p (rank 24) and R = M.
-from sympy import I, Matrix, Rational, symbols, zeros
-
-
-def E(i, j):
-    mat = zeros(5)
-    mat[i, j] = 1
-    return mat
-
-
-def real_row(mat):
-    return [comp for val in mat for comp in val.as_real_imag()]
-
-
-A = [I * (E(k, k + 1) + E(k + 1, k)) for k in range(4)]
-C = [I * (E(k, k) - E(k + 1, k + 1)) for k in range(4)]
-B = [A[k] * C[k] - C[k] * A[k] for k in range(4)]
-
-F, S = {}, {}
-for k in range(4):
-    F[(k, k + 1)] = B[k] / 2
-    S[(k, k + 1)] = A[k]
-for sep in range(2, 5):
-    for p in range(5 - sep):
-        q = p + sep
-        F[(p, q)] = F[(p, q - 1)] * F[(q - 1, q)] - F[(q - 1, q)] * F[(p, q - 1)]
-        S[(p, q)] = F[(p, q - 1)] * S[(q - 1, q)] - S[(q - 1, q)] * F[(p, q - 1)]
-
-H = [sum((C[k] for k in range(p, 4)), zeros(5)) for p in range(4)]
-basis = [F[pair] for pair in sorted(F)] + [S[pair] for pair in sorted(S)] + H
-
-assert len(F) == 10 and len(S) == 10 and len(H) == 4
-assert Matrix([real_row(m) for m in basis]).rank() == 24
-assert all(m.H == -m and m.trace() == 0 for m in basis)
-
-# Block decomposition: SU(3) (upper 3x3), SU(2) (lower 2x2), U(1)_Y (1), Leptoquark (12)
-su3_idx = [m for m in [F[(p, q)] for p in range(3) for q in range(p + 1, 3)]
-           + [S[(p, q)] for p in range(3) for q in range(p + 1, 3)] + [C[0], C[1]]]
-su2_idx = [F[(3, 4)], S[(3, 4)], C[3]]
-y_gen = [
-    I * Matrix.diag(-Rational(1, 3), -Rational(1, 3), -Rational(1, 3), Rational(1, 2), Rational(1, 2))
-]
-lq_idx = [F[(p, q)] for p in range(3) for q in range(3, 5)] + [S[(p, q)] for p in range(3) for q in range(3, 5)]
-assert Matrix([real_row(m) for m in su3_idx]).rank() == 8
-assert Matrix([real_row(m) for m in su2_idx]).rank() == 3
-assert Matrix([real_row(m) for m in y_gen]).rank() == 1
-assert Matrix([real_row(m) for m in lq_idx]).rank() == 12
-assert Matrix([real_row(m) for m in su3_idx + su2_idx + y_gen + lq_idx]).rank() == 24
-
-c_vars = symbols("c0 c1 c2 c3", real=True)
-M = zeros(5)
-R = zeros(5)
-for p in range(5):
-    M[p, p] = I * c_vars[p] if p < 4 else -I * sum(c_vars)
-    if p < 4:
-        R += c_vars[p] * H[p]
-    for q in range(p + 1, 5):
-        apq, bpq = symbols(f"a{p}{q} b{p}{q}", real=True)
-        M[p, q], M[q, p] = apq + I * bpq, -apq + I * bpq
-        R += apq * F[(p, q)] + bpq * S[(p, q)]
-assert (R - M).expand() == zeros(5)
-
-print("algebra_component | real_dim | skew_hermitian | traceless | residual")
-print("F_pq (10 pairs)   | 10       | true           | true      | -")
-print("S_pq (10 pairs)   | 10       | true           | true      | -")
-print("H_p  (4 diag)     | 4        | true           | true      | -")
-print("su(5) total       | 24       | true           | true      | 0")
-```
-
-**Simulation Results:**
-```text
-algebra_component | real_dim | skew_hermitian | traceless | residual
-F_pq (10 pairs)   | 10       | true           | true      | -
-S_pq (10 pairs)   | 10       | true           | true      | -
-H_p  (4 diag)     | 4        | true           | true      | -
-su(5) total       | 24       | true           | true      | 0
-```
-
-**Conclusion:**
-The explicit $5\times 5$ nested-bracket basis $\{F_{pq}, S_{pq}, H_p\}$ spans exact real dimension $24$, decomposes into the $8 + 3 + 1 + 12$ Standard Model and leptoquark subspaces, and reconstructs arbitrary $M \in \mathfrak{su}(5)$ with zero symbolic residual. These exact values validate the closure construction in the proof.
-
-### 9.2.11.3 Type-Theoretic Validation via Lean 4 and Mathlib {#9.2.11.3}
+### 9.2.11.2 Type-Theoretic Validation via Lean 4 and Mathlib {#9.2.11.2}
 
 :::note[**Lean 4 Encoding of Closed Lie Algebra via Four-Generator so(5) Obstruction and Eight-Generator su(5) Closure**]
 :::
@@ -3060,6 +2793,7 @@ Type-theoretic certification of the ten-dimensional four-generator obstruction a
 module
 
 public import QBDMathlib.Ch09.Defs
+public import QBDMathlib.Ch08.L8_2_8_SwapOnlyClosure
 
 @[expose] public section
 
@@ -3069,32 +2803,22 @@ noncomputable section
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 4000
 
--- Keep the certificate's original exhaustive tactic scripts during migration.
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-
 namespace QBDMathlib.Ch09
+
+open QBDMathlib.Ch08 (E)
+
+attribute [local simp] QBDMathlib.Ch08.F QBDMathlib.Ch08.S QBDMathlib.Ch08.X
 
 abbrev M := M5
 
-def realSkew : LieSubalgebra ℝ M where
-  carrier := {a | a.transpose = -a ∧ ∀ i j, (a i j).im = 0}
-  zero_mem' := by simp
-  add_mem' := by
-    intro a b ha hb
-    exact ⟨by simp [Matrix.transpose_add, ha.1, hb.1, add_comm], by simpa using fun i j => show ((a + b) i j).im = 0 by simp [ha.2, hb.2]⟩
-  smul_mem' := by
-    intro r a ha
-    exact ⟨by simp [Matrix.transpose_smul, ha.1], by simpa using fun i j => show ((r • a) i j).im = 0 by simp [ha.2]⟩
-  lie_mem' := by
-    intro a b ha hb
-    constructor
-    · change (a * b - b * a).transpose = -(a * b - b * a)
-      simp [Matrix.transpose_sub, Matrix.transpose_mul, ha.1, hb.1]
-    · intro i j
-      change ((a * b - b * a) i j).im = 0
-      simp [Matrix.mul_apply, Complex.mul_im, ha.2, hb.2]
+/-- Ordinary real skew-symmetric matrices, specialized to `n = 5`. -/
+abbrev realSkew : LieSubalgebra ℝ M := QBDMathlib.Ch08.realSkew 5
+
+/-- Antisymmetric generator, specialized to `n = 5`. -/
+abbrev F (i j : Fin 5) : M := QBDMathlib.Ch08.F i j
+
+/-- Symmetric exchange generator, specialized to `n = 5`. -/
+abbrev S (i j : Fin 5) : M := QBDMathlib.Ch08.S i j
 
 def phase (i : Fin 5) : ℂ := match i.val with
   | 0 => 1
@@ -3107,7 +2831,8 @@ def D : M := Matrix.diagonal phase
 
 theorem D_unitary : D * D.conjTranspose = 1 ∧ D.conjTranspose * D = 1 := by
   constructor <;> ext i j <;> fin_cases i <;> fin_cases j <;>
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, D, phase, Matrix.mul_apply, Fin.sum_univ_succ, Matrix.diagonal_apply]
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, D, phase,
+      Matrix.mul_apply, Fin.sum_univ_succ, Matrix.diagonal_apply]
 
 def conjugate (a : M) : M := D.conjTranspose * a * D
 
@@ -3137,8 +2862,6 @@ def twistedSo : LieSubalgebra ℝ M where
 
 
 open scoped Matrix
-
-def S (i j : Fin 5) : M := Complex.I • (E i j + E j i)
 
 def H (i : Fin 5) : M := Complex.I • (E i i - E 4 4)
 
@@ -3235,7 +2958,9 @@ def coord24 (m : M) : Fin 24 → ℝ := fun t =>
 theorem coord24_synth24 (v : Fin 24 → ℝ) : coord24 (synth24 v) = v := by
   ext t
   fin_cases t <;>
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, coord24, synth24, basis24, F, S, H, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;> rfl
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      coord24, synth24, basis24, F, S, H, E_apply, Matrix.single_apply,
+      Fin.sum_univ_succ]
 
 theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m := by
   have hre (i j : Fin 5) : (m j i).re = -(m i j).re := by
@@ -3255,55 +2980,46 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have he := hre 0 0
     norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
+    linarith
 
   · change synth24 (coord24 m) 0 1 = m 0 1
     have hr := hre 0 1
     have hi := him 0 1
     have hd := hre 0 0
     have he := hre 1 1
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 0 2 = m 0 2
     have hr := hre 0 2
     have hi := him 0 2
     have hd := hre 0 0
     have he := hre 2 2
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 0 3 = m 0 3
     have hr := hre 0 3
     have hi := him 0 3
     have hd := hre 0 0
     have he := hre 3 3
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 0 4 = m 0 4
     have hr := hre 0 4
     have hi := him 0 4
     have hd := hre 0 0
     have he := hre 4 4
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 1 0 = m 1 0
     have hr := hre 1 0
     have hi := him 1 0
     have hd := hre 1 1
     have he := hre 0 0
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -3315,45 +3031,38 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have he := hre 1 1
     norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
+    linarith
 
   · change synth24 (coord24 m) 1 2 = m 1 2
     have hr := hre 1 2
     have hi := him 1 2
     have hd := hre 1 1
     have he := hre 2 2
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 1 3 = m 1 3
     have hr := hre 1 3
     have hi := him 1 3
     have hd := hre 1 1
     have he := hre 3 3
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 1 4 = m 1 4
     have hr := hre 1 4
     have hi := him 1 4
     have hd := hre 1 1
     have he := hre 4 4
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 2 0 = m 2 0
     have hr := hre 2 0
     have hi := him 2 0
     have hd := hre 2 2
     have he := hre 0 0
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -3363,7 +3072,6 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have hi := him 2 1
     have hd := hre 2 2
     have he := hre 1 1
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -3375,35 +3083,30 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have he := hre 2 2
     norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
+    linarith
 
   · change synth24 (coord24 m) 2 3 = m 2 3
     have hr := hre 2 3
     have hi := him 2 3
     have hd := hre 2 2
     have he := hre 3 3
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 2 4 = m 2 4
     have hr := hre 2 4
     have hi := him 2 4
     have hd := hre 2 2
     have he := hre 4 4
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 3 0 = m 3 0
     have hr := hre 3 0
     have hi := him 3 0
     have hd := hre 3 3
     have he := hre 0 0
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -3413,7 +3116,6 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have hi := him 3 1
     have hd := hre 3 3
     have he := hre 1 1
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -3423,7 +3125,6 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have hi := him 3 2
     have hd := hre 3 3
     have he := hre 2 2
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -3435,25 +3136,22 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have he := hre 3 3
     norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
+    linarith
 
   · change synth24 (coord24 m) 3 4 = m 3 4
     have hr := hre 3 4
     have hi := him 3 4
     have hd := hre 3 3
     have he := hre 4 4
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 4 0 = m 4 0
     have hr := hre 4 0
     have hi := him 4 0
     have hd := hre 4 4
     have he := hre 0 0
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -3463,7 +3161,6 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have hi := him 4 1
     have hd := hre 4 4
     have he := hre 1 1
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -3473,7 +3170,6 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have hi := him 4 2
     have hd := hre 4 4
     have he := hre 2 2
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -3483,7 +3179,6 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have hi := him 4 3
     have hd := hre 4 4
     have he := hre 3 3
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -3509,7 +3204,10 @@ theorem S01_mem : S 0 1 ∈ eight := A_mem_eight 0
 
 theorem F01_mem : F 0 1 ∈ eight := by
   have h : (1/2 : ℝ) • ⁅A 0, C 0⁆ = F 0 1 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.smul_mem _ (eight.lie_mem (A_mem_eight 0) (C_mem_eight 0))
 
@@ -3517,7 +3215,10 @@ theorem S12_mem : S 1 2 ∈ eight := A_mem_eight 1
 
 theorem F12_mem : F 1 2 ∈ eight := by
   have h : (1/2 : ℝ) • ⁅A 1, C 1⁆ = F 1 2 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.smul_mem _ (eight.lie_mem (A_mem_eight 1) (C_mem_eight 1))
 
@@ -3525,7 +3226,10 @@ theorem S23_mem : S 2 3 ∈ eight := A_mem_eight 2
 
 theorem F23_mem : F 2 3 ∈ eight := by
   have h : (1/2 : ℝ) • ⁅A 2, C 2⁆ = F 2 3 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.smul_mem _ (eight.lie_mem (A_mem_eight 2) (C_mem_eight 2))
 
@@ -3533,103 +3237,154 @@ theorem S34_mem : S 3 4 ∈ eight := A_mem_eight 3
 
 theorem F34_mem : F 3 4 ∈ eight := by
   have h : (1/2 : ℝ) • ⁅A 3, C 3⁆ = F 3 4 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.smul_mem _ (eight.lie_mem (A_mem_eight 3) (C_mem_eight 3))
 
 theorem F02_mem : F 0 2 ∈ eight := by
   have h : ⁅F 0 1, F 1 2⁆ = F 0 2 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.lie_mem F01_mem F12_mem
 
 theorem S02_mem : S 0 2 ∈ eight := by
   have h : ⁅F 0 1, S 1 2⁆ = S 0 2 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.lie_mem F01_mem S12_mem
 
 theorem F13_mem : F 1 3 ∈ eight := by
   have h : ⁅F 1 2, F 2 3⁆ = F 1 3 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.lie_mem F12_mem F23_mem
 
 theorem S13_mem : S 1 3 ∈ eight := by
   have h : ⁅F 1 2, S 2 3⁆ = S 1 3 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.lie_mem F12_mem S23_mem
 
 theorem F24_mem : F 2 4 ∈ eight := by
   have h : ⁅F 2 3, F 3 4⁆ = F 2 4 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.lie_mem F23_mem F34_mem
 
 theorem S24_mem : S 2 4 ∈ eight := by
   have h : ⁅F 2 3, S 3 4⁆ = S 2 4 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.lie_mem F23_mem S34_mem
 
 theorem F03_mem : F 0 3 ∈ eight := by
   have h : ⁅F 0 2, F 2 3⁆ = F 0 3 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.lie_mem F02_mem F23_mem
 
 theorem S03_mem : S 0 3 ∈ eight := by
   have h : ⁅F 0 2, S 2 3⁆ = S 0 3 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.lie_mem F02_mem S23_mem
 
 theorem F14_mem : F 1 4 ∈ eight := by
   have h : ⁅F 1 3, F 3 4⁆ = F 1 4 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.lie_mem F13_mem F34_mem
 
 theorem S14_mem : S 1 4 ∈ eight := by
   have h : ⁅F 1 3, S 3 4⁆ = S 1 4 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.lie_mem F13_mem S34_mem
 
 theorem F04_mem : F 0 4 ∈ eight := by
   have h : ⁅F 0 3, F 3 4⁆ = F 0 4 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.lie_mem F03_mem F34_mem
 
 theorem S04_mem : S 0 4 ∈ eight := by
   have h : ⁅F 0 3, S 3 4⁆ = S 0 4 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.lie_mem F03_mem S34_mem
 
 theorem H0_mem : H 0 ∈ eight := by
   have h : (1/2 : ℝ) • ⁅F 0 4, S 0 4⁆ = H 0 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.smul_mem _ (eight.lie_mem F04_mem S04_mem)
 
 theorem H1_mem : H 1 ∈ eight := by
   have h : (1/2 : ℝ) • ⁅F 1 4, S 1 4⁆ = H 1 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.smul_mem _ (eight.lie_mem F14_mem S14_mem)
 
 theorem H2_mem : H 2 ∈ eight := by
   have h : (1/2 : ℝ) • ⁅F 2 4, S 2 4⁆ = H 2 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.smul_mem _ (eight.lie_mem F24_mem S24_mem)
 
 theorem H3_mem : H 3 ∈ eight := by
   have h : (1/2 : ℝ) • ⁅F 3 4, S 3 4⁆ = H 3 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.smul_mem _ (eight.lie_mem F34_mem S34_mem)
 
@@ -3666,9 +3421,11 @@ theorem synth24_mem (v : Fin 24 → ℝ) : synth24 v ∈ eight := by
     ext i j
     fin_cases i <;> fin_cases j <;>
       apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, basis24, F, S, H, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;> first
-      | rfl
-      | (change -v 20 + (-v 21 + (-v 22 + -v 23)) = -v 23 + (-v 22 + (-v 21 + -v 20)); ring)
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth24, basis24, F, S, H, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ]
+    change -v 20 + (-v 21 + (-v 22 + -v 23)) = -v 23 + (-v 22 + (-v 21 + -v 20))
+    ring
   rw [← heq]
   exact eight.sum_mem fun t _ => eight.smul_mem _ (basis24_mem t)
 
@@ -3771,7 +3528,9 @@ def coord10 (m : M) : Fin 10 → ℝ := fun t =>
 theorem coord10_synth10 (v : Fin 10 → ℝ) : coord10 (synth10 v) = v := by
   ext t
   fin_cases t <;>
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, coord10, synth10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;> rfl
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      coord10, synth10, basis10, B, E_apply, Matrix.single_apply,
+      Fin.sum_univ_succ]
 
 theorem four_le_twistedSo : four ≤ twistedSo := by
   apply LieSubalgebra.lieSpan_le.mpr
@@ -3780,10 +3539,14 @@ theorem four_le_twistedSo : four ≤ twistedSo := by
     ∀ i j, (conjugate (A k) i j).im = 0
   constructor
   · ext i j; fin_cases k <;> fin_cases i <;> fin_cases j <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, A, S, E_apply, Matrix.mul_apply, Matrix.diagonal_apply,
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        conjugate, D, phase, A, S, E_apply, Matrix.mul_apply,
+        Matrix.diagonal_apply,
         Matrix.single_apply, Fin.sum_univ_succ]
   · intro i j; fin_cases k <;> fin_cases i <;> fin_cases j <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, A, S, E_apply, Matrix.mul_apply, Matrix.diagonal_apply,
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        conjugate, D, phase, A, S, E_apply, Matrix.mul_apply,
+        Matrix.diagonal_apply,
         Matrix.single_apply, Fin.sum_univ_succ]
 
 theorem synth10_reconstruct (m : M) (hm : m ∈ twistedSo) : synth10 (coord10 m) = m := by
@@ -3797,308 +3560,413 @@ theorem synth10_reconstruct (m : M) (hm : m ∈ twistedSo) : synth10 (coord10 m)
     have hi := congrArg Complex.im (hs 0 0)
     have hzi := hz 0 0
     have hzj := hz 0 0
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 0 1 = m 0 1
     have hr := congrArg Complex.re (hs 0 1)
     have hi := congrArg Complex.im (hs 0 1)
     have hzi := hz 0 1
     have hzj := hz 1 0
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 0 2 = m 0 2
     have hr := congrArg Complex.re (hs 0 2)
     have hi := congrArg Complex.im (hs 0 2)
     have hzi := hz 0 2
     have hzj := hz 2 0
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 0 3 = m 0 3
     have hr := congrArg Complex.re (hs 0 3)
     have hi := congrArg Complex.im (hs 0 3)
     have hzi := hz 0 3
     have hzj := hz 3 0
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 0 4 = m 0 4
     have hr := congrArg Complex.re (hs 0 4)
     have hi := congrArg Complex.im (hs 0 4)
     have hzi := hz 0 4
     have hzj := hz 4 0
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 1 0 = m 1 0
     have hr := congrArg Complex.re (hs 1 0)
     have hi := congrArg Complex.im (hs 1 0)
     have hzi := hz 1 0
     have hzj := hz 0 1
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 1 1 = m 1 1
     have hr := congrArg Complex.re (hs 1 1)
     have hi := congrArg Complex.im (hs 1 1)
     have hzi := hz 1 1
     have hzj := hz 1 1
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 1 2 = m 1 2
     have hr := congrArg Complex.re (hs 1 2)
     have hi := congrArg Complex.im (hs 1 2)
     have hzi := hz 1 2
     have hzj := hz 2 1
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 1 3 = m 1 3
     have hr := congrArg Complex.re (hs 1 3)
     have hi := congrArg Complex.im (hs 1 3)
     have hzi := hz 1 3
     have hzj := hz 3 1
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 1 4 = m 1 4
     have hr := congrArg Complex.re (hs 1 4)
     have hi := congrArg Complex.im (hs 1 4)
     have hzi := hz 1 4
     have hzj := hz 4 1
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 2 0 = m 2 0
     have hr := congrArg Complex.re (hs 2 0)
     have hi := congrArg Complex.im (hs 2 0)
     have hzi := hz 2 0
     have hzj := hz 0 2
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 2 1 = m 2 1
     have hr := congrArg Complex.re (hs 2 1)
     have hi := congrArg Complex.im (hs 2 1)
     have hzi := hz 2 1
     have hzj := hz 1 2
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 2 2 = m 2 2
     have hr := congrArg Complex.re (hs 2 2)
     have hi := congrArg Complex.im (hs 2 2)
     have hzi := hz 2 2
     have hzj := hz 2 2
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 2 3 = m 2 3
     have hr := congrArg Complex.re (hs 2 3)
     have hi := congrArg Complex.im (hs 2 3)
     have hzi := hz 2 3
     have hzj := hz 3 2
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 2 4 = m 2 4
     have hr := congrArg Complex.re (hs 2 4)
     have hi := congrArg Complex.im (hs 2 4)
     have hzi := hz 2 4
     have hzj := hz 4 2
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 3 0 = m 3 0
     have hr := congrArg Complex.re (hs 3 0)
     have hi := congrArg Complex.im (hs 3 0)
     have hzi := hz 3 0
     have hzj := hz 0 3
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 3 1 = m 3 1
     have hr := congrArg Complex.re (hs 3 1)
     have hi := congrArg Complex.im (hs 3 1)
     have hzi := hz 3 1
     have hzj := hz 1 3
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 3 2 = m 3 2
     have hr := congrArg Complex.re (hs 3 2)
     have hi := congrArg Complex.im (hs 3 2)
     have hzi := hz 3 2
     have hzj := hz 2 3
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 3 3 = m 3 3
     have hr := congrArg Complex.re (hs 3 3)
     have hi := congrArg Complex.im (hs 3 3)
     have hzi := hz 3 3
     have hzj := hz 3 3
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 3 4 = m 3 4
     have hr := congrArg Complex.re (hs 3 4)
     have hi := congrArg Complex.im (hs 3 4)
     have hzi := hz 3 4
     have hzj := hz 4 3
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 4 0 = m 4 0
     have hr := congrArg Complex.re (hs 4 0)
     have hi := congrArg Complex.im (hs 4 0)
     have hzi := hz 4 0
     have hzj := hz 0 4
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 4 1 = m 4 1
     have hr := congrArg Complex.re (hs 4 1)
     have hi := congrArg Complex.im (hs 4 1)
     have hzi := hz 4 1
     have hzj := hz 1 4
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 4 2 = m 4 2
     have hr := congrArg Complex.re (hs 4 2)
     have hi := congrArg Complex.im (hs 4 2)
     have hzi := hz 4 2
     have hzj := hz 2 4
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 4 3 = m 4 3
     have hr := congrArg Complex.re (hs 4 3)
     have hi := congrArg Complex.im (hs 4 3)
     have hzi := hz 4 3
     have hzj := hz 3 4
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 4 4 = m 4 4
     have hr := congrArg Complex.re (hs 4 4)
     have hi := congrArg Complex.im (hs 4 4)
     have hzi := hz 4 4
     have hzj := hz 4 4
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
 theorem B01_mem : B 0 1 ∈ four := by
   have h : B 0 1 = A 0 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, B, A, S, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        B, A, S, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [h]
   exact LieSubalgebra.subset_lieSpan (Set.mem_range_self 0)
 
 theorem B12_mem : B 1 2 ∈ four := by
   have h : B 1 2 = A 1 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, B, A, S, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        B, A, S, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [h]
   exact LieSubalgebra.subset_lieSpan (Set.mem_range_self 1)
 
 theorem B23_mem : B 2 3 ∈ four := by
   have h : B 2 3 = A 2 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, B, A, S, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        B, A, S, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [h]
   exact LieSubalgebra.subset_lieSpan (Set.mem_range_self 2)
 
 theorem B34_mem : B 3 4 ∈ four := by
   have h : B 3 4 = A 3 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, B, A, S, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        B, A, S, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [h]
   exact LieSubalgebra.subset_lieSpan (Set.mem_range_self 3)
 
 theorem B02_mem : B 0 2 ∈ four := by
   have h : ⁅B 0 1, A 1⁆ = B 0 2 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, B, A, S, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        B, A, S, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact four.lie_mem B01_mem (LieSubalgebra.subset_lieSpan (Set.mem_range_self 1))
 
 theorem B13_mem : B 1 3 ∈ four := by
   have h : ⁅B 1 2, A 2⁆ = B 1 3 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, B, A, S, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        B, A, S, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact four.lie_mem B12_mem (LieSubalgebra.subset_lieSpan (Set.mem_range_self 2))
 
 theorem B24_mem : B 2 4 ∈ four := by
   have h : ⁅B 2 3, A 3⁆ = B 2 4 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, B, A, S, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        B, A, S, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact four.lie_mem B23_mem (LieSubalgebra.subset_lieSpan (Set.mem_range_self 3))
 
 theorem B03_mem : B 0 3 ∈ four := by
   have h : ⁅B 0 2, A 2⁆ = B 0 3 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, B, A, S, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        B, A, S, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact four.lie_mem B02_mem (LieSubalgebra.subset_lieSpan (Set.mem_range_self 2))
 
 theorem B14_mem : B 1 4 ∈ four := by
   have h : ⁅B 1 3, A 3⁆ = B 1 4 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, B, A, S, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        B, A, S, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact four.lie_mem B13_mem (LieSubalgebra.subset_lieSpan (Set.mem_range_self 3))
 
 theorem B04_mem : B 0 4 ∈ four := by
   have h : ⁅B 0 3, A 3⁆ = B 0 4 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, B, A, S, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        B, A, S, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact four.lie_mem B03_mem (LieSubalgebra.subset_lieSpan (Set.mem_range_self 3))
 
@@ -4120,7 +3988,9 @@ theorem synth10_mem (v : Fin 10 → ℝ) : synth10 v ∈ four := by
     ext i j
     fin_cases i <;> fin_cases j <;>
       apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, basis10, B, F, S, H, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;> first | rfl | ring
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, basis10, B, F, S, H, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ]
   rw [← heq]
   exact four.sum_mem fun t _ => four.smul_mem _ (basis10_mem t)
 
@@ -4199,7 +4069,7 @@ end QBDMathlib.Ch09
 
 The machine-checked proofs certify that the four adjacent exchanges alone span a $10$-dimensional twisted $\mathfrak{so}(5)$ subalgebra with vanishing diagonals, while adding the four diagonal imbalances closes identically to the $24$-dimensional compact Lie algebra $\mathfrak{su}(5)$. Concrete graph-level control implementation is separated into the preceding correspondence module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the closure claims of **Closed Lie Algebra** <Ref id="9.2.11" label="§9.2.11" />.
 
-### 9.2.11.4 Commentary: Closure of Unified Force {#9.2.11.4}
+### 9.2.11.3 Commentary: Closure of Unified Force {#9.2.11.3}
 
 :::info[**Interpretation of Closure of Unified Force in the Encoded Framework**]
 :::
@@ -4417,7 +4287,7 @@ The machine-checked proofs establish the $3 + 2$ block decomposition of the anti
 :::info[**Interpretation of unlinked candidate states via the dual representation**]
 :::
 
-The three color and two weak coordinates of **Anti-Fundamental Multiplet** <Ref id="9.2.12" label="§9.2.12" /> reproduce the usual branching with the standard hypercharge assignment <Cite id="A.52" label="(Georgi & Glashow, 1974)" />. The proof uses linear functionals on a fundamental space. To realize them by unlinked graph states, the proposed five states must carry the dual action under a specified graph-to-representation map. The three color coordinates transform in the conjugate color representation, and the two weak coordinates form a doublet. A spatial reversal would require its own intertwining check.
+The three color and two weak coordinates of **Anti-Fundamental Multiplet** <Ref id="9.2.12" label="§9.2.12" /> reproduce the usual branching with the standard hypercharge assignment <Cite id="A.65" label="(Georgi & Glashow, 1974)" />. The proof uses linear functionals on a fundamental space. To realize them by unlinked graph states, the proposed five states must carry the dual action under a specified graph-to-representation map. The three color coordinates transform in the conjugate color representation, and the two weak coordinates form a doublet. A spatial reversal would require its own intertwining check.
 
 The candidate parallel unlinked diagram has no inter-ribbon crossings and zero pairwise linking numbers. Its crossing contribution to a nonnegative linear crossing cost is therefore zero. This cost comparison concerns the assigned diagram. The dual action, stability, and intrinsic writhe contributions to mass are separate inputs in the physical identification.
 
@@ -4508,6 +4378,8 @@ public import QBDMathlib.Ch09.L9_4_3_InteractionVertex
 @[expose] public section
 
 namespace QBDMathlib.Ch09
+
+open QBDMathlib.Ch08 (E F)
 
 open Matrix Module
 open scoped Matrix BigOperators
@@ -5090,7 +4962,39 @@ The physical pair sector must be invariant and the proposed $T_{10}$ must intert
 
 Q.E.D.
 
-### 9.2.14.1 Type-Theoretic Validation via Lean 4 and Mathlib {#9.2.14.1}
+### 9.2.14.1 Example: A Missing Exchange between States Three and Four {#9.2.14.1}
+
+:::tip[**Loss of Twelve Directions when the Five-State Chain Splits**]
+:::
+
+**I. Four Adjacent Pairs**
+
+Take the five coordinate states $e_1,\ldots,e_5$ and write $E_{pq}=|e_p\rangle\langle e_q|$. For $k=1,2,3,4$ use the exchange $A_k=i(E_{k,k+1}+E_{k+1,k})$ and imbalance $C_k=i(E_{kk}-E_{k+1,k+1})$. The controls act on the encoded five-state sector (**Topological Unification** <Ref id="9.2.4" label="§9.2.4" />).
+
+**II. Connecting the Endpoints**
+
+Set $F_{pq}=E_{pq}-E_{qp}$. Each adjacent pair gives $F_{k,k+1}=[A_k,C_k]/2$. Three more brackets carry the first coordinate across the chain (**Adjacent Generator Closure** <Ref id="8.2.2" label="§8.2.2" />).
+
+$$
+[F_{12},F_{23}]=F_{13},\qquad
+[F_{13},F_{34}]=F_{14},\qquad
+[F_{14},F_{45}]=F_{15}.
+$$
+
+The ten unordered pairs each supply a real antisymmetric direction and an imaginary symmetric direction. Together with four independent diagonal imbalances this gives $2\cdot10+4=24$ real directions.
+
+**III. Cutting the Middle Connection**
+
+Remove only $A_3$ and keep all four imbalances. Every remaining matrix preserves the first three coordinates and the last two separately. Multiplication and subtraction preserve this block form, so no bracket can reconstruct $F_{14}$.
+
+$$
+2\left(\binom32+\binom22\right)+4=12,\qquad
+24-12=2\cdot3\cdot2=12.
+$$
+
+The surviving exchanges still generate both directions for each pair within a block. The lost directions account for every pair across the split. Retaining the diagonal imbalance across the cut cannot restore the missing exchange.
+
+### 9.2.14.2 Type-Theoretic Validation via Lean 4 and Mathlib {#9.2.14.2}
 
 :::note[**Lean 4 Encoding of Topological Unification via Penta-Ribbon su(5) Representation Assembly**]
 :::
@@ -5102,10 +5006,14 @@ Type-theoretic certification of the formal assembly uniting encoded Artin relati
 3.  **Scope Boundary:** Unification holds under the admitted encoded control correspondence on the five-ribbon logical sector. Concrete dynamical symmetry-breaking potentials and proton-decay rates are formalized in subsequent sections.
 
 ```lean
-import QBDMathlib.Ch09.L9_2_10_EncodedControlCorrespondence
-import QBDMathlib.Ch09.L9_2_11_ClosedLieAlgebra
-import QBDMathlib.Ch09.L9_2_13_AntisymmetricMultiplet
-import QBD.Ch09
+module
+
+public import QBDMathlib.Ch09.L9_2_10_EncodedControlCorrespondence
+public import QBDMathlib.Ch09.L9_2_11_ClosedLieAlgebra
+public import QBDMathlib.Ch09.L9_2_13_AntisymmetricMultiplet
+public import QBD.Ch09
+
+@[expose] public section
 
 namespace QBDMathlib.Ch09
 
@@ -5257,7 +5165,8 @@ The proof proceeds via Direct Construction, demonstrating that generational fami
 │   └── 9.3.4.3 Commentary: Rare Decay
 │
 └── 9.3.5 Proof: Generational Metastability
-    └── 9.3.5.1 Validation: Lean 4 and Mathlib
+    ├── 9.3.5.1 Example: Equal Formation Weights, Unequal Barriers
+    └── 9.3.5.2 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -5449,7 +5358,11 @@ Type-theoretic certification of the minimal-crossing preservation and peak-barri
 3.  **Scope Boundary:** The Fox certificate treats the specified local diagrams with a shared exterior. The primality criterion excludes a sum of two nontrivial knots when primality is given for the chosen isotopy and connected sum.
 
 ```lean
-import Std
+module
+
+public import Std
+
+@[expose] public section
 
 namespace QBD.Ch09
 
@@ -5556,7 +5469,7 @@ private theorem fox_cancel : ∀ x y : Fin 3, foxNext x (foxNext x y) = y := by 
 private theorem fox_triangle : ∀ x y z : Fin 3,
     foxNext (foxNext x y) (foxNext x z) = foxNext x (foxNext y z) := by decide
 
-private def FoxCrossing.map (f : A → B) (x : FoxCrossing A) : FoxCrossing B :=
+def FoxCrossing.map (f : A → B) (x : FoxCrossing A) : FoxCrossing B :=
   ⟨f x.over, f x.left, f x.right⟩
 
 private theorem foxColors_map (f : A → B) (c : B → Fin 3) (xs : List (FoxCrossing A)) :
@@ -5630,8 +5543,8 @@ private theorem fox_patch_transfer (d : FoxDiagram) (p : FoxPatch d.arcCount m)
   rw [fox_patch_nontrivial d p hp, fox_patch_nontrivial d q hq]
   exact exists_congr (fun c => and_congr_right fun _ => and_congr_right fun _ => h c)
 
-private def exteriorArc (i : Fin n) : Fin n ⊕ Fin m := .inl i
-private def insideArc : Fin n ⊕ Fin 1 := .inr 0
+def exteriorArc (i : Fin n) : Fin n ⊕ Fin m := .inl i
+def insideArc : Fin n ⊕ Fin 1 := .inr 0
 
 private theorem fox_fin_one (i : Fin 1) : i = 0 := by
   apply Fin.ext
@@ -5639,7 +5552,7 @@ private theorem fox_fin_one (i : Fin 1) : i = 0 := by
   omega
 
 /-- A repeated over/under label encodes equality along a crossing-free strand. -/
-private def foxWire (x y : A) : FoxCrossing A := ⟨x, x, y⟩
+def foxWire (x y : A) : FoxCrossing A := ⟨x, x, y⟩
 
 def foxKink (x : Fin n) : FoxPatch n 1 := [foxWire (exteriorArc x) insideArc]
 
@@ -6040,7 +5953,49 @@ The cutoff uses the assigned higher costs, prefactors and detection threshold.
 
 Q.E.D.
 
-### 9.3.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#9.3.5.1}
+### 9.3.5.1 Example: Equal Formation Weights, Unequal Barriers {#9.3.5.1}
+
+:::tip[**A Fixed Detection Threshold and a Sixteenfold Change in Escape Rate**]
+:::
+
+**I. Four Candidate Minima**
+
+Take four candidate minima with crossing counts $3,4,5,6$, common link count two and unit crossing and link costs. The fourth is hypothetical. Let formation weights depend only on the minimum costs $C_n$ with equal prefactors and friction $\mu=\ln2$ (**Complexity Ordering** <Ref id="9.3.2" label="§9.3.2" />).
+
+| Candidate $n$ | $C_n$ | $P_n/P_1=e^{-\mu(C_n-C_1)}$ | Detected at $1/5$ |
+| --- | --- | --- | --- |
+| 1 | 5 | $1$ | Yes |
+| 2 | 6 | $1/2$ | Yes |
+| 3 | 7 | $1/4$ | Yes |
+| 4 | 8 | $1/8$ | No |
+
+For a relative cutoff $\epsilon$ with equality accepted, exactly three pass when $1/8<\epsilon\le1/4$. Normalizing over the four minima still assigns the fourth probability $(1/8)/(15/8)=1/15$.
+
+**II. Two Routes out of the Third Minimum**
+
+Compare two model landscapes with the same four minima. In each, forbid direct decay from candidate three to candidate two and stipulate one allowed topology-changing route between them. The entries below are successive costs. Only the peak changes.
+
+$$
+\begin{aligned}
+A:\ &7\to8\to9\to8\to6, &\Delta C_A&=9-7=2,\\
+B:\ &7\to8\to11\to8\to6, &\Delta C_B&=11-7=4 .
+\end{aligned}
+$$
+
+Both routes descend by one unit overall. The barrier measures the climb above the starting minimum, so the common endpoint difference gives no estimate of its height.
+
+**III. Comparing Rates at Fixed Detectability**
+
+Take the same attempt rate $\Gamma_0$ on both routes and action coefficient $\kappa=\ln2$. The amplitude factor is $e^{-\kappa\Delta C}$. Squaring gives the modeled path rate (**Decay Tunneling** <Ref id="9.3.4" label="§9.3.4" />),
+
+$$
+\frac{\Gamma_A}{\Gamma_0}=(2^{-2})^2=\frac1{16},\qquad
+\frac{\Gamma_B}{\Gamma_0}=(2^{-4})^2=\frac1{256}.
+$$
+
+The third candidate passes the same detection test in both landscapes while its escape rate along the specified route falls by a factor of sixteen. Inferring a lifetime from this comparison requires control of every other decay channel. The trial paths give no microscopic transition certificate.
+
+### 9.3.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#9.3.5.2}
 
 :::note[**Lean 4 Encoding of Generational Metastability via Ordering, Protection, and Tunneling Assembly**]
 :::
@@ -6052,9 +6007,13 @@ Type-theoretic certification of the formal assembly combining complexity orderin
 3.  **Scope Boundary:** Metastability follows under the stated monotonic complexity and exponential WKB tunneling assumptions. Exact experimental muon and tau lifetimes require physical scale calibration outside this formal assembly.
 
 ```lean
-import QBDMathlib.Ch09.L9_3_2_ComplexityOrdering
-import QBDMathlib.Ch09.L9_3_4_DecayTunneling
-import QBD.Ch09.L9_3_3_TopologicalProtection
+module
+
+public import QBDMathlib.Ch09.L9_3_2_ComplexityOrdering
+public import QBDMathlib.Ch09.L9_3_4_DecayTunneling
+public import QBD.Ch09.L9_3_3_TopologicalProtection
+
+@[expose] public section
 
 namespace QBDMathlib.Ch09
 
@@ -6177,7 +6136,7 @@ def quarkLeptonChange (lepton : Bool) : ℚ × ℚ :=
 
 The **Leptoquark Processes** <Ref id="9.4.1" label="§9.4.1" /> introduces the "X and Y bosons," the legendary force carriers of Grand Unification. In standard models, these are massive particles. In QBD, they are demystified as specific, transient rewrite operations ($\mathcal{R}_{LQ}$). They are not particles that "live" in the vacuum like electrons; they are high-energy events that bridge the gap between the color sectors (ribbons 1-3) and the weak sectors (ribbons 4-5).
 
-An X-boson event is literally the process of a color ribbon twisting into a weak ribbon. This explains why they mediate proton decay: they allow a quark (color ribbon) to transform into a lepton (weak ribbon), violating baryon number. Their immense mass ($10^{15}$ GeV) reflects the immense topological "tension" required to execute this cross-sector twist in the rigid low-energy vacuum. This transient nature aligns with the concept of "virtual particles" in QFT but gives it a rigorous topological definition: they are non-local graph updates that cannot persist as stable structures. <Cite id="A.15" label="(Baader & Nipkow, 1998)" /> discuss the termination properties of rewrite systems; here, the "termination" of a leptoquark process is immediate because the resulting topology is unstable in the low-temperature vacuum, decaying back into separate color and weak sectors.
+An X-boson event is literally the process of a color ribbon twisting into a weak ribbon. This explains why they mediate proton decay: they allow a quark (color ribbon) to transform into a lepton (weak ribbon), violating baryon number. Their immense mass ($10^{15}$ GeV) reflects the immense topological "tension" required to execute this cross-sector twist in the rigid low-energy vacuum. This transient nature aligns with the concept of "virtual particles" in QFT but gives it a rigorous topological definition: they are non-local graph updates that cannot persist as stable structures. <Cite id="A.16" label="(Baader & Nipkow, 1998)" /> discuss the termination properties of rewrite systems; here, the "termination" of a leptoquark process is immediate because the resulting topology is unstable in the low-temperature vacuum, decaying back into separate color and weak sectors.
 
 ---
 
@@ -6210,7 +6169,8 @@ The proof proceeds via Direct Construction, mapping off-diagonal grand unified g
 │   └── 9.4.4.3 Commentary: Symmetry Breaking
 │
 └── 9.4.5 Proof: Leptoquark Generators
-    └── 9.4.5.1 Validation: Lean 4 and Mathlib
+    ├── 9.4.5.1 Example: A Single Color-to-Weak Transition
+    └── 9.4.5.2 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -6607,7 +6567,7 @@ The forbidden-region integral supplies a positive action for the suppression bou
 :::info[**Interpretation of the split via endpoint costs and an effective escape path**]
 :::
 
-The pair count in **Fragmentation Tunneling** <Ref id="9.4.4" label="§9.4.4" /> concerns the specified $3+2$ graph model. It accounts for six cross-sector links and preserves whatever intra-sector links are present. The positive endpoint cost gap compares the two modeled configurations. The effective barrier calculation starts from an admitted path and requires its width, potential and effective mass. The standard semiclassical comparison is the WKB barrier approximation in Chapter 3 of Zwiebach’s notes <Cite id="A.151" label="(Zwiebach, 2018)" />.
+The pair count in **Fragmentation Tunneling** <Ref id="9.4.4" label="§9.4.4" /> concerns the specified $3+2$ graph model. It accounts for six cross-sector links and preserves whatever intra-sector links are present. The positive endpoint cost gap compares the two modeled configurations. The effective barrier calculation starts from an admitted path and requires its width, potential and effective mass. The standard semiclassical comparison is the WKB barrier approximation in Chapter 3 of Zwiebach’s notes <Cite id="A.198" label="(Zwiebach, 2018)" />.
 
 Identifying this split with dynamical symmetry breaking requires the action on the physical states through the transition. A comparison with other splits also requires their own legal histories and barrier costs. A single ribbon may admit a local relaxation in the sector of **Exclusion of Single-Ribbon** <Ref id="6.2.4" label="§6.2.4" />, which addresses its subsequent persistence. The existence of a transient one-ribbon product is a separate admission question.
 
@@ -6679,7 +6639,34 @@ The positive endpoint drop favors the split in the cost comparison. The transmis
 
 Q.E.D.
 
-### 9.4.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#9.4.5.1}
+### 9.4.5.1 Example: A Single Color-to-Weak Transition {#9.4.5.1}
+
+:::tip[**Opposite Hypercharge Shifts for the Two Transition Directions**]
+:::
+
+**I. One Pair across the Split**
+
+Take color states $e_1,e_2,e_3$ and weak states $e_4,e_5$. Write $E_{pq}=|e_p\rangle\langle e_q|$ and set $Y=\operatorname{diag}(-1/3,-1/3,-1/3,1/2,1/2)$. Focus on the pair $e_2,e_5$. Its two real Lie algebra directions are $F=E_{25}-E_{52}$ and $S=i(E_{25}+E_{52})$ (**Leptoquark Generators** <Ref id="9.4.5" label="§9.4.5" />).
+
+**II. Separating the Directions**
+
+The combination $X=2F+3S$ sends the color input $e_2$ to $(-2+3i)e_5$ and the weak input $e_5$ to $(2+3i)e_2$. The lower entry is the negative complex conjugate of the upper entry, as skew-Hermiticity requires.
+
+In the complexified algebra the two transitions separate. Subtracting the input hypercharge from the output hypercharge gives
+
+$$
+[Y,E_{52}]=\left(\tfrac12+\tfrac13\right)E_{52}=\tfrac56E_{52},
+\qquad
+[Y,E_{25}]=-\tfrac56E_{25}.
+$$
+
+The sign reverses when the input and output exchange roles. There are six choices of a color and a weak index, hence twelve real directions of this form.
+
+**III. Moving Both Indices into the Color Block**
+
+Replace the weak index five by three. The resulting matrix $X'=2(E_{23}-E_{32})+3i(E_{23}+E_{32})$ still has nonzero off-diagonal entries. Both states now have hypercharge $-1/3$, so $[Y,X']=0$. Its projection from color to weak states also vanishes. This test distinguishes an off-block transition from an ordinary color rotation. It assumes no microscopic emission path.
+
+### 9.4.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#9.4.5.2}
 
 :::note[**Lean 4 Encoding of Leptoquark Generators via 12+12 su(5) Decomposition and Quantum Numbers**]
 :::
@@ -6962,7 +6949,8 @@ The proof proceeds by construction, using the minimal topological action and its
 │   └── 9.5.4.3 Commentary: Topological Shield
 │
 └── 9.5.5 Proof: Proton Stability
-    └── 9.5.5.1 Validation: Lean 4 and Mathlib
+    ├── 9.5.5.1 Example: A Partial Lifetime on Either Side of the Bound
+    └── 9.5.5.2 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -7329,7 +7317,7 @@ The machine-checked proofs establish the EFT proton-lifetime bounds, derive the 
 :::info[**Nominal Proton-Decay Tension and Mediator-Mass Dependence**]
 :::
 
-The experimental input is the Super-Kamiokande lower bound on the partial lifetime for the $p\to e^+\pi^0$ channel at 90% confidence <Cite id="A.130" label="(Takenaka et al., 2020)" />. The comparison takes the mediator mass and coupling of the nominal benchmark as fixed. A topological knot barrier supplies the missing rate suppression in the barrier model when its action exceeds the threshold derived for that benchmark.
+The experimental input is the Super-Kamiokande lower bound on the partial lifetime for the $p\to e^+\pi^0$ channel at 90% confidence <Cite id="A.176" label="(Takenaka et al., 2020)" />. The comparison takes the mediator mass and coupling of the nominal benchmark as fixed. A topological knot barrier supplies the missing rate suppression in the barrier model when its action exceeds the threshold derived for that benchmark.
 
 At fixed $\alpha=1/42$ and fixed proton mass, the unsuppressed lifetime at another mediator mass is $\tau_0(M_X/10^{15}\,\text{GeV})^4$. Solving for the mass that gives lifetime $L$ yields $10^{15}(L/\tau_0)^{1/4}\,\text{GeV}\simeq4.6653\times10^{15}\,\text{GeV}$. The neighboring sweep extends above that mass and varies the coupling as well. Its 39.9% above the experimental limit describes those sampled parameter combinations. Any bound over a physical unification window requires a separate restriction on the allowed masses and couplings (**EFT Rate Calculation** <Ref id="9.5.2.2" label="§9.5.2.2" />).
 
@@ -7403,7 +7391,11 @@ Type-theoretic certification of the unique minimal-action proton decay channel e
 3.  **Scope Boundary:** Minimality holds over the finite enumerated decay-channel catalog under the assigned discrete action costs. Continuous phase-space branching ratios remain outside this discrete Core comparison.
 
 ```lean
-import Std
+module
+
+public import Std
+
+@[expose] public section
 
 namespace QBD.Ch09
 
@@ -7623,7 +7615,7 @@ $$
 \end{aligned}
 $$
 
-For comparison use the $90\%$ confidence lower limit $L=2.4\times10^{34}\,\mathrm{yr}$ for this channel <Cite id="A.130" label="(Takenaka et al., 2020)" />.
+For comparison use the $90\%$ confidence lower limit $L=2.4\times10^{34}\,\mathrm{yr}$ for this channel <Cite id="A.176" label="(Takenaka et al., 2020)" />.
 
 **II. Modeled Action and Rate**
 
@@ -7675,7 +7667,40 @@ For $M_X>M_{\mathrm{eq}}$ at the same coupling, the mass dependence alone puts t
 
 Q.E.D.
 
-### 9.5.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#9.5.5.1}
+### 9.5.5.1 Example: A Partial Lifetime on Either Side of the Bound {#9.5.5.1}
+
+:::tip[**A Factor of Two in Rate Suppression Changes the Lifetime Comparison**]
+:::
+
+**I. A Fixed Mass and Coupling**
+
+For the modeled $p\to e^+\pi^0$ channel take $M_X=M_0=10^{15}\,\mathrm{GeV}$ and $\alpha=\alpha_0=1/42$. Use the section's nominal partial lifetime $\tau_0\approx5.0665\times10^{31}\,\mathrm{yr}$ and comparison value $L=2.4\times10^{34}\,\mathrm{yr}$. The dimensionless action $S_{\mathrm{inst}}$ enters the rate through $e^{-S_{\mathrm{inst}}}$ (**Proton Stability** <Ref id="9.5.5" label="§9.5.5" />).
+
+**II. Two Trial Actions**
+
+At the nominal mass and coupling the lifetime multiplier is $e^{S_{\mathrm{inst}}}$. Choose actions $8\ln2$ and $9\ln2$ so that the two multipliers are consecutive powers of two.
+
+$$
+\begin{aligned}
+\tau(8\ln2)&=256\tau_0\approx1.2970\times10^{34}\,\mathrm{yr}<L,\\
+\tau(9\ln2)&=512\tau_0\approx2.5940\times10^{34}\,\mathrm{yr}>L.
+\end{aligned}
+$$
+
+Increasing the rate action by $\ln2$ halves the width and doubles the partial lifetime. At $S_{\mathrm{inst}}=\ln(L/\tau_0)$ the lifetime equals the comparison value exactly, so strict exceedance requires a larger action.
+
+**III. Changing the Coupling**
+
+Keep the larger action and the same mediator mass, but double the coupling parameter $\alpha$. The width scales with its square. The lifetime therefore falls to
+
+$$
+\tau=\left(\frac{\alpha_0}{2\alpha_0}\right)^2 512\tau_0
+=128\tau_0\approx6.4851\times10^{33}\,\mathrm{yr}.
+$$
+
+The larger trial action now fails the comparison. These choices test the sensitivity of one partial lifetime. They neither determine the action of a legal graph path nor constrain the widths of other channels.
+
+### 9.5.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#9.5.5.2}
 
 :::note[**Lean 4 Encoding of Proton Stability via Threshold, Pathway, and Action-Scaling Assembly**]
 :::
@@ -7687,9 +7712,13 @@ Type-theoretic certification of the formal assembly combining the EFT threshold 
 3.  **Scope Boundary:** The two lifetime comparisons use the stated EFT and action models. Non-perturbative hadronic matrix elements remain outside this calculation.
 
 ```lean
-import QBDMathlib.Ch09.L9_5_2_TensionVerification
-import QBDMathlib.Ch09.L9_5_4_ActionMassProportionality
-import QBD.Ch09.L9_5_3_MinimalActionPathway
+module
+
+public import QBDMathlib.Ch09.L9_5_2_TensionVerification
+public import QBDMathlib.Ch09.L9_5_4_ActionMassProportionality
+public import QBD.Ch09.L9_5_3_MinimalActionPathway
+
+@[expose] public section
 
 namespace QBDMathlib.Ch09
 
@@ -7784,7 +7813,7 @@ The fourth-power lifetime law certifies the unsuppressed threshold independently
 :::note[**Proton Decay**]
 :::
 
-The normalized EFT benchmark at $M_X=10^{15}\,\mathrm{GeV}$ and $\alpha=1/42$ gives a partial lifetime for $p\to e^+\pi^0$ of about $5.07\times10^{31}\,\mathrm{yr}$. The measured lower limit is $2.4\times10^{34}\,\mathrm{yr}$ <Cite id="A.130" label="(Takenaka et al., 2020)" />. Comparing the benchmark with that limit requires a rate suppression factor below about $1/474$ at that point (**Tension Verification** <Ref id="9.5.2" label="§9.5.2" />).
+The normalized EFT benchmark at $M_X=10^{15}\,\mathrm{GeV}$ and $\alpha=1/42$ gives a partial lifetime for $p\to e^+\pi^0$ of about $5.07\times10^{31}\,\mathrm{yr}$. The measured lower limit is $2.4\times10^{34}\,\mathrm{yr}$ <Cite id="A.176" label="(Takenaka et al., 2020)" />. Comparing the benchmark with that limit requires a rate suppression factor below about $1/474$ at that point (**Tension Verification** <Ref id="9.5.2" label="§9.5.2" />).
 
 With the same coupling, a mediator mass above about $4.67\times10^{15}\,\mathrm{GeV}$ gives an unsuppressed lifetime above the reference through the $M_X^4$ dependence. In the specified sweep, which also varies the coupling, 39.9% of the sampled pairs already exceed the reference (**EFT Rate Calculation** <Ref id="9.5.2.2" label="§9.5.2.2" />). That fraction describes the chosen grid and draws.
 
@@ -7880,7 +7909,7 @@ THE NEUTRINO: FOLDED BRAID TOPOLOGY
 
 The **Folded Topology** <Ref id="9.6.1" label="§9.6.1" /> introduces the topological structure of the neutrino: the "Folded Braid." Unlike charged leptons, which are open braids connecting infinity to infinity, the neutrino is defined as a loop structure where a braid segment ($\beta_+$) is joined to its anti-braid ($\beta_-$). This folding creates a "neutral" object, the twists cancel out globally ($Q=0$).
 
-Topologically, it is the simplest possible closed loop one can form in the graph. The left segment $\beta_+$ (exhibiting positive writhe from overcrossings) and right segment $\beta_-$ (exhibiting negative writhe from undercrossings) meet at a central fold vertex, ensuring that opposing writhes cancel globally ($w_{\text{total}} = 0$) to yield electric neutrality ($Q=0$), while local symmetries among the three-ribbon segments guarantee color singlet invariance. The strain at the fold vortex introduces minimal non-zero complexity for stability, enforcing a Majorana-like pairing. This minimality explains why neutrinos are so light and ghostly; lacking open ends to hook into the electromagnetic field, they slip through the causal web as self-contained topological bubbles, resonating with the foundational structures explored by <Cite id="A.119" label="(Sati & Schreiber, 2025)" /> in their "quantum monadology," where fundamental units are self-contained, indivisible entities.
+Topologically, it is the simplest possible closed loop one can form in the graph. The left segment $\beta_+$ (exhibiting positive writhe from overcrossings) and right segment $\beta_-$ (exhibiting negative writhe from undercrossings) meet at a central fold vertex, ensuring that opposing writhes cancel globally ($w_{\text{total}} = 0$) to yield electric neutrality ($Q=0$), while local symmetries among the three-ribbon segments guarantee color singlet invariance. The strain at the fold vortex introduces minimal non-zero complexity for stability, enforcing a Majorana-like pairing. This minimality explains why neutrinos are so light and ghostly; lacking open ends to hook into the electromagnetic field, they slip through the causal web as self-contained topological bubbles, resonating with the foundational structures explored by <Cite id="A.163" label="(Sati & Schreiber, 2025)" /> in their "quantum monadology," where fundamental units are self-contained, indivisible entities.
 
 ---
 
@@ -7932,7 +7961,7 @@ The proof proceeds via Direct Construction, deriving sub-electron-volt neutrino 
 │   └── 9.6.8.3 Commentary: Planck Anchor
 │
 └── 9.6.9 Proof: Neutrino Mass Mechanism
-    ├── 9.6.9.1 Calculation: Neutrino Mass Prediction
+    ├── 9.6.9.1 Example: An Exactly Solvable Seesaw Pair
     └── 9.6.9.2 Validation: Lean 4 and Mathlib
 ```
 
@@ -8002,7 +8031,11 @@ Type-theoretic certification of the permutation-fixed electrical neutrality and 
 3.  **Scope Boundary:** Core certifies the discrete fold and its costs. The Hermitian matrix criterion for a gauge singlet is certified in the later Mathlib assembly.
 
 ```lean
-import QBD.Ch09.Defs
+module
+
+public import QBD.Ch09.Defs
+
+@[expose] public section
 
 namespace QBD.Ch09
 
@@ -8315,7 +8348,8 @@ theorem seesaw_signs {d M : ℝ} (hd : 0 < d) (hM : 0 < M) :
   by_contra! h
   nlinarith [(seesaw_vieta d M).2, mul_nonneg hplus.le h, sq_pos_of_pos hd]
 
-theorem seesaw_eigenpair (d M eigenvalue : ℝ) (heigenvalue : eigenvalue = seesawMinus d M ∨ eigenvalue = seesawPlus d M) :
+theorem seesaw_eigenpair (d M eigenvalue : ℝ)
+    (heigenvalue : eigenvalue = seesawMinus d M ∨ eigenvalue = seesawPlus d M) :
     (seesawMatrix d M - eigenvalue • (1 : Matrix (Fin 2) (Fin 2) ℝ)).det = 0 ∧
     (seesawMatrix d M) *ᵥ ![d, eigenvalue] = eigenvalue • (![d, eigenvalue] : Fin 2 → ℝ) ∧
     (d ≠ 0 → (![d, eigenvalue] : Fin 2 → ℝ) ≠ 0) := by
@@ -9244,7 +9278,7 @@ $$
 
 **IV. Oscillation Comparison**
 
-The atmospheric benchmark is a difference of squared masses, $|\Delta m^2|\simeq2.4\times10^{-3}\,\mathrm{eV}^2$ <Cite id="A.140" label="(Wester et al., 2024)" />.
+The atmospheric benchmark is a difference of squared masses, $|\Delta m^2|\simeq2.4\times10^{-3}\,\mathrm{eV}^2$ <Cite id="A.186" label="(Wester et al., 2024)" />.
 
 Its square root is $\sqrt{2.4\times10^{-3}}\,\mathrm{eV}\simeq0.0490\,\mathrm{eV}$. If a modeled mass $m_i$ is assigned to the lighter member of that pair, the other member must satisfy
 
@@ -9257,77 +9291,35 @@ For example the $y=1$ value would require $m_j\simeq0.0491\,\mathrm{eV}$. The tw
 
 Q.E.D.
 
-### 9.6.9.1 Calculation: Neutrino Mass Prediction {#9.6.9.1}
+### 9.6.9.1 Example: An Exactly Solvable Seesaw Pair {#9.6.9.1}
 
-:::note[**Verification of the Two-State Benchmark via Exact Eigenvalue and Unit Conversion**]
+:::tip[**A Small Light Mass and the Error of the Hierarchy Approximation**]
 :::
 
-The calculation uses the exponential **Planck Anchor** <Ref id="9.6.8.1" label="§9.6.8.1" /> and evaluates the two-state mass in **Seesaw Dynamics** <Ref id="9.6.4" label="§9.6.4" />. This numerical verification is based on the following protocols:
+**I. A Two-State Mass Matrix**
 
-1.  **Scale Calibration:** Evaluate the unit-prefactor heavy mass and divide the prescribed $2.36\times10^{16}\,\mathrm{GeV}$ by it to obtain the matched prefactor.
-2.  **Light Mass:** Set $m_D=yv$ and use the rationalized light eigenvalue to avoid subtracting two nearly equal heavy-scale quantities. Report $(m_D/M_R)^2$ as the relative error bound for the leading approximation.
-3.  **Units Comparison:** Convert the light mass to eV. Report the atmospheric reference in $\mathrm{eV}^2$ and its square root separately in eV.
+Use an illustrative mass unit $m_*>0$. Take a vanishing bare light entry $M_L=0$, mixing mass $m_D=3m_*$ and heavy entry $M_R=8m_*$. In the ordered light and sterile basis the real symmetric matrix and its characteristic polynomial in $x=m/m_*$ are
 
-```python
-from decimal import Decimal, localcontext
+$$
+M=m_*\begin{pmatrix}0&3\\3&8\end{pmatrix},\qquad
+\det(xI-M/m_*)=x^2-8x-9=(x+1)(x-9).
+$$
 
+**II. Signed Eigenvalues and Positive Masses**
 
-def verify_neutrino_seesaw():
-    """Compare the unit Planck anchor and calibrated two-state seesaw."""
-    with localcontext() as context:
-        context.prec = 60
-        v = Decimal("246")
-        mu = Decimal("0.40")
-        c_star = Decimal("2.76")
-        planck_mass = Decimal("1.22e19")
-        unit_mass = planck_mass * (-c_star / mu).exp()
-        target_mass = Decimal("2.36e16")
-        matched_prefactor = target_mass / unit_mass
-        gev_to_ev = Decimal("1e9")
-        atmospheric_split_ev2 = Decimal("2.4e-3")
+The signed eigenvalues are $-m_*$ and $9m_*$. Taking magnitudes gives physical masses $m_*$ and $9m_*$. Their product equals $9m_*^2=m_D^2$, in agreement with the absolute determinant (**Neutrino Mass Mechanism** <Ref id="9.6.9" label="§9.6.9" />).
 
-        print("TWO-STATE SEESAW: HEAVY-SCALE AND UNITS CHECK")
-        print(f"Unit anchor: A=1, M_R={unit_mass:.6E} GeV")
-        print(f"Matched anchor: A={matched_prefactor:.6f}, M_R={target_mass:.6E} GeV")
-        print("Yukawa  m_D (GeV)  m_light (GeV)  m_light (eV)  Relative error bound")
-        for value in ("0.01", "0.10", "0.50", "1.00"):
-            yukawa = Decimal(value)
-            dirac_mass = yukawa * v
-            dirac_squared = dirac_mass ** 2
-            gap = (target_mass ** 2 + 4 * dirac_squared).sqrt()
-            light_gev = 2 * dirac_squared / (gap + target_mass)
-            light_ev = light_gev * gev_to_ev
-            relative_bound = (dirac_mass / target_mass) ** 2
-            print(
-                f"{yukawa:6.2f}  {dirac_mass:9.2f}  "
-                f"{light_gev:13.6E}  {light_ev:12.6E}  {relative_bound:.3E}"
-            )
+The leading seesaw estimate gives $m_D^2/M_R=9m_*/8$. It exceeds the exact light mass by one eighth of that mass. The finite ratio $m_D/M_R=3/8$ leaves a visible correction.
 
-        print(f"Atmospheric comparison: |delta m^2|={atmospheric_split_ev2:.3E} eV^2")
-        print(f"Square-root scale: {atmospheric_split_ev2.sqrt():.6E} eV")
+**III. Removing the Hierarchy**
 
+Hold the mixing mass fixed and reduce $M_R$ to zero. The exact polynomial becomes $x^2-9$, with roots $-3$ and $3$. The two mass magnitudes now coincide.
 
-if __name__ == "__main__":
-    verify_neutrino_seesaw()
-```
+$$
+m_{\mathrm{light}}=m_{\mathrm{heavy}}=3m_*.
+$$
 
-**Simulation Results:**
-
-```text
-TWO-STATE SEESAW: HEAVY-SCALE AND UNITS CHECK
-Unit anchor: A=1, M_R=1.229498E+16 GeV
-Matched anchor: A=1.919482, M_R=2.360000E+16 GeV
-Yukawa  m_D (GeV)  m_light (GeV)  m_light (eV)  Relative error bound
-  0.01       2.46   2.564237E-16   2.564237E-7  1.087E-32
-  0.10      24.60   2.564237E-14   2.564237E-5  1.087E-30
-  0.50     123.00   6.410593E-13   6.410593E-4  2.716E-29
-  1.00     246.00   2.564237E-12   2.564237E-3  1.087E-28
-Atmospheric comparison: |delta m^2|=2.400E-3 eV^2
-Square-root scale: 4.898979E-2 eV
-```
-
-**Conclusion:**
-The unit-prefactor anchor gives $1.2295\times10^{16}\,\mathrm{GeV}$. The prescribed heavy mass requires $A\simeq1.9195$ and gives light masses of $0.6411\,\mathrm{meV}$ at $y=0.50$ and $2.5642\,\mathrm{meV}$ at $y=1$. The atmospheric reference is a difference of squared masses. The program evaluates a single light eigenvalue for each separate Yukawa input, with separate benchmark rows for the different inputs. The numerical results validate the derivation in the Proof.
+The approximate expression divides by zero at this endpoint, while the exact matrix retains two finite eigenvalues. The example tests the approximation independently of any high-energy scale matching. It provides only one light state in the hierarchical regime and cannot supply a splitting between two light states.
 
 ### 9.6.9.2 Type-Theoretic Validation via Lean 4 and Mathlib {#9.6.9.2}
 
@@ -9341,12 +9333,16 @@ Type-theoretic certification of the formal assembly uniting folded neutrality, s
 3.  **Scope Boundary:** The gauge criterion assumes finitely many Hermitian generators. The mass enclosures use the matched heavy scale and the specified Yukawa inputs. Three-generation oscillation mass-squared differences remain outside this calculation.
 
 ```lean
-import QBDMathlib.Ch09.L9_6_4_SeesawDynamics
-import QBDMathlib.Ch09.L9_6_5_ComplexityDensityScaling
-import QBDMathlib.Ch09.L9_6_6_FrictionSuppressionLimit
-import QBDMathlib.Ch09.L9_6_7_CriticalComplexityBalance
-import QBDMathlib.Ch09.L9_6_8_PlanckAnchor
-import QBD.Ch09.L9_6_3_NeutralityVerification
+module
+
+public import QBDMathlib.Ch09.L9_6_4_SeesawDynamics
+public import QBDMathlib.Ch09.L9_6_5_ComplexityDensityScaling
+public import QBDMathlib.Ch09.L9_6_6_FrictionSuppressionLimit
+public import QBDMathlib.Ch09.L9_6_7_CriticalComplexityBalance
+public import QBDMathlib.Ch09.L9_6_8_PlanckAnchor
+public import QBD.Ch09.L9_6_3_NeutralityVerification
+
+@[expose] public section
 
 namespace QBDMathlib.Ch09
 
@@ -9449,6 +9445,85 @@ theorem neutrino_mass_mechanism (wPlus wMinus : Int) (foldCost massPerUnit : Nat
     neutrino_benchmark_enclosures.1, neutrino_benchmark_enclosures.2⟩
   exact ⟨x, ⟨hx.1, hx.2, complexity_root_enclosure hx.1 hx.2⟩, fun y hy => hu y ⟨hy.1, hy.2.1⟩⟩
 
+/-- Strict rational enclosures for the low-Yukawa (`y = 0.01, 0.10`) benchmark light neutrino
+masses in eV, derived from the two-state seesaw sandwich. -/
+theorem neutrino_low_yukawa_enclosures :
+    (256423 / (10 : ℝ) ^ 12 < benchmarkLightEv (1 / 100) ∧
+      benchmarkLightEv (1 / 100) < 256424 / (10 : ℝ) ^ 12) ∧
+    (256423 / (10 : ℝ) ^ 10 < benchmarkLightEv (1 / 10) ∧
+      benchmarkLightEv (1 / 10) < 256424 / (10 : ℝ) ^ 10) := by
+  have h₁ := seesaw_sandwich (d := ((1 / 100 : ℝ) * 246)) (M := matchedHeavyMass)
+    (by norm_num) (by norm_num [matchedHeavyMass])
+  have h₂ := seesaw_sandwich (d := ((1 / 10 : ℝ) * 246)) (M := matchedHeavyMass)
+    (by norm_num) (by norm_num [matchedHeavyMass])
+  unfold benchmarkLightEv
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
+  · calc
+      _ < (10 : ℝ) ^ 9 * (((1 / 100 : ℝ) * 246) ^ 2 /
+          (matchedHeavyMass + ((1 / 100 : ℝ) * 246) ^ 2 / matchedHeavyMass)) := by
+            norm_num [matchedHeavyMass]
+      _ ≤ _ := mul_le_mul_of_nonneg_left h₁.1 (by positivity)
+  · exact (mul_lt_mul_of_pos_left h₁.2 (by positivity : 0 < (10 : ℝ) ^ 9)).trans
+      (by norm_num [matchedHeavyMass])
+  · calc
+      _ < (10 : ℝ) ^ 9 * (((1 / 10 : ℝ) * 246) ^ 2 /
+          (matchedHeavyMass + ((1 / 10 : ℝ) * 246) ^ 2 / matchedHeavyMass)) := by
+            norm_num [matchedHeavyMass]
+      _ ≤ _ := mul_le_mul_of_nonneg_left h₂.1 (by positivity)
+  · exact (mul_lt_mul_of_pos_left h₂.2 (by positivity : 0 < (10 : ℝ) ^ 9)).trans
+      (by norm_num [matchedHeavyMass])
+
+/-- Rational enclosure on the matched Planck-anchor prefactor `A = M_R / anchoredMass 1 2.76 0.40`,
+derived directly from `planck_anchor_enclosure`. -/
+theorem matched_anchor_prefactor_enclosure :
+    (1.90 : ℝ) < matchedAnchorPrefactor ∧ matchedAnchorPrefactor < 1.94 := by
+  have ⟨hlo, hhi⟩ := planck_anchor_enclosure
+  have hu : 0 < anchoredMass 1 2.76 0.40 := by linarith
+  unfold matchedAnchorPrefactor
+  constructor
+  · apply (lt_div_iff₀ hu).2
+    unfold matchedHeavyMass
+    linarith
+  · apply (div_lt_iff₀ hu).2
+    unfold matchedHeavyMass
+    linarith
+
+/-- Small-ratio relative error bound for the leading seesaw approximation `d^2 / M` when
+`0 < y ≤ 1`, bounded uniformly by `1.09e-28`. -/
+theorem seesaw_relative_error_bound {y : ℝ} (hy₀ : 0 < y) (hy₁ : y ≤ 1) :
+    let d := y * 246
+    let M := matchedHeavyMass
+    0 ≤ (d ^ 2 / M - seesawLight d M) / (d ^ 2 / M) ∧
+    (d ^ 2 / M - seesawLight d M) / (d ^ 2 / M) ≤ (d / M) ^ 2 ∧
+    (d / M) ^ 2 < 109 / (10 : ℝ) ^ 30 := by
+  intro d M
+  have hd : 0 < d := by positivity
+  have hM : 0 < M := by norm_num [M, matchedHeavyMass]
+  have hlead : 0 < d ^ 2 / M := by positivity
+  obtain ⟨hnn, herr⟩ := seesaw_light_error hd hM
+  refine ⟨div_nonneg hnn hlead.le, ?_, ?_⟩
+  · calc
+      (d ^ 2 / M - seesawLight d M) / (d ^ 2 / M)
+          ≤ (d ^ 4 / M ^ 3) / (d ^ 2 / M) := div_le_div_of_nonneg_right herr hlead.le
+      _ = (d / M) ^ 2 := by field_simp [hd.ne', hM.ne']
+  · have hratio : d / M ≤ 246 / M := div_le_div_of_nonneg_right (by linarith) hM.le
+    calc
+      (d / M) ^ 2 ≤ (246 / M) ^ 2 := pow_le_pow_left₀ (by positivity) hratio 2
+      _ < 109 / (10 : ℝ) ^ 30 := by norm_num [M, matchedHeavyMass]
+
+/-- Rational bracket on the atmospheric neutrino mass-splitting scale `sqrt(2.4e-3) eV`. -/
+theorem atmospheric_scale_enclosure :
+    (489 : ℝ) / 10000 < Real.sqrt (24 / 10000) ∧
+      Real.sqrt (24 / 10000) < (490 : ℝ) / 10000 := by
+  constructor
+  · exact (Real.lt_sqrt (by norm_num)).2 (by norm_num)
+  · exact (Real.sqrt_lt (by norm_num) (by norm_num)).2 (by norm_num)
+
+#print axioms neutrino_low_yukawa_enclosures
+#print axioms matched_anchor_prefactor_enclosure
+#print axioms seesaw_relative_error_bound
+#print axioms atmospheric_scale_enclosure
+
 end
 
 end QBDMathlib.Ch09
@@ -9514,10 +9589,2673 @@ The two-state neutrino model gives a suppressed light eigenvalue once the mass e
 | $N_{3,\max}$ | Upper root of the dimensionless balance benchmark | [§9.6.7](/monograph/players/unification/9.6/#9.6.7) |
 | $M_{\text{Pl}}$ | Planck mass | [§9.6.8](/monograph/players/unification/9.6/#9.6.8) |
 
+{/* LEAN-LIBRARY-DEPENDENCIES:START */}
+
+---
+
+### Lean Library Dependencies
+
+The following `QBD` and `QBDMathlib` modules are transitively imported by this chapter's Lean 4 formalizations and are not already printed in full in earlier subsections of this chapter.
+
+#### `QBD.Core.Graph` (`code/lean/QBD/Core/Graph.lean`)
+
+```lean
+module
+
+@[expose] public section
+
+namespace QBD
+
+universe u
+
+/-- An ordered pair of vertices. -/
+abbrev Edge (V : Type u) := V × V
+
+/-- A directed graph on the vertex type `V`. -/
+structure DiGraph (V : Type u) where
+  Adj : V → V → Prop
+
+/-- A Boolean adjacency table on a fixed finite vertex set. -/
+abbrev FinDiGraph (n : Nat) := Edge (Fin n) → Bool
+
+def FinDiGraph.toDiGraph {n : Nat} (G : FinDiGraph n) : DiGraph (Fin n) :=
+  ⟨fun u v => G (u, v) = true⟩
+
+def DiGraph.HasEdge {V : Type u} (G : DiGraph V) (e : Edge V) : Prop := G.Adj e.1 e.2
+
+def DiGraph.Bipartite {V : Type u} (G : DiGraph V) : Prop :=
+  ∃ side : V → Bool, ∀ ⦃u v⦄, G.Adj u v → side u ≠ side v
+
+def DiGraph.TwoPath {V : Type u} (G : DiGraph V) (v w u : V) : Prop :=
+  v ≠ w ∧ w ≠ u ∧ v ≠ u ∧ G.Adj v w ∧ G.Adj w u
+
+def DiGraph.TwoCycle {V : Type u} (G : DiGraph V) (u v : V) : Prop :=
+  u ≠ v ∧ G.Adj u v ∧ G.Adj v u
+
+def DiGraph.ThreeCycle {V : Type u} (G : DiGraph V) (v w u : V) : Prop :=
+  G.TwoPath v w u ∧ G.Adj u v
+
+/-- Nonempty directed reachability for an arbitrary relation. -/
+inductive Reachable {V : Type u} (adj : V → V → Prop) : V → V → Prop where
+  | single {u v} : adj u v → Reachable adj u v
+  | tail {u v w} : Reachable adj u v → adj v w → Reachable adj u w
+
+/-- No nonempty directed walk returns to its start. -/
+def DiGraph.DAG {V : Type u} (G : DiGraph V) : Prop :=
+  ∀ v, ¬ Reachable G.Adj v v
+
+/-- The active adjacency excludes self-edges and opposite orientations. -/
+def CausalAdjacency {n : Nat} (G : FinDiGraph n) : Prop :=
+  (∀ x, G (x, x) = false) ∧ (∀ u v, G (u, v) = true → G (v, u) = false)
+
+/-- The ordered pairs of different vertices. -/
+structure OffDiagonal (N : Nat) where
+  source : Fin N
+  target : Fin N
+  different : target ≠ source
+
+abbrev LoopFreeAdjacency (N : Nat) := OffDiagonal N → Bool
+
+def OffDiagonal.reverse {N : Nat} (edge : OffDiagonal N) : OffDiagonal N :=
+  ⟨edge.target, edge.source, Ne.symm edge.different⟩
+
+/-- Replace a single coordinate of a function. -/
+def updateAt {α : Type u} {β : Type v} [DecidableEq α]
+    (f : α → β) (key : α) (value : β) : α → β :=
+  fun x => if x = key then value else f x
+
+-- The incoming neighbors of a vertex in ambient vertex order.
+def inNeighbors {N : Nat} (G : FinDiGraph N) (x : Fin N) : List (Fin N) :=
+  (List.finRange N).filter (fun y => G (y, x))
+
+-- The outgoing neighbors of a vertex in ambient vertex order.
+def outNeighbors {N : Nat} (G : FinDiGraph N) (x : Fin N) : List (Fin N) :=
+  (List.finRange N).filter (fun y => G (x, y))
+
+-- Incoming degree counts the sources of present incoming edges.
+def d_in {N : Nat} (G : FinDiGraph N) (x : Fin N) : Nat := (inNeighbors G x).length
+
+-- Outgoing degree counts the targets of present outgoing edges.
+def d_out {N : Nat} (G : FinDiGraph N) (x : Fin N) : Nat := (outNeighbors G x).length
+
+-- Total incidence degree is the sum of the incoming and outgoing degrees.
+def d_tot {N : Nat} (G : FinDiGraph N) (x : Fin N) : Nat := d_in G x + d_out G x
+
+-- An active vertex has positive total incidence degree.
+def V_act {N : Nat} (G : FinDiGraph N) (x : Fin N) : Prop := 0 < d_tot G x
+
+end QBD
+```
+
+#### `QBD.Core.Walk` (`code/lean/QBD/Core/Walk.lean`)
+
+```lean
+module
+
+public import QBD.Core.Graph
+
+@[expose] public section
+
+namespace QBD
+
+universe u
+
+theorem Reachable.trans {V : Type u} {adj : V → V → Prop} {a b c : V}
+    (first : Reachable adj a b) (second : Reachable adj b c) : Reachable adj a c := by
+  induction second with
+  | single step => exact .tail first step
+  | tail _ step ih => exact .tail ih step
+
+/-- A directed walk, including the length-zero walk at any vertex. -/
+inductive Walk {V : Type u} (G : DiGraph V) : V → V → Type u where
+  | nil (v : V) : Walk G v v
+  | cons {u v w : V} : G.Adj u v → Walk G v w → Walk G u w
+
+namespace Walk
+
+variable {V : Type u} {G : DiGraph V} {u v w : V}
+
+def length : {a b : V} → Walk G a b → Nat
+  | _, _, .nil _ => 0
+  | _, _, .cons _ rest => rest.length + 1
+
+def vertices : {a b : V} → Walk G a b → List V
+  | _, _, .nil x => [x]
+  | x, _, .cons _ rest => x :: rest.vertices
+
+def edges : {a b : V} → Walk G a b → List (Edge V)
+  | _, _, .nil _ => []
+  | x, _, @cons _ _ _ y _ _ rest => (x, y) :: rest.edges
+
+theorem edge_adj (path : Walk G u v) {e : Edge V} (member : e ∈ path.edges) :
+    G.Adj e.1 e.2 := by
+  induction path with
+  | nil => simp [edges] at member
+  | cons step rest ih =>
+    rcases List.mem_cons.mp member with rfl | tail
+    · exact step
+    · exact ih tail
+
+theorem length_edges (path : Walk G u v) : path.edges.length = path.length := by
+  induction path with
+  | nil => rfl
+  | cons step rest ih => simp [edges, length, ih]
+
+def append : {a b c : V} → Walk G a b → Walk G b c → Walk G a c
+  | _, _, _, .nil _, second => second
+  | _, _, _, .cons step rest, second => .cons step (rest.append second)
+
+theorem length_append (first : Walk G u v) (second : Walk G v w) :
+    (first.append second).length = first.length + second.length := by
+  induction first with
+  | nil => simp [append, length]
+  | cons step rest ih => simp only [append, length, ih]; omega
+
+def snoc (p : Walk G u v) (step : G.Adj v w) : Walk G u w :=
+  p.append (.cons step (.nil w))
+
+@[simp] theorem length_snoc (p : Walk G u v) (step : G.Adj v w) :
+    (p.snoc step).length = p.length + 1 := by simp [snoc, length_append, length]
+
+theorem vertices_length (p : Walk G u v) : p.vertices.length = p.length + 1 := by
+  induction p with
+  | nil => rfl
+  | cons _ _ ih => simp [vertices, length, ih]
+
+theorem start_mem (p : Walk G u v) : u ∈ p.vertices := by cases p <;> exact List.mem_cons_self ..
+
+theorem end_mem (p : Walk G u v) : v ∈ p.vertices := by
+  induction p with
+  | nil => exact List.mem_cons_self ..
+  | cons _ _ ih => exact List.mem_cons_of_mem _ ih
+
+theorem exists_snoc (p : Walk G u v) :
+    (∃ eq : u = v, p = (eq ▸ Walk.nil u : Walk G u v)) ∨
+      ∃ (mid : V) (q : Walk G u mid) (step : G.Adj mid v), p = q.snoc step := by
+  induction p with
+  | nil => exact Or.inl ⟨rfl, rfl⟩
+  | cons first rest ih =>
+    rcases ih with ⟨eq, rfl⟩ | ⟨mid, q, step, rfl⟩
+    · cases eq
+      exact Or.inr ⟨_, .nil _, first, rfl⟩
+    · exact Or.inr ⟨mid, .cons first q, step, rfl⟩
+
+def map {H : DiGraph V} (includeEdge : ∀ ⦃a b⦄, G.Adj a b → H.Adj a b) :
+    {a b : V} → Walk G a b → Walk H a b
+  | _, _, .nil x => .nil x
+  | _, _, .cons step rest => .cons (includeEdge step) (map includeEdge rest)
+
+theorem length_map {H : DiGraph V} (includeEdge : ∀ ⦃a b⦄, G.Adj a b → H.Adj a b)
+    (p : Walk G u v) : (p.map includeEdge).length = p.length := by
+  induction p with
+  | nil => rfl
+  | cons _ rest ih => exact congrArg (· + 1) ih
+
+theorem vertices_map {H : DiGraph V} (includeEdge : ∀ ⦃a b⦄, G.Adj a b → H.Adj a b)
+    (p : Walk G u v) : (p.map includeEdge).vertices = p.vertices := by
+  induction p with
+  | nil => rfl
+  | cons _ rest ih => exact congrArg (_ :: ·) ih
+
+def reverse (symm : ∀ ⦃a b⦄, G.Adj a b → G.Adj b a) : {a b : V} → Walk G a b → Walk G b a
+  | _, _, .nil x => .nil x
+  | _, _, .cons step rest => (reverse symm rest).snoc (symm step)
+
+theorem predecessor (p : Walk G u v) {z : V} (visited : z ∈ p.vertices) (notStart : z ≠ u) :
+    ∃ x ∈ p.vertices, G.Adj x z := by
+  induction p with
+  | nil => exact False.elim (notStart (List.mem_singleton.mp visited))
+  | @cons a b c step rest ih =>
+    have tail := (List.mem_cons.mp visited).resolve_left notStart
+    by_cases atHead : z = b
+    · exact ⟨a, List.mem_cons_self .., atHead.symm ▸ step⟩
+    · obtain ⟨x, inside, edge⟩ := ih tail atHead
+      exact ⟨x, List.mem_cons_of_mem _ inside, edge⟩
+
+theorem vertices_snoc (p : Walk G u v) (step : G.Adj v w) :
+    (p.snoc step).vertices = p.vertices ++ [w] := by
+  induction p with
+  | nil => rfl
+  | cons _ _ ih => simp only [snoc, append, vertices, List.cons_append]; exact congrArg (_ :: ·) (ih step)
+
+theorem closed_predecessor (p : Walk G u u) (positive : 0 < p.length) {z : V}
+    (visited : z ∈ p.vertices) : ∃ x ∈ p.vertices, G.Adj x z := by
+  by_cases equal : z = u
+  · subst z
+    rcases p.exists_snoc with ⟨eq, rfl⟩ | ⟨x, q, step, rfl⟩
+    · exact False.elim (Nat.lt_irrefl 0 positive)
+    · exact ⟨x, by rw [vertices_snoc]; exact List.mem_append_left _ q.end_mem, step⟩
+  · exact p.predecessor visited equal
+
+theorem suffix (p : Walk G u v) {z : V} (visited : z ∈ p.vertices) : Nonempty (Walk G z v) := by
+  induction p with
+  | nil => obtain rfl := List.mem_singleton.mp visited; exact ⟨.nil _⟩
+  | cons step rest ih =>
+    rcases List.mem_cons.mp visited with rfl | tail
+    · exact ⟨.cons step rest⟩
+    · exact ih tail
+
+theorem simple_suffix (p : Walk G u v) (simple : p.vertices.Nodup) {z : V} (visited : z ∈ p.vertices) :
+    ∃ q : Walk G z v, q.vertices.Nodup := by
+  induction p with
+  | nil => obtain rfl := List.mem_singleton.mp visited; exact ⟨.nil _, simple⟩
+  | cons step rest ih =>
+    rcases List.mem_cons.mp visited with rfl | tail
+    · exact ⟨.cons step rest, simple⟩
+    · exact ih (List.nodup_cons.mp simple).2 tail
+
+theorem simple_prefix (p : Walk G u v) (simple : p.vertices.Nodup) {z : V} (visited : z ∈ p.vertices) :
+    ∃ q : Walk G u z, q.vertices.Nodup ∧ q.vertices ⊆ p.vertices := by
+  induction p with
+  | nil => obtain rfl := List.mem_singleton.mp visited; exact ⟨.nil _, simple, fun _ h => h⟩
+  | cons step rest ih =>
+    rcases List.mem_cons.mp visited with rfl | tail
+    · exact ⟨.nil _, by simp [vertices], fun _ h => List.mem_singleton.mp h ▸ List.mem_cons_self ..⟩
+    · obtain ⟨q, distinct, sub⟩ := ih (List.nodup_cons.mp simple).2 tail
+      refine ⟨.cons step q, List.nodup_cons.mpr ⟨fun h => (List.nodup_cons.mp simple).1 (sub h), distinct⟩, ?_⟩
+      intro a member
+      exact (List.mem_cons.mp member).elim (fun eq => List.mem_cons.mpr (Or.inl eq))
+        (fun h => List.mem_cons_of_mem _ (sub h))
+
+theorem exists_simple (p : Walk G u v) : ∃ q : Walk G u v, q.vertices.Nodup := by
+  classical
+  induction p with
+  | nil => exact ⟨.nil _, by simp [vertices]⟩
+  | @cons a b c step _ ih =>
+    obtain ⟨q, distinct⟩ := ih
+    by_cases repeated : a ∈ q.vertices
+    · exact q.simple_suffix distinct repeated
+    · exact ⟨.cons step q, List.nodup_cons.mpr ⟨repeated, distinct⟩⟩
+
+def IsSimple (path : Walk G u v) : Prop := path.vertices.Nodup
+
+/-- The endpoint is repeated once to close the walk. -/
+def IsCycle (path : Walk G u u) : Prop := 0 < path.length ∧ path.vertices.dropLast.Nodup
+
+theorem reachable_of_positive_length (path : Walk G u v) (positive : 0 < path.length) :
+    Reachable G.Adj u v := by
+  induction path with
+  | nil => exact False.elim (Nat.lt_irrefl 0 positive)
+  | cons step rest ih =>
+    cases rest with
+    | nil => exact .single step
+    | cons next tail => exact (.single step : Reachable G.Adj _ _).trans (ih (Nat.zero_lt_succ _))
+
+theorem exists_positive_walk (path : Reachable G.Adj u v) :
+    ∃ walk : Walk G u v, 0 < walk.length := by
+  induction path with
+  | single step => exact ⟨.cons step (.nil _), Nat.zero_lt_succ _⟩
+  | tail _ step ih =>
+    obtain ⟨walk, _⟩ := ih
+    refine ⟨walk.append (.cons step (.nil _)), ?_⟩
+    rw [length_append]
+    exact Nat.zero_lt_succ _
+
+theorem dag_iff_no_closed_walk : G.DAG ↔ ∀ x (walk : Walk G x x), walk.length = 0 := by
+  constructor
+  · intro dag x walk
+    by_cases zero : walk.length = 0
+    · exact zero
+    · exact False.elim (dag x (walk.reachable_of_positive_length (Nat.zero_lt_of_ne_zero zero)))
+  · intro noClosedWalk x reachable
+    obtain ⟨walk, positive⟩ := exists_positive_walk reachable
+    rw [noClosedWalk x walk] at positive
+    exact Nat.lt_irrefl 0 positive
+
+theorem no_cycle_in_dag (dag : G.DAG) (walk : Walk G u u) : ¬ walk.IsCycle :=
+  fun cycle => dag u (walk.reachable_of_positive_length cycle.1)
+
+end Walk
+
+end QBD
+```
+
+#### `QBD.Core.EdgePath` (`code/lean/QBD/Core/EdgePath.lean`)
+
+```lean
+module
+
+public import QBD.Core.Walk
+
+@[expose] public section
+
+namespace QBD
+
+universe u
+
+variable {V : Type u}
+
+/-- Ordered edge lists retain the endpoints of a directed walk. -/
+def DirectedEdgePath (E : Edge V → Prop) (start finish : V) : List (Edge V) → Prop
+  | [] => start = finish
+  | e :: rest => E e ∧ e.1 = start ∧ DirectedEdgePath E e.2 finish rest
+
+instance directedEdgePathDecidable [DecidableEq V] (E : Edge V → Prop) [DecidablePred E]
+    (start finish : V) (path : List (Edge V)) : Decidable (DirectedEdgePath E start finish path) :=
+  match path with
+  | [] => inferInstanceAs (Decidable (start = finish))
+  | e :: rest =>
+    letI := directedEdgePathDecidable E e.2 finish rest
+    inferInstanceAs (Decidable (E e ∧ e.1 = start ∧ DirectedEdgePath E e.2 finish rest))
+
+def IsEdgePathMonotone (height : Edge V → Nat) (path : List (Edge V)) : Prop :=
+  path.Pairwise (fun e next => height e < height next)
+
+def IsAdjacentHeightIncreasing (height : Edge V → Nat) : List (Edge V) → Prop
+  | [] => True
+  | [_] => True
+  | e :: next :: rest => height e < height next ∧ IsAdjacentHeightIncreasing height (next :: rest)
+
+def IsSimple (start : V) (path : List (Edge V)) : Prop := (start :: path.map Prod.snd).Nodup
+
+instance [DecidableEq V] (start : V) (path : List (Edge V)) : Decidable (IsSimple start path) :=
+  inferInstanceAs (Decidable (start :: path.map Prod.snd).Nodup)
+
+def edgesFrom (start : V) : List V → List (Edge V)
+  | [] => []
+  | next :: rest => (start, next) :: edgesFrom next rest
+
+def cycleEdges : List V → List (Edge V)
+  | [] => []
+  | start :: rest => edgesFrom start (rest ++ [start])
+
+def IsSimpleCycle (E : Edge V → Prop) (vertices : List V) : Prop :=
+  vertices ≠ [] ∧ vertices.Nodup ∧ ∀ e ∈ cycleEdges vertices, E e
+
+instance [DecidableEq V] (E : Edge V → Prop) [DecidablePred E] (vertices : List V) :
+    Decidable (IsSimpleCycle E vertices) := by
+  unfold IsSimpleCycle
+  infer_instance
+
+theorem DirectedEdgePath.append {E : Edge V → Prop} {a b c : V} {p q : List (Edge V)}
+    (first : DirectedEdgePath E a b p) (second : DirectedEdgePath E b c q) :
+    DirectedEdgePath E a c (p ++ q) := by
+  induction p generalizing a with
+  | nil => exact (show a = b from first) ▸ second
+  | cons e rest ih => exact ⟨first.1, first.2.1, ih first.2.2⟩
+
+theorem DirectedEdgePath.edgesFrom_rebuild {E : Edge V → Prop} {a b : V} {path : List (Edge V)}
+    (directed : DirectedEdgePath E a b path) : edgesFrom a (path.map Prod.snd) = path := by
+  induction path generalizing a with
+  | nil => rfl
+  | cons e rest ih =>
+    obtain ⟨_, source, tail⟩ := directed
+    rw [← source]
+    change (e.1, e.2) :: edgesFrom e.2 (rest.map Prod.snd) = e :: rest
+    rw [ih tail]
+
+theorem Walk.directedEdgePath {G : DiGraph V} {a b : V} (walk : Walk G a b) :
+    DirectedEdgePath G.HasEdge a b walk.edges := by
+  induction walk with
+  | nil => rfl
+  | cons step rest ih => exact ⟨step, rfl, ih⟩
+
+theorem Reachable.prepend {R : V → V → Prop} {a b c : V} (step : R a b)
+    (rest : Reachable R b c) : Reachable R a c := (Reachable.single step).trans rest
+
+theorem Reachable.first {R : V → V → Prop} {a b : V} (path : Reachable R a b) : ∃ x, R a x := by
+  induction path with
+  | single edge => exact ⟨_, edge⟩
+  | tail _ _ ih => exact ih
+
+/-- A nonempty relation chain with its number of steps. -/
+inductive RelationChain (R : V → V → Prop) : Nat → V → V → Prop where
+  | one {a b} : R a b → RelationChain R 1 a b
+  | cons {a b c m} : R a b → RelationChain R m b c → RelationChain R (m + 1) a c
+
+theorem RelationChain.toReachable {R : V → V → Prop} {m : Nat} {a b : V}
+    (chain : RelationChain R m a b) : Reachable R a b := by
+  induction chain with
+  | one edge => exact .single edge
+  | cons edge _ ih => exact .prepend edge ih
+
+theorem RelationChain.snoc {R : V → V → Prop} {m : Nat} {a b c : V}
+    (chain : RelationChain R m a b) (edge : R b c) : RelationChain R (m + 1) a c := by
+  induction chain with
+  | one first => exact .cons first (.one edge)
+  | cons first _ ih => exact .cons first (ih edge)
+
+theorem Reachable.toChain {R : V → V → Prop} {a b : V} (path : Reachable R a b) :
+    ∃ m, RelationChain R m a b := by
+  induction path with
+  | single edge => exact ⟨1, .one edge⟩
+  | tail _ edge ih =>
+    obtain ⟨m, initial⟩ := ih
+    exact ⟨m + 1, initial.snoc edge⟩
+
+end QBD
+```
+
+#### `QBD.Core.Finite` (`code/lean/QBD/Core/Finite.lean`)
+
+```lean
+module
+
+public import QBD.Core.Graph
+
+@[expose] public section
+
+namespace QBD
+
+universe u
+
+/-- Enumerate all lists of entries from a finite alphabet up to a length bound. -/
+def boundedLists {α : Type u} (alphabet : List α) : Nat → List (List α)
+  | 0 => [[]]
+  | bound + 1 => [] :: alphabet.flatMap (fun a => (boundedLists alphabet bound).map (a :: ·))
+
+theorem mem_boundedLists {n bound : Nat} {xs : List (Fin n)} (length : xs.length ≤ bound) :
+    xs ∈ boundedLists (List.finRange n) bound := by
+  induction bound generalizing xs with
+  | zero => simp [List.length_eq_zero_iff.mp (Nat.eq_zero_of_le_zero length), boundedLists]
+  | succ bound ih =>
+    cases xs with
+    | nil => simp [boundedLists]
+    | cons v rest =>
+      exact List.mem_cons_of_mem _ (List.mem_flatMap.mpr ⟨v, List.mem_finRange v,
+        List.mem_map.mpr ⟨rest, ih (by simpa using length), rfl⟩⟩)
+
+theorem nodup_fin_length {n : Nat} {xs : List (Fin n)} (distinct : xs.Nodup) : xs.length ≤ n := by
+  simpa using distinct.length_le_of_subset (fun v _ => List.mem_finRange v)
+
+instance finForallDecidable {n : Nat} (P : Fin n → Prop) [DecidablePred P] : Decidable (∀ v, P v) :=
+  decidable_of_iff (∀ v ∈ List.finRange n, P v)
+    ⟨fun all v => all v (List.mem_finRange v), fun all v _ => all v⟩
+
+-- Compress the indices of `Fin (n + 1)` after removing one index.
+def removeIndex {n : Nat} (hole x : Fin (n + 1)) (different : x ≠ hole) : Fin n :=
+  if below : x.val < hole.val then ⟨x.val, Nat.lt_of_lt_of_le below (Nat.le_of_lt_succ hole.isLt)⟩
+  else ⟨x.val - 1, by
+    have ne : x.val ≠ hole.val := fun eq => different (Fin.ext eq)
+    have bound := x.isLt
+    omega⟩
+
+-- Expand a compressed index, skipping the removed index.
+def insertIndex {n : Nat} (hole : Fin (n + 1)) (x : Fin n) : Fin (n + 1) :=
+  if x.val < hole.val then ⟨x.val, by omega⟩ else ⟨x.val + 1, by omega⟩
+
+-- The expanded index lies outside the hole.
+/-- The retained index is below the hole or its successor is strictly above it. -/
+theorem insertIndex_ne {n : Nat} (hole : Fin (n + 1)) (x : Fin n) :
+    insertIndex hole x ≠ hole := by
+  intro eq
+  have values := congrArg Fin.val eq
+  unfold insertIndex at values
+  split at values <;> simp only at values <;> omega
+
+-- Expansion recovers every original index other than the hole.
+/-- Compression subtracts one only above the deleted index, where expansion adds it back. -/
+private theorem insert_removeIndex {n : Nat} (hole x : Fin (n + 1)) (different : x ≠ hole) :
+    insertIndex hole (removeIndex hole x different) = x := by
+  have ne : x.val ≠ hole.val := fun eq => different (Fin.ext eq)
+  apply Fin.ext
+  unfold removeIndex
+  split <;> rename_i side
+  · unfold insertIndex
+    simp only [ite_eq_left side]
+  · have notBelow : ¬ x.val - 1 < hole.val := by omega
+    unfold insertIndex
+    simp only [ite_eq_right notBelow]
+    omega
+
+-- Compression recovers the index used to expand outside the hole.
+/-- Expanding and then deleting the skipped index leaves a compressed index unchanged. -/
+private theorem remove_insertIndex {n : Nat} (hole : Fin (n + 1)) (x : Fin n) :
+    removeIndex hole (insertIndex hole x) (insertIndex_ne hole x) = x := by
+  apply Fin.ext
+  by_cases below : x.val < hole.val
+  · have expandedBelow : (insertIndex hole x).val < hole.val := by
+      simpa only [insertIndex, ite_eq_left below] using below
+    rw [removeIndex, dite_eq_left expandedBelow]
+    simp only [insertIndex, ite_eq_left below]
+  · have expandedNotBelow : ¬ (insertIndex hole x).val < hole.val := by
+      simp only [insertIndex, ite_eq_right below]
+      omega
+    rw [removeIndex, dite_eq_right expandedNotBelow]
+    change (insertIndex hole x).val - 1 = x.val
+    simp only [insertIndex, ite_eq_right below]
+    omega
+
+-- Injecting into a finite index type cannot increase its cardinality.
+/-- Delete the last source index and its image, then apply induction on the target size. -/
+theorem injective_history_capacity {h M : Nat} (encode : Fin h → Fin M)
+    (injective : ∀ ⦃i j⦄, encode i = encode j → i = j) : h ≤ M := by
+  induction M generalizing h with
+  | zero =>
+    cases h with
+    | zero => exact Nat.le_refl _
+    | succ h => exact Fin.elim0 (encode ⟨0, Nat.zero_lt_succ h⟩)
+  | succ M ih =>
+    cases h with
+    | zero => exact Nat.zero_le _
+    | succ h =>
+      let hole := encode (Fin.last h)
+      have avoids (i : Fin h) : encode i.castSucc ≠ hole := by
+        intro eq
+        have same := congrArg Fin.val (injective eq)
+        exact (Nat.ne_of_lt i.isLt) same
+      let reduced (i : Fin h) := removeIndex hole (encode i.castSucc) (avoids i)
+      have reducedInjective : ∀ ⦃i j⦄, reduced i = reduced j → i = j := by
+        intro i j eq
+        have expanded := congrArg (insertIndex hole) eq
+        change insertIndex hole (removeIndex hole _ _) = insertIndex hole (removeIndex hole _ _) at expanded
+        rw [insert_removeIndex, insert_removeIndex] at expanded
+        have same := congrArg Fin.val (injective expanded)
+        exact Fin.ext same
+      exact Nat.succ_le_succ (ih reduced reducedInjective)
+
+-- Pigeonhole collisions can be given in increasing observation order.
+/-- If all distinct indices had distinct images, capacity would imply `m + 1 ≤ m`. -/
+theorem finite_pigeonhole (m : Nat) (f : Fin (m + 1) → Fin m) :
+    ∃ i j, i < j ∧ f i = f j := by
+  classical
+  by_cases collision : ∃ i j, i < j ∧ f i = f j
+  · exact collision
+  · have injective : ∀ ⦃i j⦄, f i = f j → i = j := by
+      intro i j same
+      rcases Nat.lt_trichotomy i.val j.val with before | equal | after
+      · exact False.elim (collision ⟨i, j, before, same⟩)
+      · exact Fin.ext equal
+      · exact False.elim (collision ⟨j, i, after, same.symm⟩)
+    exact False.elim ((Nat.not_succ_le_self m) (injective_history_capacity f injective))
+
+-- Row-major indexing of a product of two finite index types.
+def productIndex {m n : Nat} (row : Fin m) (column : Fin n) : Fin (m * n) :=
+  ⟨row.val * n + column.val, by
+    have up := Nat.mul_le_mul_right n (Nat.succ_le_of_lt row.isLt)
+    rw [Nat.succ_mul] at up
+    omega⟩
+
+-- Quotient and remainder recover both coordinates of a product index.
+/-- The column is strictly less than the row width, so it cannot carry into the row. -/
+private theorem productIndex_injective {m n : Nat} {a c : Fin m} {b d : Fin n}
+    (equal : productIndex a b = productIndex c d) : a = c ∧ b = d := by
+  have positive := Nat.lt_of_le_of_lt (Nat.zero_le _) b.isLt
+  have values : a.val * n + b.val = c.val * n + d.val := congrArg Fin.val equal
+  have columns := congrArg (· % n) values
+  rw [Nat.mul_add_mod_self_right, Nat.mul_add_mod_self_right,
+    Nat.mod_eq_of_lt b.isLt, Nat.mod_eq_of_lt d.isLt] at columns
+  refine ⟨Fin.ext ?_, Fin.ext columns⟩
+  have rows := congrArg (· / n) values
+  rw [Nat.add_comm (a.val * n), Nat.add_comm (c.val * n),
+    Nat.add_mul_div_right _ _ positive, Nat.add_mul_div_right _ _ positive,
+    Nat.div_eq_of_lt b.isLt, Nat.div_eq_of_lt d.isLt, Nat.zero_add, Nat.zero_add] at rows
+  exact rows
+
+/-- More observations than an injective finite state code can represent force recurrence. -/
+theorem finite_trajectory_recurrence {S : Type u} (m : Nat) (encode : S → Fin m)
+    (injective : ∀ ⦃a b⦄, encode a = encode b → a = b) (trajectory : Fin (m + 1) → S) :
+    ∃ i j, i < j ∧ trajectory i = trajectory j := by
+  obtain ⟨i, j, ordered, collision⟩ := finite_pigeonhole m (fun t => encode (trajectory t))
+  exact ⟨i, j, ordered, injective collision⟩
+
+-- The two endpoints determine an off-diagonal pair.
+/-- Proofs of different endpoints identify the same edge once its endpoints agree. -/
+private theorem offDiagonal_ext {N : Nat} {a b : OffDiagonal N}
+    (source : a.source = b.source) (target : a.target = b.target) : a = b := by
+  cases a
+  cases b
+  cases source
+  cases target
+  rfl
+
+-- Index each source row by the targets remaining after removing its diagonal entry.
+def offDiagonalIndex : {N : Nat} → OffDiagonal N → Fin (N * (N - 1))
+  | 0, edge => Fin.elim0 edge.source
+  | _n + 1, edge => productIndex edge.source (removeIndex edge.source edge.target edge.different)
+
+-- Recover the source and the target from an off-diagonal coordinate.
+def offDiagonalAt : {N : Nat} → Fin (N * (N - 1)) → OffDiagonal N
+  | 0, i => Fin.elim0 i
+  | n + 1, i =>
+    have positive : 0 < n := by
+      have bound := i.isLt
+      change i.val < (n + 1) * n at bound
+      by_cases zero : n = 0
+      · simp [zero] at bound
+      · omega
+    let source : Fin (n + 1) := ⟨i.val / n, (Nat.div_lt_iff_lt_mul positive).2 i.isLt⟩
+    let column : Fin n := ⟨i.val % n, Nat.mod_lt _ positive⟩
+    ⟨source, insertIndex source column, insertIndex_ne source column⟩
+
+-- Every ordered pair is recovered from its coordinate.
+/-- Quotient and remainder recover the compressed position, then expansion skips the diagonal. -/
+theorem offDiagonal_at_index {N : Nat} (edge : OffDiagonal N) :
+    offDiagonalAt (offDiagonalIndex edge) = edge := by
+  cases N with
+  | zero => exact Fin.elim0 edge.source
+  | succ n =>
+    obtain ⟨source, target, different⟩ := edge
+    let column := removeIndex source target different
+    have positive := Nat.lt_of_le_of_lt (Nat.zero_le _) column.isLt
+    have row : (source.val * n + column.val) / n = source.val := by
+      rw [Nat.add_comm, Nat.add_mul_div_right _ _ positive, Nat.div_eq_of_lt column.isLt, Nat.zero_add]
+    have col : (source.val * n + column.val) % n = column.val := Nat.mul_add_mod_of_lt column.isLt
+    have sameSource : (offDiagonalAt (offDiagonalIndex ⟨source, target, different⟩)).source = source :=
+      Fin.ext row
+    have sameColumn : (⟨(source.val * n + column.val) % n, Nat.mod_lt _ positive⟩ : Fin n) = column :=
+      Fin.ext col
+    have sameTarget : (offDiagonalAt (offDiagonalIndex ⟨source, target, different⟩)).target = target := by
+      change insertIndex (offDiagonalAt (offDiagonalIndex ⟨source, target, different⟩)).source
+        ⟨(source.val * n + column.val) % n, Nat.mod_lt _ positive⟩ = target
+      rw [sameSource, sameColumn, insert_removeIndex]
+    exact offDiagonal_ext sameSource sameTarget
+
+-- Every coordinate is recovered from its ordered pair.
+/-- Deleting the expanded target position recovers the remainder in the division algorithm. -/
+theorem offDiagonal_index_at {N : Nat} (i : Fin (N * (N - 1))) :
+    offDiagonalIndex (offDiagonalAt i) = i := by
+  cases N with
+  | zero => exact Fin.elim0 i
+  | succ n =>
+    have positive : 0 < n := by
+      have bound := i.isLt
+      change i.val < (n + 1) * n at bound
+      by_cases zero : n = 0
+      · simp [zero] at bound
+      · omega
+    let source := (offDiagonalAt i).source
+    let column : Fin n := ⟨i.val % n, Nat.mod_lt _ positive⟩
+    change productIndex source (removeIndex source (insertIndex source column) (insertIndex_ne _ _)) = i
+    rw [remove_insertIndex]
+    apply Fin.ext
+    change i.val / n * n + i.val % n = i.val
+    rw [Nat.mul_comm, Nat.add_comm, Nat.mod_add_div]
+
+-- Encode a finite Boolean vector by adding the last bit as the least significant digit.
+def bitVectorCode : (n : Nat) → (Fin n → Bool) → Fin (2 ^ n)
+  | 0, _ => ⟨0, by decide⟩
+  | n + 1, bits =>
+    let earlier := bitVectorCode n (fun i => bits i.castSucc)
+    let digit := (bits (Fin.last n)).toNat
+    ⟨2 * earlier.val + digit, by
+      have digitBound : digit < 2 := by
+        dsimp [digit]
+        cases bits (Fin.last n) <;> decide
+      have prefixBound := earlier.isLt
+      rw [Nat.pow_succ, Nat.mul_comm (2 ^ n)]
+      omega⟩
+
+-- Boolean vector codes distinguish all coordinates.
+/-- Equality of codes gives equality of the final bit and of the two prefix codes. -/
+private theorem bitVectorCode_injective (n : Nat) {a b : Fin n → Bool}
+    (same : bitVectorCode n a = bitVectorCode n b) : a = b := by
+  induction n with
+  | zero => funext i; exact Fin.elim0 i
+  | succ n ih =>
+    have values := congrArg Fin.val same
+    change 2 * (bitVectorCode n (fun i => a i.castSucc)).val + (a (Fin.last n)).toNat =
+      2 * (bitVectorCode n (fun i => b i.castSucc)).val + (b (Fin.last n)).toNat at values
+    have digitBound (digit : Bool) : digit.toNat < 2 := by cases digit <;> decide
+    have aDigit := digitBound (a (Fin.last n))
+    have bDigit := digitBound (b (Fin.last n))
+    have digits : (a (Fin.last n)).toNat = (b (Fin.last n)).toNat := by omega
+    have sameLast : a (Fin.last n) = b (Fin.last n) := by
+      revert digits
+      cases a (Fin.last n) <;> cases b (Fin.last n) <;> decide
+    have sameEarlier : (bitVectorCode n (fun i => a i.castSucc)).val =
+        (bitVectorCode n (fun i => b i.castSucc)).val := by omega
+    have prefixes := ih (Fin.ext sameEarlier)
+    funext i
+    exact Fin.lastCases sameLast (fun j => congrFun prefixes j) i
+
+/-- Encode each off-diagonal adjacency bit into a finite state index. -/
+def loopFreeAdjacencyCode (N : Nat) (adjacency : LoopFreeAdjacency N) : Fin (2 ^ (N * (N - 1))) :=
+  bitVectorCode _ (fun i => adjacency (offDiagonalAt i))
+
+theorem loopFreeAdjacencyCode_injective {N : Nat} {a b : LoopFreeAdjacency N}
+    (equal : loopFreeAdjacencyCode N a = loopFreeAdjacencyCode N b) : a = b := by
+  funext edge
+  have bits := congrFun (bitVectorCode_injective _ equal) (offDiagonalIndex edge)
+  simpa only [offDiagonal_at_index] using bits
+
+-- The active ordered pairs of an adjacency, listed in coordinate order.
+def activeEdges {N : Nat} (adjacency : LoopFreeAdjacency N) : List (OffDiagonal N) :=
+  (List.ofFn (fun i : Fin (N * (N - 1)) => offDiagonalAt i)).filter adjacency
+
+-- Count the active ordered pairs at a snapshot.
+def edgeCount {N : Nat} (adjacency : LoopFreeAdjacency N) : Nat := (activeEdges adjacency).length
+
+-- An active edge excludes the reversed edge at the same snapshot.
+def AsymmetricAdjacency {N : Nat} (adjacency : LoopFreeAdjacency N) : Prop :=
+  ∀ edge, adjacency edge = true → adjacency edge.reverse = false
+
+-- The active list is duplicate-free and contains precisely the present edges.
+/-- The off-diagonal coordinates enumerate distinct edges, and filtering preserves distinctness. -/
+private theorem activeEdges_spec {N : Nat} (adjacency : LoopFreeAdjacency N) :
+    (activeEdges adjacency).Nodup ∧ ∀ edge, edge ∈ activeEdges adjacency ↔ adjacency edge = true := by
+  constructor
+  · have allDistinct : (List.ofFn (fun i : Fin (N * (N - 1)) => offDiagonalAt i)).Nodup := by
+      apply List.nodup_iff_eq_of_getElem_eq.2
+      intro i j hi hj eq
+      simp only [List.getElem_ofFn] at eq
+      have indices := congrArg offDiagonalIndex eq
+      rw [offDiagonal_index_at, offDiagonal_index_at] at indices
+      exact congrArg Fin.val indices
+    exact allDistinct.filter _
+  · intro edge
+    unfold activeEdges
+    rw [List.mem_filter]
+    refine ⟨And.right, fun present => ⟨?_, present⟩⟩
+    exact List.mem_ofFn.2 ⟨offDiagonalIndex edge, offDiagonal_at_index edge⟩
+
+-- An asymmetric loop-free graph uses at most half the off-diagonal pairs.
+/-- Assign each active edge both its own coordinate and the unused reverse coordinate.
+    Asymmetry separates the two classes, and reversal is injective. -/
+theorem asymmetric_adjacency_edge_bound {N : Nat} (adjacency : LoopFreeAdjacency N)
+    (asymmetric : AsymmetricAdjacency adjacency) :
+    2 * edgeCount adjacency ≤ N * (N - 1) ∧ edgeCount adjacency ≤ N * (N - 1) / 2 := by
+  let edges := activeEdges adjacency
+  let count := edgeCount adjacency
+  have posInList (i : Fin (2 * count)) : i.val / 2 < edges.length := by
+    change i.val / 2 < count
+    have bound := i.isLt
+    omega
+  let edgeAt (i : Fin (2 * count)) := edges[i.val / 2]'(posInList i)
+  let oriented (i : Fin (2 * count)) := if i.val % 2 = 0 then edgeAt i else (edgeAt i).reverse
+  have present (i : Fin (2 * count)) : adjacency (edgeAt i) = true :=
+    (activeEdges_spec adjacency).2 _ |>.1 (List.getElem_mem (posInList i))
+  have sameEdgeIndex {i j : Fin (2 * count)} (eq : edgeAt i = edgeAt j) : i.val / 2 = j.val / 2 :=
+    (activeEdges_spec adjacency).1.eq_of_getElem_eq (posInList i) (posInList j) eq
+  have sameOrientation {i j : Fin (2 * count)} (eq : oriented i = oriented j) : i = j := by
+    have orientation (k : Fin (2 * count)) : adjacency (oriented k) = decide (k.val % 2 = 0) := by
+      by_cases even : k.val % 2 = 0
+      · simpa [oriented, even] using present k
+      · simpa [oriented, even] using asymmetric (edgeAt k) (present k)
+    have parityTest := congrArg adjacency eq
+    rw [orientation, orientation] at parityTest
+    have parity : i.val % 2 = j.val % 2 := by
+      by_cases even : i.val % 2 = 0 <;> by_cases other : j.val % 2 = 0 <;>
+        simp [even, other] at parityTest <;> omega
+    have original : edgeAt i = edgeAt j := by
+      by_cases even : i.val % 2 = 0
+      · have other : j.val % 2 = 0 := parity ▸ even
+        simpa [oriented, even, other] using eq
+      · have other : ¬ j.val % 2 = 0 := parity ▸ even
+        have reversed : (edgeAt i).reverse = (edgeAt j).reverse := by
+          simpa [oriented, even, other] using eq
+        exact congrArg OffDiagonal.reverse reversed
+    have positions := sameEdgeIndex original
+    apply Fin.ext
+    omega
+  have doubled : 2 * count ≤ N * (N - 1) :=
+    injective_history_capacity (fun i => offDiagonalIndex (oriented i)) (by
+      intro i j eq
+      exact sameOrientation (by simpa only [offDiagonal_at_index] using congrArg offDiagonalAt eq))
+  exact ⟨doubled, (Nat.le_div_iff_mul_le (by decide : 0 < 2)).2
+    (by rwa [Nat.mul_comm count 2])⟩
+
+-- An unordered pair of distinct vertices, represented in canonical increasing order.
+structure OrderedPair (N : Nat) where
+  source : Fin N
+  target : Fin N
+  ordered : source.val < target.val
+
+-- Enumerate all strictly increasing vertex pairs in `Fin N`.
+def orderedPairs : (N : Nat) → List (OrderedPair N)
+  | 0 => []
+  | n + 1 =>
+    (orderedPairs n).map (fun p => ⟨p.source.castSucc, p.target.castSucc, p.ordered⟩) ++
+      (List.finRange n).map (fun i => ⟨i.castSucc, Fin.last n, i.isLt⟩)
+
+private theorem mul_succ_step (k : Nat) : (k + 2) * (k + 1) = (k + 1) * k + 2 * (k + 1) := by
+  calc
+    (k + 2) * (k + 1) = (k + 1) * (k + 2) := Nat.mul_comm _ _
+    _ = (k + 1) * k + (k + 1) * 2 := Nat.mul_add (k + 1) k 2
+    _ = (k + 1) * k + 2 * (k + 1) := by rw [Nat.mul_comm (k + 1) 2]
+
+private theorem even_mul_pred (n : Nat) : 2 ∣ n * (n - 1) := by
+  induction n with
+  | zero => exact ⟨0, rfl⟩
+  | succ k ih =>
+    cases k with
+    | zero => exact ⟨0, rfl⟩
+    | succ m =>
+      obtain ⟨q, hq⟩ := ih
+      refine ⟨q + (m + 1), ?_⟩
+      simp only [Nat.succ_sub_one] at hq ⊢
+      rw [mul_succ_step, hq]
+      omega
+
+-- There are exactly `N * (N - 1) / 2` unordered pairs of distinct vertices.
+theorem orderedPairs_length (N : Nat) : (orderedPairs N).length = N * (N - 1) / 2 := by
+  induction N with
+  | zero => rfl
+  | succ n ih =>
+    simp only [orderedPairs, List.length_append, List.length_map, List.length_finRange, ih,
+      Nat.succ_sub_one]
+    cases n with
+    | zero => rfl
+    | succ k =>
+      obtain ⟨q, hq⟩ := even_mul_pred (k + 1)
+      simp only [Nat.succ_sub_one] at hq ⊢
+      rw [mul_succ_step, hq, ← Nat.mul_add, Nat.mul_div_cancel_left _ (by decide : 0 < 2),
+        Nat.mul_div_cancel_left _ (by decide : 0 < 2)]
+
+-- Every strictly increasing pair appears in the canonical enumeration.
+theorem orderedPairs_complete {N : Nat} (p : OrderedPair N) : p ∈ orderedPairs N := by
+  induction N with
+  | zero => exact Fin.elim0 p.source
+  | succ n ih =>
+    simp only [orderedPairs, List.mem_append, List.mem_map, List.mem_finRange, true_and]
+    by_cases hLast : p.target.val = n
+    · right
+      have hsLt : p.source.val < n := by have := p.ordered; omega
+      refine ⟨⟨p.source.val, hsLt⟩, ?_⟩
+      cases p with
+      | mk s t ord =>
+        have hs : (⟨s.val, hsLt⟩ : Fin n).castSucc = s := Fin.ext rfl
+        have ht : Fin.last n = t := Fin.ext hLast.symm
+        cases hs; cases ht; rfl
+    · left
+      have htLt : p.target.val < n := by
+        have := p.target.isLt
+        omega
+      have hsLt : p.source.val < n := Nat.lt_trans p.ordered htLt
+      refine ⟨⟨⟨p.source.val, hsLt⟩, ⟨p.target.val, htLt⟩, p.ordered⟩, ih _, ?_⟩
+      cases p; rfl
+
+-- Encode a list of ternary digits into `Fin (3 ^ digits.length)`.
+def ternaryListCode : (digits : List (Fin 3)) → Fin (3 ^ digits.length)
+  | [] => ⟨0, by decide⟩
+  | d :: rest =>
+    let tailCode := ternaryListCode rest
+    ⟨d.val + 3 * tailCode.val, by
+      have hd := d.isLt
+      have ht := tailCode.isLt
+      rw [List.length_cons, Nat.pow_succ, Nat.mul_comm (3 ^ rest.length)]
+      omega⟩
+
+private theorem ternaryListCode_injective :
+    ∀ {a b : List (Fin 3)}, a.length = b.length →
+      (ternaryListCode a).val = (ternaryListCode b).val → a = b
+  | [], [], _, _ => rfl
+  | _ :: _, [], h, _ => by simp at h
+  | [], _ :: _, h, _ => by simp at h
+  | da :: ra, db :: rb, hLen, hVal => by
+    have hLen' : ra.length = rb.length := by simpa using hLen
+    change da.val + 3 * (ternaryListCode ra).val = db.val + 3 * (ternaryListCode rb).val at hVal
+    have hda := da.isLt
+    have hdb := db.isLt
+    have hDigit : da.val = db.val := by omega
+    have hTail : (ternaryListCode ra).val = (ternaryListCode rb).val := by omega
+    rw [Fin.ext hDigit, ternaryListCode_injective hLen' hTail]
+
+-- Canonical forward and reverse off-diagonal edges of a strictly increasing pair.
+def OrderedPair.forward {N : Nat} (p : OrderedPair N) : OffDiagonal N :=
+  ⟨p.source, p.target, fun h => Nat.ne_of_gt p.ordered (congrArg Fin.val h)⟩
+
+def OrderedPair.backward {N : Nat} (p : OrderedPair N) : OffDiagonal N :=
+  ⟨p.target, p.source, fun h => Nat.ne_of_lt p.ordered (congrArg Fin.val h)⟩
+
+-- Ternary state of an unordered pair under an asymmetric adjacency: 0 absent, 1 forward, 2 reverse.
+def pairOrientationState {N : Nat} (adjacency : LoopFreeAdjacency N) (p : OrderedPair N) : Fin 3 :=
+  if adjacency p.forward then ⟨1, by decide⟩
+  else if adjacency p.backward then ⟨2, by decide⟩
+  else ⟨0, by decide⟩
+
+/-- Encode an asymmetric loop-free adjacency into `Fin (3 ^ (N * (N - 1) / 2))`. -/
+def asymmetricAdjacencyCode (N : Nat) (adjacency : LoopFreeAdjacency N) :
+    Fin (3 ^ (N * (N - 1) / 2)) :=
+  let digits := (orderedPairs N).map (pairOrientationState adjacency)
+  have hLen : digits.length = N * (N - 1) / 2 := by
+    simp [digits, orderedPairs_length]
+  Fin.cast (congrArg (3 ^ ·) hLen) (ternaryListCode digits)
+
+theorem asymmetricAdjacencyCode_injective {N : Nat} {a b : LoopFreeAdjacency N}
+    (ha : AsymmetricAdjacency a) (hb : AsymmetricAdjacency b)
+    (equal : asymmetricAdjacencyCode N a = asymmetricAdjacencyCode N b) : a = b := by
+  have hVal : (ternaryListCode ((orderedPairs N).map (pairOrientationState a))).val =
+      (ternaryListCode ((orderedPairs N).map (pairOrientationState b))).val := by
+    simpa [asymmetricAdjacencyCode] using congrArg Fin.val equal
+  have hList : (orderedPairs N).map (pairOrientationState a) =
+      (orderedPairs N).map (pairOrientationState b) :=
+    ternaryListCode_injective (by simp) hVal
+  have hPair : ∀ p : OrderedPair N, pairOrientationState a p = pairOrientationState b p := by
+    intro p
+    have hMem := orderedPairs_complete p
+    have hEq : ∀ (xs : List (OrderedPair N)),
+        xs.map (pairOrientationState a) = xs.map (pairOrientationState b) →
+        ∀ x ∈ xs, pairOrientationState a x = pairOrientationState b x := by
+      intro xs
+      induction xs with
+      | nil => intro _ _ h; cases h
+      | cons y ys ih =>
+        intro h x hx
+        simp only [List.map_cons, List.cons.injEq] at h
+        rcases List.mem_cons.1 hx with rfl | hTail
+        · exact h.1
+        · exact ih h.2 x hTail
+    exact hEq (orderedPairs N) hList p hMem
+  funext edge
+  obtain ⟨u, v, hne⟩ := edge
+  have hLtOrGt : u.val < v.val ∨ v.val < u.val := by
+    have : v.val ≠ u.val := fun h => hne (Fin.ext h)
+    omega
+  rcases hLtOrGt with hlt | hgt
+  · let p : OrderedPair N := ⟨u, v, hlt⟩
+    have hEdge : (⟨u, v, hne⟩ : OffDiagonal N) = p.forward := rfl
+    rw [hEdge]
+    have hp := congrArg Fin.val (hPair p)
+    unfold pairOrientationState at hp
+    cases hau : a p.forward <;> cases hbu : b p.forward
+    · rfl
+    · simp only [hau, hbu, Bool.false_eq_true, ↓reduceIte] at hp
+      split at hp <;> simp at hp
+    · simp only [hau, hbu, Bool.false_eq_true, ↓reduceIte] at hp
+      split at hp <;> simp at hp
+    · rfl
+  · let p : OrderedPair N := ⟨v, u, hgt⟩
+    have hEdge : (⟨u, v, hne⟩ : OffDiagonal N) = p.backward := rfl
+    rw [hEdge]
+    have hp := congrArg Fin.val (hPair p)
+    unfold pairOrientationState at hp
+    cases hau : a p.backward <;> cases hbu : b p.backward
+    · rfl
+    · have hbRev : b p.forward = false := hb p.backward hbu
+      simp only [hau, hbu, hbRev, Bool.false_eq_true, ↓reduceIte] at hp
+      split at hp <;> simp at hp
+    · have haRev : a p.forward = false := ha p.backward hau
+      simp only [hau, hbu, haRev, Bool.false_eq_true, ↓reduceIte] at hp
+      split at hp <;> simp at hp
+    · rfl
+
+-- Sum a natural quantity over the vertices or other indices of a finite type.
+def finSum {n : Nat} (f : Fin n → Nat) : Nat := ((List.finRange n).map f).sum
+
+end QBD
+```
+
+#### `QBD.Core.Timestamp` (`code/lean/QBD/Core/Timestamp.lean`)
+
+```lean
+module
+
+public import QBD.Core.Walk
+
+@[expose] public section
+
+namespace QBD
+
+universe u
+
+/-- A directed adjacency table and the creation height at each coordinate. -/
+structure TimestampedGraph (V : Type u) (Membership : Type := Bool) where
+  E : Edge V → Membership
+  H : Edge V → Nat
+
+theorem TimestampedGraph.ext {V : Type u} {Membership : Type}
+    {first second : TimestampedGraph V Membership}
+    (adjacency : first.E = second.E) (heights : first.H = second.H) : first = second := by
+  cases first
+  cases second
+  exact (TimestampedGraph.mk.injEq ..).mpr ⟨adjacency, heights⟩
+
+def TimestampedGraph.toDiGraph {V : Type u} (G : TimestampedGraph V) : DiGraph V :=
+  ⟨fun u v => G.E (u, v) = true⟩
+
+abbrev TimestampedGraph.edges {V : Type u} (G : TimestampedGraph V) (e : Edge V) : Prop :=
+  G.E e = true
+
+abbrev TimestampedGraph.height {V : Type u} (G : TimestampedGraph V) : Edge V → Nat := G.H
+
+@[simp] theorem TimestampedGraph.toDiGraph_adj {V : Type u} (G : TimestampedGraph V) (a b : V) :
+    G.toDiGraph.Adj a b ↔ G.edges (a, b) := Iff.rfl
+
+instance {V : Type u} (G : TimestampedGraph V) (a b : V) : Decidable (G.toDiGraph.Adj a b) :=
+  inferInstanceAs (Decidable (G.E (a, b) = true))
+
+def TimestampedGraph.ofOptionalHeights {V : Type u} (heightAt : Edge V → Option Nat) : TimestampedGraph V :=
+  ⟨fun e => (heightAt e).isSome, fun e => (heightAt e).getD 0⟩
+
+abbrev RelTimestampedGraph (V : Type u) := TimestampedGraph V Prop
+
+abbrev RelTimestampedGraph.edges {V : Type u} (G : RelTimestampedGraph V) : Edge V → Prop := G.E
+
+abbrev RelTimestampedGraph.height {V : Type u} (G : RelTimestampedGraph V) : Edge V → Nat := G.H
+
+def TimestampedGraph.toRel {V : Type u} (G : TimestampedGraph V) : RelTimestampedGraph V :=
+  ⟨G.edges, G.H⟩
+
+@[simp] theorem TimestampedGraph.toRel_edges {V : Type u} (G : TimestampedGraph V) (e : Edge V) :
+    G.toRel.edges e ↔ G.edges e := Iff.rfl
+
+@[simp] theorem TimestampedGraph.toRel_height {V : Type u} (G : TimestampedGraph V) (e : Edge V) :
+    G.toRel.height e = G.height e := rfl
+
+/-- The heights increase across direct dependencies between occurrences. -/
+def StrictCausalMonotonicity {Ω : Type u} (D : Ω → Ω → Prop) (h : Ω → Nat) : Prop :=
+  ∀ ⦃ω η⦄, D ω η → h ω < h η
+
+theorem StrictCausalMonotonicity.onReachable {Ω : Type u} {D : Ω → Ω → Prop} {h : Ω → Nat}
+    (monotone : StrictCausalMonotonicity D h) : StrictCausalMonotonicity (Reachable D) h := by
+  intro ω η path
+  induction path with
+  | single step => exact monotone step
+  | tail _ step ih => exact Nat.lt_trans ih (monotone step)
+
+theorem StrictCausalMonotonicity.dag {Ω : Type u} {D : Ω → Ω → Prop} {h : Ω → Nat}
+    (monotone : StrictCausalMonotonicity D h) : (DiGraph.mk D).DAG :=
+  fun ω loop => Nat.lt_irrefl (h ω) (monotone.onReachable loop)
+
+variable {Ω : Type u}
+
+-- An attained maximum among zero and the heights of the selected elements.
+def AttainedHeightMaximum (selected : Ω → Prop) (h : Ω → Nat) (m : Nat) : Prop :=
+  (∀ ω, selected ω → h ω ≤ m) ∧ (m = 0 ∨ ∃ ω, selected ω ∧ m = h ω)
+
+/-- The maximum active incoming height, with zero included for a source without incoming edges. -/
+def TimestampedGraph.incomingMaximum {N : Nat} (G : TimestampedGraph (Fin N)) (source : Fin N) : Nat :=
+  (0 :: (inNeighbors G.E source).map (fun x => G.H (x, source))).max (by simp)
+
+theorem TimestampedGraph.incomingMaximum_spec {N : Nat} (G : TimestampedGraph (Fin N))
+    (source : Fin N) : AttainedHeightMaximum (fun x => G.E (x, source) = true)
+      (fun x => G.H (x, source)) (G.incomingMaximum source) := by
+  constructor
+  · intro x incoming
+    have listed : x ∈ inNeighbors G.E source := by simpa [inNeighbors] using incoming
+    have listedHeight : G.H (x, source) ∈ (inNeighbors G.E source).map (fun y => G.H (y, source)) :=
+      List.mem_map.2 ⟨x, listed, rfl⟩
+    have heightListed := List.mem_cons_of_mem 0 listedHeight
+    exact List.le_max_of_mem heightListed
+  · have member : G.incomingMaximum source ∈ 0 :: (inNeighbors G.E source).map (fun x => G.H (x, source)) :=
+      List.max_mem _
+    rcases List.mem_cons.1 member with zero | heightListed
+    · exact Or.inl zero
+    · obtain ⟨x, listed, height⟩ := List.mem_map.1 heightListed
+      exact Or.inr ⟨x, by simpa [inNeighbors] using listed, height.symm⟩
+
+-- The shifted attained maximum at a later creation occurrence.
+def ShiftedSourceMaximum (D : Ω → Ω → Prop) (h : Ω → Nat) (η : Ω) : Prop :=
+  (1 ≤ h η ∧ ∀ ω, D ω η → h ω + 1 ≤ h η) ∧
+  (h η = 1 ∨ ∃ ω, D ω η ∧ h η = h ω + 1)
+
+-- The birth conditions on direct dependencies between creation occurrences.
+structure CausalBirthRules (birth : Ω → Nat) (D : Ω → Ω → Prop) : Prop where
+  initial_no_predecessors : ∀ η, birth η = 0 → ∀ ω, ¬ D ω η
+  predecessor_earlier : ∀ {ω η}, D ω η → birth ω < birth η
+
+-- Zero initialization and the source-maximum recurrence at later births.
+def SourceMaximumHeight (birth : Ω → Nat) (D : Ω → Ω → Prop) (h : Ω → Nat) : Prop :=
+  (∀ η, birth η = 0 → h η = 0) ∧
+  (∀ η, 0 < birth η → ShiftedSourceMaximum D h η)
+
+-- The later-birth floor and direct dependency bounds on a natural labeling.
+def AdmissibleLabeling (birth : Ω → Nat) (D : Ω → Ω → Prop) (c : Ω → Nat) : Prop :=
+  (∀ η, 0 < birth η → 1 ≤ c η) ∧ (∀ ω η, D ω η → c ω + 1 ≤ c η)
+
+-- An admissible labeling bounded above pointwise by every admissible labeling.
+def PointwiseLeastAdmissible (birth : Ω → Nat) (D : Ω → Ω → Prop) (h : Ω → Nat) : Prop :=
+  AdmissibleLabeling birth D h ∧ ∀ c, AdmissibleLabeling birth D c → ∀ η, h η ≤ c η
+
+-- The unshifted and shifted source-maximum specifications are equivalent.
+/-- Adding one to an attained maximum with floor zero gives exactly the attained maximum
+    of successor heights with floor one. Subtracting one recovers the original maximum. -/
+theorem source_max_shifted_iff (D : Ω → Ω → Prop) (h : Ω → Nat) (η : Ω) :
+    (∃ m, AttainedHeightMaximum (fun ω => D ω η) h m ∧ h η = 1 + m) ↔
+    ShiftedSourceMaximum D h η := by
+  constructor
+  · intro ⟨m, ⟨bounds, attained⟩, recurrence⟩
+    rw [Nat.add_comm 1 m] at recurrence
+    refine ⟨⟨?_, ?_⟩, ?_⟩
+    · rw [recurrence]
+      exact Nat.succ_le_succ (Nat.zero_le m)
+    · intro ω predecessor
+      rw [recurrence]
+      exact Nat.succ_le_succ (bounds ω predecessor)
+    · rcases attained with zero | ⟨ω, predecessor, equal⟩
+      · exact Or.inl (recurrence.trans (congrArg (· + 1) zero))
+      · exact Or.inr ⟨ω, predecessor, recurrence.trans (congrArg (· + 1) equal)⟩
+  · intro ⟨⟨floor, bounds⟩, attained⟩
+    have recurrence : h η = (h η - 1) + 1 := (Nat.sub_add_cancel floor).symm
+    refine ⟨h η - 1, ⟨?_, ?_⟩, recurrence.trans (Nat.add_comm _ _)⟩
+    · intro ω predecessor
+      have bound := bounds ω predecessor
+      rw [recurrence] at bound
+      exact Nat.le_of_succ_le_succ bound
+    · rcases attained with one | ⟨ω, predecessor, equal⟩
+      · exact Or.inl (congrArg (· - 1) one)
+      · exact Or.inr ⟨ω, predecessor, (congrArg (· - 1) equal).trans (Nat.add_sub_cancel _ _)⟩
+
+-- The source-maximum height is admissible.
+/-- The shifted recurrence supplies the later-birth floor and every direct dependency bound. -/
+theorem source_max_is_admissible {birth : Ω → Nat} {D : Ω → Ω → Prop} {h : Ω → Nat}
+    (birthRules : CausalBirthRules birth D) (source : SourceMaximumHeight birth D h) :
+    AdmissibleLabeling birth D h := by
+  constructor
+  · intro η later
+    exact (source.2 η later).1.1
+  · intro ω η predecessor
+    rcases Nat.eq_zero_or_pos (birth η) with initial | later
+    · exact False.elim (birthRules.initial_no_predecessors η initial ω predecessor)
+    · exact (source.2 η later).1.2 ω predecessor
+
+end QBD
+```
+
+#### `QBD.Core` (`code/lean/QBD/Core.lean`)
+
+```lean
+module
+
+public import QBD.Core.Graph
+public import QBD.Core.Walk
+public import QBD.Core.EdgePath
+public import QBD.Core.Finite
+public import QBD.Core.Timestamp
+```
+
+#### `QBD.Ch06.Defs` (`code/lean/QBD/Ch06/Defs.lean`)
+
+```lean
+module
+
+public import QBD.Core
+
+@[expose] public section
+
+namespace QBD.Ch06
+
+/-- Signed adjacent Artin generators on `n` strands. -/
+structure Crossing (n : Nat) where
+  index : Fin (n - 1)
+  positive : Bool
+  deriving DecidableEq, Repr
+
+def Crossing.inverse (g : Crossing n) : Crossing n :=
+  ⟨g.index, !g.positive⟩
+
+def Crossing.sign (g : Crossing n) : Int := if g.positive then 1 else -1
+
+abbrev BraidWord (n : Nat) := List (Crossing n)
+
+def generator (i : Fin (n - 1)) : Crossing n := ⟨i, true⟩
+
+/-- Artin equivalence, with every relation allowed inside a word. -/
+inductive BraidEquiv : BraidWord n → BraidWord n → Prop where
+  | refl (word) : BraidEquiv word word
+  | symm : BraidEquiv a b → BraidEquiv b a
+  | trans : BraidEquiv a b → BraidEquiv b c → BraidEquiv a c
+  | cons (g) : BraidEquiv a b → BraidEquiv (g :: a) (g :: b)
+  | cancel (g) (tail) : BraidEquiv (g :: g.inverse :: tail) tail
+  | braid (i j : Fin (n - 1)) (adjacent : i.val + 1 = j.val) (tail) :
+      BraidEquiv (generator i :: generator j :: generator i :: tail)
+        (generator j :: generator i :: generator j :: tail)
+  | commute (i j : Fin (n - 1)) (apart : i.val + 1 < j.val) (tail) :
+      BraidEquiv (generator i :: generator j :: tail) (generator j :: generator i :: tail)
+
+/-- The Artin presentation of the braid group. -/
+def ArtinBraid (n : Nat) := Quot (@BraidEquiv n)
+
+def writhe : BraidWord n → Int
+  | [] => 0
+  | g :: tail => g.sign + writhe tail
+
+/-- §6.2.1. A three-strand braid diagram with integer framing on the input ribbons. -/
+structure TripartiteBraid where
+  word : BraidWord 3
+  twist : Fin 3 → Int
+
+def TripartiteBraid.braid (b : TripartiteBraid) : ArtinBraid 3 := Quot.mk _ b.word
+
+def TripartiteBraid.diagramWrithe (b : TripartiteBraid) : Int := writhe b.word
+
+/-- The crossing number in the Artin presentation, expressed as a minimum predicate. -/
+def IsMinimalCrossingDiagram (word : BraidWord n) : Prop :=
+  ∀ other, BraidEquiv word other → word.length ≤ other.length
+
+/-- §6.3.1. Crossing complexity evaluated at a minimal crossing count. -/
+def CrossingComplexity (unitCost minimalCrossings : Nat) : Nat :=
+  unitCost * minimalCrossings
+
+/-- §6.3.2. Exact torsional complexity in an integral writhe coordinate. -/
+def TorsionalComplexity (unitCost : Nat) (w : Int) : Nat :=
+  unitCost * w.natAbs ^ 2
+
+/-- A finite directed edge set, represented by a duplicate-free list. -/
+structure TaskGraph (V : Type) where
+  edges : List (Edge V)
+  distinct : edges.Nodup
+
+def TaskGraph.toDiGraph (G : TaskGraph V) : DiGraph V :=
+  ⟨fun u v => (u, v) ∈ G.edges⟩
+
+def TaskGraph.add (G : TaskGraph V) (e : Edge V) (fresh : e ∉ G.edges) : TaskGraph V :=
+  ⟨e :: G.edges, List.nodup_cons.mpr ⟨fresh, G.distinct⟩⟩
+
+def TaskGraph.delete [DecidableEq V] (G : TaskGraph V) (e : Edge V) : TaskGraph V :=
+  ⟨G.edges.erase e, G.distinct.erase e⟩
+
+/-- A legal addition excludes loops and an existing directed channel of length one or two. -/
+structure LegalAdd (G : TaskGraph V) (e : Edge V) : Prop where
+  notLoop : e.1 ≠ e.2
+  fresh : e ∉ G.edges
+  noTwoPath : ¬ ∃ w, G.toDiGraph.TwoPath e.1 w e.2
+
+inductive Task [DecidableEq V] : TaskGraph V → TaskGraph V → Type where
+  | add {G : TaskGraph V} (e) (legal : LegalAdd G e) : Task G (G.add e legal.fresh)
+  | del {G : TaskGraph V} (e) (present : e ∈ G.edges) : Task G (G.delete e)
+
+def Task.edge [DecidableEq V] {G H : TaskGraph V} : Task G H → Edge V
+  | .add e _ | .del e _ => e
+
+/-- The supplied footprint may include read sites as well as modified endpoints. -/
+def Task.HorizonSupported [DecidableEq V] {G H : TaskGraph V}
+    (dist : V → V → Nat) (radius : Nat) (footprint : V → Prop) (task : Task G H) : Prop :=
+  footprint task.edge.1 ∧ footprint task.edge.2 ∧
+    ∀ v, footprint v → dist task.edge.1 v ≤ radius ∨ dist task.edge.2 v ≤ radius
+
+inductive TaskWord [DecidableEq V] : TaskGraph V → TaskGraph V → Type where
+  | nil (G) : TaskWord G G
+  | cons : Task G H → TaskWord H K → TaskWord G K
+
+def Task.isAddition [DecidableEq V] {G H : TaskGraph V} : Task G H → Bool
+  | .add .. => true
+  | .del .. => false
+
+def TaskWord.additions [DecidableEq V] {G H : TaskGraph V} : TaskWord G H → Nat
+  | .nil _ => 0
+  | .cons t tail => tail.additions + t.isAddition.toNat
+
+def TaskWord.deletions [DecidableEq V] {G H : TaskGraph V} : TaskWord G H → Nat
+  | .nil _ => 0
+  | .cons t tail => tail.deletions + (!t.isAddition).toNat
+
+def TaskWord.Respects [DecidableEq V] {G H : TaskGraph V}
+    (allowed : ∀ {G H : TaskGraph V}, Task G H → Prop) : TaskWord G H → Prop
+  | .nil _ => True
+  | .cons t tail => allowed t ∧ tail.Respects allowed
+
+/-- §6.1.1. A legal, horizon-supported rewrite to a simpler configuration, preserving
+the registered invariant. The caller supplies the graph realization of the invariant
+and the predicate selecting vacuum representatives. -/
+def LocalReducibility [DecidableEq V] {I : Type}
+    (horizon : ∀ {G H : TaskGraph V}, Task G H → Prop)
+    (invariant : TaskGraph V → I) (vacuum : TaskGraph V → Prop)
+    (cycleCount : TaskGraph V → Nat) (G : TaskGraph V) : Prop :=
+  ∃ (H : TaskGraph V) (word : TaskWord G H), word.Respects horizon ∧
+    (H.edges.length < G.edges.length ∨ cycleCount H < cycleCount G) ∧
+    invariant H = invariant G ∧ vacuum H
+
+/-- §6.4.1. A linear lower bound on admitted unwinding costs above the horizon. -/
+def LinearBarrier {Path : Type} (admitted : Path → Prop) (cost : Path → Nat)
+    (scale complexity horizon : Nat) : Prop :=
+  0 < scale ∧ horizon < scale * complexity ∧
+    ∀ p, admitted p → scale * complexity ≤ cost p
+
+end QBD.Ch06
+```
+
+#### `QBD.Ch09.Defs` (`code/lean/QBD/Ch09/Defs.lean`)
+
+```lean
+module
+
+public import QBD.Ch06.Defs
+public import Std
+
+@[expose] public section
+
+namespace QBD.Ch09
+
+abbrev Generator := Fin 4
+abbrev BraidWord := Ch06.BraidWord 5
+
+def Distant (i j : Generator) : Prop :=
+  i.val + 2 ≤ j.val ∨ j.val + 2 ≤ i.val
+
+instance (i j : Generator) : Decidable (Distant i j) :=
+  inferInstanceAs (Decidable (_ ∨ _))
+
+def positive (i : Generator) : Ch06.Crossing 5 := ⟨i, true⟩
+
+/-- Congruence generated by inverse cancellation and the Artin relations. -/
+inductive BraidEq : BraidWord → BraidWord → Prop
+  | refl (w) : BraidEq w w
+  | symm : BraidEq u v → BraidEq v u
+  | trans : BraidEq u v → BraidEq v w → BraidEq u w
+  | append : BraidEq u v → BraidEq x y → BraidEq (u ++ x) (v ++ y)
+  | cancel (i : Generator) (s : Bool) : BraidEq [⟨i, s⟩, ⟨i, !s⟩] []
+  | distant (i j) : Distant i j →
+      BraidEq [positive i, positive j] [positive j, positive i]
+  | adjacent (i : Fin 3) :
+      BraidEq [positive i.castSucc, positive i.succ, positive i.castSucc]
+        [positive i.succ, positive i.castSucc, positive i.succ]
+
+def BraidSetoid : Setoid BraidWord :=
+  ⟨BraidEq, BraidEq.refl, BraidEq.symm, BraidEq.trans⟩
+
+abbrev B₅ := Quotient BraidSetoid
+
+abbrev OccupationWord := Fin 5 → Bool
+abbrev RungWord := Fin 5 → Fin 8 → Bool
+
+def marked (r j : Fin 5) : Bool := decide (r = j)
+
+def occupationWord (j : Fin 5) : OccupationWord := fun r => marked r j
+
+def referenceBit (m : Fin 8) : Bool := Nat.testBit 0x99 m.val
+
+def rungWord (j : Fin 5) : RungWord := fun r m => xor (referenceBit m) (marked r j)
+
+def bitSign (b : Bool) : Rat := if b then -1 else 1
+
+def rungSign (m : Fin 8) : Rat := bitSign (referenceBit m)
+
+def signedCheck (r : Fin 5) (m : Fin 7) (w : RungWord) : Rat :=
+  rungSign 0 * rungSign m.succ * bitSign (w r 0) * bitSign (w r m.succ)
+
+/-- Two segment writhe triples and the local complexity of their fold. -/
+structure FoldedBraid where
+  plusSeg : Fin 3 → Int
+  minusSeg : Fin 3 → Int
+  foldComplexity : Nat
+
+def FoldedBraid.netWrithe (b : FoldedBraid) : Int :=
+  (b.plusSeg 0 + b.plusSeg 1 + b.plusSeg 2) + (b.minusSeg 0 + b.minusSeg 1 + b.minusSeg 2)
+
+def FoldedBraid.isNeutral (b : FoldedBraid) : Prop := b.netWrithe = 0
+
+def FoldedBraid.isColorSinglet (b : FoldedBraid) : Prop :=
+  (b.plusSeg 0 = b.plusSeg 1 ∧ b.plusSeg 1 = b.plusSeg 2) ∧
+    (b.minusSeg 0 = b.minusSeg 1 ∧ b.minusSeg 1 = b.minusSeg 2)
+
+def FoldedBraid.isNontrivial (b : FoldedBraid) : Prop := 0 < b.foldComplexity
+
+def FoldedBraid.modeledMass (b : FoldedBraid) (massPerUnit : Nat) : Nat :=
+  massPerUnit * b.foldComplexity
+
+end QBD.Ch09
+```
+
+#### `QBD.Ch01.Defs` (`code/lean/QBD/Ch01/Defs.lean`)
+
+```lean
+module
+
+public import QBD.Core
+
+@[expose] public section
+
+namespace QBD.Ch01
+
+universe u v
+
+/-- §1.2.3 Directed path, including paths of length zero. -/
+abbrev DirectedPath {V : Type u} (G : DiGraph V) (a b : V) := Walk G a b
+
+/-- §1.2.5 Simple directed two-path. -/
+abbrev TwoPath {V : Type u} (G : DiGraph V) (a b c : V) := G.TwoPath a b c
+
+/-- §1.2.6 Positive-length closed path, simple before returning to its start. -/
+abbrev Cycle {V : Type u} {G : DiGraph V} {a : V} (path : DirectedPath G a a) := path.IsCycle
+
+/-- §1.2.7 Directed two-cycle. -/
+abbrev TwoCycle {V : Type u} (G : DiGraph V) (a b : V) := G.TwoCycle a b
+
+/-- §1.2.8 Directed three-cycle. -/
+abbrev ThreeCycle {V : Type u} (G : DiGraph V) (a b c : V) := G.ThreeCycle a b c
+
+/-- §1.3.2 Proper duration from the path length and its edge heights in path order. -/
+def emergentPhysicalTime {V : Type u} {Duration : Type v} {a b : V}
+    (G : TimestampedGraph V) (f : Nat → List Nat → Duration)
+    (path : DirectedPath G.toDiGraph a b) : Duration :=
+  f path.length (path.edges.map G.H)
+
+/-- §1.3.3 Global logical time counts forward updates from zero. -/
+abbrev LogicalTime := Nat
+
+/-- §1.4.2 A persistent abstract event in a fixed ambient vertex type. -/
+abbrev AbstractEvent (N : Nat) := Fin N
+
+/-- An edge creation record, with separate birth tick and causal height. -/
+structure CreationOccurrence (N : Nat) where
+  edge : Edge (AbstractEvent N)
+  birth : LogicalTime
+  height : Nat
+  deriving DecidableEq
+
+/-- §1.4.1 The active graph, its birth coordinates, and the retained creation ledger. -/
+structure CausalGraphSubstrate (N : Nat) where
+  tick : LogicalTime
+  snapshot : TimestampedGraph (AbstractEvent N)
+  activeBirth : Edge (AbstractEvent N) → LogicalTime
+  ledger : List (CreationOccurrence N)
+
+/-- §1.4.3 A causal relation is an ordered pair present in the active graph. -/
+abbrev CausalRelation {N : Nat} (G : CausalGraphSubstrate N) :=
+  {e : Edge (AbstractEvent N) // G.snapshot.E e = true}
+
+/-- §1.4.4 The height of the active occurrence of a causal relation. -/
+def creationTimestamp {N : Nat} (G : CausalGraphSubstrate N) (e : CausalRelation G) : Nat :=
+  G.snapshot.H e.val
+
+def CausalGraphSubstrate.activeOccurrence {N : Nat} (G : CausalGraphSubstrate N)
+    (e : CausalRelation G) : CreationOccurrence N :=
+  ⟨e.val, G.activeBirth e.val, creationTimestamp G e⟩
+
+/-- The spatial and historical invariants of a well-formed substrate snapshot. -/
+def CausalGraphSubstrate.Valid {N : Nat} (G : CausalGraphSubstrate N) : Prop :=
+  CausalAdjacency G.snapshot.E ∧
+  (∀ e, G.snapshot.E e = false → G.snapshot.H e = 0) ∧
+  (∀ e : CausalRelation G, G.activeOccurrence e ∈ G.ledger) ∧
+  (G.ledger.map (fun ω => (ω.edge, ω.birth))).Nodup ∧
+  (∀ ω ∈ G.ledger, ω.birth ≤ G.tick) ∧
+  (∀ ω ∈ G.ledger, ω.birth = 0 → ω.height = 0)
+
+/-- §1.4.4 Height assigned to a new edge from `source`, using the input snapshot. -/
+def newCreationHeight {N : Nat} (G : TimestampedGraph (AbstractEvent N))
+    (source : AbstractEvent N) : Nat :=
+  1 + G.incomingMaximum source
+
+def addRecordedEdge {V : Type u} [DecidableEq V] (e : Edge V) (height : Nat)
+    (G : TimestampedGraph V) : TimestampedGraph V :=
+  ⟨updateAt G.E e true, updateAt G.H e height⟩
+
+def deleteRecordedEdge {V : Type u} [DecidableEq V] (e : Edge V)
+    (G : TimestampedGraph V) : TimestampedGraph V × Nat :=
+  (⟨updateAt G.E e false, updateAt G.H e 0⟩, G.H e)
+
+def addAdjacency {N : Nat} (u v : Fin N) (G : FinDiGraph N) : FinDiGraph N :=
+  updateAt G (u, v) true
+
+def delAdjacency {N : Nat} (u v : Fin N) (G : FinDiGraph N) : FinDiGraph N :=
+  updateAt G (u, v) false
+
+inductive VacuumTask (N : Nat) where
+  | add (u v : AbstractEvent N)
+  | del (u v : AbstractEvent N)
+
+def VacuumTask.result {N : Nat} (task : VacuumTask N) (G : FinDiGraph N) : FinDiGraph N :=
+  match task with
+  | .add u v => addAdjacency u v G
+  | .del u v => delAdjacency u v G
+
+def VacuumTask.Legal {N : Nat} (task : VacuumTask N) (G : FinDiGraph N) : Prop :=
+  match task with
+  | .add u v => u ≠ v ∧ G (u, v) = false ∧ G (v, u) = false
+  | .del u v => u ≠ v ∧ G (u, v) = true
+
+/-- §1.5.1 Elementary tasks admissible at the input snapshot. -/
+abbrev ElementaryTaskSpace {N : Nat} (G : CausalGraphSubstrate N) :=
+  {task : VacuumTask N // task.Legal G.snapshot.E}
+
+/-- §1.5.2 Insert one edge with its source-side height and append its creation record. -/
+def edgeAdditionTask {N : Nat} (G : CausalGraphSubstrate N) (u v : AbstractEvent N)
+    (_legal : (VacuumTask.add u v).Legal G.snapshot.E) : CausalGraphSubstrate N :=
+  let height := newCreationHeight G.snapshot u
+  let birth := G.tick + 1
+  { tick := birth
+    snapshot := addRecordedEdge (u, v) height G.snapshot
+    activeBirth := updateAt G.activeBirth (u, v) birth
+    ledger := G.ledger ++ [⟨(u, v), birth, height⟩] }
+
+/-- §1.5.3 Delete an active edge while retaining its record in the ledger. -/
+def edgeDeletionTask {N : Nat} (G : CausalGraphSubstrate N) (u v : AbstractEvent N)
+    (_legal : (VacuumTask.del u v).Legal G.snapshot.E) : CausalGraphSubstrate N :=
+  { tick := G.tick + 1
+    snapshot := (deleteRecordedEdge (u, v) G.snapshot).1
+    activeBirth := updateAt G.activeBirth (u, v) 0
+    ledger := G.ledger }
+
+def ElementaryTaskSpace.apply {N : Nat} {G : CausalGraphSubstrate N} :
+    ElementaryTaskSpace G → CausalGraphSubstrate N
+  | ⟨.add u v, legal⟩ => edgeAdditionTask G u v legal
+  | ⟨.del u v, legal⟩ => edgeDeletionTask G u v legal
+
+end QBD.Ch01
+```
+
+#### `QBD.Ch02.Defs` (`code/lean/QBD/Ch02/Defs.lean`)
+
+```lean
+module
+
+public import QBD.Core
+public import QBD.Ch01.Defs
+
+@[expose] public section
+
+namespace QBD.Ch02
+
+universe u
+
+/-- §2.1.1 Axiom 1. Each active edge has distinct endpoints and excludes its reverse. -/
+def DirectedCausalLink {V : Type u} (E : V → V → Prop) : Prop :=
+  ∀ u v, E u v → u ≠ v ∧ ¬ E v u
+
+/-- Exclude a direct bypass and alternative middle vertices. -/
+def UniqueTwoPathSupport {V : Type u} (E : V → V → Prop) (v w u : V) : Prop :=
+  ¬ E v u ∧ (∀ x, E v x ∧ E x u → x = w)
+
+def IsCompliant2Path {V : Type u} (E : V → V → Prop) (v w u : V) : Prop :=
+  E v w ∧ E w u ∧ UniqueTwoPathSupport E v w u
+
+/-- §2.3.1 Axiom 2. The return chord of this simple two-path passes candidate-relative PUC. -/
+def GeometricConstructibility {V : Type u} (G : DiGraph V) (v w u : V) : Prop :=
+  G.TwoPath v w u ∧ UniqueTwoPathSupport G.Adj v w u
+
+/-- A simple directed witness with at least two edges and strictly increasing active heights. -/
+def IsMediatedPath {V : Type u} (G : RelTimestampedGraph V) (a b : V)
+    (path : List (Edge V)) : Prop :=
+  2 ≤ path.length ∧ DirectedEdgePath G.edges a b path ∧
+    IsEdgePathMonotone G.height path ∧ IsSimple a path
+
+def Mediated {V : Type u} (G : RelTimestampedGraph V) (a b : V) : Prop :=
+  ∃ path, IsMediatedPath G a b path
+
+/-- §2.7.1 Axiom 3. The nonempty closure of effective influence is irreflexive. -/
+def AcyclicEffectiveCausality {V : Type u} (G : RelTimestampedGraph V) : Prop :=
+  (DiGraph.mk (Mediated G)).DAG
+
+def ThreeDistinct {V : Type u} (v w u : V) : Prop := v ≠ w ∧ v ≠ u ∧ w ≠ u
+
+structure FourDistinct {V : Type u} (v w u x : V) : Prop where
+  vw : v ≠ w
+  vu : v ≠ u
+  vx : v ≠ x
+  wu : w ≠ u
+  wx : w ≠ x
+  ux : u ≠ x
+
+def IsCreationHeight {V : Type u} (G : RelTimestampedGraph V) (source : V) (height : Nat) : Prop :=
+  ∃ m, height = 1 + m ∧ AttainedHeightMaximum (fun x => G.edges (x, source))
+    (fun x => G.height (x, source)) m
+
+end QBD.Ch02
+```
+
+#### `QBD.Ch06.BraidAlgebra` (`code/lean/QBD/Ch06/BraidAlgebra.lean`)
+
+```lean
+module
+
+public import QBD.Ch06.Defs
+
+@[expose] public section
+
+namespace QBD.Ch06
+
+@[simp] theorem Crossing.inverse_inverse (g : Crossing n) : g.inverse.inverse = g := by
+  cases g with | mk i p => cases p <;> rfl
+
+@[simp] theorem Crossing.inverse_sign (g : Crossing n) : g.inverse.sign = -g.sign := by
+  cases g with | mk i p => cases p <;> rfl
+
+theorem BraidEquiv.append_right {a b : BraidWord n} (h : BraidEquiv a b) (suffix : BraidWord n) :
+    BraidEquiv (a ++ suffix) (b ++ suffix) := by
+  induction h with
+  | refl => exact .refl _
+  | symm _ ih => exact .symm ih
+  | trans _ _ ih₁ ih₂ => exact .trans ih₁ ih₂
+  | cons g _ ih => exact .cons g ih
+  | cancel g tail => exact .cancel g (tail ++ suffix)
+  | braid i j h tail => exact .braid i j h (tail ++ suffix)
+  | commute i j h tail => exact .commute i j h (tail ++ suffix)
+
+theorem BraidEquiv.append_left {a b : BraidWord n} (h : BraidEquiv a b) (head : BraidWord n) :
+    BraidEquiv (head ++ a) (head ++ b) := by
+  induction head with
+  | nil => exact h
+  | cons g _ ih => exact .cons g ih
+
+theorem writhe_append (a b : BraidWord n) : writhe (a ++ b) = writhe a + writhe b := by
+  induction a with
+  | nil => simp [writhe]
+  | cons g _ ih => simp [writhe, ih, Int.add_assoc]
+
+theorem BraidEquiv.writhe_eq (h : BraidEquiv a b) : writhe a = writhe b := by
+  induction h with
+  | refl => rfl
+  | symm _ ih => exact ih.symm
+  | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
+  | cons g _ ih => simp [writhe, ih]
+  | cancel g tail => simp [writhe]; omega
+  | braid | commute => rfl
+
+def s1 : Crossing 3 := generator 0
+def s2 : Crossing 3 := generator 1
+
+/-- The undirected edge between adjacent strand positions used by a crossing in the word. -/
+def StrandAdjacent (word : BraidWord n) (i j : Fin n) : Prop :=
+  ∃ g ∈ word, (i.val = g.index.val ∧ j.val = g.index.val + 1) ∨
+    (j.val = g.index.val ∧ i.val = g.index.val + 1)
+
+def StrandConnected (word : BraidWord n) : Prop :=
+  ∀ i j : Fin n, i = j ∨ QBD.Reachable (StrandAdjacent word) i j
+
+private theorem cut_has_crossing {word : BraidWord n} (connected : StrandConnected word)
+    (cut : Fin (n - 1)) : cut ∈ word.map Crossing.index := by
+  apply Decidable.byContradiction
+  intro absent
+  have cutBound := cut.isLt
+  let left : Fin n := ⟨cut.val, by omega⟩
+  let right : Fin n := ⟨cut.val + 1, by omega⟩
+  have preserves {i j : Fin n} (h : StrandAdjacent word i j) :
+      i.val ≤ cut.val ↔ j.val ≤ cut.val := by
+    obtain ⟨g, hg, endpoints⟩ := h
+    have different : g.index.val ≠ cut.val := by
+      intro he
+      exact absent (List.mem_map.mpr ⟨g, hg, Fin.ext he⟩)
+    rcases endpoints with ⟨hi, hj⟩ | ⟨hj, hi⟩ <;> omega
+  obtain same | path := connected left right
+  · have hv := congrArg Fin.val same
+    dsimp [left, right] at hv
+    omega
+  · have reachPreserves {i j : Fin n} (path : QBD.Reachable (StrandAdjacent word) i j) :
+        i.val ≤ cut.val ↔ j.val ≤ cut.val := by
+      induction path with
+      | single h => exact preserves h
+      | tail _ h ih => exact ih.trans (preserves h)
+    have impossible := (reachPreserves path).mp (Nat.le_refl cut.val)
+    change cut.val + 1 ≤ cut.val at impossible
+    omega
+
+/-- Every cut between consecutive strands must be crossed at least once. -/
+theorem strand_connected_crossing_lower_bound {word : BraidWord n}
+    (connected : StrandConnected word) : n - 1 ≤ word.length := by
+  have subset : List.finRange (n - 1) ⊆ word.map Crossing.index :=
+    fun cut _ => cut_has_crossing connected cut
+  simpa using (List.nodup_finRange (n - 1)).length_le_of_subset subset
+
+private theorem fin_three_cases (i : Fin 3) : i = 0 ∨ i = 1 ∨ i = 2 := by
+  have bound := i.isLt
+  have casesI : i.val = 0 ∨ i.val = 1 ∨ i.val = 2 := by omega
+  rcases casesI with h | h | h
+  · exact .inl (Fin.ext h)
+  · exact .inr (.inl (Fin.ext h))
+  · exact .inr (.inr (Fin.ext h))
+
+theorem tripartite_reference_connected :
+    StrandConnected [s1, s2] ∧ ([s1, s2] : BraidWord 3).length = 3 - 1 := by
+  refine ⟨?_, rfl⟩
+  have e01 : StrandAdjacent [s1, s2] 0 1 := ⟨s1, by simp, .inl ⟨rfl, rfl⟩⟩
+  have e10 : StrandAdjacent [s1, s2] 1 0 := ⟨s1, by simp, .inr ⟨rfl, rfl⟩⟩
+  have e12 : StrandAdjacent [s1, s2] 1 2 := ⟨s2, by simp, .inl ⟨rfl, rfl⟩⟩
+  have e21 : StrandAdjacent [s1, s2] 2 1 := ⟨s2, by simp, .inr ⟨rfl, rfl⟩⟩
+  intro i j
+  rcases fin_three_cases i with rfl | rfl | rfl <;>
+    rcases fin_three_cases j with rfl | rfl | rfl
+  · exact .inl rfl
+  · exact .inr (.single e01)
+  · exact .inr (.tail (.single e01) e12)
+  · exact .inr (.single e10)
+  · exact .inl rfl
+  · exact .inr (.single e12)
+  · exact .inr (.tail (.single e21) e10)
+  · exact .inr (.single e21)
+  · exact .inl rfl
+
+theorem connected_crossing_cost_gap {word : BraidWord n} {unitCost : Nat}
+    (higher : 4 ≤ n) (connected : StrandConnected word) (costPos : 0 < unitCost) :
+    CrossingComplexity unitCost 2 < CrossingComplexity unitCost word.length := by
+  have count := strand_connected_crossing_lower_bound connected
+  exact Nat.mul_lt_mul_of_pos_left (by omega) costPos
+
+namespace ArtinBraid
+
+def ofWord (word : BraidWord n) : ArtinBraid n := Quot.mk _ word
+
+def mul (a b : ArtinBraid n) : ArtinBraid n :=
+  Quot.liftOn a
+    (fun x => Quot.liftOn b (fun y => ofWord (x ++ y))
+      (fun _ _ h => Quot.sound (h.append_left x)))
+    (fun _ _ h => Quot.inductionOn b fun z => Quot.sound (h.append_right z))
+
+instance : Mul (ArtinBraid n) := ⟨mul⟩
+instance : One (ArtinBraid n) := ⟨ofWord []⟩
+
+def exponentSum (b : ArtinBraid n) : Int := Quot.liftOn b writhe fun _ _ h => h.writhe_eq
+
+theorem mul_assoc (a b c : ArtinBraid n) : (a * b) * c = a * (b * c) := by
+  induction a using Quot.inductionOn with | _ a =>
+    induction b using Quot.inductionOn with | _ b =>
+      induction c using Quot.inductionOn with | _ c =>
+        exact congrArg ofWord (List.append_assoc a b c)
+
+theorem one_mul (b : ArtinBraid n) : 1 * b = b := by
+  exact Quot.inductionOn b fun _ => rfl
+
+theorem mul_one (b : ArtinBraid n) : b * 1 = b := by
+  exact Quot.inductionOn b fun w => congrArg ofWord (List.append_nil w)
+
+def IsAbelian (n : Nat) : Prop := ∀ a b : ArtinBraid n, a * b = b * a
+
+/-- An inverse representative cancels from the middle out. -/
+theorem cancel_reverse (word : BraidWord n) :
+    BraidEquiv ((word.reverse.map Crossing.inverse) ++ word) [] := by
+  induction word with
+  | nil => exact .refl _
+  | cons g tail ih =>
+    simp only [List.reverse_cons, List.map_append, List.map_cons, List.map_nil, List.append_assoc]
+    have cancel : BraidEquiv (g.inverse :: g :: tail) tail := by
+      simpa only [Crossing.inverse_inverse] using BraidEquiv.cancel g.inverse tail
+    exact .trans (cancel.append_left _) ih
+
+/-- Multiplication has a left and a right inverse for every braid class. -/
+theorem exists_inverse (b : ArtinBraid n) : ∃ c, c * b = 1 ∧ b * c = 1 := by
+  induction b using Quot.inductionOn with | _ w =>
+    refine ⟨ofWord (w.reverse.map Crossing.inverse), Quot.sound (cancel_reverse w), ?_⟩
+    have h := cancel_reverse (w.reverse.map Crossing.inverse)
+    simp [List.map_reverse, List.map_map, Function.comp_def] at h
+    exact Quot.sound (by simpa [List.map_reverse] using h)
+
+end ArtinBraid
+
+end QBD.Ch06
+
+#print axioms QBD.Ch06.strand_connected_crossing_lower_bound
+#print axioms QBD.Ch06.tripartite_reference_connected
+#print axioms QBD.Ch06.connected_crossing_cost_gap
+```
+
+#### `QBD.Ch08.Defs` (`code/lean/QBD/Ch08/Defs.lean`)
+
+```lean
+module
+
+public import QBD.Ch06.BraidAlgebra
+public import QBD.Ch02.Defs
+
+@[expose] public section
+
+namespace QBD.Ch08
+
+/-- §8.4.1. Sign of the first timestamp minus the second. -/
+def chiralInvariant (first second : Nat) : Int :=
+  if first < second then -1 else if second < first then 1 else 0
+
+def pathChirality (height : Edge V → Nat) (v w u : V) : Int :=
+  chiralInvariant (height (v, w)) (height (w, u))
+
+def mirrorWord (word : Ch06.BraidWord n) : Ch06.BraidWord n :=
+  word.map Ch06.Crossing.inverse
+
+end QBD.Ch08
+```
+
+#### `QBDMathlib.Ch08.Defs` (`code/lean-mathlib/QBDMathlib/Ch08/Defs.lean`)
+
+```lean
+module
+
+public import QBD.Ch08.Defs
+public import Mathlib.Algebra.Lie.Matrix
+public import Mathlib.Algebra.Lie.Subalgebra
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+
+@[expose] public section
+
+namespace QBDMathlib.Ch08
+
+noncomputable section
+
+abbrev CMat (n : Nat) := Matrix (Fin n) (Fin n) ℂ
+
+scoped instance matrixLieRing (n : Nat) : LieRing (CMat n) :=
+  LieRing.ofAssociativeRing
+
+def E (i j : Fin n) : CMat n := Matrix.single i j 1
+
+def F (i j : Fin n) : CMat n := E i j - E j i
+
+def X (i j : Fin n) : CMat n := E i j + E j i
+
+def Y (i j : Fin n) : CMat n := (-Complex.I) • F i j
+
+def Z (i j : Fin n) : CMat n := E i i - E j j
+
+def S (i j : Fin n) : CMat n := Complex.I • X i j
+
+def H (i j : Fin n) : CMat n := Complex.I • Z i j
+
+def adjacentLeft (k : Fin (n - 1)) : Fin n :=
+  ⟨k.val, by have h := k.isLt; omega⟩
+
+def adjacentRight (k : Fin (n - 1)) : Fin n :=
+  ⟨k.val + 1, by have h := k.isLt; omega⟩
+
+/-- §8.2.1. Adjacent exchange and diagonal imbalance in the compact Lie convention. -/
+def adjacentExchange (k : Fin (n - 1)) : CMat n := S (adjacentLeft k) (adjacentRight k)
+
+def adjacentDiagonal (k : Fin (n - 1)) : CMat n := H (adjacentLeft k) (adjacentRight k)
+
+def adjacentGeneratorFamily (n : Nat) : Set (CMat n) :=
+  Set.range (adjacentExchange (n := n)) ∪ Set.range (adjacentDiagonal (n := n))
+
+/-- §8.3.1. Gell-Mann directions in the ordered three-ribbon basis. -/
+def rawTripartiteBasis : Fin 8 → CMat 3 :=
+  ![X 0 1, Y 0 1, Z 0 1, X 0 2, Y 0 2, X 1 2, Y 1 2, Z 0 2 + Z 1 2]
+
+def tripartiteBasis (a : Fin 8) : CMat 3 :=
+  (if a = 7 then (Real.sqrt 3)⁻¹ else (1 : ℝ)) • rawTripartiteBasis a
+
+/-- §8.7.1. Local geometric reservoir with two energy anchors and a local capacity. -/
+def geometricReservoir (massScale anchor density : ℝ) (capacity : Nat) : ℝ :=
+  Real.sqrt (2 * massScale * anchor * density * capacity)
+
+end
+end QBDMathlib.Ch08
+```
+
+#### `QBDMathlib.Ch09.Defs` (`code/lean-mathlib/QBDMathlib/Ch09/Defs.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch08.Defs
+public import Mathlib.Tactic
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Algebra.Lie.Matrix
+public import Mathlib.Algebra.Lie.Subalgebra
+public import Mathlib.LinearAlgebra.Complex.Module
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Matrix.Trace
+
+@[expose] public section
+
+namespace QBDMathlib.Ch09
+
+open QBDMathlib.Ch08 (E)
+
+attribute [local instance 100] LieRing.ofAssociativeRing
+
+noncomputable section
+
+abbrev M5 := Matrix (Fin 5) (Fin 5) ℂ
+
+def su5 : LieSubalgebra ℝ M5 where
+  carrier := {a | a.conjTranspose = -a ∧ a.trace = 0}
+  zero_mem' := by simp
+  add_mem' := by
+    intro a b ha hb
+    exact ⟨by simp [Matrix.conjTranspose_add, ha.1, hb.1, add_comm], by simp [Matrix.trace_add, ha.2, hb.2]⟩
+  smul_mem' := by
+    intro r a ha
+    exact ⟨by simp [Matrix.conjTranspose_smul, ha.1], by simp [Matrix.trace_smul, ha.2]⟩
+  lie_mem' := by
+    intro a b ha hb
+    constructor
+    · change (a * b - b * a).conjTranspose = -(a * b - b * a)
+      simp [Matrix.conjTranspose_sub, Matrix.conjTranspose_mul, ha.1, hb.1]
+    · change (a * b - b * a).trace = 0
+      rw [Matrix.trace_sub, Matrix.trace_mul_comm a b, sub_self]
+
+@[simp] theorem E_apply (i j a b : Fin 5) :
+    E i j a b = if i.val = a.val ∧ j.val = b.val then 1 else 0 := by
+  simp only [E, Matrix.single_apply, Fin.ext_iff]
+
+@[simp] theorem E_transpose (i j : Fin 5) : (E i j).transpose = E j i :=
+  Matrix.transpose_single _ _ _
+
+@[simp] theorem E_conjTranspose (i j : Fin 5) : (E i j).conjTranspose = E j i := by
+  ext a b
+  simp [Matrix.conjTranspose_apply, E_apply, and_comm]
+
+/-- Adjacent exchange generator, specialized from `QBDMathlib.Ch08.X`. -/
+abbrev X (k : Fin 4) : M5 := QBDMathlib.Ch08.X k.castSucc k.succ
+
+/-- Adjacent diagonal imbalance, specialized from `QBDMathlib.Ch08.Z`. -/
+abbrev Z (k : Fin 4) : M5 := QBDMathlib.Ch08.Z k.castSucc k.succ
+
+/-- Adjacent antisymmetric generator, specialized from `QBDMathlib.Ch08.Y`. -/
+abbrev Y (k : Fin 4) : M5 := QBDMathlib.Ch08.Y k.castSucc k.succ
+
+end
+
+end QBDMathlib.Ch09
+```
+
+#### `QBDMathlib.Ch08.MatrixUnits` (`code/lean-mathlib/QBDMathlib/Ch08/MatrixUnits.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch08.Defs
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.LinearAlgebra.Complex.Module
+
+@[expose] public section
+
+open scoped Matrix
+
+namespace QBDMathlib.Ch08
+
+noncomputable section
+
+def su (n : Nat) : LieSubalgebra ℝ (CMat n) where
+  carrier := {a | a.conjTranspose = -a ∧ a.trace = 0}
+  zero_mem' := by simp
+  add_mem' := by
+    intro a b ha hb
+    exact ⟨by simp [Matrix.conjTranspose_add, ha.1, hb.1, add_comm], by simp [Matrix.trace_add, ha.2, hb.2]⟩
+  smul_mem' := by
+    intro r a ha
+    exact ⟨by simp [Matrix.conjTranspose_smul, ha.1], by simp [Matrix.trace_smul, ha.2]⟩
+  lie_mem' := by
+    intro a b ha hb
+    constructor
+    · change (a * b - b * a).conjTranspose = -(a * b - b * a)
+      simp [Matrix.conjTranspose_sub, Matrix.conjTranspose_mul, ha.1, hb.1]
+    · change (a * b - b * a).trace = 0
+      rw [Matrix.trace_sub, Matrix.trace_mul_comm, sub_self]
+
+theorem mem_su_iff {m : CMat n} : m ∈ su n ↔ m.conjTranspose = -m ∧ m.trace = 0 := Iff.rfl
+
+def generated (n : Nat) : LieSubalgebra ℝ (CMat n) :=
+  LieSubalgebra.lieSpan ℝ (CMat n) (adjacentGeneratorFamily n)
+
+def bracket (a b : CMat n) : CMat n := a * b - b * a
+
+theorem bracket_eq_lie (a b : CMat n) : bracket a b = ⁅a,b⁆ := rfl
+
+@[simp] theorem E_mul_same (i j k : Fin n) : E i j * E j k = E i k := by
+  simp [E]
+
+@[simp] theorem E_mul_ne (i j k l : Fin n) (h : j ≠ k) : E i j * E k l = 0 := by
+  simp [E, Matrix.single_mul_single_of_ne, h]
+
+theorem E_mul (i j k l : Fin n) :
+    E i j * E k l = if j = k then E i l else 0 := by
+  by_cases h : j = k
+  · subst k
+    simp
+  · rw [ite_eq_right h, E_mul_ne _ _ _ _ h]
+
+@[simp] theorem E_conjTranspose (i j : Fin n) : (E i j).conjTranspose = E j i := by
+  simp [E, Matrix.conjTranspose_single]
+
+theorem E_apply (i j a b : Fin n) : E i j a b = if i = a ∧ j = b then 1 else 0 := by
+  simp [E, Matrix.single_apply]
+
+@[simp] theorem E_trace_same (i : Fin n) : (E i i).trace = 1 :=
+  Matrix.trace_single_eq_same i 1
+
+@[simp] theorem E_trace_ne {i j : Fin n} (h : i ≠ j) : (E i j).trace = 0 :=
+  Matrix.trace_single_eq_of_ne i j 1 h
+
+theorem F_mem_su (i j : Fin n) (h : i ≠ j) : F i j ∈ su n := by
+  rw [mem_su_iff]
+  constructor <;> simp [F, Matrix.conjTranspose_sub, Matrix.trace_sub, h, Ne.symm h]
+
+theorem S_mem_su (i j : Fin n) (h : i ≠ j) : S i j ∈ su n := by
+  rw [mem_su_iff]
+  constructor
+  · simp [S, X, Matrix.conjTranspose_smul, Matrix.conjTranspose_add, add_comm]
+  · simp [S, X, Matrix.trace_add, Matrix.trace_smul, h, Ne.symm h]
+
+theorem H_mem_su (i j : Fin n) : H i j ∈ su n := by
+  rw [mem_su_iff]
+  constructor
+  · simp [H, Z, Matrix.conjTranspose_smul, Matrix.conjTranspose_sub]
+  · simp [H, Z, Matrix.trace_sub, Matrix.trace_smul]
+
+theorem adjacent_order (k : Fin (n - 1)) : adjacentLeft k < adjacentRight k := by
+  show k.val < k.val + 1
+  omega
+
+theorem bracket_neg_swap (a b : CMat n) : bracket a b = -bracket b a := by
+  simp [bracket]
+
+theorem twice_mem_iff (L : LieSubalgebra ℝ (CMat n)) (a : CMat n) :
+    (2 : ℝ) • a ∈ L ↔ a ∈ L := by
+  constructor
+  · intro h
+    have g := L.smul_mem (1 / 2 : ℝ) h
+    norm_num [smul_smul] at g
+    exact g
+  · exact L.smul_mem _
+
+theorem exchange_mem_generated (k : Fin (n - 1)) : adjacentExchange k ∈ generated n :=
+  LieSubalgebra.subset_lieSpan (Or.inl ⟨k, rfl⟩)
+
+theorem diagonal_mem_generated (k : Fin (n - 1)) : adjacentDiagonal k ∈ generated n :=
+  LieSubalgebra.subset_lieSpan (Or.inr ⟨k, rfl⟩)
+
+end
+end QBDMathlib.Ch08
+```
+
+#### `QBDMathlib.Ch08.L8_2_3_QuadratureGeneration` (`code/lean-mathlib/QBDMathlib/Ch08/L8_2_3_QuadratureGeneration.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch08.MatrixUnits
+
+@[expose] public section
+
+namespace QBDMathlib.Ch08
+
+theorem quadrature_generation {i j : Fin n} (h : i ≠ j) :
+    bracket (S i j) (H i j) = (2 : ℝ) • F i j := by
+  simp only [bracket, S, X, H, Z, F, Matrix.mul_smul, Matrix.smul_mul, smul_smul,
+    Matrix.add_mul, Matrix.mul_add, Matrix.sub_mul, Matrix.mul_sub, E_mul, h, Ne.symm h, eq_self, ite_true, ite_false,
+    Complex.I_mul_I, neg_one_smul, smul_sub, smul_add, smul_zero, two_smul]
+  abel
+
+theorem diagonal_generation {i j : Fin n} (h : i ≠ j) :
+    bracket (F i j) (S i j) = (2 : ℝ) • H i j := by
+  simp only [bracket, F, S, X, H, Z, Matrix.mul_smul, Matrix.smul_mul,
+    Matrix.mul_sub, Matrix.add_mul, Matrix.sub_mul, Matrix.mul_add,
+    E_mul, h, Ne.symm h, eq_self, ite_true, ite_false, smul_sub, smul_add, smul_zero, two_smul]
+  abel
+
+theorem adjacent_quadrature_mem (k : Fin (n - 1)) :
+    F (adjacentLeft k) (adjacentRight k) ∈ generated n := by
+  apply (twice_mem_iff _ _).mp
+  rw [← quadrature_generation (adjacent_order k).ne, bracket_eq_lie]
+  exact (generated n).lie_mem (exchange_mem_generated k) (diagonal_mem_generated k)
+
+end QBDMathlib.Ch08
+
+#print axioms QBDMathlib.Ch08.quadrature_generation
+#print axioms QBDMathlib.Ch08.diagonal_generation
+#print axioms QBDMathlib.Ch08.adjacent_quadrature_mem
+```
+
+#### `QBDMathlib.Ch08.L8_2_4_OffDiagonalPropagation` (`code/lean-mathlib/QBDMathlib/Ch08/L8_2_4_OffDiagonalPropagation.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch08.L8_2_3_QuadratureGeneration
+
+@[expose] public section
+
+namespace QBDMathlib.Ch08
+
+theorem bracket_FF {i j k : Fin n} (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) :
+    bracket (F i j) (F j k) = F i k := by
+  simp [bracket, F, Matrix.mul_sub, Matrix.sub_mul, ij, ik, jk, Ne.symm ij, Ne.symm ik, Ne.symm jk]
+
+theorem bracket_FS {i j k : Fin n} (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) :
+    bracket (F i j) (S j k) = S i k := by
+  simp [bracket, F, S, X, Matrix.mul_add, Matrix.mul_sub,
+    Matrix.sub_mul, Matrix.add_mul, ij, ik, jk, Ne.symm ij, Ne.symm ik, Ne.symm jk, smul_add]
+
+theorem bracket_SS {i j k : Fin n} (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) :
+    bracket (S i j) (S j k) = -F i k := by
+  simp [bracket, S, X, F, smul_smul,
+    Matrix.mul_add, Matrix.add_mul, ij, ik, jk, Ne.symm ij, Ne.symm ik, Ne.symm jk,
+    Complex.I_mul_I, sub_eq_add_neg, add_comm]
+
+theorem bracket_SF {i j k : Fin n} (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) :
+    bracket (S i j) (F j k) = S i k := by
+  simp [bracket, F, S, X, Matrix.mul_add, Matrix.mul_sub,
+    Matrix.sub_mul, Matrix.add_mul, ij, ik, jk, Ne.symm ij, Ne.symm ik, Ne.symm jk, smul_add]
+
+/-- Induction over the adjacent intervals in the finite line of coordinates. -/
+theorem adjacent_interval_induction {P : Fin n → Fin n → Prop}
+    (seed : ∀ k, P (adjacentLeft k) (adjacentRight k))
+    (step : ∀ {i j k}, i < j → j < k → P i j → P j k → P i k)
+    {i j : Fin n} (order : i < j) : P i j := by
+  suffices ∀ d (j : Fin n), j.val - i.val = d → i < j → P i j from this _ j rfl order
+  intro d
+  induction d using Nat.strongRecOn with
+  | ind d ih =>
+    intro j distance ordered
+    have hi : i.val < j.val := ordered
+    have hj := j.isLt
+    let k : Fin (n - 1) := ⟨j.val - 1, by omega⟩
+    let mid := adjacentLeft k
+    have midVal : mid.val = j.val - 1 := rfl
+    have right : adjacentRight k = j := Fin.ext (by change j.val - 1 + 1 = j.val; omega)
+    have neighbor : P mid j := right ▸ seed k
+    by_cases h : i = mid
+    · simpa only [h] using neighbor
+    · have him : i < mid := by
+        have hn : i.val ≠ mid.val := fun e => h (Fin.ext e)
+        change i.val < mid.val
+        omega
+      have hmj : mid < j := by change mid.val < j.val; omega
+      exact step him hmj (ih (mid.val - i.val) (by omega) mid rfl him) neighbor
+
+theorem off_diagonal_propagation (L : LieSubalgebra ℝ (CMat n))
+    (seeds : ∀ k, F (adjacentLeft k) (adjacentRight k) ∈ L ∧ adjacentExchange k ∈ L)
+    {i j : Fin n} (order : i < j) : F i j ∈ L ∧ S i j ∈ L := by
+  apply adjacent_interval_induction seeds _ order
+  intro i j k ij jk left right
+  rw [← bracket_FF ij.ne (ij.trans jk).ne jk.ne, ← bracket_FS ij.ne (ij.trans jk).ne jk.ne,
+    bracket_eq_lie, bracket_eq_lie]
+  exact ⟨L.lie_mem left.1 right.1, L.lie_mem left.1 right.2⟩
+end QBDMathlib.Ch08
+
+#print axioms QBDMathlib.Ch08.bracket_FF
+#print axioms QBDMathlib.Ch08.bracket_FS
+#print axioms QBDMathlib.Ch08.bracket_SS
+#print axioms QBDMathlib.Ch08.bracket_SF
+#print axioms QBDMathlib.Ch08.off_diagonal_propagation
+```
+
+#### `QBDMathlib.Ch08.L8_2_5_BasisIndependence` (`code/lean-mathlib/QBDMathlib/Ch08/L8_2_5_BasisIndependence.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch08.MatrixUnits
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+
+@[expose] public section
+
+namespace QBDMathlib.Ch08
+
+noncomputable section
+
+abbrev Upper (n : Nat) := {p : Fin n × Fin n // p.1 < p.2}
+abbrev Away {n : Nat} (anchor : Fin n) := {i : Fin n // i ≠ anchor}
+abbrev BasisIndex {n : Nat} (anchor : Fin n) := Upper n ⊕ (Upper n ⊕ Away anchor)
+
+def basisVector (anchor : Fin n) : BasisIndex anchor → CMat n
+  | .inl p => F p.val.1 p.val.2
+  | .inr (.inl p) => S p.val.1 p.val.2
+  | .inr (.inr i) => H i.val anchor
+
+def readCoordinate (anchor : Fin n) (k : BasisIndex anchor) (m : CMat n) : ℝ :=
+  match k with
+  | .inl p => (m p.val.1 p.val.2).re
+  | .inr (.inl p) => (m p.val.1 p.val.2).im
+  | .inr (.inr i) => (m i.val i.val).im
+
+def coordinate (anchor : Fin n) (k : BasisIndex anchor) : CMat n →ₗ[ℝ] ℝ where
+  toFun := readCoordinate anchor k
+  map_add' := by
+    intro a b
+    rcases k with p | (p | i) <;> simp [readCoordinate, Matrix.add_apply]
+  map_smul' := by
+    intro r a
+    rcases k with p | (p | i) <;> simp [readCoordinate, Matrix.smul_apply]
+
+private theorem diag_unit_at_upper (i : Fin n) (p : Upper n) :
+    E i i p.val.1 p.val.2 = 0 := by
+  have h : ¬ (i = p.val.1 ∧ i = p.val.2) := fun ⟨a,b⟩ => p.property.ne (a.symm.trans b)
+  simp [E_apply, h]
+
+private theorem reverse_unit_at_upper (p q : Upper n) :
+    E q.val.2 q.val.1 p.val.1 p.val.2 = 0 := by
+  have h : ¬ (q.val.2 = p.val.1 ∧ q.val.1 = p.val.2) := by
+    rintro ⟨a,b⟩
+    exact q.property.not_gt (a ▸ b ▸ p.property)
+  simp [E_apply, h]
+
+private theorem unit_at_upper (p q : Upper n) :
+    E q.val.1 q.val.2 p.val.1 p.val.2 = if p = q then 1 else 0 := by
+  rw [E_apply]
+  congr 1
+  apply propext
+  constructor
+  · rintro ⟨a,b⟩
+    exact (Subtype.ext (Prod.ext a b)).symm
+  · rintro rfl
+    exact ⟨rfl,rfl⟩
+
+private theorem off_unit_at_diag (i j u : Fin n) (h : i ≠ j) : E i j u u = 0 := by
+  have hn : ¬ (i = u ∧ j = u) := fun ⟨a,b⟩ => h (a.trans b.symm)
+  simp [E_apply, hn]
+
+theorem coordinate_basis (anchor : Fin n) (k l : BasisIndex anchor) :
+    coordinate anchor k (basisVector anchor l) = if k = l then 1 else 0 := by
+  rcases k with p | (p | i) <;> rcases l with q | (q | j)
+  · by_cases h : p = q <;>
+      simp [coordinate, readCoordinate, basisVector, F, Matrix.sub_apply,
+        reverse_unit_at_upper, unit_at_upper, h]
+  · by_cases h : p = q <;>
+      simp [coordinate, readCoordinate, basisVector, S, X, Matrix.smul_apply, Matrix.add_apply,
+        reverse_unit_at_upper, unit_at_upper, h]
+  · simp [coordinate, readCoordinate, basisVector, H, Z, Matrix.smul_apply, Matrix.sub_apply,
+      diag_unit_at_upper]
+  · by_cases h : p = q <;>
+      simp [coordinate, readCoordinate, basisVector, F, Matrix.sub_apply,
+        reverse_unit_at_upper, unit_at_upper, h]
+  · by_cases h : p = q <;>
+      simp [coordinate, readCoordinate, basisVector, S, X, Matrix.smul_apply, Matrix.add_apply,
+        reverse_unit_at_upper, unit_at_upper, h]
+  · simp [coordinate, readCoordinate, basisVector, H, Z, Matrix.smul_apply, Matrix.sub_apply,
+      diag_unit_at_upper]
+  · simp [coordinate, readCoordinate, basisVector, F, Matrix.sub_apply, off_unit_at_diag,
+      q.property.ne, q.property.ne.symm]
+  · simp [coordinate, readCoordinate, basisVector, S, X, Matrix.smul_apply, Matrix.add_apply,
+      off_unit_at_diag, q.property.ne, q.property.ne.symm]
+  · have he : j.val = i.val ↔ i = j :=
+      ⟨fun h => (Subtype.ext h).symm, fun h => congrArg Subtype.val h.symm⟩
+    by_cases h : i = j <;>
+      simp [coordinate, readCoordinate, basisVector, H, Z, Matrix.smul_apply, Matrix.sub_apply,
+        E_apply, i.property.symm, j.property.symm, he, h]
+
+theorem coordinate_sum (anchor : Fin n) (c : BasisIndex anchor → ℝ) (k : BasisIndex anchor) :
+    coordinate anchor k (∑ l, c l • basisVector anchor l) = c k := by
+  classical
+  rw [map_sum]
+  simp only [map_smul, coordinate_basis, smul_eq_mul]
+  rw [Finset.sum_eq_single k]
+  · simp
+  · intro i _ hi
+    simp [hi.symm]
+  · simp
+
+theorem basis_independence (anchor : Fin n) : LinearIndependent ℝ (basisVector anchor) := by
+  classical
+  rw [Fintype.linearIndependent_iff]
+  intro c h k
+  rw [← coordinate_sum anchor c k, h, map_zero]
+
+end
+end QBDMathlib.Ch08
+
+#print axioms QBDMathlib.Ch08.coordinate_basis
+#print axioms QBDMathlib.Ch08.coordinate_sum
+#print axioms QBDMathlib.Ch08.basis_independence
+```
+
+#### `QBDMathlib.Ch08.L8_2_6_BasisCompleteness` (`code/lean-mathlib/QBDMathlib/Ch08/L8_2_6_BasisCompleteness.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch08.L8_2_5_BasisIndependence
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.Data.Fintype.Card
+
+@[expose] public section
+
+namespace QBDMathlib.Ch08
+
+noncomputable section
+
+theorem basis_mem_su (anchor : Fin n) (k : BasisIndex anchor) : basisVector anchor k ∈ su n := by
+  rcases k with p | (p | i)
+  · exact F_mem_su _ _ p.property.ne
+  · exact S_mem_su _ _ p.property.ne
+  · exact H_mem_su _ _
+
+theorem coordinates_detect_zero (anchor : Fin n) {m : CMat n} (member : m ∈ su n)
+    (zero : ∀ k, coordinate anchor k m = 0) : m = 0 := by
+  have h := (mem_su_iff.mp member).1
+  have symmetry (i j : Fin n) : star (m j i) = -m i j := by
+    simpa [Matrix.conjTranspose_apply] using congrArg (fun a : CMat n => a i j) h
+  have upper (i j : Fin n) (lt : i < j) : m i j = 0 :=
+    Complex.ext (zero (.inl ⟨(i,j), lt⟩)) (zero (.inr (.inl ⟨(i,j), lt⟩)))
+  have diagRe (i : Fin n) : (m i i).re = 0 := by
+    have hr := congrArg Complex.re (symmetry i i)
+    simp at hr
+    linarith
+  have diagIm (i : Fin n) (hi : i ≠ anchor) : (m i i).im = 0 :=
+    zero (.inr (.inr ⟨i,hi⟩))
+  have traceIm : ∑ i, (m i i).im = 0 := by
+    have trace := congrArg Complex.im (mem_su_iff.mp member).2
+    simpa [Matrix.trace, Matrix.diag, Complex.im_sum] using trace
+  have anchorZero : (m anchor anchor).im = 0 := by
+    rw [Finset.sum_eq_single anchor (fun i _ hi => diagIm i hi) (by simp)] at traceIm
+    exact traceIm
+  ext i j
+  rcases lt_trichotomy i j with lt | rfl | gt
+  · exact upper i j lt
+  · apply Complex.ext (diagRe i)
+    by_cases eq : i = anchor
+    · simpa [eq] using anchorZero
+    · exact diagIm i eq
+  · have lower := symmetry i j
+    rw [upper j i gt, star_zero] at lower
+    simpa using lower.symm
+
+/-- Explicit expansion with one real coefficient per basis coordinate. -/
+theorem basis_completeness (anchor : Fin n) {m : CMat n} (member : m ∈ su n) :
+    (∑ k, coordinate anchor k m • basisVector anchor k) = m := by
+  let combo := ∑ k, coordinate anchor k m • basisVector anchor k
+  have comboMem : combo ∈ su n :=
+    (su n).sum_mem fun k _ => (su n).smul_mem _ (basis_mem_su anchor k)
+  apply sub_eq_zero.mp
+  apply coordinates_detect_zero anchor ((su n).sub_mem comboMem member)
+  intro k
+  rw [map_sub, coordinate_sum, sub_self]
+
+private def offDiagonalIndex (n : Nat) :
+    (Upper n ⊕ Upper n) ≃ {p : Fin n × Fin n // p.1 ≠ p.2} where
+  toFun
+    | .inl p => ⟨p.val, p.property.ne⟩
+    | .inr p => ⟨p.val.swap, p.property.ne.symm⟩
+  invFun p := if h : p.val.1 < p.val.2 then .inl ⟨p.val,h⟩
+    else .inr ⟨p.val.swap, lt_of_le_of_ne (le_of_not_gt h) p.property.symm⟩
+  left_inv := by
+    rintro (p | p)
+    · simp [p.property]
+    · simp [p.property.not_gt]
+  right_inv := by
+    intro p
+    by_cases h : p.val.1 < p.val.2
+    · simp only [dite_eq_left h]
+    · simp only [dite_eq_right h]
+      rfl
+
+private def diagonalIndex (n : Nat) : {p : Fin n × Fin n // p.1 = p.2} ≃ Fin n where
+  toFun p := p.val.1
+  invFun i := ⟨(i,i), rfl⟩
+  left_inv p := Subtype.ext (Prod.ext rfl p.property)
+  right_inv _ := rfl
+
+theorem upper_card_twice (n : Nat) :
+    Fintype.card (Upper n) + Fintype.card (Upper n) = n * n - n := by
+  have h := Fintype.card_congr (offDiagonalIndex n)
+  have diag := Fintype.card_congr (diagonalIndex n)
+  rw [Fintype.card_sum, Fintype.card_subtype_compl (fun p : Fin n × Fin n => p.1 = p.2),
+    diag, Fintype.card_prod, Fintype.card_fin] at h
+  exact h
+
+theorem basis_index_card (anchor : Fin n) : Fintype.card (BasisIndex anchor) = n ^ 2 - 1 := by
+  have away : Fintype.card (Away anchor) = n - 1 := by
+    rw [Fintype.card_subtype_compl (· = anchor)]
+    simp
+  rw [Fintype.card_sum, Fintype.card_sum, away, ← Nat.add_assoc, upper_card_twice, pow_two]
+  have npos : 0 < n := Nat.zero_lt_of_lt anchor.isLt
+  have hmul : n ≤ n * n := by simpa only [Nat.mul_one] using Nat.mul_le_mul_left n npos
+  omega
+
+theorem su_dimension (anchor : Fin n) : Module.finrank ℝ (su n) = n ^ 2 - 1 := by
+  let co : su n →ₗ[ℝ] (BasisIndex anchor → ℝ) :=
+    LinearMap.pi (fun k => (coordinate anchor k).comp (su n).toSubmodule.subtype)
+  have bij : Function.Bijective co := by
+    constructor
+    · intro a b eq
+      apply Subtype.ext
+      apply sub_eq_zero.mp
+      apply coordinates_detect_zero anchor ((su n).sub_mem a.property b.property)
+      intro k
+      rw [map_sub, sub_eq_zero]
+      exact congrFun eq k
+    · intro c
+      refine ⟨⟨∑ k, c k • basisVector anchor k, (su n).sum_mem fun k _ =>
+        (su n).smul_mem _ (basis_mem_su anchor k)⟩, ?_⟩
+      funext k
+      exact coordinate_sum anchor c k
+  rw [(LinearEquiv.ofBijective co bij).finrank_eq, Module.finrank_fintype_fun_eq_card,
+    basis_index_card]
+
+end
+end QBDMathlib.Ch08
+
+#print axioms QBDMathlib.Ch08.basis_mem_su
+#print axioms QBDMathlib.Ch08.basis_completeness
+#print axioms QBDMathlib.Ch08.upper_card_twice
+#print axioms QBDMathlib.Ch08.basis_index_card
+#print axioms QBDMathlib.Ch08.su_dimension
+```
+
+#### `QBDMathlib.Ch08.L8_2_8_SwapOnlyClosure` (`code/lean-mathlib/QBDMathlib/Ch08/L8_2_8_SwapOnlyClosure.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch08.L8_2_4_OffDiagonalPropagation
+public import QBDMathlib.Ch08.L8_2_6_BasisCompleteness
+
+@[expose] public section
+
+open scoped Matrix
+
+namespace QBDMathlib.Ch08
+
+noncomputable section
+
+/-- The ordinary real skew-symmetric matrices inside the complex matrix space. -/
+def realSkew (n : Nat) : LieSubalgebra ℝ (CMat n) where
+  carrier := {a | a.transpose = -a ∧ ∀ i j, (a i j).im = 0}
+  zero_mem' := by simp
+  add_mem' := by
+    intro a b ha hb
+    exact ⟨by simp [Matrix.transpose_add, ha.1, hb.1, add_comm],
+      fun i j => by simp [Matrix.add_apply, ha.2, hb.2]⟩
+  smul_mem' := by
+    intro r a ha
+    exact ⟨by simp [Matrix.transpose_smul, ha.1],
+      fun i j => by simp [Matrix.smul_apply, ha.2]⟩
+  lie_mem' := by
+    intro a b ha hb
+    constructor
+    · change (a * b - b * a).transpose = -(a * b - b * a)
+      simp [Matrix.transpose_sub, Matrix.transpose_mul, ha.1, hb.1]
+    · intro i j
+      change ((a * b - b * a) i j).im = 0
+      simp [Matrix.mul_apply, Complex.mul_im, ha.2, hb.2]
+
+theorem F_mem_realSkew (i j : Fin n) : F i j ∈ realSkew n := by
+  constructor
+  · ext a b
+    simp [F, E_apply, Matrix.transpose_apply, and_comm]
+  · intro a b
+    simp only [F, Matrix.sub_apply, Complex.sub_im, E_apply]
+    split <;> split <;> simp
+
+theorem realSkew_diag_zero {A : CMat n} (h : A ∈ realSkew n) (i : Fin n) : A i i = 0 := by
+  have eq := congrArg (fun M : CMat n => M i i) h.1
+  change A i i = -A i i at eq
+  have two : (2 : ℂ) * A i i = 0 := by linear_combination eq
+  exact (mul_eq_zero.mp two).resolve_left (by norm_num)
+
+theorem realSkew_le_su (n : Nat) : realSkew n ≤ su n := by
+  intro A h
+  rw [mem_su_iff]
+  constructor
+  · ext i j
+    have symm := congrArg (fun M : CMat n => M i j) h.1
+    change A j i = -A i j at symm
+    change star (A j i) = -A i j
+    rw [← symm]
+    apply Complex.ext <;> simp [h.2]
+  · simp [Matrix.trace, Matrix.diag, realSkew_diag_zero h]
+
+theorem realSkew_expansion (anchor : Fin n) {A : CMat n} (h : A ∈ realSkew n) :
+    (∑ p : Upper n, coordinate anchor (.inl p) A • F p.val.1 p.val.2) = A := by
+  have e := basis_completeness anchor (realSkew_le_su n h)
+  rw [Fintype.sum_sum_type, Fintype.sum_sum_type] at e
+  simpa [coordinate, readCoordinate, basisVector, h.2] using e
+
+theorem realSkew_dimension (anchor : Fin n) :
+    Module.finrank ℝ (realSkew n) = n * (n - 1) / 2 := by
+  let co : realSkew n →ₗ[ℝ] (Upper n → ℝ) :=
+    LinearMap.pi fun p => (coordinate anchor (.inl p)).comp (realSkew n).toSubmodule.subtype
+  have bij : Function.Bijective co := by
+    constructor
+    · intro a b eq
+      apply Subtype.ext
+      rw [← realSkew_expansion anchor a.property, ← realSkew_expansion anchor b.property]
+      exact Finset.sum_congr rfl fun p _ => congrArg (· • F p.val.1 p.val.2) (congrFun eq p)
+    · intro c
+      refine ⟨⟨∑ p, c p • F p.val.1 p.val.2, (realSkew n).sum_mem fun p _ =>
+        (realSkew n).smul_mem _ (F_mem_realSkew _ _)⟩, ?_⟩
+      funext p
+      change coordinate anchor (.inl p) (∑ q, c q • F q.val.1 q.val.2) = c p
+      let all : BasisIndex anchor → ℝ := Sum.elim c (fun _ => 0)
+      have h := coordinate_sum anchor all (.inl p)
+      rw [Fintype.sum_sum_type] at h
+      simpa [all, basisVector] using h
+  rw [(LinearEquiv.ofBijective co bij).finrank_eq, Module.finrank_fintype_fun_eq_card]
+  have card := upper_card_twice n
+  rw [Nat.mul_sub_left_distrib, Nat.mul_one]
+  omega
+
+def swapOnly (n : Nat) : LieSubalgebra ℝ (CMat n) :=
+  LieSubalgebra.lieSpan ℝ (CMat n) (Set.range (adjacentExchange (n := n)))
+
+def railPhase (i : Fin n) : ℂ := if i.val % 2 = 0 then 1 else Complex.I
+
+def railPhaseMatrix (n : Nat) : CMat n := Matrix.diagonal railPhase
+
+theorem rail_phase_unitary (n : Nat) :
+    railPhaseMatrix n * (railPhaseMatrix n).conjTranspose = 1 ∧
+    (railPhaseMatrix n).conjTranspose * railPhaseMatrix n = 1 := by
+  unfold railPhaseMatrix
+  simp only [Matrix.diagonal_conjTranspose, Matrix.diagonal_mul_diagonal]
+  constructor <;> ext i j <;> by_cases h : i = j
+  all_goals
+    first
+    | subst j
+      by_cases even : i.val % 2 = 0 <;>
+        simp [railPhase, even, Complex.I_mul_I]
+    | simp [Matrix.diagonal, h]
+
+def phaseConjugation (a : CMat n) : CMat n :=
+  (railPhaseMatrix n).conjTranspose * a * railPhaseMatrix n
+
+def phaseConjugationHom (n : Nat) : CMat n →ₗ⁅ℝ⁆ CMat n where
+  toFun := phaseConjugation
+  map_add' := by intros; simp [phaseConjugation, Matrix.mul_add, Matrix.add_mul]
+  map_smul' := by intros; simp [phaseConjugation]
+  map_lie' := by
+    intro a b
+    change phaseConjugation (bracket a b) = bracket (phaseConjugation a) (phaseConjugation b)
+    unfold phaseConjugation bracket
+    simp only [Matrix.mul_sub, Matrix.sub_mul]
+    simp only [Matrix.mul_assoc, ← Matrix.mul_assoc (railPhaseMatrix n) (railPhaseMatrix n).conjTranspose,
+      (rail_phase_unitary n).1, Matrix.one_mul]
+
+theorem phase_conjugation_entry (A : CMat n) (i j : Fin n) :
+    phaseConjugation A i j = star (railPhase i) * A i j * railPhase j := by
+  simp [phaseConjugation, railPhaseMatrix, Matrix.diagonal_conjTranspose, Matrix.diagonal_mul,
+    Matrix.mul_diagonal]
+
+theorem phase_conjugation_injective (n : Nat) : Function.Injective (phaseConjugationHom n) := by
+  intro A B h
+  change phaseConjugation A = phaseConjugation B at h
+  let D := railPhaseMatrix n
+  have unit : D * D.conjTranspose = 1 := (rail_phase_unitary n).1
+  have cancel (a : CMat n) : D * phaseConjugation a * D.conjTranspose = a := by
+    change D * (D.conjTranspose * a * D) * D.conjTranspose = a
+    calc
+      _ = (D * D.conjTranspose) * a * (D * D.conjTranspose) := by noncomm_ring
+      _ = _ := by simp [unit]
+  exact (cancel A).symm.trans ((congrArg (fun a : CMat n => D * a * D.conjTranspose) h).trans (cancel B))
+
+private theorem conjugated_exchange (k : Fin (n - 1)) :
+    phaseConjugation (adjacentExchange k) = F (adjacentLeft k) (adjacentRight k) ∨
+    phaseConjugation (adjacentExchange k) = -F (adjacentLeft k) (adjacentRight k) := by
+  let a := adjacentLeft k
+  let b := adjacentRight k
+  have unequal : a ≠ b := (adjacent_order k).ne
+  have bval : b.val = a.val + 1 := rfl
+  by_cases even : a.val % 2 = 0
+  · right
+    have odd : ¬ b.val % 2 = 0 := by omega
+    ext i j
+    by_cases h₁ : a = i ∧ b = j
+    · obtain ⟨rfl,rfl⟩ := h₁
+      simp [phase_conjugation_entry, railPhase, even, odd, adjacentExchange, a, b,
+        S, X, F, E_apply, unequal, unequal.symm, Complex.I_mul_I]
+    by_cases h₂ : b = i ∧ a = j
+    · obtain ⟨rfl,rfl⟩ := h₂
+      simp [phase_conjugation_entry, railPhase, even, odd, adjacentExchange, a, b,
+        S, X, F, E_apply, unequal, unequal.symm, Complex.I_mul_I]
+    · simp [phase_conjugation_entry, adjacentExchange, a, b, S, X, F, E_apply, h₁, h₂]
+  · left
+    have odd : b.val % 2 = 0 := by omega
+    ext i j
+    by_cases h₁ : a = i ∧ b = j
+    · obtain ⟨rfl,rfl⟩ := h₁
+      simp [phase_conjugation_entry, railPhase, even, odd, adjacentExchange, a, b,
+        S, X, F, E_apply, unequal, unequal.symm, Complex.I_mul_I]
+    by_cases h₂ : b = i ∧ a = j
+    · obtain ⟨rfl,rfl⟩ := h₂
+      simp [phase_conjugation_entry, railPhase, even, odd, adjacentExchange, a, b,
+        S, X, F, E_apply, unequal, unequal.symm, Complex.I_mul_I]
+    · simp [phase_conjugation_entry, adjacentExchange, a, b, S, X, F, E_apply, h₁, h₂]
+
+theorem swap_only_closure (anchor : Fin n) :
+    (swapOnly n).map (phaseConjugationHom n) = realSkew n := by
+  let L := (swapOnly n).map (phaseConjugationHom n)
+  change L = realSkew n
+  apply le_antisymm
+  · change (LieSubalgebra.lieSpan ℝ _ _).map _ ≤ _
+    rw [LieSubalgebra.map_lieSpan]
+    apply LieSubalgebra.lieSpan_le.mpr
+    rintro _ ⟨_, ⟨k,rfl⟩, rfl⟩
+    change phaseConjugation (adjacentExchange k) ∈ realSkew n
+    rcases conjugated_exchange k with h | h
+    · rw [h]; exact F_mem_realSkew _ _
+    · rw [h]; exact (realSkew n).neg_mem (F_mem_realSkew _ _)
+  · have near : ∀ k, F (adjacentLeft k) (adjacentRight k) ∈ L := by
+      intro k
+      have h : phaseConjugation (adjacentExchange k) ∈ L :=
+        ⟨_, LieSubalgebra.subset_lieSpan ⟨k,rfl⟩, rfl⟩
+      rcases conjugated_exchange k with eq | eq
+      · rwa [eq] at h
+      · rw [eq] at h
+        simpa using L.neg_mem h
+    have all {a b : Fin n} (h : a < b) : F a b ∈ L := by
+      apply adjacent_interval_induction near _ h
+      intro i j k ij jk left right
+      rw [← bracket_FF ij.ne (ij.trans jk).ne jk.ne, bracket_eq_lie]
+      exact L.lie_mem left right
+    intro A h
+    rw [← realSkew_expansion anchor h]
+    exact L.sum_mem fun p _ => L.smul_mem _ (all p.property)
+
+theorem swap_only_dimension (anchor : Fin n) :
+    Module.finrank ℝ (swapOnly n) = n * (n - 1) / 2 := by
+  have eq := ((swapOnly n).equivMapOfInjective (f := phaseConjugationHom n)
+    (phase_conjugation_injective n)).toLinearEquiv.finrank_eq
+  rwa [swap_only_closure anchor, realSkew_dimension anchor] at eq
+
+theorem swap_only_zero_diagonal (anchor : Fin n) {A : CMat n} (h : A ∈ swapOnly n) (i : Fin n) :
+    A i i = 0 := by
+  have mapped : phaseConjugation A ∈ (swapOnly n).map (phaseConjugationHom n) := ⟨A,h,rfl⟩
+  rw [swap_only_closure anchor] at mapped
+  have zero := realSkew_diag_zero mapped i
+  rw [phase_conjugation_entry] at zero
+  by_cases even : i.val % 2 = 0
+  · simpa [railPhase, even] using zero
+  · have left : star (railPhase i) ≠ 0 := by simp [railPhase, even]
+    have right : railPhase i ≠ 0 := by simp [railPhase, even]
+    exact (mul_eq_zero.mp ((mul_eq_zero.mp zero).resolve_right right)).resolve_left left
+
+theorem swap_only_strict (dimension : 2 ≤ n) : swapOnly n < su n := by
+  have included : swapOnly n ≤ su n := by
+    apply LieSubalgebra.lieSpan_le.mpr
+    rintro _ ⟨k,rfl⟩
+    exact S_mem_su _ _ (adjacent_order k).ne
+  apply lt_of_le_of_ne included
+  intro eq
+  let k : Fin (n - 1) := ⟨0, by omega⟩
+  let i := adjacentLeft k
+  let j := adjacentRight k
+  have member : H i j ∈ swapOnly n := by rw [eq]; exact H_mem_su i j
+  have zero := swap_only_zero_diagonal i member i
+  have value : H i j i i = Complex.I := by
+    simp [H, Z, E_apply, (adjacent_order k).ne.symm, i, j]
+  exact Complex.I_ne_zero (value ▸ zero)
+
+end
+end QBDMathlib.Ch08
+
+#print axioms QBDMathlib.Ch08.realSkew_dimension
+#print axioms QBDMathlib.Ch08.swap_only_closure
+#print axioms QBDMathlib.Ch08.swap_only_dimension
+#print axioms QBDMathlib.Ch08.swap_only_zero_diagonal
+#print axioms QBDMathlib.Ch08.swap_only_strict
+```
+
+#### `QBD.Ch09` (`code/lean/QBD/Ch09.lean`)
+
+```lean
+module
+
+public import QBD.Ch09.Defs
+public import QBD.Ch09.L9_2_5_DistantCommutativity
+public import QBD.Ch09.L9_2_6_YangBaxterRelations
+public import QBD.Ch09.L9_2_7_DiagonalEncodedAction
+public import QBD.Ch09.L9_2_8_DiagonalSectorPreservation
+public import QBD.Ch09.L9_2_9_ConstraintCompatibility
+public import QBD.Ch09.L9_3_3_TopologicalProtection
+public import QBD.Ch09.L9_5_3_MinimalActionPathway
+public import QBD.Ch09.L9_6_3_NeutralityVerification
+```
+
+{/* LEAN-LIBRARY-DEPENDENCIES:END */}
+
 \newpage
 # References
 
-### 15. **Baader, F., & Nipkow, T. (1998).** {#A.15}
+### 16. **Baader, F., & Nipkow, T. (1998).** {#A.16}
 **"Term Rewriting and All That"**
     * **Link:** [http://dx.doi.org/10.1017/CBO9781139172752](http://dx.doi.org/10.1017/CBO9781139172752)
 
@@ -9530,7 +12268,7 @@ QBD operates as a discrete dynamical system driven by graph rewriting. In Chapte
 
 ---
 
-### 32. **Coleman, S. (1977).** {#A.32}
+### 43. **Coleman, S. (1977).** {#A.43}
 **"The Uses of Instantons"**
     * **Link:** [http://www.physics.mcgill.ca/~jcline/742/Coleman-Instantons.pdf](http://www.physics.mcgill.ca/~jcline/742/Coleman-Instantons.pdf)
 
@@ -9543,7 +12281,7 @@ Instantons are the continuous analogs of the non-perturbative transition operati
 
 ---
 
-### 45. **Etingof, P. (2024).** {#A.45}
+### 57. **Etingof, P. (2024).** {#A.57}
 **"Maximal Root, Exponents, Coxeter Numbers, Dual Representations"**
 - *MIT OpenCourseWare, 18.755, Lecture 6*
     * **Link:** [https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/resources/mit18_755_s24_lec06_pdf/](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/resources/mit18_755_s24_lec06_pdf/)
@@ -9557,7 +12295,7 @@ Chapter 9 uses this representation-theoretic distinction in its type A compariso
 
 ---
 
-### 52. **Georgi, H., & Glashow, S. L. (1974).** {#A.52}
+### 65. **Georgi, H., & Glashow, S. L. (1974).** {#A.65}
 **"Unity of All Elementary-Particle Forces"**
 - *Physical Review Letters, 32, 438–441*
     * **Link:** [https://doi.org/10.1103/PhysRevLett.32.438](https://doi.org/10.1103/PhysRevLett.32.438)
@@ -9571,7 +12309,7 @@ Chapter 9 uses the conventional matter assignment for comparison with the propos
 
 ---
 
-### 90. **Maldacena, J. M. (1998).** {#A.90}
+### 124. **Maldacena, J. M. (1998).** {#A.124}
 **"The Large N Limit of Superconformal Field Theories and Supergravity"**
     * **Link:** [https://arxiv.org/abs/hep-th/9711200](https://arxiv.org/abs/hep-th/9711200)
 
@@ -9584,7 +12322,7 @@ This seminal duality provides the central conceptual paradigm for the holographi
 
 ---
 
-### 117. **Sachs, H. (1962).** {#A.117}
+### 161. **Sachs, H. (1962).** {#A.161}
 **"Über selbstkomplementäre Graphen"**
 - *Publicationes Mathematicae Debrecen*, 9, 270-288
     * **Link:** [https://scispace.com/pdf/uber-selbstkomplementare-graphen-2cpuwz9n.pdf](https://scispace.com/pdf/uber-selbstkomplementare-graphen-2cpuwz9n.pdf)
@@ -9598,7 +12336,7 @@ This reference is necessary for the tripartite braid audits conducted in Chapter
 
 ---
 
-### 119. **Sati, H., & Schreiber, U. (2025).** {#A.119}
+### 163. **Sati, H., & Schreiber, U. (2025).** {#A.163}
 **"The quantum monadology"**
     * **Link:** [https://ncatlab.org/schreiber/files/QuantumMonadology-250718.pdf](https://ncatlab.org/schreiber/files/QuantumMonadology-250718.pdf)
 
@@ -9611,7 +12349,7 @@ This categorical formulation is indispensable for the relational model defined i
 
 ---
 
-### 130. **Takenaka, A., et al. (2020).** {#A.130}
+### 176. **Takenaka, A., et al. (2020).** {#A.176}
 **"Search for proton decay via p → e⁺π⁰ and p → μ⁺π⁰ with an enlarged fiducial volume in Super-Kamiokande I-IV"**
 - *Physical Review D, 102, 112011*
     * **Link:** [https://doi.org/10.1103/PhysRevD.102.112011](https://doi.org/10.1103/PhysRevD.102.112011)
@@ -9625,7 +12363,7 @@ Chapter 9 uses the measured lower limit for the positron channel to benchmark it
 
 ---
 
-### 140. **Wester, T., et al. (2024).** {#A.140}
+### 186. **Wester, T., et al. (2024).** {#A.186}
 **"Atmospheric neutrino oscillation analysis with neutron tagging and an expanded fiducial volume in Super-Kamiokande I-V"**
 - *Physical Review D, 109, 072014*
     * **Link:** [https://doi.org/10.1103/PhysRevD.109.072014](https://doi.org/10.1103/PhysRevD.109.072014)
@@ -9639,7 +12377,7 @@ Chapter 9 uses the atmospheric mass-squared splitting in Table V for its oscilla
 
 ---
 
-### 145. **Witten, E. (1989).** {#A.145}
+### 191. **Witten, E. (1989).** {#A.191}
 **"Quantum Field Theory and the Jones Polynomial"**
     * **Link:** [https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-121/issue-3/Quantum-field-theory-and-the-Jones-polynomial/cmp/1104178138.full](https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-121/issue-3/Quantum-field-theory-and-the-Jones-polynomial/cmp/1104178138.full)
 
@@ -9652,7 +12390,7 @@ This seminal TQFT construction is the direct algebraic precursor to the particle
 
 ---
 
-### 151. **Zwiebach, B. (2018).** {#A.151}
+### 198. **Zwiebach, B. (2018).** {#A.198}
 **"Quantum Physics III lecture notes"**
 - *MIT OpenCourseWare, 8.06, Chapters 3–4*
     * **Link:** [https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/](https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/)

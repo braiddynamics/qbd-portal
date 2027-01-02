@@ -1400,7 +1400,21 @@ Kobakhidze's critique serves as an exacting stress-test for Quantum Braid Dynami
 
 ---
 
-### 103. **Konopka, T., Markopoulou, F., & Smolin, L. (2006).** {#A.103}
+### 103. **Kokkotas, K. D., & Ruoff, J. (2000).** {#A.103}
+**"Radial oscillations of relativistic stars"**
+- *arXiv preprint gr-qc/0011093*
+    * **Link:** [https://arxiv.org/abs/gr-qc/0011093](https://arxiv.org/abs/gr-qc/0011093)
+    * **Citing Chapters:** [24]
+
+**Overview:**
+The authors formulate the radial oscillation problem for static relativistic stars and compare numerical methods for computing its spectrum.
+
+**Relevance to QBD:**
+Chapter 24 uses the free-surface condition and the self-adjoint pulsation equation in equations (13)-(17) to bound the fundamental radial frequency of a quadratic fluid.
+
+---
+
+### 104. **Konopka, T., Markopoulou, F., & Smolin, L. (2006).** {#A.104}
 **"Quantum Graphity"**
 - *arXiv:hep-th/0611197*
     * **Link:** [https://arxiv.org/abs/hep-th/0611197](https://arxiv.org/abs/hep-th/0611197)
@@ -1414,7 +1428,7 @@ Quantum Graphity is a precedent for studying geometrogenesis in a network with d
 
 ---
 
-### 104. **Kuhn, T. S. (1977).** {#A.104}
+### 105. **Kuhn, T. S. (1977).** {#A.105}
 **"Objectivity, Value Judgment, and Theory Choice"**
 - *In* *The Essential Tension: Selected Studies in Scientific Tradition and Change*, *pp. 320–339, University of Chicago Press, Chicago*
     * **Link:** [https://press.uchicago.edu/ucp/books/book/chicago/E/bo3632906.html](https://press.uchicago.edu/ucp/books/book/chicago/E/bo3632906.html)
@@ -1428,7 +1442,7 @@ Section 1.1.7 draws on Kuhn's account of shared values and weighted trade-offs t
 
 ---
 
-### 105. **Laflamme, R., Miquel, C., Paz, J. P., & Zurek, W. H. (1996).** {#A.105}
+### 106. **Laflamme, R., Miquel, C., Paz, J. P., & Zurek, W. H. (1996).** {#A.106}
 **"Perfect quantum error correcting code"**
 - *Physical Review Letters, 77(1), 198–201.*
     * **Link:** [https://doi.org/10.1103/PhysRevLett.77.198](https://doi.org/10.1103/PhysRevLett.77.198)
@@ -1442,7 +1456,7 @@ Chapter 3 uses the five-qubit perfect code as a worked example of a Pauli error 
 
 ---
 
-### 106. **Lakatos, I. (1976).** {#A.106}
+### 107. **Lakatos, I. (1976).** {#A.107}
 **"Proofs and Refutations: The Logic of Mathematical Discovery" (J. Worrall & E. Zahar, eds.)**
 - *Cambridge University Press, Cambridge*
     * **Link:** [https://doi.org/10.1017/CBO9781139171472](https://doi.org/10.1017/CBO9781139171472)
@@ -1456,7 +1470,7 @@ Section 1.1.7 invokes Lakatos to support the fallible, second-order revisability
 
 ---
 
-### 107. **Lamport, L. (1978).** {#A.107}
+### 108. **Lamport, L. (1978).** {#A.108}
 **"Time, clocks, and the ordering of events in a distributed system"**
     * **Link:** [https://doi.org/10.1145/359545.359563](https://doi.org/10.1145/359545.359563)
     * **Citing Chapters:** [1, 8]
@@ -1469,7 +1483,7 @@ Lamport's logical clock formalism is the starting point for the dual-time archit
 
 ---
 
-### 108. **Landauer, R. (1961).** {#A.108}
+### 109. **Landauer, R. (1961).** {#A.109}
 **"Irreversibility and heat generation in the computing process"**
 - *IBM Journal of Research and Development, 5(3), 183–191.*
     * **Link:** [https://doi.org/10.1147/rd.53.0183](https://doi.org/10.1147/rd.53.0183)
@@ -1483,7 +1497,7 @@ Chapter 2 uses the reset bound for unbiased bits in a conditional rollback-cost 
 
 ---
 
-### 109. **Landauer, R. (1991).** {#A.109}
+### 110. **Landauer, R. (1991).** {#A.110}
 **"Information is Physical"**
     * **Link:** [https://doi.org/10.1063/1.881299](https://doi.org/10.1063/1.881299)
     * **Citing Chapters:** [1, 8]
@@ -1496,7 +1510,7 @@ This physical principle is foundational for the dynamical rewrite engine formula
 
 ---
 
-### 110. **Laudan, L. (1984).** {#A.110}
+### 111. **Laudan, L. (1984).** {#A.111}
 **"Science and Values: The Aims of Science and Their Role in Scientific Debate"**
 - *University of California Press, Berkeley*
     * **Link:** [https://www.ucpress.edu/book/9780520057432/science-and-values](https://www.ucpress.edu/book/9780520057432/science-and-values)
@@ -1510,7 +1524,7 @@ Section 1.1.7 adapts Laudan's reticulated model to supply second-order justifica
 
 ---
 
-### 111. **Leibniz-Clarke Correspondence (1715-1716).** {#A.111}
+### 112. **Leibniz-Clarke Correspondence (1715-1716).** {#A.112}
 **"The Leibniz-Clarke Correspondence"**
 - *Ariew Edition*
 * **Link:** [https://personal.lse.ac.uk/robert49/teaching/ph103/pdf/Ariew_1715LeibnizClarkeCorrespondence.pdf](https://personal.lse.ac.uk/robert49/teaching/ph103/pdf/Ariew_1715LeibnizClarkeCorrespondence.pdf)
@@ -1524,7 +1538,7 @@ This historical debate provides the conceptual framing for the relational substr
 
 ---
 
-### 112. **Liggett, T. M. (1996).** {#A.112}
+### 113. **Liggett, T. M. (1996).** {#A.113}
 **"Multiple transition points for the contact process on the binary tree"**
 - *Annals of Probability, 24(4), 1675–1710*
     * **Link:** [https://doi.org/10.1214/aop/1041903202](https://doi.org/10.1214/aop/1041903202)
@@ -1538,7 +1552,7 @@ Chapter 5 uses the Pemantle-Liggett two-threshold contact-process window on bina
 
 ---
 
-### 113. **Liggett, T. M. (1999).** {#A.113}
+### 114. **Liggett, T. M. (1999).** {#A.114}
 **"Stochastic Interacting Systems: Contact, Voter and Exclusion Processes"**
 - *Springer-Verlag Berlin Heidelberg*
     * **Link:** [https://doi.org/10.1007/978-3-662-03990-8](https://doi.org/10.1007/978-3-662-03990-8)
@@ -1552,7 +1566,7 @@ Liggett's rigorous results on survival regimes and quasi-stationary distribution
 
 ---
 
-### 114. **Lindblad, G. (1976).** {#A.114}
+### 115. **Lindblad, G. (1976).** {#A.115}
 **"On the generators of quantum dynamical semigroups"**
 - *Communications in Mathematical Physics, 48, 119–130*
     * **Link:** [https://doi.org/10.1007/BF01608499](https://doi.org/10.1007/BF01608499)
@@ -1566,7 +1580,7 @@ Chapter 10 uses this framework for its example of continuous open-system damping
 
 ---
 
-### 115. **Linial, N. (1992).** {#A.115}
+### 116. **Linial, N. (1992).** {#A.116}
 **"Locality in distributed graph algorithms"**
 - *SIAM Journal on Computing, 21(1), 193–201.*
     * **Link:** [https://doi.org/10.1137/0221015](https://doi.org/10.1137/0221015)
@@ -1580,7 +1594,7 @@ This provides context for the fixed-radius observation model in Chapter 2. The o
 
 ---
 
-### 116. **Lott, J., & Villani, C. (2009).** {#A.116}
+### 117. **Lott, J., & Villani, C. (2009).** {#A.117}
 **"Ricci curvature for metric-measure spaces via optimal transport"**
 - *Annals of Mathematics, 169(3), 903–991*
     * **Link:** [https://doi.org/10.4007/annals.2009.169.903](https://doi.org/10.4007/annals.2009.169.903)
@@ -1594,7 +1608,7 @@ Chapter 5 contrasts the unrescaled one-hop discrete Ollivier-Ricci bound with sy
 
 ---
 
-### 117. **Luby, M. (1986).** {#A.117}
+### 118. **Luby, M. (1986).** {#A.118}
 **"A simple parallel algorithm for the maximal independent set problem"**
 - *SIAM Journal on Computing, 15(4), 1036–1053.*
     * **Link:** [https://doi.org/10.1137/0215074](https://doi.org/10.1137/0215074)
@@ -1608,7 +1622,7 @@ Chapter 3 uses the related local priority comparison in its independent candidat
 
 ---
 
-### 118. **Mac Lane, S. (1971).** {#A.118}
+### 119. **Mac Lane, S. (1971).** {#A.119}
 **"Categories for the Working Mathematician"**
 - *Graduate Texts in Mathematics, Vol. 5, Springer-Verlag*
     * **Link:** [https://doi.org/10.1007/978-1-4612-9839-7](https://doi.org/10.1007/978-1-4612-9839-7)
@@ -1622,7 +1636,7 @@ Chapter 4 relies on Mac Lane's standard formulations of path categories, thin po
 
 ---
 
-### 119. **Maddy, P. (1988a).** {#A.119}
+### 120. **Maddy, P. (1988a).** {#A.120}
 **"Believing the Axioms. I"**
 - *The Journal of Symbolic Logic*, 53(2), 481–511
     * **Link:** [https://doi.org/10.2307/2274520](https://doi.org/10.2307/2274520)
@@ -1636,7 +1650,7 @@ Sections 1.1.5 and 1.1.6 draw on Maddy's distinction between intrinsic plausibil
 
 ---
 
-### 120. **Maddy, P. (1988b).** {#A.120}
+### 121. **Maddy, P. (1988b).** {#A.121}
 **"Believing the Axioms. II"**
 - *The Journal of Symbolic Logic*, 53(3), 736–764
     * **Link:** [https://doi.org/10.2307/2274569](https://doi.org/10.2307/2274569)
@@ -1650,7 +1664,7 @@ Section 1.1.6 cites Maddy's analysis of $\mathrm{ZF} + \mathrm{AD}$ as a fertile
 
 ---
 
-### 121. **Maddy, P. (1997).** {#A.121}
+### 122. **Maddy, P. (1997).** {#A.122}
 **"Naturalism in Mathematics"**
 - *Oxford University Press, Oxford*
     * **Link:** [https://doi.org/10.1093/0198250754.001.0001](https://doi.org/10.1093/0198250754.001.0001)
@@ -1664,7 +1678,7 @@ Section 1.1.6 situates CAP relative to Maddy's naturalism, extending it across m
 
 ---
 
-### 122. **Maddy, P. (2011).** {#A.122}
+### 123. **Maddy, P. (2011).** {#A.123}
 **"Defending the Axioms: On the Philosophical Foundations of Set Theory"**
 - *Oxford University Press, Oxford*
     * **Link:** [https://doi.org/10.1093/acprof:oso/9780199596188.001.0001](https://doi.org/10.1093/acprof:oso/9780199596188.001.0001)
@@ -1678,7 +1692,7 @@ Section 1.1.6 distinguishes CAP's ontological neutrality from Maddy's specific n
 
 ---
 
-### 123. **Maldacena, J. M. (1998).** {#A.123}
+### 124. **Maldacena, J. M. (1998).** {#A.124}
 **"The Large N Limit of Superconformal Field Theories and Supergravity"**
     * **Link:** [https://arxiv.org/abs/hep-th/9711200](https://arxiv.org/abs/hep-th/9711200)
     * **Citing Chapters:** [7, 8, 9]
@@ -1691,7 +1705,7 @@ This seminal duality provides the central conceptual paradigm for the holographi
 
 ---
 
-### 124. **Marker, D. (2002).** {#A.124}
+### 125. **Marker, D. (2002).** {#A.125}
 **"Model Theory: An Introduction"**
     * **Link:** [https://link.springer.com/book/10.1007/b98860](https://link.springer.com/book/10.1007/b98860)
     * **Citing Chapters:** [1]
@@ -1704,7 +1718,7 @@ This reference is necessary for the logical and model-theoretic analyses conduct
 
 ---
 
-### 125. **Mertens, T. G., Verschelde, H., & Zakharov, V. I. (2014).** {#A.125}
+### 126. **Mertens, T. G., Verschelde, H., & Zakharov, V. I. (2014).** {#A.126}
 **"Near-Hagedorn Thermodynamics and Random Walks - Extensions and Examples"**
 - *Journal of High Energy Physics, 2014(11), 107.*
     * **Link:** [https://arxiv.org/abs/1408.6999](https://arxiv.org/abs/1408.6999)
@@ -1718,7 +1732,7 @@ Section 18.2.5 uses the flat heterotic thermal sector to distinguish its winding
 
 ---
 
-### 126. **Metropolis, N., Rosenbluth, A. W., Rosenbluth, M. N., Teller, A. H., & Teller, E. (1953).** {#A.126}
+### 127. **Metropolis, N., Rosenbluth, A. W., Rosenbluth, M. N., Teller, A. H., & Teller, E. (1953).** {#A.127}
 **"Equation of State Calculations by Fast Computing Machines"**
 - *The Journal of Chemical Physics, 21(6), 1087–1092*
     * **Link:** [https://doi.org/10.1063/1.1699114](https://doi.org/10.1063/1.1699114)
@@ -1732,7 +1746,7 @@ Chapter 4 uses the Metropolis acceptance form to establish the purely entropic b
 
 ---
 
-### 127. **Meyer, D. A. (1988).** {#A.127}
+### 128. **Meyer, D. A. (1988).** {#A.128}
 **"The Dimension of Causal Sets"**
 - *Ph.D. Thesis, Massachusetts Institute of Technology*
     * **Link:** [https://dspace.mit.edu/handle/1721.1/14328](https://dspace.mit.edu/handle/1721.1/14328)
@@ -1746,7 +1760,7 @@ Chapter 5 numerically inverts the Myrheim-Meyer gamma calibration in Section 5.5
 
 ---
 
-### 128. **Meyn, S., & Tweedie, R. L. (2009).** {#A.128}
+### 129. **Meyn, S., & Tweedie, R. L. (2009).** {#A.129}
 **"Markov Chains and Stochastic Stability (2nd ed.)"**
 - *Cambridge University Press*
     * **Link:** [https://doi.org/10.1017/CBO9780511626630](https://doi.org/10.1017/CBO9780511626630)
@@ -1760,7 +1774,7 @@ Chapter 4 formulates exact one-tick conditional triangle drift bounds in the Fos
 
 ---
 
-### 129. **Mousa, M., Jamadagni, A., et al. (2025).** {#A.129}
+### 130. **Mousa, M., Jamadagni, A., et al. (2025).** {#A.130}
 **"Pauli Stabilizer Models for Gapped Boundaries of Twisted Quantum Doubles and Applications to Composite Dimensional Codes"**
     * **Link:** [https://arxiv.org/abs/2508.19245](https://arxiv.org/abs/2508.19245)
     * **Citing Chapters:** []
@@ -1773,7 +1787,7 @@ This recent stabilizer model is vital for the boundary protection theories devel
 
 ---
 
-### 130. **Mowshowitz, A. (1968).** {#A.130}
+### 131. **Mowshowitz, A. (1968).** {#A.131}
 **"Entropy and the complexity of graphs: I. An index of the relative complexity of a graph"**
 - *Bulletin of Mathematical Biophysics, 30(1), 175–204, doi:10.1007/BF02476948*
     * **Link:** [https://doi.org/10.1007/BF02476948](https://doi.org/10.1007/BF02476948)
@@ -1787,7 +1801,7 @@ Section 3.2.10 cites Mowshowitz (alongside Rashevsky 1955) to ground the orbit-p
 
 ---
 
-### 131. **Murasugi, K. (1987).** {#A.131}
+### 132. **Murasugi, K. (1987).** {#A.132}
 **"Jones polynomials and classical conjectures in knot theory"**
 - *Topology, 26(2), 187–194, doi:10.1016/0040-9383(87)90058-9*
     * **Link:** [https://webhomes.maths.ed.ac.uk/~v1ranick/papers/murasugijones.pdf](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/murasugijones.pdf)
@@ -1801,7 +1815,7 @@ Chapter 6 uses the result to identify a sufficient condition for diagram minimal
 
 ---
 
-### 132. **Myrheim, J. (1978).** {#A.132}
+### 133. **Myrheim, J. (1978).** {#A.133}
 **"Statistical Geometry"**
 - *CERN Preprint TH-2538*
     * **Link:** [https://cds.cern.ch/record/293594](https://cds.cern.ch/record/293594)
@@ -1815,7 +1829,7 @@ Chapter 5 cites Myrheim's causal-interval dimension calibration in Section 5.5.1
 
 ---
 
-### 133. **Neurath, O. (1932).** {#A.133}
+### 134. **Neurath, O. (1932).** {#A.134}
 **"Protokollsätze"**
 - *Erkenntnis*, 3(1), 204–214
     * **Link:** [https://doi.org/10.1007/BF01886420](https://doi.org/10.1007/BF01886420)
@@ -1829,7 +1843,7 @@ Sections 1.1.6 and 1.1.7 use Neurath's ship to contrast holistic coherentism wit
 
 ---
 
-### 134. **Ollivier, Y. (2009).** {#A.134}
+### 135. **Ollivier, Y. (2009).** {#A.135}
 **"Ricci curvature of Markov chains on metric spaces"**
     * **Link:** [https://arxiv.org/pdf/math/0701886](https://arxiv.org/pdf/math/0701886)
     * **Citing Chapters:** [5, 12]
@@ -1842,7 +1856,7 @@ Ollivier's metric curvature is the direct tool used to formulate the discrete fi
 
 ---
 
-### 135. **Ostilli, M. (2012).** {#A.135}
+### 136. **Ostilli, M. (2012).** {#A.136}
 **"Cayley trees and Bethe lattices, a concise analysis for mathematicians and physicists"**
 - *Physica A, 391, 3417–3423.*
     * **Link:** [https://arxiv.org/abs/1109.6725](https://arxiv.org/abs/1109.6725)
@@ -1856,7 +1870,7 @@ Chapter 3 derives the bulk and boundary counts for finite regular fragments used
 
 ---
 
-### 136. **Otto, F., Mansuroglu, R., Schuch, N., Gühne, O., & Sahlmann, H. (2025).** {#A.136}
+### 137. **Otto, F., Mansuroglu, R., Schuch, N., Gühne, O., & Sahlmann, H. (2025).** {#A.137}
 **"Hyperinvariant Spin Network States: An AdS/CFT Model from First Principles"**
     * **Link:** [https://arxiv.org/abs/2510.06602](https://arxiv.org/abs/2510.06602)
     * **Citing Chapters:** []
@@ -1869,7 +1883,7 @@ This work provides decisive validation for the spin-network formulations develop
 
 ---
 
-### 137. **Padmanabhan, T. (2009).** {#A.137}
+### 138. **Padmanabhan, T. (2009).** {#A.138}
 **"Thermodynamical Aspects of Gravity: New Insights"**
     * **Link:** [https://arxiv.org/abs/0911.5004](https://arxiv.org/abs/0911.5004)
     * **Citing Chapters:** [5]
@@ -1882,7 +1896,7 @@ Padmanabhan's thermodynamic analysis is a central conceptual foundation for the 
 
 ---
 
-### 138. **Page, D. N. (1993).** {#A.138}
+### 139. **Page, D. N. (1993).** {#A.139}
 **"Information in Black Hole Radiation"**
     * **Link:** [https://arxiv.org/abs/hep-th/9306083](https://arxiv.org/abs/hep-th/9306083)
     * **Citing Chapters:** []
@@ -1895,7 +1909,7 @@ The Page curve is a key physical benchmark used to verify the unitarity of the r
 
 ---
 
-### 139. **Page, D. N., & Wootters, W. K. (1983).** {#A.139}
+### 140. **Page, D. N., & Wootters, W. K. (1983).** {#A.140}
 **"Evolution without evolution: Dynamics described by stationary observables"**
     * **Link:** [https://journals.aps.org/prd/abstract/10.1103/PhysRevD.27.2885](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.27.2885)
     * **Citing Chapters:** [1]
@@ -1908,7 +1922,7 @@ This relational time approach is the core architecture used to solve the problem
 
 ---
 
-### 140. **Palmigiano, A., & Sadrzadeh, M. (Eds.). (2023).** {#A.140}
+### 141. **Palmigiano, A., & Sadrzadeh, M. (Eds.). (2023).** {#A.141}
 **"Samson Abramsky on Logic and Structure in Computer Science and Beyond"**
     * **Link:** [https://link.springer.com/book/10.1007/978-3-031-24117-8](https://link.springer.com/book/10.1007/978-3-031-24117-8)
     * **Citing Chapters:** [1]
@@ -1921,7 +1935,7 @@ This volume is the direct reference for the categorical quantum mechanics models
 
 ---
 
-### 141. **Parsons, C. (2008).** {#A.141}
+### 142. **Parsons, C. (2008).** {#A.142}
 **"Mathematical Thought and Its Objects"**
 - *Cambridge University Press, Cambridge*
     * **Link:** [https://doi.org/10.1017/CBO9780511498534](https://doi.org/10.1017/CBO9780511498534)
@@ -1935,7 +1949,7 @@ Section 1.1.7 compares methodological coherentism with modest foundationalism an
 
 ---
 
-### 142. **Pastawski, F., Yoshida, B., Harlow, D., & Preskill, J. (2015).** {#A.142}
+### 143. **Pastawski, F., Yoshida, B., Harlow, D., & Preskill, J. (2015).** {#A.143}
 **"Holographic quantum error-correcting codes: Toy models for the bulk/boundary correspondence"**
     * **Link:** [https://arxiv.org/abs/1503.06237](https://arxiv.org/abs/1503.06237)
     * **Citing Chapters:** [3]
@@ -1948,7 +1962,7 @@ The HaPPY code is the direct template for the holographic screen mechanisms deve
 
 ---
 
-### 143. **Pawula, R. F. (1967).** {#A.143}
+### 144. **Pawula, R. F. (1967).** {#A.144}
 **"Approximation of the Linear Boltzmann Equation by the Fokker-Planck Equation"**
 - *Physical Review, 162(1), 186–188*
     * **Link:** [https://doi.org/10.1103/PhysRev.162.186](https://doi.org/10.1103/PhysRev.162.186)
@@ -1962,7 +1976,7 @@ Chapter 5 references Pawula's theorem when auditing finite-volume jump cumulants
 
 ---
 
-### 144. **Pemantle, R. (1992).** {#A.144}
+### 145. **Pemantle, R. (1992).** {#A.145}
 **"The contact process on trees"**
 - *Annals of Probability*, 20(4), 2089–2116.
     * **Link:** [https://doi.org/10.1214/aop/1176989541](https://doi.org/10.1214/aop/1176989541)
@@ -1976,7 +1990,7 @@ This two-threshold theorem provides the rigorous mathematical foundation for res
 
 ---
 
-### 145. **Penington, G. (2019).** {#A.145}
+### 146. **Penington, G. (2019).** {#A.146}
 **"Entanglement Wedge Reconstruction and the Information Paradox"**
     * **Link:** [https://arxiv.org/abs/1905.08255](https://arxiv.org/abs/1905.08255)
     * **Citing Chapters:** []
@@ -1989,7 +2003,7 @@ This holographic reconstruction is central to the black hole simulation audits c
 
 ---
 
-### 146. **Pienaar, J. (2021).** {#A.146}
+### 147. **Pienaar, J. (2021).** {#A.147}
 **"A Quintet of Quandaries: Five No-Go Theorems for Relational Quantum Mechanics"**
 - *Foundations of Physics*, 51(5), 97
     * **Link:** [https://doi.org/10.1007/s10701-021-00500-6](https://doi.org/10.1007/s10701-021-00500-6)
@@ -2003,7 +2017,7 @@ Section 1.1.8 cites Pienaar's quandaries as part of the ongoing critical assessm
 
 ---
 
-### 147. **Pinsker, M. S. (1964).** {#A.147}
+### 148. **Pinsker, M. S. (1964).** {#A.148}
 **"Information and Information Stability of Random Variables and Processes"**
 - *Holden-Day*
     * **Link:** [https://www.worldcat.org/oclc/532831](https://www.worldcat.org/oclc/532831)
@@ -2017,7 +2031,7 @@ Chapter 5 proves and machine-checks the finite Pinsker inequality in Section 5.1
 
 ---
 
-### 148. **Portegies, J. W. (2016).** {#A.148}
+### 149. **Portegies, J. W. (2016).** {#A.149}
 **"Embeddings of Riemannian manifolds with heat kernels and eigenfunctions"**
 - *Communications on Pure and Applied Mathematics, 69, 478–518*
     * **Link:** [https://doi.org/10.1002/cpa.21565](https://doi.org/10.1002/cpa.21565)
@@ -2031,7 +2045,7 @@ Chapter 12 cites the embedding result after a smooth manifold has been identifie
 
 ---
 
-### 149. **Quine, W. V. O. (1951).** {#A.149}
+### 150. **Quine, W. V. O. (1951).** {#A.150}
 **"Two Dogmas of Empiricism"**
 - *The Philosophical Review*, 60(1), 20–43
     * **Link:** [https://doi.org/10.2307/2181906](https://doi.org/10.2307/2181906)
@@ -2045,7 +2059,7 @@ Section 1.1.6 locates methodological coherentism within the holistic tradition d
 
 ---
 
-### 150. **Rashevsky, N. (1955).** {#A.150}
+### 151. **Rashevsky, N. (1955).** {#A.151}
 **"Life, information theory, and topology"**
 - *Bulletin of Mathematical Biophysics, 17(3), 229–235, doi:10.1007/BF02477860*
     * **Link:** [https://doi.org/10.1007/BF02477860](https://doi.org/10.1007/BF02477860)
@@ -2059,7 +2073,7 @@ Section 3.2.10 cites Rashevsky as the origin of the orbit-partition Shannon entr
 
 ---
 
-### 151. **Rawls, J. (1971).** {#A.151}
+### 152. **Rawls, J. (1971).** {#A.152}
 **"A Theory of Justice"**
 - *Harvard University Press, Cambridge, MA*
     * **Link:** [https://www.hup.harvard.edu/books/9780674257689](https://www.hup.harvard.edu/books/9780674257689)
@@ -2073,7 +2087,7 @@ Section 1.1.7 draws on Rawls (alongside Goodman and Daniels) to clarify non-vici
 
 ---
 
-### 152. **Rey, S.-J., & Rosenhaus, V. (2014).** {#A.152}
+### 153. **Rey, S.-J., & Rosenhaus, V. (2014).** {#A.153}
 **"Scanning Tunneling Macroscopy, Black Holes, and AdS/CFT Bulk Locality"**
 - *arXiv:1403.3943.*
     * **Link:** [https://arxiv.org/abs/1403.3943](https://arxiv.org/abs/1403.3943)
@@ -2087,7 +2101,7 @@ Section 16.3.3 distinguishes an admitted finite sampling problem from an infinit
 
 ---
 
-### 153. **Rideout, D. P., & Sorkin, R. D. (1999).** {#A.153}
+### 154. **Rideout, D. P., & Sorkin, R. D. (1999).** {#A.154}
 **"A Classical Sequential Growth Dynamics for Causal Sets"**
 - *Physical Review D*, 61(2), 024002
     * **Link:** [https://arxiv.org/abs/gr-qc/9904062](https://arxiv.org/abs/gr-qc/9904062)
@@ -2101,7 +2115,7 @@ Chapter 1 compares QBD's Dual Time Architecture ($t_L$ vs. emergent $t_{phys}$) 
 
 ---
 
-### 154. **Rodrigues, F. L. S., & Lutz, E. (2025).** {#A.154}
+### 155. **Rodrigues, F. L. S., & Lutz, E. (2025).** {#A.155}
 **"Far-from-equilibrium thermodynamics of non-Abelian thermal states"**
     * **Link:** [https://arxiv.org/abs/2510.04788](https://arxiv.org/abs/2510.04788)
     * **Citing Chapters:** []
@@ -2114,7 +2128,7 @@ This non-equilibrium thermodynamic analysis is indispensable for the non-Abelian
 
 ---
 
-### 155. **Rosser, J. B. (1936).** {#A.155}
+### 156. **Rosser, J. B. (1936).** {#A.156}
 **"Extensions of Some Theorems of Gödel and Church"**
 - *The Journal of Symbolic Logic*, 1(3), 87–91
     * **Link:** [https://doi.org/10.2307/2269028](https://doi.org/10.2307/2269028)
@@ -2128,7 +2142,7 @@ Section 1.1.3 cites Rosser's strengthening in the formal statement and proof ske
 
 ---
 
-### 156. **Rovelli, C. (1996).** {#A.156}
+### 157. **Rovelli, C. (1996).** {#A.157}
 **"Relational Quantum Mechanics"**
     * **Link:** [https://arxiv.org/abs/quant-ph/9609002](https://arxiv.org/abs/quant-ph/9609002)
     * **Citing Chapters:** [1]
@@ -2141,7 +2155,7 @@ RQM is the central epistemological foundation for the update dynamics formulated
 
 ---
 
-### 157. **Rovelli, C., & Smolin, L. (1990).** {#A.157}
+### 158. **Rovelli, C., & Smolin, L. (1990).** {#A.158}
 **"Loop space representation of quantum general relativity"**
     * **Link:** [https://doi.org/10.1016/0550-3213(90)90019-A](https://doi.org/10.1016/0550-3213(90)90019-A)
     * **Citing Chapters:** [1]
@@ -2154,7 +2168,7 @@ This loop space representation is the foremost conceptual template for the spati
 
 ---
 
-### 158. **Russell, B. (1907).** {#A.158}
+### 159. **Russell, B. (1907).** {#A.159}
 **"The Regressive Method of Discovering the Premises of Mathematics" (original lecture 1907; published 1973 in D. Lackey, ed., *Essays in Analysis*, pp. 272–283)**
 - *George Allen & Unwin, London*
     * **Link:** [https://books.google.com/books?q=Essays+in+Analysis+Bertrand+Russell+Douglas+Lackey](https://books.google.com/books?q=Essays+in+Analysis+Bertrand+Russell+Douglas+Lackey)
@@ -2168,7 +2182,7 @@ Section 1.1.6 includes Russell's regressive method in the philosophical lineage 
 
 ---
 
-### 159. **Ryu, S., & Takayanagi, T. (2006).** {#A.159}
+### 160. **Ryu, S., & Takayanagi, T. (2006).** {#A.160}
 **"Holographic Derivation of Entanglement Entropy from AdS/CFT"**
     * **Link:** [https://arxiv.org/abs/hep-th/0603001](https://arxiv.org/abs/hep-th/0603001)
     * **Citing Chapters:** []
@@ -2181,7 +2195,7 @@ The Ryu-Takayanagi formula is the direct tool used to calculate bulk geometry fr
 
 ---
 
-### 160. **Sachs, H. (1962).** {#A.160}
+### 161. **Sachs, H. (1962).** {#A.161}
 **"Über selbstkomplementäre Graphen"**
 - *Publicationes Mathematicae Debrecen*, 9, 270-288
     * **Link:** [https://scispace.com/pdf/uber-selbstkomplementare-graphen-2cpuwz9n.pdf](https://scispace.com/pdf/uber-selbstkomplementare-graphen-2cpuwz9n.pdf)
@@ -2195,7 +2209,7 @@ This reference is necessary for the tripartite braid audits conducted in Chapter
 
 ---
 
-### 161. **Sakharov, A. D. (1967).** {#A.161}
+### 162. **Sakharov, A. D. (1967).** {#A.162}
 **"Vacuum Quantum Fluctuations in Curved Space and the Theory of Gravitation"**
 - *Soviet Physics Doklady*, 12, 1040-1041
     * **Link:** [https://doi.org/10.1070/PU1991v034n05ABEH002498](https://doi.org/10.1070/PU1991v034n05ABEH002498)
@@ -2209,7 +2223,7 @@ Sakharov's induced metric elasticity directly underpins the derivation of Newton
 
 ---
 
-### 162. **Sati, H., & Schreiber, U. (2025).** {#A.162}
+### 163. **Sati, H., & Schreiber, U. (2025).** {#A.163}
 **"The quantum monadology"**
     * **Link:** [https://ncatlab.org/schreiber/files/QuantumMonadology-250718.pdf](https://ncatlab.org/schreiber/files/QuantumMonadology-250718.pdf)
     * **Citing Chapters:** [9]
@@ -2222,7 +2236,7 @@ This categorical formulation is indispensable for the relational model defined i
 
 ---
 
-### 163. **Schwichtenberg, J. (2019).** {#A.163}
+### 164. **Schwichtenberg, J. (2019).** {#A.164}
 **"Gauge coupling unification without supersymmetry"**
 - *European Physical Journal C, 79, 351*
     * **Link:** [https://doi.org/10.1140/epjc/s10052-019-6878-1](https://doi.org/10.1140/epjc/s10052-019-6878-1)
@@ -2236,7 +2250,7 @@ Chapter 8 uses the one-loop Standard Model coefficients in Eq. (4) for an extern
 
 ---
 
-### 164. **Serre, J.-P. (1973).** {#A.164}
+### 165. **Serre, J.-P. (1973).** {#A.165}
 **"A Course in Arithmetic"**
 - *Springer, Graduate Texts in Mathematics, 7.*
     * **Link:** [https://doi.org/10.1007/978-1-4684-9884-4](https://doi.org/10.1007/978-1-4684-9884-4)
@@ -2250,7 +2264,7 @@ Sections 18.4.4–17.4.6 apply the low-rank theta-series and modular weight resu
 
 ---
 
-### 165. **Shapiro, S. (1997).** {#A.165}
+### 166. **Shapiro, S. (1997).** {#A.166}
 **"Philosophy of Mathematics: Structure and Ontology"**
 - *Oxford University Press, New York*
     * **Link:** [https://doi.org/10.1093/0195139305.003.0004](https://doi.org/10.1093/0195139305.003.0004)
@@ -2264,7 +2278,7 @@ Section 1.1.6 distinguishes CAP's ontological neutrality from Shapiro's structur
 
 ---
 
-### 166. **Shapiro, S. (2014).** {#A.166}
+### 167. **Shapiro, S. (2014).** {#A.167}
 **"Varieties of Logic"**
 - *Oxford University Press, Oxford*
     * **Link:** [https://doi.org/10.1093/acprof:oso/9780199696529.001.0001](https://doi.org/10.1093/acprof:oso/9780199696529.001.0001)
@@ -2278,7 +2292,7 @@ Section 1.1.6 notes how comparative, fallibilist methodology extends beyond non-
 
 ---
 
-### 167. **Shum, M. C. (1994).** {#A.167}
+### 168. **Shum, M. C. (1994).** {#A.168}
 **"Tortile tensor categories"**
 - *Journal of Pure and Applied Algebra, 93, 57–110, doi:10.1016/0022-4049(92)00039-T*
     * **Link:** [https://www.sciencedirect.com/science/article/pii/002240499200039T/pdf](https://www.sciencedirect.com/science/article/pii/002240499200039T/pdf)
@@ -2292,7 +2306,7 @@ Chapter 10 uses framed-tangle isotopy as background for its ribbon-category cons
 
 ---
 
-### 168. **Singer, A., & Wu, H.-T. (2013).** {#A.168}
+### 169. **Singer, A., & Wu, H.-T. (2013).** {#A.169}
 **"Vector diffusion maps and the connection graph Laplacian"**
     * **Link:** [https://arxiv.org/abs/1102.0075](https://arxiv.org/abs/1102.0075)
     * **Citing Chapters:** []
@@ -2305,7 +2319,7 @@ This connection graph Laplacian is the direct tool used to analyze the emergent 
 
 ---
 
-### 169. **Smolin, L. (2013).** {#A.169}
+### 170. **Smolin, L. (2013).** {#A.170}
 **"Temporal Naturalism"**
 - *arXiv:1310.8539*
     * **Link:** [https://arxiv.org/abs/1310.8539](https://arxiv.org/abs/1310.8539)
@@ -2319,7 +2333,7 @@ The account supplies philosophical context for treating succession as fundamenta
 
 ---
 
-### 170. **Sorkin, R. D. (2005).** {#A.170}
+### 171. **Sorkin, R. D. (2005).** {#A.171}
 **"Causal sets: Discrete gravity"**
 - *In Lectures on Quantum Gravity (pp. 305-327). Springer*
     * **Link:** [https://arxiv.org/abs/gr-qc/0309009](https://arxiv.org/abs/gr-qc/0309009)
@@ -2333,7 +2347,7 @@ Sorkin's causal set model is a core physical pillar for the discrete causal subs
 
 ---
 
-### 171. **Steane, A. M. (1996).** {#A.171}
+### 172. **Steane, A. M. (1996).** {#A.172}
 **"Error correcting codes in quantum theory"**
 - *Physical Review Letters, 77(5), 793–797.*
     * **Link:** [https://doi.org/10.1103/PhysRevLett.77.793](https://doi.org/10.1103/PhysRevLett.77.793)
@@ -2347,7 +2361,7 @@ Chapter 3 uses the seven-qubit Steane code as a worked example of a Pauli error 
 
 ---
 
-### 172. **Steane, A. M. (1996).** {#A.172}
+### 173. **Steane, A. M. (1996).** {#A.173}
 **"Multiple-particle interference and quantum error correction"**
 - *Proceedings of the Royal Society A, 452, 2551–2577*
     * **Link:** [https://doi.org/10.1098/rspa.1996.0136](https://doi.org/10.1098/rspa.1996.0136)
@@ -2361,7 +2375,7 @@ Chapter 10 uses the seven-qubit code as the comparison for its explicit distance
 
 ---
 
-### 173. **Steinberg, M. et al. (2025).** {#A.173}
+### 174. **Steinberg, M. et al. (2025).** {#A.174}
 **"Universal Fault-Tolerant Logic with Heterogeneous Holographic Codes"**
     * **Link:** [https://arxiv.org/abs/2504.10386](https://arxiv.org/abs/2504.10386)
     * **Citing Chapters:** []
@@ -2374,7 +2388,7 @@ This holographic code model is indispensable for the logical gate simulations co
 
 ---
 
-### 174. **Sturm, K.-T. (2006).** {#A.174}
+### 175. **Sturm, K.-T. (2006).** {#A.175}
 **"On the geometry of metric measure spaces. I"**
 - *Acta Mathematica, 196(1), 65–131*
     * **Link:** [https://doi.org/10.1007/s11511-006-0002-8](https://doi.org/10.1007/s11511-006-0002-8)
@@ -2388,7 +2402,7 @@ Chapter 5 cites Sturm alongside Lott and Villani in Section 5.5.6.3 to distingui
 
 ---
 
-### 175. **Takenaka, A., et al. (2020).** {#A.175}
+### 176. **Takenaka, A., et al. (2020).** {#A.176}
 **"Search for proton decay via p → e⁺π⁰ and p → μ⁺π⁰ with an enlarged fiducial volume in Super-Kamiokande I-IV"**
 - *Physical Review D, 102, 112011*
     * **Link:** [https://doi.org/10.1103/PhysRevD.102.112011](https://doi.org/10.1103/PhysRevD.102.112011)
@@ -2402,7 +2416,7 @@ Chapter 9 uses the measured lower limit for the positron channel to benchmark it
 
 ---
 
-### 176. **'t Hooft, G. (2014).** {#A.176}
+### 177. **'t Hooft, G. (2014).** {#A.177}
 **"The Cellular Automaton Interpretation of Quantum Mechanics"**
 - *arXiv:1405.1548*
     * **Link:** [https://arxiv.org/abs/1405.1548](https://arxiv.org/abs/1405.1548)
@@ -2416,7 +2430,7 @@ The update index in the automaton provides a comparison for the logical tick in 
 
 ---
 
-### 177. **Uustalu, T., & Vene, V. (2008).** {#A.177}
+### 178. **Uustalu, T., & Vene, V. (2008).** {#A.178}
 **"Comonadic notions of computation"**
     * **Link:** [https://www.sciencedirect.com/science/article/pii/S1571066108003435](https://www.sciencedirect.com/science/article/pii/S1571066108003435)
     * **Citing Chapters:** [4]
@@ -2429,7 +2443,7 @@ This comonadic structure is the direct tool used to formalize the local update r
 
 ---
 
-### 178. **Vaccaro, J. A., & Barnett, S. M. (2011).** {#A.178}
+### 179. **Vaccaro, J. A., & Barnett, S. M. (2011).** {#A.179}
 **"Information Erasure Without an Energy Cost"**
 - *Proceedings of the Royal Society A*, 467(2130), 1770-1778
     * **Link:** [https://doi.org/10.1098/rspa.2010.0577](https://doi.org/10.1098/rspa.2010.0577)
@@ -2443,7 +2457,7 @@ Vaccaro and Barnett's discovery provides the thermodynamic underpinning for the 
 
 ---
 
-### 179. **van der Hoorn, P., & Stegehuis, C. (2020).** {#A.179}
+### 180. **van der Hoorn, P., & Stegehuis, C. (2020).** {#A.180}
 **"Mean-field bounds for the k-core in random graphs"**
 - *Electronic Journal of Probability*, 25
     * **Link:** [https://arxiv.org/abs/2008.01209](https://arxiv.org/abs/2008.01209)
@@ -2457,7 +2471,7 @@ This probabilistic analysis is necessary for the vacuum stability audits conduct
 
 ---
 
-### 180. **van Kampen, N. G. (1992).** {#A.180}
+### 181. **van Kampen, N. G. (1992).** {#A.181}
 **"Stochastic Processes in Physics and Chemistry (2nd ed.)"**
 - *North-Holland*
     * **Link:** [https://books.google.com/books?id=N6II-6HlPxEC](https://books.google.com/books?id=N6II-6HlPxEC)
@@ -2471,7 +2485,7 @@ This textbook is the direct reference for the stochastic master equations formul
 
 ---
 
-### 181. **van Luxburg, U., Belkin, M., & Bousquet, O. (2008).** {#A.181}
+### 182. **van Luxburg, U., Belkin, M., & Bousquet, O. (2008).** {#A.182}
 **"Consistency of spectral clustering"**
     * **Link:** [http://misha.belkin-wang.org/papers/CLEM_08.pdf](http://misha.belkin-wang.org/papers/CLEM_08.pdf)
     * **Citing Chapters:** []
@@ -2484,7 +2498,7 @@ This convergence proof is a main cornerstone for the dimensional reconstruction 
 
 ---
 
-### 182. **Verlinde, E. (2011).** {#A.182}
+### 183. **Verlinde, E. (2011).** {#A.183}
 **"On the Origin of Gravity and the Laws of Newton"**
     * **Link:** [https://arxiv.org/abs/1001.0785](https://arxiv.org/abs/1001.0785)
     * **Citing Chapters:** [7]
@@ -2497,7 +2511,7 @@ Verlinde's entropic gravity is a central conceptual foundation for the discrete 
 
 ---
 
-### 183. **Wang, W. (2024).** {#A.183}
+### 184. **Wang, W. (2024).** {#A.184}
 **"Building holographic code from the boundary"**
     * **Link:** [https://arxiv.org/abs/2407.10271](https://arxiv.org/abs/2407.10271)
     * **Citing Chapters:** []
@@ -2510,7 +2524,7 @@ This boundary code construction provides vital validation for the holographic sc
 
 ---
 
-### 184. **Watanabe, S. (1960).** {#A.184}
+### 185. **Watanabe, S. (1960).** {#A.185}
 **"Information Theoretical Analysis of Multivariate Correlation"**
 - *IBM Journal of Research and Development, 4(1), 66–82*
     * **Link:** [https://doi.org/10.1147/rd.41.0066](https://doi.org/10.1147/rd.41.0066)
@@ -2524,7 +2538,7 @@ Chapter 5 uses Watanabe's total correlation identity TC(P) = sum_i H(P_i) - H(P)
 
 ---
 
-### 185. **Wester, T., et al. (2024).** {#A.185}
+### 186. **Wester, T., et al. (2024).** {#A.186}
 **"Atmospheric neutrino oscillation analysis with neutron tagging and an expanded fiducial volume in Super-Kamiokande I-V"**
 - *Physical Review D, 109, 072014*
     * **Link:** [https://doi.org/10.1103/PhysRevD.109.072014](https://doi.org/10.1103/PhysRevD.109.072014)
@@ -2538,7 +2552,7 @@ Chapter 9 uses the atmospheric mass-squared splitting in Table V for its oscilla
 
 ---
 
-### 186. **Wheeler, J. A. (1990).** {#A.186}
+### 187. **Wheeler, J. A. (1990).** {#A.187}
 **"Information, physics, quantum: The search for links"**
     * **Link:** [https://philpapers.org/archive/WHEIPQ.pdf](https://philpapers.org/archive/WHEIPQ.pdf)
     * **Citing Chapters:** []
@@ -2551,7 +2565,7 @@ Wheeler's informational paradigm is the philosophical foundation for the entire 
 
 ---
 
-### 187. **Wilczek, F., & Zee, A. (1984).** {#A.187}
+### 188. **Wilczek, F., & Zee, A. (1984).** {#A.188}
 **"Appearance of Gauge Structure in Simple Dynamical Systems"**
 - *Physical Review Letters, 52, 2111–2114*
     * **Link:** [https://doi.org/10.1103/PhysRevLett.52.2111](https://doi.org/10.1103/PhysRevLett.52.2111)
@@ -2565,7 +2579,7 @@ Chapter 10 uses matrix-valued holonomy as context for its color-phase constructi
 
 ---
 
-### 188. **Wilson, K. G. (1974).** {#A.188}
+### 189. **Wilson, K. G. (1974).** {#A.189}
 **"Confinement of quarks"**
 - *Physical Review D, 10(8), 2445–2459.*
     * **Link:** [https://doi.org/10.1103/PhysRevD.10.2445](https://doi.org/10.1103/PhysRevD.10.2445)
@@ -2579,7 +2593,7 @@ Chapter 2 draws an analogy between a closed graph perimeter and the closed path 
 
 ---
 
-### 189. **Wilson, K. G. (1975).** {#A.189}
+### 190. **Wilson, K. G. (1975).** {#A.190}
 **"The renormalization group: Critical phenomena and the Kondo problem"**
     * **Link:** [https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.47.773](https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.47.773)
     * **Citing Chapters:** [5, 8]
@@ -2592,7 +2606,7 @@ The renormalization group is the main tool used to calculate the continuum limit
 
 ---
 
-### 190. **Witten, E. (1989).** {#A.190}
+### 191. **Witten, E. (1989).** {#A.191}
 **"Quantum Field Theory and the Jones Polynomial"**
     * **Link:** [https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-121/issue-3/Quantum-field-theory-and-the-Jones-polynomial/cmp/1104178138.full](https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-121/issue-3/Quantum-field-theory-and-the-Jones-polynomial/cmp/1104178138.full)
     * **Citing Chapters:** [6, 9]
@@ -2605,7 +2619,7 @@ This seminal TQFT construction is the direct algebraic precursor to the particle
 
 ---
 
-### 191. **Woess, W. (2000).** {#A.191}
+### 192. **Woess, W. (2000).** {#A.192}
 **"Random Walks on Infinite Graphs and Groups"**
     * **Link:** [http://math.bme.hu/~gabor/oktatas/SztoM/Woess.RWonInfinGrGp.pdf](http://math.bme.hu/~gabor/oktatas/SztoM/Woess.RWonInfinGrGp.pdf)
     * **Citing Chapters:** [3]
@@ -2618,7 +2632,7 @@ This reference is necessary for the discrete diffusion analyses conducted in Cha
 
 ---
 
-### 192. **Wolfram, S. (2002).** {#A.192}
+### 193. **Wolfram, S. (2002).** {#A.193}
 **"A New Kind of Science"**
     * **Link:** [https://www.wolframscience.com/nks/](https://www.wolframscience.com/nks/)
     * **Citing Chapters:** [1, 3]
@@ -2631,7 +2645,7 @@ Wolfram's computational paradigm is a key conceptual precursor to the graph rewr
 
 ---
 
-### 193. **Wolfram, S. (2020).** {#A.193}
+### 194. **Wolfram, S. (2020).** {#A.194}
 **"A Project to Find the Fundamental Theory of Physics"**
     * **Link:** [https://writings.stephenwolfram.com/2020/04/finally-we-may-have-a-path-to-the-fundamental-theory-of-physics-and-its-beautiful/](https://writings.stephenwolfram.com/2020/04/finally-we-may-have-a-path-to-the-fundamental-theory-of-physics-and-its-beautiful/)
     * **Citing Chapters:** [1]
@@ -2644,7 +2658,7 @@ This project is a direct conceptual and computational precursor to QBD. We build
 
 ---
 
-### 194. **Wootters, W. K., & Zurek, W. H. (1982).** {#A.194}
+### 195. **Wootters, W. K., & Zurek, W. H. (1982).** {#A.195}
 **"A single quantum cannot be cloned"**
 - *Nature, 299, 802–803.*
     * **Link:** [https://doi.org/10.1038/299802a0](https://doi.org/10.1038/299802a0)
@@ -2658,7 +2672,7 @@ Chapter 2 uses no-cloning as an analogy for the Principle of Unique Causality, w
 
 ---
 
-### 195. **Zermelo, E. (1904).** {#A.195}
+### 196. **Zermelo, E. (1904).** {#A.196}
 **"Beweis, daß jede Menge wohlgeordnet werden kann"**
 - *Mathematische Annalen*, 59(4), 514–516
     * **Link:** [https://doi.org/10.1007/BF01445300](https://doi.org/10.1007/BF01445300)
@@ -2672,7 +2686,7 @@ Section 1.1.5 cites Zermelo's formulation in examining the debate over non-const
 
 ---
 
-### 196. **Zurek, W. H. (2003).** {#A.196}
+### 197. **Zurek, W. H. (2003).** {#A.197}
 **"Decoherence, Einselection, and the Quantum Origins of the Classical"**
     * **Link:** [https://arxiv.org/abs/quant-ph/0105127](https://arxiv.org/abs/quant-ph/0105127)
     * **Citing Chapters:** []
@@ -2685,7 +2699,7 @@ Decoherence and einselection are the key physical mechanisms used to explain the
 
 ---
 
-### 197. **Zwiebach, B. (2018).** {#A.197}
+### 198. **Zwiebach, B. (2018).** {#A.198}
 **"Quantum Physics III lecture notes"**
 - *MIT OpenCourseWare, 8.06, Chapters 3–4*
     * **Link:** [https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/](https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/)

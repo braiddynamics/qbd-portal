@@ -85,7 +85,7 @@ CATEGORY Caus_t: PATH COMPOSITION
 :::info[**Modeling of Instantaneous Causal Pathways as Potential Influence Channels**]
 :::
 
-To understand the internal structure of a single moment in time, we must first rigorize the concept of "reachability" within a discrete snapshot. The category $\mathbf{Caus}_t$ serves as the formal apparatus for this task, transforming the raw graph data into an algebraic structure governed by composition <Cite id="A.42" label="(Eilenberg & Mac Lane, 1945)" />. This formalization leverages the standard framework of path categories described by <Cite id="A.14" label="(Awodey, 2010)" /> and <Cite id="A.89" label="(Mac Lane, 1971)" />, allowing us to treat causal reachability as a composable morphism that obeys rigorous associative laws. Each object in this category corresponds to a vertex in the graph $G_t$, which physically represents a discrete event or a relational nexus within the vacuum fabric.
+To understand the internal structure of a single moment in time, we must first rigorize the concept of "reachability" within a discrete snapshot. The category $\mathbf{Caus}_t$ serves as the formal apparatus for this task, transforming the raw graph data into an algebraic structure governed by composition <Cite id="A.54" label="(Eilenberg & Mac Lane, 1945)" />. This formalization leverages the standard framework of path categories described by <Cite id="A.15" label="(Awodey, 2010)" /> and <Cite id="A.119" label="(Mac Lane, 1971)" />, allowing us to treat causal reachability as a composable morphism that obeys rigorous associative laws. Each object in this category corresponds to a vertex in the graph $G_t$, which physically represents a discrete event or a relational nexus within the vacuum fabric.
 
 The morphisms of this category are the directed paths. A morphism $f: u \to v$ does not merely assert that $u$ and $v$ are connected, it represents a specific **causal lineage** or trajectory of influence. This includes the trivial path of length $\ell = 0$ (the identity morphism $\text{id}_u$), which physically encodes the persistence of an event's self-identity or its causal potential before interaction. The composition operation $g \circ f$ corresponds to the transitivity of causality, if $u$ influences $v$ via path $f$, and $v$ influences $w$ via path $g$, then $u$ necessarily exerts a mediated influence on $w$. This algebraic closure ensures that causal influence is not just a local phenomenon between neighbors, but a global property that propagates through the network.
 
@@ -199,7 +199,8 @@ The proof proceeds via direct construction, verifying that topological modificat
 │   └── 4.1.6.3 Commentary: Categorical Ties to Prior Foundations
 │
 └── 4.1.7 Proof: Orthogonality of Kinematic and Historical State
-    └── 4.1.7.1 Validation: Lean 4 Core
+    ├── 4.1.7.1 Example: Two Births of the Same Edge
+    └── 4.1.7.2 Validation: Lean 4 Core
 ```
 
 ---
@@ -274,7 +275,11 @@ Type-theoretic certification of the cumulative history monotonicity along substr
 3.  **Scope Boundary:** Monotonicity holds directly along concrete substrate evolution trajectories. Stochastic transition weights over competing trajectories remain outside this kinematic Core certificate.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -409,7 +414,11 @@ Type-theoretic certification of the coordinate immutability and ledger retention
 3.  **Scope Boundary:** Preservation applies to retained historical records in the creation ledger. Active-snapshot height fields are reset to zero upon edge deletion without erasing the historical record.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -502,9 +511,13 @@ Type-theoretic certification of the active-state validity preservation and delet
 3.  **Scope Boundary:** Domain decoupling is certified directly on concrete evolving causal-graph substrates. Probabilistic selection of deletion sites remains outside this kinematic Core certificate.
 
 ```lean
-import QBD.Ch04.L4_1_4_TrajectoryMonotonicity
-import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.L4_1_4_TrajectoryMonotonicity
+public import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -735,7 +748,42 @@ Active deletion can remove spatial paths while leaving both the historical recor
 
 Q.E.D.
 
-### 4.1.7.1 Type-Theoretic Validation via Lean 4 Core {#4.1.7.1}
+### 4.1.7.1 Example: Two Births of the Same Edge {#4.1.7.1}
+
+:::tip[**A Restored Triangle with Four Creation Records**]
+:::
+
+**I. Three Initial Records**
+
+Take an isolated directed triangle $a\to b\to c\to a$ at tick zero. Each record lists the source, target, birth tick and height in that order. The active map assigns each edge its unique initial record (**Historical Category** <Ref id="4.1.2" label="§4.1.2" />).
+
+$$
+\mathcal E_0=\{(a,b,0,0),(b,c,0,0),(c,a,0,0)\}.
+$$
+
+**II. Excision of the Closing Edge**
+
+Suppose the first tick deletes $c\to a$. The active map loses its entry for that pair. No new edge enters the graph, so the historical inclusion fixes all three records (**Orthogonality of Kinematic and Historical State** <Ref id="4.1.3" label="§4.1.3" />).
+
+$$
+E_1=\{(a,b),(b,c)\},\qquad
+\mathcal E_1=\mathcal E_0,\qquad
+\overline E_1=E_0.
+$$
+
+**III. Restoration at Tick Two**
+
+The remaining path admits the closing edge again. Its source $c$ has a single incoming edge of height zero, so the new height is $1+0=1$. Restoration gives
+
+$$
+E_2=E_0,\qquad
+\alpha_2(c,a)=(c,a,2,1),\qquad
+\mathcal E_2=\mathcal E_0\cup\{(c,a,2,1)\}.
+$$
+
+The spatial support contains three pairs throughout. Counting records instead gives four at tick two. Using the first birth to read the active height assigns zero to the restored edge and loses precisely the distinction between its two occurrences.
+
+### 4.1.7.2 Type-Theoretic Validation via Lean 4 Core {#4.1.7.2}
 
 :::note[**Lean 4 Encoding of Orthogonality of State via Evolving Substrate Assembly**]
 :::
@@ -747,9 +795,13 @@ Type-theoretic certification of the state-orthogonality synthesis proved directl
 3.  **Scope Boundary:** Orthogonality is certified directly for concrete evolving causal-graph substrates. Continuous Hilbert-space inner products remain outside this discrete state-space Core assembly.
 
 ```lean
-import QBD.Ch04.L4_1_4_TrajectoryMonotonicity
-import QBD.Ch04.L4_1_5_TimestampPreservation
-import QBD.Ch04.L4_1_6_CategoricalDomainDecoupling
+module
+
+public import QBD.Ch04.L4_1_4_TrajectoryMonotonicity
+public import QBD.Ch04.L4_1_5_TimestampPreservation
+public import QBD.Ch04.L4_1_6_CategoricalDomainDecoupling
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -872,10 +924,10 @@ The proof proceeds via Direct Construction, verifying the algebraic requirements
 │   ├── 4.2.9.2 Validation: Lean 4 Core
 │   └── 4.2.9.3 Commentary: Causal Ordering
 │
-├── 4.2.10 Proof: Categorical Validity
-│   └── 4.2.10.1 Validation: Lean 4 Core
+└── 4.2.10 Proof: Categorical Validity
+│   ├── 4.2.10.1 Example: Two Histories with the Same Active Records
+│   └── 4.2.10.2 Validation: Lean 4 Core
 │
-└── 4.2.11 Calculation: Partial Order Verification
 ```
 
 ---
@@ -956,7 +1008,11 @@ Type-theoretic certification of the left and right identity laws established in 
 3.  **Scope Boundary:** Identity holds for typed directed edge-list morphisms on any fixed snapshot. Mediated effective-influence restrictions are checked separately.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -1060,7 +1116,11 @@ Type-theoretic certification of the associativity of morphism composition establ
 3.  **Scope Boundary:** Associativity applies to typed edge-list composition within a fixed snapshot. Cross-tick historical evolution is governed by the historical category.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -1136,8 +1196,12 @@ Type-theoretic certification of the strict height dominance and monotone-path tr
 3.  **Scope Boundary:** Monotonicity applies to creation-ordered incoming dependencies and strictly height-increasing walks. Arbitrary non-monotone spatial walks remain outside this order check.
 
 ```lean
-import QBD.Ch04.Defs
-import QBD.Ch02.L2_7_7_LoopErasureOfReverseWitnesses
+module
+
+public import QBD.Ch04.Defs
+public import QBD.Ch02.L2_7_7_LoopErasureOfReverseWitnesses
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -1234,7 +1298,11 @@ Type-theoretic certification of the identity morphisms established in **Identity
 3.  **Scope Boundary:** The certificate checks thin-category identity laws on occurrence predicates. Concrete ledger transition rules are verified in the trajectory-monotonicity module.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -1322,7 +1390,11 @@ Type-theoretic certification of the associativity of historical inclusions estab
 3.  **Scope Boundary:** Associativity applies to inclusion morphisms in the thin historical category. Non-monotone active spatial transitions lie outside this archival category.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -1431,7 +1503,11 @@ Type-theoretic certification of the injectivity and chronological cycle exclusio
 3.  **Scope Boundary:** Injectivity holds for inclusion morphisms of immutable creation occurrences. Spatial graph homomorphisms that identify vertices remain outside this archival inclusion check.
 
 ```lean
-import QBD.Ch04.L4_2_4_TimestampMonotonicity
+module
+
+public import QBD.Ch04.L4_2_4_TimestampMonotonicity
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -1529,7 +1605,11 @@ Type-theoretic certification of the categorical encoding of effective influence 
 3.  **Scope Boundary:** The equivalence characterizes single mediated witnesses on a fixed snapshot. Global acyclicity of the transitive closure requires the third axiom.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -1605,7 +1685,11 @@ Type-theoretic certification of the strict partial order induced by effective in
 3.  **Scope Boundary:** The strict partial order applies to the nonempty transitive closure of mediated influence under the third axiom. Unmediated single edges do not by themselves form a transitive order.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -1619,9 +1703,184 @@ theorem influence_strict_partial_order {V : Type} (G : RelTimestampedGraph V)
   ⟨fun _ _ _ first second => first.trans second, acyclic,
     fun a _ first second => acyclic a (first.trans second)⟩
 
+-- §4.2.11. Six-vertex causal DAG where raw mediated influence fails transitivity.
+def nonTransitiveCounterexample : RelTimestampedGraph (Fin 6) where
+  E e := e = (0, 1) ∨ e = (1, 2) ∨ e = (0, 2) ∨ e = (2, 3) ∨ e = (3, 4) ∨ e = (4, 5)
+  H
+    | (0, 1) => 10
+    | (1, 2) => 20
+    | (0, 2) => 15
+    | (2, 3) => 15
+    | (3, 4) => 25
+    | (4, 5) => 35
+    | _ => 0
+
+private abbrev ntc := nonTransitiveCounterexample
+
+private theorem ntc_edge_lt {e : Edge (Fin 6)} (he : ntc.edges e) : e.1 < e.2 := by
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+
+private theorem ntc_path_lt_aux {a b : Fin 6} {p : List (Edge (Fin 6))}
+    (hp : DirectedEdgePath ntc.edges a b p) : a.val + p.length ≤ b.val := by
+  induction p generalizing a with
+  | nil =>
+    have : a = b := hp
+    subst this
+    exact Nat.le_refl _
+  | cons e rest ih =>
+    obtain ⟨he, hsrc, htail⟩ := hp
+    have hlt : a.val < e.2.val := hsrc ▸ ntc_edge_lt he
+    have hrest := ih htail
+    change a.val + (rest.length + 1) ≤ b.val
+    omega
+
+/-- The 6-vertex counterexample satisfies acyclic effective causality. -/
+theorem nonTransitive_acyclic : AcyclicEffectiveCausality nonTransitiveCounterexample := by
+  intro a hreach
+  have hlt : ∀ {x y}, Reachable (Mediated ntc) x y → x.val < y.val := by
+    intro x y h
+    induction h with
+    | single hmed =>
+      obtain ⟨p, hlen, hp, _, _⟩ := hmed
+      have hbound := ntc_path_lt_aux hp
+      omega
+    | tail _ hmed ih =>
+      obtain ⟨p, hlen, hp, _, _⟩ := hmed
+      have hbound := ntc_path_lt_aux hp
+      omega
+  exact Nat.lt_irrefl a.val (hlt hreach)
+
+/-- The transitive closure of raw mediated influence on the counterexample is a strict order. -/
+theorem nonTransitive_closure_strict_partial_order :
+    (∀ a b c, Reachable (Mediated nonTransitiveCounterexample) a b →
+      Reachable (Mediated nonTransitiveCounterexample) b c →
+      Reachable (Mediated nonTransitiveCounterexample) a c) ∧
+      (∀ a, ¬ Reachable (Mediated nonTransitiveCounterexample) a a) ∧
+      (∀ a b, Reachable (Mediated nonTransitiveCounterexample) a b →
+        ¬ Reachable (Mediated nonTransitiveCounterexample) b a) :=
+  influence_strict_partial_order nonTransitiveCounterexample nonTransitive_acyclic
+
+/-- Vertices 0 and 2 are linked by the mediated path 0 -> 1 -> 2 (heights 10 < 20). -/
+theorem nonTransitive_mediated_0_2 : Mediated nonTransitiveCounterexample 0 2 :=
+  ⟨[(0, 1), (1, 2)], by decide,
+    by simp [DirectedEdgePath, RelTimestampedGraph.edges, nonTransitiveCounterexample],
+    by simp [IsEdgePathMonotone, RelTimestampedGraph.height, nonTransitiveCounterexample],
+    by decide⟩
+
+/-- Vertices 2 and 4 are linked by the mediated path 2 -> 3 -> 4 (heights 15 < 25). -/
+theorem nonTransitive_mediated_2_4 : Mediated nonTransitiveCounterexample 2 4 :=
+  ⟨[(2, 3), (3, 4)], by decide,
+    by simp [DirectedEdgePath, RelTimestampedGraph.edges, nonTransitiveCounterexample],
+    by simp [IsEdgePathMonotone, RelTimestampedGraph.height, nonTransitiveCounterexample],
+    by decide⟩
+
+/-- Vertices 2 and 5 are linked by the mediated path 2 -> 3 -> 4 -> 5 (heights 15 < 25 < 35). -/
+theorem nonTransitive_mediated_2_5 : Mediated nonTransitiveCounterexample 2 5 :=
+  ⟨[(2, 3), (3, 4), (4, 5)], by decide,
+    by simp [DirectedEdgePath, RelTimestampedGraph.edges, nonTransitiveCounterexample],
+    by simp [IsEdgePathMonotone, RelTimestampedGraph.height, nonTransitiveCounterexample],
+    by decide⟩
+
+/-- In the transitive closure, vertex 0 reaches vertex 4 via 2. -/
+theorem nonTransitive_reachable_0_4 :
+    Reachable (Mediated nonTransitiveCounterexample) 0 4 :=
+  (Reachable.single nonTransitive_mediated_0_2).trans
+    (Reachable.single nonTransitive_mediated_2_4)
+
+/-- In the transitive closure, vertex 0 reaches vertex 5 via 2. -/
+theorem nonTransitive_reachable_0_5 :
+    Reachable (Mediated nonTransitiveCounterexample) 0 5 :=
+  (Reachable.single nonTransitive_mediated_0_2).trans
+    (Reachable.single nonTransitive_mediated_2_5)
+
+/-- The length-1 shortcut edge (0, 2) is excluded from raw mediated influence from 0 to 1. -/
+theorem nonTransitive_not_mediated_0_1 : ¬ Mediated nonTransitiveCounterexample 0 1 := by
+  rintro ⟨p, hlen, hp, _, _⟩
+  have hbound := ntc_path_lt_aux hp
+  change 0 + p.length ≤ 1 at hbound
+  omega
+
+private theorem ntc_no_monotone_past_two {a b : Fin 6} {p : List (Edge (Fin 6))}
+    (hp : DirectedEdgePath ntc.edges a b p)
+    (hmono : IsEdgePathMonotone ntc.height p) (ha : a.val ≤ 1) : b.val ≤ 2 := by
+  induction p generalizing a with
+  | nil =>
+    have : a = b := hp
+    subst this
+    omega
+  | cons e rest ih =>
+    obtain ⟨he, hsrc, htail⟩ := hp
+    have hpair : (∀ e' ∈ rest, ntc.height e < ntc.height e') ∧
+        IsEdgePathMonotone ntc.height rest := List.pairwise_cons.mp hmono
+    rcases he with rfl | rfl | rfl | rfl | rfl | rfl
+    · exact ih htail hpair.2 (by decide)
+    · cases rest with
+      | nil =>
+        have : (2 : Fin 6) = b := htail
+        subst this
+        decide
+      | cons e' rest' =>
+        obtain ⟨he', hsrc', _⟩ := htail
+        rcases he' with rfl | rfl | rfl | rfl | rfl | rfl
+        · cases hsrc'
+        · cases hsrc'
+        · cases hsrc'
+        · have hlt := hpair.1 (2, 3) (by simp)
+          exact absurd hlt (by decide)
+        · cases hsrc'
+        · cases hsrc'
+    · cases rest with
+      | nil =>
+        have : (2 : Fin 6) = b := htail
+        subst this
+        decide
+      | cons e' rest' =>
+        obtain ⟨he', hsrc', _⟩ := htail
+        rcases he' with rfl | rfl | rfl | rfl | rfl | rfl
+        · cases hsrc'
+        · cases hsrc'
+        · cases hsrc'
+        · have hlt := hpair.1 (2, 3) (by simp)
+          exact absurd hlt (by decide)
+        · cases hsrc'
+        · cases hsrc'
+    · have : (2 : Fin 6) = a := hsrc
+      subst this
+      omega
+    · have : (3 : Fin 6) = a := hsrc
+      subst this
+      omega
+    · have : (4 : Fin 6) = a := hsrc
+      subst this
+      omega
+
+/-- No strictly height-increasing mediated path goes from 0 to 4 across the vertex-2 bottleneck. -/
+theorem nonTransitive_not_mediated_0_4 : ¬ Mediated nonTransitiveCounterexample 0 4 := by
+  rintro ⟨p, _, hp, hmono, _⟩
+  have hle := ntc_no_monotone_past_two hp hmono (by decide)
+  exact absurd hle (by decide)
+
+/-- No strictly height-increasing mediated path goes from 0 to 5 across the vertex-2 bottleneck. -/
+theorem nonTransitive_not_mediated_0_5 : ¬ Mediated nonTransitiveCounterexample 0 5 := by
+  rintro ⟨p, _, hp, hmono, _⟩
+  have hle := ntc_no_monotone_past_two hp hmono (by decide)
+  exact absurd hle (by decide)
+
+/-- Raw mediated influence is not transitive, even on an acyclic graph whose closure is a
+strict partial order. -/
+theorem raw_mediated_not_transitive :
+    AcyclicEffectiveCausality nonTransitiveCounterexample ∧
+      Mediated nonTransitiveCounterexample 0 2 ∧
+      Mediated nonTransitiveCounterexample 2 4 ∧
+      ¬ Mediated nonTransitiveCounterexample 0 4 ∧
+      Reachable (Mediated nonTransitiveCounterexample) 0 4 :=
+  ⟨nonTransitive_acyclic, nonTransitive_mediated_0_2, nonTransitive_mediated_2_4,
+    nonTransitive_not_mediated_0_4, nonTransitive_reachable_0_4⟩
+
 end QBD.Ch04
 
 #print axioms QBD.Ch04.influence_strict_partial_order
+#print axioms QBD.Ch04.raw_mediated_not_transitive
 ```
 
 **Verification Summary:**
@@ -1645,7 +1904,7 @@ The domain is the filtered influence order on the stated vertices. Constructing 
 :::
 
 **I. The Structural Hypothesis**
-The collection of internal causal paths ($\mathbf{Caus}_t$) and global historical embeddings ($\mathbf{Hist}$) are asserted to satisfy the rigorous Eilenberg-Mac Lane axioms required to define a Category <Cite id="A.42" label="(Eilenberg & Mac Lane, 1945)" />.
+The collection of internal causal paths ($\mathbf{Caus}_t$) and global historical embeddings ($\mathbf{Hist}$) are asserted to satisfy the rigorous Eilenberg-Mac Lane axioms required to define a Category <Cite id="A.54" label="(Eilenberg & Mac Lane, 1945)" />.
 
 **II. The Verification Chain**
 1.  **Identity for $\mathbf{Caus}_t$** <Ref id="4.2.2" label="§4.2.2" /> and **Identity for $\mathbf{Hist}$** <Ref id="4.2.5" label="§4.2.5" />: Verification of the neutral elements establishes that the trivial path in $\mathbf{Caus}_t$ serves as the identity on nodes and the identity function in $\mathbf{Hist}$ serves as the identity on graphs.
@@ -1662,7 +1921,50 @@ $\mathbf{Caus}_t$ and $\mathbf{Hist}$ constitute valid **Categories**. This conf
 
 Q.E.D.
 
-### 4.2.10.1 Type-Theoretic Validation via Lean 4 Core {#4.2.10.1}
+### 4.2.10.1 Example: Two Histories with the Same Active Records {#4.2.10.1}
+
+:::tip[**A Composite That Disappears Twice in Only One History**]
+:::
+
+**I. Two Schedules on a Triangle**
+
+Start with $p=(a,b)$, $q=(b,c)$ and $r=(c,a)$, all born at tick zero with height zero. Keep $p,q$ active. Write $r_j$ for the occurrence of $r$ born at tick $j$. The table shows which occurrence of $r$ is active at each tick under two schedules of deletion and restoration.
+
+| History | Tick 0 | Tick 1 | Tick 2 | Tick 3 | Tick 4 |
+| --- | --- | --- | --- | --- | --- |
+| $A$ | $r_0$ | $r_0$ | $r_0$ | absent | $r_4$ |
+| $B$ | $r_0$ | absent | $r_2$ | absent | $r_4$ |
+
+At each restoration the only edge entering $c$ is $q$ of height zero. The new height is therefore one in both schedules. In source, target, birth and height order the three possible records are
+
+$$
+r_0=(c,a,0,0),\qquad r_2=(c,a,2,1),\qquad r_4=(c,a,4,1).
+$$
+
+**II. Reading the Active Paths**
+
+The path $q\circ p=(a,b,c)$ exists at every tick. At tick one only $A$ admits the further composition with $r$. At tick three neither history admits it. At tick four both give the same path in either association (**Internal Causal Category** <Ref id="4.1.1" label="§4.1.1" />),
+
+$$
+r\circ(q\circ p)=(a,b,c,a)=(r\circ q)\circ p .
+$$
+
+Even inspecting the active record for every edge gives identical answers at tick four. The closing edge in each case points to $r_4$.
+
+**III. A Record That Distinguishes the Schedules**
+
+Let $\mathcal E_0$ contain the three initial records. Historical inclusion retains each creation through later deletions (**Historical Category** <Ref id="4.1.2" label="§4.1.2" />). The final sets are
+
+$$
+\mathcal E_4^A=\mathcal E_0\cup\{r_4\},\qquad
+\mathcal E_4^B=\mathcal E_0\cup\{r_2,r_4\}.
+$$
+
+In $B$ the inclusions through the open snapshot satisfy
+$(\iota_{3,4}\circ\iota_{2,3})(r_2)=r_2=\iota_{2,4}(r_2)$.
+Mapping $r_2$ to the active $r_4$ instead preserves endpoints and height but changes the birth coordinate from two to four (**Timestamp Monotonicity** <Ref id="4.2.4" label="§4.2.4" />). Only the historical record answers whether a restoration occurs before tick three.
+
+### 4.2.10.2 Type-Theoretic Validation via Lean 4 Core {#4.2.10.2}
 
 :::note[**Lean 4 Encoding of Categorical Validity via Modular Internal and Historical Assembly**]
 :::
@@ -1674,14 +1976,18 @@ Type-theoretic certification of the complete categorical syntax established in *
 3.  **Scope Boundary:** Validity is certified for the static internal path category and the thin historical inclusion category. Dynamical functors across stochastic ensembles lie outside this syntactic assembly.
 
 ```lean
-import QBD.Ch04.L4_2_2_IdentityCaus
-import QBD.Ch04.L4_2_3_AssociativityCaus
-import QBD.Ch04.L4_2_4_TimestampMonotonicity
-import QBD.Ch04.L4_2_5_IdentityHist
-import QBD.Ch04.L4_2_6_AssociativityHist
-import QBD.Ch04.L4_2_7_TopologicalInjectivity
-import QBD.Ch04.L4_2_8_EffectiveInfluenceEncoding
-import QBD.Ch04.L4_2_9_PartialOrderProperty
+module
+
+public import QBD.Ch04.L4_2_2_IdentityCaus
+public import QBD.Ch04.L4_2_3_AssociativityCaus
+public import QBD.Ch04.L4_2_4_TimestampMonotonicity
+public import QBD.Ch04.L4_2_5_IdentityHist
+public import QBD.Ch04.L4_2_6_AssociativityHist
+public import QBD.Ch04.L4_2_7_TopologicalInjectivity
+public import QBD.Ch04.L4_2_8_EffectiveInfluenceEncoding
+public import QBD.Ch04.L4_2_9_PartialOrderProperty
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -1716,160 +2022,6 @@ end QBD.Ch04
 **Verification Summary:**
 
 The machine-checked proofs unify all eight per-lemma identity, associativity, monotonicity, injectivity, encoding, and partial-order certificates into closed validity theorems for both the internal causal category and the historical category. Stochastic ensemble dynamics remain outside this syntactic assembly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the categorical validity of **Categorical Validity** <Ref id="4.2.10" label="§4.2.10" />.
-
----
-
-### 4.2.11 Calculation: Partial Order Verification {#4.2.11}
-
-:::note[**Empirical Verification of Order-Theoretic Properties via Path Traversal**]
-:::
-
-Computational verification of the strict partial order of effective influence established by **Partial Order Property** <Ref id="4.2.9.1" label="§4.2.9.1" /> is based on the following protocols:
-
-1.  **Graph Generation:** The protocol constructs a 6-vertex Directed Acyclic Graph (DAG) with edge timestamps designed to admit composable pairs $(u, v)$ and $(v, w)$ in the raw mediated relation $R$ while violating single-path timestamp monotonicity across the junction at vertex $2$.
-2.  **Relation Extraction:** The algorithm extracts the raw **Effective Influence** relation $R$ (simple directed paths of length $\ge 2$ with strictly increasing timestamps) and constructs its nonempty transitive closure $R^+$.
-3.  **Property Validation:** The simulation executes non-vacuous checks across all composable triples to contrast raw $R$ (which fails transitivity in general) with $R^+$ (which satisfies irreflexivity, asymmetry, and transitivity).
-
-```python
-import networkx as nx
-import itertools
-
-
-def verify_partial_order():
-    # 1. Setup: Create a valid Causal DAG with timestamps that contains
-    # composable pairs in raw effective influence R while showing that
-    # raw R is not transitive in general, whereas its transitive closure R^+
-    # is a strict partial order.
-    G = nx.DiGraph()
-    edges = [
-        (0, 1, {'t': 10}),
-        (1, 2, {'t': 20}),
-        (0, 2, {'t': 15}),  # Length-1 shortcut (not effective on its own)
-        (2, 3, {'t': 15}),
-        (3, 4, {'t': 25}),
-        (4, 5, {'t': 35}),
-    ]
-    G.add_edges_from(edges)
-
-    nodes = sorted(G.nodes())
-
-    # 2. Define raw Effective Influence R(u, v):
-    # Exists a simple directed path u -> ... -> v of length >= 2 with
-    # strictly increasing edge timestamps.
-    def has_raw_effective_influence(u, v):
-        if u == v:
-            return False
-
-        try:
-            paths = nx.all_simple_paths(G, source=u, target=v)
-        except nx.NodeNotFound:
-            return False
-
-        for path in paths:
-            if len(path) - 1 < 2:
-                continue
-
-            timestamps = []
-            valid_time = True
-            for i in range(len(path) - 1):
-                t = G[path[i]][path[i + 1]]['t']
-                if timestamps and t <= timestamps[-1]:
-                    valid_time = False
-                    break
-                timestamps.append(t)
-
-            if valid_time:
-                return True
-
-        return False
-
-    # Build raw relation R and its nonempty transitive closure R^+
-    raw_R = {
-        (u, v)
-        for u in nodes
-        for v in nodes
-        if has_raw_effective_influence(u, v)
-    }
-
-    R_graph = nx.DiGraph()
-    R_graph.add_nodes_from(nodes)
-    R_graph.add_edges_from(raw_R)
-    closure_R = {
-        (u, v)
-        for u in nodes
-        for v in nx.descendants(R_graph, u)
-    }
-
-    print("Partial Order Property Verification (Raw R vs. Closure R^+)")
-    print("=" * 59)
-    print(f"Raw R pairs ({len(raw_R)}):     {sorted(raw_R)}")
-    print(f"Closure R^+ pairs ({len(closure_R)}): {sorted(closure_R)}")
-
-    # 3. Raw R transitivity check (non-vacuous)
-    raw_composable = [
-        (u, v, w)
-        for u, v, w in itertools.permutations(nodes, 3)
-        if (u, v) in raw_R and (v, w) in raw_R
-    ]
-    raw_missing = [
-        (u, v, w)
-        for u, v, w in raw_composable
-        if (u, w) not in raw_R
-    ]
-    print(f"Raw R composable triples checked: {len(raw_composable)}")
-    print(f"Raw R transitivity failures:      {len(raw_missing)} {raw_missing}")
-
-    # 4. Closure R^+ strict partial order verification (non-vacuous)
-    irreflexive = all((n, n) not in closure_R for n in nodes)
-    asymmetric = all((v, u) not in closure_R for (u, v) in closure_R)
-
-    closure_composable = [
-        (u, v, w)
-        for u, v, w in itertools.permutations(nodes, 3)
-        if (u, v) in closure_R and (v, w) in closure_R
-    ]
-    transitive = all((u, w) in closure_R for u, v, w in closure_composable)
-
-    assert len(raw_composable) > 0, "Raw R composable check must be non-vacuous"
-    assert len(raw_missing) > 0, "Raw R should demonstrate non-transitivity"
-    assert len(closure_composable) > 0, "R^+ transitivity check must be non-vacuous"
-    assert irreflexive and asymmetric and transitive
-
-    print(f"R^+ Irreflexivity Verification:   {'PASS' if irreflexive else 'FAIL'}")
-    print(f"R^+ Asymmetry Verification:       {'PASS' if asymmetric else 'FAIL'} ({len(closure_R)} pairs checked)")
-    print(f"R^+ Transitivity Verification:    {'PASS' if transitive else 'FAIL'} ({len(closure_composable)} composable triples checked)")
-
-    # 5. Specific Edge Case Checks
-    # 0->2 has a length-1 shortcut (t=15) and a mediated path 0->1->2 (t=10,20)
-    check_0_2 = (0, 2) in raw_R
-    check_0_1 = (0, 1) in raw_R
-    print(f"Check (0,2) in R (via 0->1->2):   {'PASS' if check_0_2 else 'FAIL'} (Expected True)")
-    print(f"Check (0,1) not in R (len=1):     {'PASS' if not check_0_1 else 'FAIL'} (Expected False)")
-
-
-if __name__ == "__main__":
-    verify_partial_order()
-```
-
-**Simulation Results:**
-
-```
-Partial Order Property Verification (Raw R vs. Closure R^+)
-===========================================================
-Raw R pairs (4):     [(0, 2), (2, 4), (2, 5), (3, 5)]
-Closure R^+ pairs (6): [(0, 2), (0, 4), (0, 5), (2, 4), (2, 5), (3, 5)]
-Raw R composable triples checked: 2
-Raw R transitivity failures:      2 [(0, 2, 4), (0, 2, 5)]
-R^+ Irreflexivity Verification:   PASS
-R^+ Asymmetry Verification:       PASS (6 pairs checked)
-R^+ Transitivity Verification:    PASS (2 composable triples checked)
-Check (0,2) in R (via 0->1->2):   PASS (Expected True)
-Check (0,1) not in R (len=1):     PASS (Expected False)
-```
-
-**Conclusion:**
-
-The simulation output non-vacuously contrasts raw mediated influence $R$ with its nonempty transitive closure $R^+$. Two composable triples in raw $R$, namely $(0, 2, 4)$ and $(0, 2, 5)$, fail single-path transitivity because the timestamps drop across vertex $2$, confirming that raw $R$ is not closed under concatenation. On the transitive closure $R^+$, all irreflexivity, asymmetry (6 ordered pairs), and transitivity (2 composable triples) checks pass non-vacuously. The edge-case checks confirm **Effective Influence Encoding** <Ref id="4.2.8" label="§4.2.8" />: $(0, 2)$ enters $R$ via the mediated path $0 \to 1 \to 2$ rather than the length-1 shortcut, while the unmediated edge $(0, 1)$ is excluded.
 
 ---
 
@@ -2142,7 +2294,7 @@ The proof proceeds via Direct Construction, proving that the self-observation an
 │   └── 4.3.10.3 Commentary: Phase Alignment
 │
 └── 4.3.11 Proof: Awareness Comonad
-    ├── 4.3.11.1 Calculation: Simulation Verification
+    ├── 4.3.11.1 Example: Transport of a Duplicated Syndrome
     └── 4.3.11.2 Validation: Lean 4 Core
 ```
 
@@ -2212,7 +2364,11 @@ Type-theoretic certification of the functoriality of the awareness lift establis
 3.  **Scope Boundary:** Functoriality is certified for the global binary-XOR diagnostic transport over arbitrary graph morphisms. Physical error-correction decoders remain outside this categorical endofunctor check.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -2224,9 +2380,12 @@ theorem observation_difference {V : Type} (E F : Graph V) :
   rcases p with ⟨v, w, u⟩
   rcases i with ⟨i, hi⟩
   match i with
-  | 0 => dsimp [observe, edgeDifference, add]; cases E (v,w) <;> cases E (w,u) <;> cases F (v,w) <;> cases F (w,u) <;> rfl
-  | 1 => dsimp [observe, edgeDifference, add]; cases E (w,u) <;> cases E (u,v) <;> cases F (w,u) <;> cases F (u,v) <;> rfl
-  | 2 => dsimp [observe, edgeDifference, add]; cases E (u,v) <;> cases E (v,w) <;> cases F (u,v) <;> cases F (v,w) <;> rfl
+  | 0 => dsimp [observe, edgeDifference, add]; cases E (v,w) <;> cases E (w,u) <;>
+      cases F (v,w) <;> cases F (w,u) <;> rfl
+  | 1 => dsimp [observe, edgeDifference, add]; cases E (w,u) <;> cases E (u,v) <;>
+      cases F (w,u) <;> cases F (u,v) <;> rfl
+  | 2 => dsimp [observe, edgeDifference, add]; cases E (u,v) <;> cases E (v,w) <;>
+      cases F (u,v) <;> cases F (v,w) <;> rfl
   | n+3 => omega
 
 theorem transport_identity {V : Type} (E : Graph V) (b : Field V) :
@@ -2343,7 +2502,11 @@ Type-theoretic certification of the naturality of context extraction and meta-ch
 3.  **Scope Boundary:** Naturality holds on the full product fiber of annotated states, including historical annotations. Dynamical syndrome filtering remains outside this categorical naturality check.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -2439,7 +2602,11 @@ Type-theoretic certification of the left counit, right counit, and coassociativi
 3.  **Scope Boundary:** The certificate verifies definitional coherence of the product-fiber comonad axioms. Algebraic rigidity of the observation map is certified separately in the next module.
 
 ```lean
-import QBD.Ch04.L4_3_6_FunctorialityOfAwareness
+module
+
+public import QBD.Ch04.L4_3_6_FunctorialityOfAwareness
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -2496,7 +2663,7 @@ The machine-checked proofs confirm that context extraction and meta-check duplic
 :::info[**Physical Interpretation of the Comonad Laws**]
 :::
 
-The two counit identities remove different copies of the duplicated context, matching the dual comonad coherence laws of standard category theory <Cite id="A.89" label="(Mac Lane, 1971)" /> and comonadic context-dependent computation <Cite id="A.132" label="(Uustalu & Vene, 2008)" />. Both routes return the original annotated object because duplication places the same field in the required positions. Coassociativity compares two orders of duplicating again; the resulting nested tuples have the same entries in the same positions after the prescribed association of the product structure.
+The two counit identities remove different copies of the duplicated context, matching the dual comonad coherence laws of standard category theory <Cite id="A.119" label="(Mac Lane, 1971)" /> and comonadic context-dependent computation <Cite id="A.178" label="(Uustalu & Vene, 2008)" />. Both routes return the original annotated object because duplication places the same field in the required positions. Coassociativity compares two orders of duplicating again; the resulting nested tuples have the same entries in the same positions after the prescribed association of the product structure.
 
 These laws describe bookkeeping of stored diagnostic context. Their validity depends on the explicit projection and duplication maps, while naturality additionally checks graph-changing transport. A fixed-snapshot tuple calculation would establish only the former component laws. Presenting both checks makes clear what has been certified and prevents a categorical identity from being interpreted as a proof that a microscopic particle sector has already acquired a physical quantum representation.
 
@@ -2640,7 +2807,11 @@ Type-theoretic certification of the algebraic rigidity and uniqueness of equivar
 3.  **Scope Boundary:** Uniqueness holds for discrete equivariant Pauli-frame transport maps on the stabilizer algebra. Continuous gauge-connection holonomies remain outside this discrete algebraic Core certificate.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -2772,8 +2943,12 @@ Type-theoretic certification of the functorial Pauli-frame transport and local e
 3.  **Scope Boundary:** Frame composition, involution, and syndrome locality are certified for discrete single-edge flips on finite stabilizer configurations. Asynchronous multi-fault decoding decoders remain outside this kinematic Core certificate.
 
 ```lean
-import QBD.Ch04.L4_3_6_FunctorialityOfAwareness
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.L4_3_6_FunctorialityOfAwareness
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -2882,69 +3057,39 @@ The affine anchoring and translation hypotheses uniquely specify the physical di
 
 Q.E.D.
 
-### 4.3.11.1 Calculation: Simulation Verification {#4.3.11.1}
+### 4.3.11.1 Example: Transport of a Duplicated Syndrome {#4.3.11.1}
 
-:::note[**Computational Verification of Comonad Axioms via Structural Equality Checks**]
+:::tip[**Two Copies of a Pair Check under Triangle Closure**]
 :::
 
-Computational verification of the transported observation identities established in (**Awareness Comonad** <Ref id="4.3.11" label="§4.3.11" />) and (**Comonadic Pauli Frame Tracking** <Ref id="4.3.10.1" label="§4.3.10.1" />) is based on the following protocols:
+**I. One Triple before and after Closure**
 
-1.  **Global Occupancy Enumeration:** All directed three-vertex adjacency patterns supply observations at every ordered triple.
-2.  **Displacement Comparison:** Every adjacency pair is checked against the global observation symmetric-difference identity.
-3.  **Context Transport:** Binary endpoint cases check transport composition and both copies of the comultiplication context.
+Read the edges $a\to b$, $b\to c$, $c\to a$ in that order. Let $f:X\to Y$ close the path by adding the third edge. At this triple the syndrome consists of the three cyclic pairwise XORs (**Syndrome Classification for Triplets** <Ref id="3.5.5" label="§3.5.5" />).
 
-```python
-from itertools import product
+$$
+110\longmapsto 011,\qquad 111\longmapsto 000,\qquad
+u_f=011\oplus000=011.
+$$
 
-vertices = range(3)
-edges = [(u,v) for u in vertices for v in vertices if u!=v]
-sites = list(product(vertices,repeat=3))
-graphs = [{e:bit for e,bit in zip(edges,bits)} for bits in product((0,1),repeat=len(edges))]
+All syndrome values below refer to this coordinate of the full annotation. Take a fixed prior annotation $a_0$ and the identity map on its fiber.
 
-def observe(E,p):
-    v,w,u = p
-    x,y,z = E.get((v,w),0), E.get((w,u),0), E.get((u,v),0)
-    return (x^y,y^z,z^x)
+**II. Duplication on Either Side of the Tick**
 
-checks = 0
-for E in graphs:
-    for F in graphs:
-        difference = {e:E[e]^F[e] for e in edges}
-        for p in sites:
-            a,b,d = observe(E,p),observe(F,p),observe(difference,p)
-            assert d==tuple(x^y for x,y in zip(a,b))
-            assert sum(a)%2==0
-            assert tuple(x^(x^y) for x,y in zip(a,b))==b
-            checks += 1
+Transport adds $011$ by XOR. Duplicating the fresh observation before transport applies this displacement to both copies. Duplicating afterwards copies the transported value (**Awareness Comonad** <Ref id="4.3.5" label="§4.3.5" />).
 
-for b,sE,sF,sG in product((0,1),repeat=4):
-    assert (b^(sE^sF))^(sF^sG)==b^(sE^sG)
-for a,b,u in product((0,1),repeat=3):
-    k = lambda x:x^1
-    lift = lambda pair:(k(pair[0]),pair[1]^u)
-    duplicate = lambda pair:(pair,pair[1])
-    lhs = duplicate(lift((a,b)))
-    rhs = ((k(a),b^u),b^u)
-    assert lhs==rhs
-print('Adjacency patterns:',len(graphs))
-print('Global site-pair observation checks:',checks)
-print('Binary transport composition cases: 16')
-print('Transported duplicate-context cases: 8')
-print('Mismatches: 0')
-```
+$$
+\begin{aligned}
+((a_0,011),011)&\longmapsto ((a_0,000),000),\\
+(a_0,011)&\longmapsto (a_0,000)
+\xrightarrow{\delta}((a_0,000),000).
+\end{aligned}
+$$
 
-**Simulation Results:**
+Dropping either copy of the final syndrome recovers $(a_0,000)$.
 
-```text
-Adjacency patterns: 64
-Global site-pair observation checks: 110592
-Binary transport composition cases: 16
-Transported duplicate-context cases: 8
-Mismatches: 0
-```
+**III. A Copy Left Unchanged**
 
-**Conclusion:**
-The enumeration covers 64 adjacency patterns and 110592 ordered-site comparisons. Every observation difference, even-parity test and faithful transport identity agrees exactly. All 16 binary composition cases and eight duplicated-context cases also agree. These finite checks validate the displayed component identities alongside the independent Lean proofs.
+Suppose only the inner copy receives the displacement. The first route then ends at $((a_0,000),011)$. Projection onto the outer syndrome distinguishes the two routes immediately. At a fixed snapshot the displacement is $000$, so the same faulty rule passes that test. The closing tick exposes the failure of naturality for the modified rule.
 
 ### 4.3.11.2 Type-Theoretic Validation via Lean 4 Core {#4.3.11.2}
 
@@ -2958,11 +3103,15 @@ Type-theoretic certification of the comonad laws and end-to-end field rigidity a
 3.  **Scope Boundary:** End-to-end field rigidity holds across finite local neighborhood contexts and discrete stabilizer frames. Continuum sheaf cohomology remains outside this discrete Core assembly.
 
 ```lean
-import QBD.Ch04.L4_3_6_FunctorialityOfAwareness
-import QBD.Ch04.L4_3_7_NaturalityOfTransformations
-import QBD.Ch04.L4_3_8_AxiomSatisfaction
-import QBD.Ch04.L4_3_10_ComonadicPauliFrameTracking
-import QBD.Ch04.L4_3_9_AlgebraicRigidity
+module
+
+public import QBD.Ch04.L4_3_6_FunctorialityOfAwareness
+public import QBD.Ch04.L4_3_7_NaturalityOfTransformations
+public import QBD.Ch04.L4_3_8_AxiomSatisfaction
+public import QBD.Ch04.L4_3_10_ComonadicPauliFrameTracking
+public import QBD.Ch04.L4_3_9_AlgebraicRigidity
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -3063,10 +3212,9 @@ The proof proceeds by direct construction, establishing the five constitutive sc
 │
 ├── 4.4.3 Lemma: Entropy of Closure
 │   ├── 4.4.3.1 Proof: Entropy of Closure
-│   ├── 4.4.3.2 Calculation: Information Foundations & Cancellation
-│   ├── 4.4.3.3 Validation: Lean 4 Core
-│   ├── 4.4.3.4 Validation: Lean 4 and Mathlib
-│   └── 4.4.3.5 Commentary: Relational Entropy
+│   ├── 4.4.3.2 Validation: Lean 4 Core
+│   ├── 4.4.3.3 Validation: Lean 4 and Mathlib
+│   └── 4.4.3.4 Commentary: Relational Entropy
 │
 ├── 4.4.4 Lemma: Dimensional Equipartition
 │   ├── 4.4.4.1 Proof: Dimensional Equipartition
@@ -3086,12 +3234,12 @@ The proof proceeds by direct construction, establishing the five constitutive sc
 │
 ├── 4.4.7 Lemma: Friction Coefficient
 │   ├── 4.4.7.1 Proof: Friction Coefficient
-│   ├── 4.4.7.2 Calculation: Friction Damping
-│   ├── 4.4.7.3 Validation: Lean 4 and Mathlib
-│   └── 4.4.7.4 Commentary: Viscosity of Space
+│   ├── 4.4.7.2 Validation: Lean 4 and Mathlib
+│   └── 4.4.7.3 Commentary: Viscosity of Space
 │
 └── 4.4.8 Proof: Information-Theoretic Foundations
-    └── 4.4.8.1 Validation: Lean 4 and Mathlib
+    ├── 4.4.8.1 Example: Six Fair Decisions with a Shared Bit
+    └── 4.4.8.2 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -3211,8 +3359,12 @@ Type-theoretic certification of the information modulus and degenerate Gibbs equ
 3.  **Scope Boundary:** Uniformity holds for finite equal-energy microstate ensembles at positive temperature. Non-degenerate energy spectra with distinct Boltzmann weights remain outside this degenerate-sector certificate.
 
 ```lean
-import QBDMathlib.Ch04.Defs
-import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+module
+
+public import QBDMathlib.Ch04.Defs
+public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -3228,7 +3380,6 @@ theorem bit_nat_modulus {X : Type*} [Fintype X] (p : X → ℝ) :
   intro x _
   rw [Real.logb]
   field_simp [Real.log_ne_zero_of_pos_of_ne_one (by norm_num : 0 < (2 : ℝ)) (by norm_num)]
-  <;> ring
 
 theorem permutation_invariance_uniquely_determines_prior (p : FiniteLaw Bool)
     (symmetric : p.weight false = p.weight true) :
@@ -3248,8 +3399,7 @@ theorem zero_energy_temperature_cancels {T : ℝ} (positive : 0 < T) (entropy : 
     thermoAcceptance T 0 entropy = min 1 (Real.exp entropy) := by
   unfold thermoAcceptance freeEnergy
   congr 2
-  field_simp
-  <;> ring
+  field_simp; ring
 
 theorem degenerate_gibbs_weights (energy beta beta' : ℝ) :
     Real.exp (-beta * energy) + Real.exp (-beta * energy) =
@@ -3312,11 +3462,11 @@ The machine-checked proofs confirm the information-modulus scaling relation and 
 :::info[**Physical Interpretation: Probability is Fundamental, Temperature is Not**]
 :::
 
-In traditional statistical mechanics, temperature is conceptualized as the kinetic energy of particles moving within a continuous spatial background. In quantum braid dynamics, this continuous intuition is replaced by an information-theoretic foundation grounded in maximum-entropy inference <Cite id="A.71" label="(Jaynes, 1957)" />. The relational substrate contains no pre-existing continuous space, no material particles in the vacuum, and no thermal reservoir.
+In traditional statistical mechanics, temperature is conceptualized as the kinetic energy of particles moving within a continuous spatial background. In quantum braid dynamics, this continuous intuition is replaced by an information-theoretic foundation grounded in maximum-entropy inference <Cite id="A.95" label="(Jaynes, 1957)" />. The relational substrate contains no pre-existing continuous space, no material particles in the vacuum, and no thermal reservoir.
 
 Temperature functions exclusively as a base-conversion modulus $\beta_c = \ln 2$ relating bits to nats. In any ground-state relational rewrite where internal energy changes vanish ($\Delta U = 0$), temperature cancels identically from the transition probabilities. The universe operates on discrete combinatorial probabilities: unconstrained cycle closure occurs with certainty ($P_{\mathrm{base}} = 1.0$), while candidate cycle preservation follows an unbiased Bernoulli prior ($Q_{\mathrm{base}} = 0.5$). 
 
-This removes any dependence on a fictitious "vacuum heat bath" and directly addresses macroscopic thermal-decoherence critiques of entropic gravity <Cite id="A.76" label="(Kobakhidze, 2011)" />. Because the purely entropic baseline operates strictly through discrete combinatorial probabilities without coupling to an ambient thermal reservoir at an Unruh or Gibbons-Hawking temperature, no bath-induced thermal decoherence enters the baseline transition ratios.
+This removes any dependence on a fictitious "vacuum heat bath" and directly addresses macroscopic thermal-decoherence critiques of entropic gravity <Cite id="A.102" label="(Kobakhidze, 2011)" />. Because the purely entropic baseline operates strictly through discrete combinatorial probabilities without coupling to an ambient thermal reservoir at an Unruh or Gibbons-Hawking temperature, no bath-induced thermal decoherence enters the baseline transition ratios.
 
 The cancellation concerns the auxiliary temperature in the specified purely entropic baseline. A nonzero bare energy change would leave an additional ratio of energy to temperature, so this calculation should not be extended to arbitrary physical energy costs or driven thermal protocols. Likewise, retaining an abstract record of deleted edges is not by itself a calculation of heat production: a thermodynamic claim about dissipation requires a physical memory model and an accounting of the relevant system and environment.
 
@@ -3395,169 +3545,7 @@ $$
 
 Q.E.D.
 
-### 4.4.3.2 Calculation: Information Foundations & Cancellation {#4.4.3.2}
-
-:::note[**Computational Verification of Maximum Entropy, Temperature Cancellation, and Relational Loop Closure via Numerical Sweep**]
-:::
-
-Computational verification of the information-theoretic foundations established by **Information Modulus & Prior Uniqueness** <Ref id="4.4.2.1" label="§4.4.2.1" /> and **Entropy of Closure** <Ref id="4.4.3.1" label="§4.4.3.1" /> is based on the following three protocols implemented in `code/repo/python/4.4.3.3.py` is based on the following protocols:
-
-1.  **Boolean Maximum Entropy:** Evaluates the Shannon and natural entropy of the unbiased Bernoulli prior on the binary edge state space $\{0, 1\}$, confirming that the natural information entropy evaluates identically to $\ln 2\text{ nats} \equiv 1\text{ bit}$.
-2.  **Temperature Cancellation Sweep:** Evaluates ground-state Metropolis-Hastings acceptance rates across 8 orders of magnitude of inverse temperature $\beta$ ($10^{-4} \le T \le 10^4$), proving that temperature cancels identically to yield $P_{\mathrm{add}} = 1.000000$ and $Q_{\mathrm{del}} = 0.500000$ across all regimes.
-3.  **Local Relational Entropy Gain:** Evaluates path multiplicity on a minimal 2-path configuration before and after cycle closure, verifying the exact gain $\Delta S_{\mathrm{close}} = \ln 2$.
-
-```python
-"""
-Validation for Monograph Section 4.4.3.2: Information-Theoretic Foundations
-Verifies:
-1. Jaynes (1957) Maximum Entropy on the boolean edge state space.
-2. Exact temperature cancellation across 8 orders of magnitude of beta / T.
-3. Local relational entropy gain Delta S = ln(2) upon 3-cycle closure via
-   distinct-endpoint simple directed path counting (Lemma 4.4.3.1).
-"""
-
-import math
-import networkx as nx
-
-
-def run_information_foundations_validation():
-    print("=" * 78)
-    print("Section 4.4.3.2 Information-Theoretic Foundations & Temperature Cancellation")
-    print("=" * 78)
-
-    # 1. Jaynes Maximum Entropy on Boolean Edge Simplex {0, 1}
-    p0, p1 = 0.5, 0.5
-    H_shannon = -(p0 * math.log2(p0) + p1 * math.log2(p1))
-    H_nats = -(p0 * math.log(p0) + p1 * math.log(p1))
-
-    print("Protocol 1: Jaynes Maximum Entropy on Boolean Edge Space")
-    print(f"  Unbiased Bernoulli Prior:         P(edge=0) = {p0:.1f}, P(edge=1) = {p1:.1f}")
-    print(f"  Shannon Information Entropy:       {H_shannon:.6f} bits")
-    print(f"  Information Entropy in nats:       {H_nats:.6f} nats")
-    print(f"  Base-Conversion Modulus beta_c:    ln(2) = {math.log(2.0):.6f}")
-    print(f"  Exact Identity:                   H_nats == ln(2): {math.isclose(H_nats, math.log(2.0))}")
-    print("-" * 78)
-
-    # 2. Temperature Cancellation in Ground-State Relational Dynamics (Delta U = 0)
-    print("Protocol 2: Temperature Independence of Acceptance Probabilities (Delta U = 0)")
-    print(f"{'T (arbitrary)':<15} | {'beta = 1/T':<15} | {'P_add':<15} | {'P_del':<15}")
-    print("-" * 65)
-
-    temperatures = [1e-4, 1e-2, 0.1, 0.693147, 1.0, 10.0, 100.0, 1e4]
-    p_add_results = []
-    p_del_results = []
-
-    for T in temperatures:
-        beta = 1.0 / T
-        # Ground state: Delta U = 0
-        delta_U = 0.0
-        # Additive mode: Delta S = +ln(2)
-        delta_S_add = math.log(2.0)
-        delta_F_add = delta_U - T * delta_S_add  # - T * ln(2)
-        # Metropolis: min(1, exp(-beta * delta_F)) = min(1, exp( (T*ln2)/T )) = min(1, 2) = 1.0
-        p_add = min(1.0, math.exp(-beta * delta_F_add))
-
-        # Deletion mode: Delta S = -ln(2)
-        delta_S_del = -math.log(2.0)
-        delta_F_del = delta_U - T * delta_S_del  # + T * ln(2)
-        # min(1, exp(-beta * delta_F)) = exp(- (T*ln2)/T ) = exp(-ln2) = 0.5
-        p_del = math.exp(-beta * delta_F_del)
-
-        p_add_results.append(p_add)
-        p_del_results.append(p_del)
-        print(f"{T:<15.4e} | {beta:<15.4e} | {p_add:<15.6f} | {p_del:<15.6f}")
-
-    all_add_unitary = all(math.isclose(p, 1.0) for p in p_add_results)
-    all_del_half = all(math.isclose(p, 0.5) for p in p_del_results)
-    print("-" * 65)
-    print(f"  P_add == 1.0 across all T: {all_add_unitary}")
-    print(f"  P_del == 0.5 across all T: {all_del_half}")
-    print(f"  Verdict: Temperature T cancels identically for all T > 0; probability is fundamental.")
-    print("-" * 78)
-
-    # 3. Local Relational Entropy Gain from Loop Closure (Simple Directed Path Count)
-    def count_distinct_endpoint_simple_paths(G):
-        nodes = list(G.nodes())
-        paths = []
-        for u in nodes:
-            for v in nodes:
-                if u != v:
-                    paths.extend(nx.all_simple_paths(G, source=u, target=v))
-        return len(paths)
-
-    G_pre = nx.DiGraph([(0, 1), (1, 2)])
-    omega_pre = count_distinct_endpoint_simple_paths(G_pre)
-    S_pre = math.log(omega_pre)
-
-    G_post = G_pre.copy()
-    G_post.add_edge(2, 0)
-    omega_post = count_distinct_endpoint_simple_paths(G_post)
-    S_post = math.log(omega_post)
-
-    delta_S = S_post - S_pre
-    assert omega_pre == 3 and omega_post == 6
-
-    print("Protocol 3: Local Entropy Gain from Relational Loop Closure")
-    print(f"  Open 2-path count Omega_pre:      {omega_pre}")
-    print(f"  Closed 3-cycle count Omega_post:  {omega_post}")
-    print(f"  Path Multiplicity Ratio:          {omega_post / omega_pre:.6f}")
-    print(f"  Pre-closure Entropy S_pre:        {S_pre:.6f} nats (ln 3)")
-    print(f"  Post-closure Entropy S_post:      {S_post:.6f} nats (ln 6)")
-    print(f"  Measured delta S:                 {delta_S:.6f} nats")
-    print(f"  Theoretical ln(2):                {math.log(2.0):.6f} nats")
-    print(f"  Exact Match:                      {math.isclose(delta_S, math.log(2.0))}")
-    print("=" * 78)
-
-
-if __name__ == "__main__":
-    run_information_foundations_validation()
-```
-
-**Simulation Results:**
-
-```text
-==============================================================================
-Section 4.4.3.2 Information-Theoretic Foundations & Temperature Cancellation
-==============================================================================
-Protocol 1: Jaynes Maximum Entropy on Boolean Edge Space
-  Unbiased Bernoulli Prior:         P(edge=0) = 0.5, P(edge=1) = 0.5
-  Shannon Information Entropy:       1.000000 bits
-  Information Entropy in nats:       0.693147 nats
-  Base-Conversion Modulus beta_c:    ln(2) = 0.693147
-  Exact Identity:                   H_nats == ln(2): True
-------------------------------------------------------------------------------
-Protocol 2: Temperature Independence of Acceptance Probabilities (Delta U = 0)
-T (arbitrary)   | beta = 1/T      | P_add           | P_del          
------------------------------------------------------------------
-1.0000e-04      | 1.0000e+04      | 1.000000        | 0.500000       
-1.0000e-02      | 1.0000e+02      | 1.000000        | 0.500000       
-1.0000e-01      | 1.0000e+01      | 1.000000        | 0.500000       
-6.9315e-01      | 1.4427e+00      | 1.000000        | 0.500000       
-1.0000e+00      | 1.0000e+00      | 1.000000        | 0.500000       
-1.0000e+01      | 1.0000e-01      | 1.000000        | 0.500000       
-1.0000e+02      | 1.0000e-02      | 1.000000        | 0.500000       
-1.0000e+04      | 1.0000e-04      | 1.000000        | 0.500000       
------------------------------------------------------------------
-  P_add == 1.0 across all T: True
-  P_del == 0.5 across all T: True
-  Verdict: Temperature T cancels identically for all T > 0; probability is fundamental.
-------------------------------------------------------------------------------
-Protocol 3: Local Entropy Gain from Relational Loop Closure
-  Open 2-path count Omega_pre:      3
-  Closed 3-cycle count Omega_post:  6
-  Path Multiplicity Ratio:          2.000000
-  Pre-closure Entropy S_pre:        1.098612 nats (ln 3)
-  Post-closure Entropy S_post:      1.791759 nats (ln 6)
-  Measured delta S:                 0.693147 nats
-  Theoretical ln(2):                0.693147 nats
-  Exact Match:                      True
-==============================================================================
-```
-
-**Conclusion:**
-The computational output formally confirms all three foundational pillars: (1) maximum entropy on $\{0, 1\}$ evaluates identically to $1\text{ bit} = \ln 2\text{ nats}$; (2) ground-state acceptance rates evaluate identically to $P_{\mathrm{add}} = 1.0$ and $Q_{\mathrm{del}} = 0.5$ across all temperatures $10^{-4} \le T \le 10^4$, confirming temperature cancellation; and (3) distinct-endpoint simple directed path counting on the isolated triad doubles from $3$ to $6$ paths ($S_{\mathrm{pre}} = \ln 3$, $S_{\mathrm{post}} = \ln 6$), yielding an exact relational entropy gain of $\Delta S_{\mathrm{close}} = \ln 2\text{ nats}$.
-
-### 4.4.3.3 Type-Theoretic Validation via Lean 4 Core {#4.4.3.3}
+### 4.4.3.2 Type-Theoretic Validation via Lean 4 Core {#4.4.3.2}
 
 :::note[**Lean 4 Encoding of Closure Path Counts via Open and Closed Triad Enumeration**]
 :::
@@ -3569,7 +3557,11 @@ Type-theoretic certification of the exact finite directed-path counts on the ope
 3.  **Scope Boundary:** This Core module certifies the exact combinatorial path counts over finite graphs; real-valued logarithmic entropy ratios are certified separately in the companion Mathlib module.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -3595,7 +3587,7 @@ end QBD.Ch04
 
 Kernel evaluation certifies that closing the open three-vertex path into a directed triad doubles the exact count of nontrivial simple directed paths from $3$ to $6$. Real-valued logarithmic entropy calculations using these counts are certified in the companion Mathlib validation. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the combinatorial count foundation of **Entropy of Closure** <Ref id="4.4.3" label="§4.4.3" />.
 
-### 4.4.3.4 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.3.4}
+### 4.4.3.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.3.3}
 
 :::note[**Lean 4 Encoding of Entropy of Closure via Uniform-Law Shannon Entropy**]
 :::
@@ -3607,9 +3599,13 @@ Type-theoretic certification of the closure entropy derived directly for uniform
 3.  **Scope Boundary:** The derivation applies to uniform finite outcome laws matching degenerate Gibbs equilibria. Non-uniform nonequilibrium closure distributions remain outside this uniform-law certificate.
 
 ```lean
-import QBDMathlib.Ch04.L4_4_2_InformationModulus
-import QBDMathlib.Ch04.Defs
-import QBD.Ch04.L4_4_3_ClosurePathCounts
+module
+
+public import QBDMathlib.Ch04.L4_4_2_InformationModulus
+public import QBDMathlib.Ch04.Defs
+public import QBD.Ch04.L4_4_3_ClosurePathCounts
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -3652,7 +3648,7 @@ end QBDMathlib.Ch04
 
 The machine-checked proofs derive the exact logarithmic closure entropy directly from uniform probability laws on finite pre- and post-closure supports. Nonequilibrium non-uniform distributions remain outside this uniform-law module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the closure-entropy claims of **Entropy of Closure** <Ref id="4.4.3" label="§4.4.3" />.
 
-### 4.4.3.5 Commentary: Relational Entropy {#4.4.3.5}
+### 4.4.3.4 Commentary: Relational Entropy {#4.4.3.4}
 
 :::info[**Thermodynamic Driving Force of Relational Loop Closure in Causal Dynamics**]
 :::
@@ -3723,7 +3719,11 @@ Type-theoretic certification of the dimensional equipartition derived from cycli
 3.  **Scope Boundary:** Equipartition follows from exact cyclic invariance across a finite number of macroscopic dimensions. Spontaneous anisotropy breaking remains outside this symmetric-allocation certificate.
 
 ```lean
-import QBDMathlib.Ch04.Defs
+module
+
+public import QBDMathlib.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -3818,7 +3818,11 @@ Type-theoretic certification of the discrete boundary-port count, permittivity p
 3.  **Scope Boundary:** This Core module certifies discrete port counts, binary capacity powers, and chain-complex boundary cancellation; real-valued logarithmic self-energy ratios are certified in the companion Mathlib module.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -3900,10 +3904,14 @@ Type-theoretic certification of the geometric self-energy derived for independen
 3.  **Scope Boundary:** Additivity of closure self-energy assumes statistical independence across local closure laws. Correlated multi-cycle interaction energies remain outside this independent-law certificate.
 
 ```lean
-import QBDMathlib.Ch04.L4_4_2_InformationModulus
-import QBDMathlib.Ch04.L4_6_3_EuclideanTransitionMeasure
-import QBDMathlib.Ch04.Defs
-import QBD.Ch04.L4_4_5_GeometricSelfEnergy
+module
+
+public import QBDMathlib.Ch04.L4_4_2_InformationModulus
+public import QBDMathlib.Ch04.L4_6_3_EuclideanTransitionMeasure
+public import QBDMathlib.Ch04.Defs
+public import QBD.Ch04.L4_4_5_GeometricSelfEnergy
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -3912,8 +3920,7 @@ namespace QBDMathlib.Ch04
 theorem geometric_self_energy (probability : Fin (triad_interaction_ports 3) → ℝ)
     (fair : ∀ i, probability i = BernoulliReference) :
     (∏ i, probability i) = geometricSelfEnergy ∧ geometricSelfEnergy = 1 / 64 := by
-  simp [fair, BernoulliReference, geometricSelfEnergy, triad_interaction_ports_is_six]
-  <;> norm_num
+  simp [fair, BernoulliReference, geometricSelfEnergy, triad_interaction_ports_is_six]; norm_num
 
 /-- Six independent fair binary trials, one at each interaction port. -/
 noncomputable def independentPortLaw : FiniteLaw (Fin 6 → Bool) :=
@@ -4008,8 +4015,12 @@ Type-theoretic certification of the uniqueness and positivity of the catalysis c
 3.  **Scope Boundary:** The certificate establishes uniqueness and positivity of the constitutive reference constant. Dynamical effects of varying catalysis away from equilibrium are analyzed in the constructor section.
 
 ```lean
-import QBDMathlib.Ch04.Defs
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import QBDMathlib.Ch04.Defs
+public import Mathlib.Analysis.Complex.ExponentialBounds
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -4106,54 +4117,7 @@ The normalization and controlled approximation are the asserted relations (**Fri
 
 Q.E.D.
 
-### 4.4.7.2 Calculation: Friction Damping {#4.4.7.2}
-
-:::note[**Computational Check of Gaussian Normalization via Tail Damping**]
-:::
-
-Computational verification of the normalization identity (**Friction Coefficient** <Ref id="4.4.7.1" label="§4.4.7.1" />) under the stated constitutive convention (**Information-Theoretic Foundations** <Ref id="4.4.1" label="§4.4.1" />) is based on the following protocols:
-
-1.  **Independent Sums:** The signed-lattice and Poisson-transformed partition sums are computed with 80 decimal digits.
-2.  **Normalization Comparison:** The discrete peak is compared with the continuum reference without subtracting nearly equal machine-precision values.
-3.  **Error Bound:** The relative correction is tested against the analytic positive theta-tail bound with strict inequalities.
-
-```python
-from decimal import Decimal as D, getcontext
-
-getcontext().prec = 80
-pi = D('3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628')
-mu = 1/(2*pi).sqrt()
-q = (-2*pi*pi).exp()
-direct = sum((-D(n*n)/2).exp() for n in range(-30,31))
-delta = 2*sum(q**(n*n) for n in range(1,8))
-poisson = (2*pi).sqrt()*(1+delta)
-peak = 1/direct
-relative = delta/(1+delta)
-bound = 2*q/(1-q**3)
-assert abs(direct-poisson) < D('1e-75')
-assert abs((mu-peak)/mu-relative) < D('1e-75')
-assert 0 < relative < bound
-for label,value in [('Direct lattice partition',direct),('Poisson partition',poisson),('Continuum reference',mu),('Exact lattice peak',peak),('Relative correction',relative),('Theta-tail upper bound',bound)]:
-    print(f'{label}: {value:.21g}')
-print('Strict correction bound holds at 80-digit precision.')
-```
-
-**Simulation Results:**
-
-```text
-Direct lattice partition: 2.50662828804290554483
-Poisson partition: 2.50662828804290554483
-Continuum reference: 0.398942280401432677940
-Exact lattice peak: 0.398942278266861705582
-Relative correction: 5.35057595351981617492e-9
-Theta-tail upper bound: 5.35057598214847936248e-9
-Strict correction bound holds at 80-digit precision.
-```
-
-**Conclusion:**
-The two partition sums agree at the checked precision. The strictly positive relative correction is smaller than the analytic theta-tail bound. High precision resolves that strict comparison; it validates the normalization and controlled approximation without treating the discrete peak as exactly equal to the continuum reference.
-
-### 4.4.7.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.7.3}
+### 4.4.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.7.2}
 
 :::note[**Lean 4 Encoding of Friction Coefficient via Gaussian Lattice Poisson Summation**]
 :::
@@ -4165,10 +4129,14 @@ Type-theoretic certification of the Gaussian lattice friction bound and positivi
 3.  **Scope Boundary:** The certificate verifies the one-dimensional Gaussian lattice Poisson identity and its exact friction error bound. Multi-dimensional curved-lattice corrections remain outside this analytic check.
 
 ```lean
-import QBDMathlib.Ch04.Defs
-import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+module
+
+public import QBDMathlib.Ch04.Defs
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -4304,7 +4272,7 @@ end QBDMathlib.Ch04
 
 The machine-checked proofs establish strict positivity of $1 / \sqrt{2\pi}$, certify the Gaussian lattice Poisson summation and normalization identities, and bound the discrete lattice correction explicitly. Higher-dimensional curved-lattice extensions remain outside this real-analysis module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the friction claims of **Friction Coefficient** <Ref id="4.4.7" label="§4.4.7" />.
 
-### 4.4.7.4 Commentary: Viscosity of Space {#4.4.7.4}
+### 4.4.7.3 Commentary: Viscosity of Space {#4.4.7.3}
 
 :::info[**Role of Modular S-Duality and Discrete Fiber MaxEnt in Steric Rate Damping**]
 :::
@@ -4334,7 +4302,41 @@ The selected continuum reference is $\mu_0=1/\sqrt{2\pi}$, whereas exact signed-
 
 Q.E.D.
 
-### 4.4.8.1 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.8.1}
+### 4.4.8.1 Example: Six Fair Decisions with a Shared Bit {#4.4.8.1}
+
+:::tip[**A Doubled Routing Weight at Unchanged Marginal Bias**]
+:::
+
+**I. One Prescribed Route**
+
+Take a fair binary prior and prescribe the route $010101$ through six binary decisions. Allocate a dimensionless loop energy of $\ln 2$ equally among three channels. Use the affine response with endpoints $f(0)=1$ and $f(1)=e$ and the continuum Gaussian convention (**Information-Theoretic Foundations** <Ref id="4.4.1" label="§4.4.1" />).
+
+**II. The Independent Reference**
+
+Each decision contributes a factor of one half to the probability of the prescribed route. The channel shares sum to the original energy, and the response slope is the difference of the endpoint values over a unit interval.
+
+$$
+\begin{aligned}
+Q_0&=\tfrac12,& 3\varepsilon_0&=3\cdot\tfrac{\ln 2}{3}=\ln 2,\\
+\Lambda_0&=(\tfrac12)^6=\tfrac1{64},&
+f(\tfrac12)&=1+\tfrac12(e-1)=\tfrac{1+e}{2}.
+\end{aligned}
+$$
+
+Thus $\lambda_0=e-1$. The continuum factor $\mu_0=1/\sqrt{2\pi}$ gives unit mass against the Gaussian integral $\sqrt{2\pi}$. This calculation makes no lattice normalization claim.
+
+**III. Copying the Second Decision**
+
+Keep the first five decisions independent and fair. Set the sixth equal to the second. Its marginal probability of one remains $1/2$, but the first five bits now determine the entire route. The two routes with prefix $01010$ have probabilities
+
+$$
+\Pr(010101)=2^{-5}=\tfrac1{32},\qquad
+\Pr(010100)=0.
+$$
+
+The same prefix mass now goes to one route. Fairness of each decision alone leaves the joint routing weight undetermined.
+
+### 4.4.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.8.2}
 
 :::note[**Lean 4 Encoding of Information-Theoretic Foundations via Modular Real-Analysis Assembly**]
 :::
@@ -4346,12 +4348,16 @@ Type-theoretic certification of the complete constitutive constants synthesis es
 3.  **Scope Boundary:** The assembly certifies all dimensionless constitutive reference constants and bounds in real analysis. Empirical dimensional unit assignments remain outside this dimensionless foundation.
 
 ```lean
-import QBDMathlib.Ch04.L4_4_2_InformationModulus
-import QBDMathlib.Ch04.L4_4_3_EntropyOfClosure
-import QBDMathlib.Ch04.L4_4_4_DimensionalEquipartition
-import QBDMathlib.Ch04.L4_4_5_GeometricSelfEnergy
-import QBDMathlib.Ch04.L4_4_6_CatalysisCoefficient
-import QBDMathlib.Ch04.L4_4_7_FrictionCoefficient
+module
+
+public import QBDMathlib.Ch04.L4_4_2_InformationModulus
+public import QBDMathlib.Ch04.L4_4_3_EntropyOfClosure
+public import QBDMathlib.Ch04.L4_4_4_DimensionalEquipartition
+public import QBDMathlib.Ch04.L4_4_5_GeometricSelfEnergy
+public import QBDMathlib.Ch04.L4_4_6_CatalysisCoefficient
+public import QBDMathlib.Ch04.L4_4_7_FrictionCoefficient
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -4477,7 +4483,7 @@ def R(annotated_graph, T, mu, lambda_cat):
     return (add_proposals, del_proposals)
 ```
 
-This implementation adheres to the Micro/Macro separation principle, operating exclusively on local variables with universal constants derived in **Thermodynamic Foundations** <Ref id="4.4" label="§4.4" />.
+This implementation adheres to the Micro/Macro separation principle, operating exclusively on local variables with universal constants derived in **Information-Theoretic Foundations & Modulus Invariance** <Ref id="4.4" label="§4.4" />.
 
 **Lean 4 (`QBD.Ch04.Defs`):**
 
@@ -4495,7 +4501,7 @@ structure UniversalConstructor {N : Nat} (G : TimestampedGraph (Fin N)) where
 :::info[**Stochastic Partitioning of Proposal and Realization in Constructor Dynamics**]
 :::
 
-Designing the Universal Constructor $\mathcal{R}$ to decouple proposal generation from stochastic collapse is essential for maintaining causal integrity across the pre-geometric graph. Unlike Gillespie's asynchronous continuous-time next-reaction stochastic simulation algorithm <Cite id="A.54" label="(Gillespie, 1977)" />, which selects a single reaction event per exponentially distributed waiting time, the constructor assembles a synchronous discrete-time parallel batch of independent Bernoulli addition trials and categorical triangle-deletion trials on the frozen snapshot, deferring reciprocal conflict filtering and excision to the evolution operator $\mathcal{U}$. By separating the mechanical enumeration of candidate graph rewrites from their physical realization, the theory places the origin of thermodynamic irreversibility strictly within the state sampling step executed by the evolution operator $\mathcal{U}$.
+Designing the Universal Constructor $\mathcal{R}$ to decouple proposal generation from stochastic collapse is essential for maintaining causal integrity across the pre-geometric graph. Unlike Gillespie's asynchronous continuous-time next-reaction stochastic simulation algorithm <Cite id="A.67" label="(Gillespie, 1977)" />, which selects a single reaction event per exponentially distributed waiting time, the constructor assembles a synchronous discrete-time parallel batch of independent Bernoulli addition trials and categorical triangle-deletion trials on the frozen snapshot, deferring reciprocal conflict filtering and excision to the evolution operator $\mathcal{U}$. By separating the mechanical enumeration of candidate graph rewrites from their physical realization, the theory places the origin of thermodynamic irreversibility strictly within the state sampling step executed by the evolution operator $\mathcal{U}$.
 
 Furthermore, the candidate proposal search space enforces strict $O(1)$ two-hop parent-uniqueness filtering around active vertices alongside the bounded-horizon Acyclicity Evaluation Check cutoff $L_{\mathrm{cut}} = \lfloor \log_2 N \rfloor + 3$. In simulator execution, this truncated guard provides a scalable classical approximation whose missed-witness estimate assumes fixed degree $\le 3$ and uniform conditional height-comparison probability $p < 1/4$ (**Bounded Reverse-Witness Misses** <Ref id="2.7.4" label="§2.7.4" />). Independently, single-edge frozen snapshot checking omits post-merge target-diagonal batch closure (**Batch Causal Preservation under Dominance** <Ref id="2.7.8" label="§2.7.8" />).
 
@@ -4623,7 +4629,8 @@ The proof proceeds via Direct Construction, demonstrating that the base transiti
 │   └── 4.5.7.4 Commentary: Detailed Balance
 │
 └── 4.5.8 Proof: Universal Constructor
-    └── 4.5.8.1 Validation: Lean 4 and Mathlib
+    ├── 4.5.8.1 Example: Closing and Reopening a Triangle
+    └── 4.5.8.2 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -4642,7 +4649,7 @@ Let $\mathbb{P}_{\text{acc,thermo}}$ denote the base thermodynamic acceptance pr
 
 **I. Thermodynamic Factor and Barrierless Condition**
 
-Let $T>0$ and let the clipped exponential Metropolis-Hastings acceptance factor <Cite id="A.93" label="(Metropolis et al., 1953)" /> <Cite id="A.64" label="(Hastings, 1970)" /> be
+Let $T>0$ and let the clipped exponential Metropolis-Hastings acceptance factor <Cite id="A.127" label="(Metropolis et al., 1953)" /> <Cite id="A.83" label="(Hastings, 1970)" /> be
 
 $$
 P_{thermo}=\min\{1,e^{-\Delta F/T}\},\qquad
@@ -4733,7 +4740,11 @@ Type-theoretic certification of the barrierless baseline and unit-interval bound
 3.  **Scope Boundary:** The bounds apply to individual frozen-snapshot candidate addition weights under nonnegative friction and stress. Multi-candidate concurrent correlations are handled in the tick-evolution kernel.
 
 ```lean
-import QBDMathlib.Ch04.L4_4_2_InformationModulus
+module
+
+public import QBDMathlib.Ch04.L4_4_2_InformationModulus
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -4885,7 +4896,11 @@ Type-theoretic certification of the unit vertex-participation count and exact se
 3.  **Scope Boundary:** This Core module certifies the exact discrete stress count on the isolated triad; real-valued deletion probabilities and catalytic weights are certified in the companion Mathlib module.
 
 ```lean
-import QBD.Ch04.L4_4_3_ClosurePathCounts
+module
+
+public import QBD.Ch04.L4_4_3_ClosurePathCounts
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -4923,9 +4938,13 @@ Type-theoretic certification of the deletion probability bounds, ratio identity,
 3.  **Scope Boundary:** The certificate verifies single-triangle deletion weights and normalization under nonnegative parameters. Multi-triangle shared-edge deletion overlaps are handled by the frozen-tick pushforward.
 
 ```lean
-import QBDMathlib.Ch04.L4_4_2_InformationModulus
-import QBD.Ch04.L4_5_7_IsolatedCycleStress
-import Mathlib.Algebra.BigOperators.Option
+module
+
+public import QBDMathlib.Ch04.L4_4_2_InformationModulus
+public import QBD.Ch04.L4_5_7_IsolatedCycleStress
+public import Mathlib.Algebra.BigOperators.Option
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -4953,7 +4972,6 @@ theorem deletion_to_addition_ratio (μ catalyst s : ℝ) :
     congr 1
     ring
   · field_simp [Real.exp_ne_zero]
-    <;> ring
 
 theorem triangle_deletion_law (q : ℝ) (q₀ : 0 ≤ q) (q₁ : q ≤ 1) :
     (∀ x, 0 ≤ triangleDeletionWeight q x) ∧ ∑ x, triangleDeletionWeight q x = 1 := by
@@ -5086,7 +5104,39 @@ $$
 
 Q.E.D.
 
-### 4.5.8.1 Type-Theoretic Validation via Lean 4 and Mathlib {#4.5.8.1}
+### 4.5.8.1 Example: Closing and Reopening a Triangle {#4.5.8.1}
+
+:::tip[**Zero Addition Stress and Clipped Deletion Probability**]
+:::
+
+**I. An Isolated Open Path**
+
+Take the two edges $a\to b$ and $b\to c$ on three vertices. Set $\mu=(\ln 2)/2$ and $\lambda=1/2$. These illustrative parameters simplify the exponential factor. No vertex belongs to a directed triangle, so the closing proposal for $c\to a$ has stress $s_a=0$ and probability $p_a=e^{-\mu\cdot0}=1$ (**Universal Constructor** <Ref id="4.5.5" label="§4.5.5" />).
+
+**II. The Next Scan**
+
+After closure, each vertex belongs to exactly one triangle $C$. Self-exclusion subtracts one from the sum of the three incidences (**Catalytic Tension Factor** <Ref id="4.5.2" label="§4.5.2" />).
+
+$$
+s_C=1+1+1-1=2,\qquad
+q_C=\min\left\{1,\tfrac12(1+\tfrac12\cdot2)e^{-\ln2}\right\}
+=\tfrac12.
+$$
+
+The catalytic factor of two cancels the damping factor of one half. The triangle survives with probability $1/2$. Each edge receives deletion probability $q_C/3=1/6$, so reopening the original path accounts for only one third of the deletion outcomes.
+
+**III. Saturation of the Cycle Probability**
+
+Keep the closed triangle and $\mu$ fixed. The unclipped weight reaches one at $\lambda=3/2$. At $\lambda=2$ the scan gives
+
+$$
+\tfrac12(1+2\cdot2)e^{-\ln2}=\tfrac54,\qquad
+q_C=1,\qquad \Pr(J_C=(c,a))=\tfrac13.
+$$
+
+Clipping removes the survival outcome. The choice of which edge disappears remains random even when deletion is certain.
+
+### 4.5.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.5.8.2}
 
 :::note[**Lean 4 Encoding of Universal Constructor via Frozen-Tick Kernel Synthesis**]
 :::
@@ -5098,9 +5148,13 @@ Type-theoretic certification of the universal constructor synthesis wired direct
 3.  **Scope Boundary:** The synthesis connects local site legality, positive trial weights, and quiescence directly to the normalized frozen-tick transition kernel. Continuum partial-differential-equation limits remain outside this discrete-tick assembly.
 
 ```lean
-import QBDMathlib.Ch04.FrozenTickKernel
-import QBDMathlib.Ch04.L4_5_6_AdditionProbability
-import QBDMathlib.Ch04.L4_5_7_DeletionProbability
+module
+
+public import QBDMathlib.Ch04.FrozenTickKernel
+public import QBDMathlib.Ch04.L4_5_6_AdditionProbability
+public import QBDMathlib.Ch04.L4_5_7_DeletionProbability
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -5241,28 +5295,24 @@ The proof proceeds via Direct Construction, synthesizing the local independence 
 │
 ├── 4.6.3 Lemma: Euclidean Transition Measure
 │   ├── 4.6.3.1 Proof: Euclidean Transition Measure
-│   ├── 4.6.3.2 Calculation: Euclidean Action Integration
-│   ├── 4.6.3.3 Validation: Lean 4 and Mathlib
-│   └── 4.6.3.4 Commentary: Thermodynamic Origin of the Modulus
+│   ├── 4.6.3.2 Validation: Lean 4 and Mathlib
+│   └── 4.6.3.3 Commentary: Thermodynamic Origin of the Modulus
 │
 ├── 4.6.4 Lemma: Thermodynamic Arrow
 │   ├── 4.6.4.1 Proof: Thermodynamic Arrow
-│   ├── 4.6.4.2 Calculation: Irreversibility Check
-│   ├── 4.6.4.3 Validation: Lean 4 and Mathlib
-│   ├── 4.6.4.4 Diagram: Thermodynamic Arrow
-│   └── 4.6.4.5 Commentary: Macroscopic Irreversibility
+│   ├── 4.6.4.2 Validation: Lean 4 and Mathlib
+│   ├── 4.6.4.3 Diagram: Thermodynamic Arrow
+│   └── 4.6.4.4 Commentary: Macroscopic Irreversibility
 │
 ├── 4.6.5 Lemma: Conditional Triangle Drift
 │   ├── 4.6.5.1 Proof: Conditional Triangle Drift
-│   ├── 4.6.5.2 Calculation: Degree-Three Drift Calculation
-│   ├── 4.6.5.3 Validation: Lean 4 and Mathlib
-│   └── 4.6.5.4 Commentary: Foundation for the Continuum Limit
+│   ├── 4.6.5.2 Validation: Lean 4 and Mathlib
+│   └── 4.6.5.3 Commentary: Foundation for the Continuum Limit
 │
 ├── 4.6.6 Lemma: Exact Unpumped Quiescence
 │   ├── 4.6.6.1 Proof: Exact Unpumped Quiescence
-│   ├── 4.6.6.2 Calculation: Reciprocal-Aware Quiescence Fixtures
-│   ├── 4.6.6.3 Validation: Lean 4 Core
-│   └── 4.6.6.4 Commentary: Quiescence and Candidate Cancellation
+│   ├── 4.6.6.2 Validation: Lean 4 Core
+│   └── 4.6.6.3 Commentary: Quiescence and Candidate Cancellation
 │
 ├── 4.6.7 Lemma: Finite-Horizon Height Bound
 │   ├── 4.6.7.1 Proof: Finite-Horizon Height Bound
@@ -5275,8 +5325,9 @@ The proof proceeds via Direct Construction, synthesizing the local independence 
 │   └── 4.6.8.3 Commentary: Relative Heights and Finite Reduction
 │
 └── 4.6.9 Proof: Emergent Dynamics
-    ├── 4.6.9.1 Validation: Lean 4 and Mathlib
-    └── 4.6.9.2 Validation: Lean 4 Core
+    ├── 4.6.9.1 Example: Loss of a Height Label in One Tick
+    ├── 4.6.9.2 Validation: Lean 4 and Mathlib
+    └── 4.6.9.3 Validation: Lean 4 Core
 ```
 
 ---
@@ -5350,76 +5401,7 @@ Thus $\Pr(\xi\mid G)=e^{-\mathcal S(\xi\mid G)}$ and $K(G,G')=\sum_{\xi\in F_{G'
 
 Q.E.D.
 
-### 4.6.3.2 Calculation: Euclidean Action Integration {#4.6.3.2}
-
-:::note[**Computational Verification of the Exponential Action Scaling Relation through Euclidean Action Integration**]
-:::
-
-Computational verification of the complete realization law established in (**Euclidean Transition Measure** <Ref id="4.6.3.1" label="§4.6.3.1" />) and the fixed-snapshot selection rule (**Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />) is based on the following protocols:
-
-1.  **Exact Outcome Weights:** Rational probabilities enumerate accepted and rejected addition outcomes and four outcomes per triangle.
-2.  **Pushforward Aggregation:** Deterministic reciprocal filtering and deletion merging aggregate every realization by its successor edge set.
-3.  **Normalization and Collision Checks:** The audit compares exact total mass, isolated-edge probability and shared-edge deletion preimages.
-
-```python
-from fractions import Fraction as F
-from itertools import product
-
-def graph_kernel(edges, additions, triangles):
-    # Rate parameters are supplied to audit the finite sampling law.
-    factors = []
-    for edge, p in additions:
-        factors.append([(None, 1-p), (edge, p)])
-    for cycle, q in triangles:
-        factors.append([(None, 1-q)] + [(edge, q/3) for edge in cycle])
-    law = {}
-    count = {}
-    for outcome in product(*factors):
-        weight = F(1)
-        for _, probability in outcome:
-            weight *= probability
-        if weight == 0:
-            continue
-        accepted = {edge for edge, _ in outcome[:len(additions)] if edge is not None}
-        filtered = {edge for edge in accepted if edge[::-1] not in accepted and edge[0] != edge[1]}
-        deleted = {edge for edge, _ in outcome[len(additions):] if edge is not None}
-        successor = frozenset((set(edges) | filtered) - deleted)
-        law[successor] = law.get(successor, F(0)) + weight
-        count[successor] = count.get(successor, 0) + 1
-    assert sum(law.values()) == 1
-    return law, count
-
-triangle = ((0,1),(1,2),(2,0))
-law, _ = graph_kernel(triangle, [], [(triangle,F(3,5))])
-specific = frozenset(set(triangle)-{(0,1)})
-assert law[specific] == F(1,5)
-print('Isolated triangle: total mass = 1; specified-edge deletion =', law[specific])
-
-other = ((0,1),(1,3),(3,0))
-edges = set(triangle) | set(other)
-law, preimages = graph_kernel(edges, [], [(triangle,F(3,5)),(other,F(1,2))])
-shared = frozenset(edges-{(0,1)})
-assert preimages[shared] == 3
-print('Shared triangles: total mass = 1; shared-edge-only preimages =', preimages[shared])
-
-# Abstract reciprocal merge fixture: this checks merging, not proposal admission.
-law, preimages = graph_kernel([], [((0,1),F(1,3)),((1,0),F(2,5))], [])
-assert preimages[frozenset()] == 2
-print('Reciprocal merge fixture: total mass = 1; unchanged-state preimages =', preimages[frozenset()])
-```
-
-**Simulation Results:**
-
-```text
-Isolated triangle: total mass = 1; specified-edge deletion = 1/5
-Shared triangles: total mass = 1; shared-edge-only preimages = 3
-Reciprocal merge fixture: total mass = 1; unchanged-state preimages = 2
-```
-
-**Conclusion:**
-All three exact finite laws have total probability one. The isolated triangle gives probability one fifth for a specified deletion edge, including the uniform choice factor. Shared-edge and reciprocal fixtures expose three and two realization preimages respectively. These values validate the normalization and pushforward identities; proposal admission is outside the abstract reciprocal fixture.
-
-### 4.6.3.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.3.3}
+### 4.6.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.3.2}
 
 :::note[**Lean 4 Encoding of Euclidean Transition Measure via Product Laws and Action Additivity**]
 :::
@@ -5431,8 +5413,12 @@ Type-theoretic certification of the pushforward normalization and additive Eucli
 3.  **Scope Boundary:** The certificate operates on finite frozen-snapshot trial spaces with real probabilities. Continuum path-integral limits remain outside this finite-tick measure check.
 
 ```lean
-import QBDMathlib.Ch04.Defs
-import Mathlib.Data.Fintype.Pi
+module
+
+public import QBDMathlib.Ch04.Defs
+public import Mathlib.Data.Fintype.Pi
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -5465,7 +5451,7 @@ theorem independent_event_mass {O : I → Type*} [∀ i, Fintype (O i)]
   · obtain ⟨i, hi⟩ := not_forall.mp all
     have zero : (∏ j, if allowed j (ω j) then (localLaw j).weight (ω j) else 0) = 0 :=
       Finset.prod_eq_zero (Finset.mem_univ i) (by simp [hi])
-    rw [if_neg all, zero]
+    rw [ite_eq_right all, zero]
 
 theorem pushforward_normalized [DecidableEq X] (realize : Ω → X) (law : FiniteLaw Ω) :
     ∑ x, pushWeight realize law.weight x = 1 := by
@@ -5531,7 +5517,7 @@ end QBDMathlib.Ch04
 
 The machine-checked proofs confirm that independent frozen-snapshot trials induce a nonnegative normalized pushforward kernel whose Euclidean action adds linearly across trials and characterizes deterministic transitions exactly. Continuum path-integral limits remain outside this finite-tick formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the transition-measure claims of **Euclidean Transition Measure** <Ref id="4.6.3" label="§4.6.3" />.
 
-### 4.6.3.4 Commentary: Thermodynamic Origin of the Modulus {#4.6.3.4}
+### 4.6.3.3 Commentary: Thermodynamic Origin of the Modulus {#4.6.3.3}
 
 :::info[**Distinguishing Classical Transition Measures from Quantum Interference**]
 :::
@@ -5604,58 +5590,7 @@ Zero-probability terms have their usual limiting values. If the input divergence
 
 Q.E.D.
 
-### 4.6.4.2 Calculation: Irreversibility Check {#4.6.4.2}
-
-:::note[**Computational Verification of Shannon Entropy Loss via Stochastic Selection**]
-:::
-
-Computational verification of the trajectory and common-kernel information inequalities established in (**Thermodynamic Arrow** <Ref id="4.6.4.1" label="§4.6.4.1" />) uses the normalized Markov law (**Euclidean Transition Measure** <Ref id="4.6.3" label="§4.6.3" />) is based on the following protocols:
-
-1.  **Distribution Construction:** A binary stochastic kernel propagates two strictly positive input distributions.
-2.  **Entropy Accounting:** The audit evaluates initial entropy, final entropy and the conditional contribution to joint trajectory entropy separately.
-3.  **Relative Entropy Comparison:** The propagated divergence is compared with the input divergence, while an explicit concentration example tests decreasing snapshot entropy.
-
-```python
-import math
-
-def entropy(p):
-    return -sum(x*math.log(x) for x in p if x > 0)
-
-def push(p, K):
-    return [sum(p[i]*K[i][j] for i in range(len(p))) for j in range(len(K[0]))]
-
-def kl(p,q):
-    return sum(a*math.log(a/b) for a,b in zip(p,q) if a>0)
-
-K = [[0.9,0.1],[0.9,0.1]]
-p = [0.5,0.5]
-q = [0.8,0.2]
-after = push(p,K)
-conditional = sum(p[i]*entropy(K[i]) for i in range(2))
-joint = entropy([p[i]*K[i][j] for i in range(2) for j in range(2)])
-assert abs(joint-entropy(p)-conditional)<1e-12
-assert entropy(after)<entropy(p)
-assert joint>=entropy(p)
-assert kl(push(p,K),push(q,K))<=kl(p,q)+1e-12
-print(f'Snapshot entropy change: {entropy(after)-entropy(p):.9f} nats')
-print(f'Full trajectory entropy increment: {joint-entropy(p):.9f} nats')
-print(f'Conditional entropy: {conditional:.9f} nats')
-print(f'KL input / output: {kl(p,q):.9f} / {kl(push(p,K),push(q,K)):.9f}')
-```
-
-**Simulation Results:**
-
-```text
-Snapshot entropy change: -0.368064207 nats
-Full trajectory entropy increment: 0.325082973 nats
-Conditional entropy: 0.325082973 nats
-KL input / output: 0.223143551 / -0.000000000
-```
-
-**Conclusion:**
-The concentration example decreases snapshot entropy by approximately 0.368 nats while increasing full trajectory entropy by approximately 0.325 nats. The latter equals the conditional entropy to numerical precision. KL divergence contracts from approximately 0.223 nats to zero. These values validate the separated information identities rather than an inequality for snapshot entropy production.
-
-### 4.6.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.4.3}
+### 4.6.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.4.2}
 
 :::note[**Lean 4 Encoding of Thermodynamic Arrow via Trajectory Entropy Chain Rule and Data Processing**]
 :::
@@ -5667,7 +5602,11 @@ Type-theoretic certification of the trajectory entropy monotonicity and KL data 
 3.  **Scope Boundary:** The inequalities hold for arbitrary finite-state Markov kernels with strictly positive reference support where required by the divergence formula. Infinite-state continuous entropy production lies outside this finite-kernel check.
 
 ```lean
-import QBDMathlib.Ch04.Defs
+module
+
+public import QBDMathlib.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -5727,6 +5666,114 @@ theorem finite_kl_data_processing (p q : FiniteLaw X) (K : X → FiniteLaw Y)
             ring
         _ = _ := by rw [← Finset.mul_sum, (K x).total, mul_one]
 
+-- §4.6.4.2. Uniform binary input distribution p = (1/2, 1/2).
+def counterexampleInputP : FiniteLaw Bool :=
+  ⟨fun _ => 1 / 2, fun _ => by norm_num, by rw [Fintype.sum_bool]; norm_num⟩
+
+-- §4.6.4.2. Biased binary comparison distribution q = (4/5, 1/5).
+def counterexampleInputQ : FiniteLaw Bool :=
+  ⟨fun b => if b then 4 / 5 else 1 / 5,
+    fun b => by cases b <;> norm_num,
+    by rw [Fintype.sum_bool]; norm_num⟩
+
+-- §4.6.4.2. Constant binary Markov kernel with row (9/10, 1/10).
+def counterexampleKernel (_ : Bool) : FiniteLaw Bool :=
+  ⟨fun b => if b then 9 / 10 else 1 / 10,
+    fun b => by cases b <;> norm_num,
+    by rw [Fintype.sum_bool]; norm_num⟩
+
+private theorem rowStep_counterexample (law : FiniteLaw Bool) (b : Bool) :
+    rowStep law.weight (fun x => (counterexampleKernel x).weight) b =
+      (counterexampleKernel true).weight b := by
+  unfold rowStep
+  calc
+    ∑ x, law.weight x * (counterexampleKernel x).weight b
+      = (∑ x, law.weight x) * (counterexampleKernel true).weight b := by
+        rw [Finset.sum_mul]; rfl
+    _ = (counterexampleKernel true).weight b := by rw [law.total, one_mul]
+
+private theorem log_ten_div_nine_pow_pos : 0 < Real.log (10 ^ 10 / 9 ^ 9 : ℝ) :=
+  Real.log_pos (by norm_num)
+
+/-- §4.6.4.2. For p = (1/2, 1/2), q = (4/5, 1/5), and constant kernel K = ((9/10, 1/10)),
+snapshot entropy strictly decreases while trajectory entropy strictly increases (via the chain
+rule) and KL divergence strictly contracts to 0. -/
+theorem snapshot_vs_trajectory_counterexample :
+    let p := counterexampleInputP
+    let q := counterexampleInputQ
+    let K := counterexampleKernel
+    let pK := rowStep p.weight (fun x => (K x).weight)
+    let qK := rowStep q.weight (fun x => (K x).weight)
+    let joint : Bool × Bool → ℝ := fun xy => p.weight xy.1 * (K xy.1).weight xy.2
+    shannonEntropy pK < shannonEntropy p.weight ∧
+    shannonEntropy joint =
+      shannonEntropy p.weight + ∑ x, p.weight x * shannonEntropy (K x).weight ∧
+    shannonEntropy p.weight < shannonEntropy joint ∧
+    finiteKL pK qK = 0 ∧
+    0 < finiteKL p.weight q.weight := by
+  dsimp only
+  have hpK : rowStep counterexampleInputP.weight (fun x => (counterexampleKernel x).weight) =
+      (counterexampleKernel true).weight := funext (rowStep_counterexample counterexampleInputP)
+  have hqK : rowStep counterexampleInputQ.weight (fun x => (counterexampleKernel x).weight) =
+      (counterexampleKernel true).weight := funext (rowStep_counterexample counterexampleInputQ)
+  have hchain := trajectory_entropy_chain_rule counterexampleInputP counterexampleKernel
+  have hH_kernel : shannonEntropy (counterexampleKernel true).weight =
+      Real.log (10 ^ 10 / 9 ^ 9 : ℝ) / 10 := by
+    unfold shannonEntropy
+    rw [Fintype.sum_bool]
+    dsimp [counterexampleKernel]
+    rw [Real.log_div (by norm_num) (by norm_num),
+      Real.log_div (by norm_num) (by norm_num),
+      Real.log_div (by norm_num) (by norm_num),
+      Real.log_pow, Real.log_pow, Real.log_one]
+    ring
+  have hH_p : shannonEntropy counterexampleInputP.weight = Real.log 2 := by
+    unfold shannonEntropy
+    rw [Fintype.sum_bool]
+    dsimp [counterexampleInputP]
+    rw [Real.log_div (by norm_num) (by norm_num), Real.log_one]
+    ring
+  have hcond : (∑ x, counterexampleInputP.weight x *
+      shannonEntropy (counterexampleKernel x).weight) =
+      shannonEntropy (counterexampleKernel true).weight := by
+    rw [Fintype.sum_bool]
+    dsimp [counterexampleInputP, counterexampleKernel]
+    ring
+  refine ⟨?_, hchain, ?_, ?_, ?_⟩
+  · rw [hpK, hH_kernel, hH_p]
+    have hlog : 0 < Real.log (2 ^ 10 * 9 ^ 9 / 10 ^ 10 : ℝ) :=
+      Real.log_pos (by norm_num)
+    rw [Real.log_div (by norm_num) (by norm_num),
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_pow, Real.log_pow, Real.log_pow] at hlog
+    rw [Real.log_div (by norm_num) (by norm_num), Real.log_pow, Real.log_pow]
+    norm_num at hlog ⊢
+    linarith
+  · rw [hchain, hcond, hH_kernel]
+    linarith [log_ten_div_nine_pow_pos]
+  · rw [hpK, hqK]
+    unfold finiteKL
+    rw [Fintype.sum_bool]
+    dsimp [counterexampleKernel]
+    norm_num
+  · unfold finiteKL
+    rw [Fintype.sum_bool]
+    dsimp [counterexampleInputP, counterexampleInputQ]
+    have hlog : 0 < Real.log (25 / 16 : ℝ) := Real.log_pos (by norm_num)
+    have hsum :
+        (1 / 2 : ℝ) * Real.log ((1 / 2 : ℝ) / (4 / 5 : ℝ)) +
+        (1 / 2 : ℝ) * Real.log ((1 / 2 : ℝ) / (1 / 5 : ℝ)) =
+        Real.log (25 / 16 : ℝ) / 2 := by
+      have heq :
+          Real.log ((1 / 2 : ℝ) / (4 / 5 : ℝ)) + Real.log ((1 / 2 : ℝ) / (1 / 5 : ℝ)) =
+          Real.log (((1 / 2 : ℝ) / (4 / 5 : ℝ)) * ((1 / 2 : ℝ) / (1 / 5 : ℝ))) :=
+        (Real.log_mul (by norm_num) (by norm_num)).symm
+      have harg : ((1 / 2 : ℝ) / (4 / 5 : ℝ)) * ((1 / 2 : ℝ) / (1 / 5 : ℝ)) = 25 / 16 := by
+        norm_num
+      rw [harg] at heq
+      linarith
+    linarith
+
 end
 
 end QBDMathlib.Ch04
@@ -5735,13 +5782,14 @@ end QBDMathlib.Ch04
 #print axioms QBDMathlib.Ch04.trajectory_entropy_monotone
 #print axioms QBDMathlib.Ch04.finite_log_sum
 #print axioms QBDMathlib.Ch04.finite_kl_data_processing
+#print axioms QBDMathlib.Ch04.snapshot_vs_trajectory_counterexample
 ```
 
 **Verification Summary:**
 
 The machine-checked proofs establish the finite trajectory entropy chain rule, monotone growth of trajectory entropy, the finite log-sum inequality, and contraction of Kullback-Leibler divergence under Markov kernels. Infinite-state continuous limits remain outside this finite-kernel module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the irreversibility claims of **Thermodynamic Arrow** <Ref id="4.6.4" label="§4.6.4" />.
 
-### 4.6.4.4 Diagram: Thermodynamic Arrow {#4.6.4.4}
+### 4.6.4.3 Diagram: Thermodynamic Arrow {#4.6.4.3}
 
 :::note[**Visualization of Irreversibility via Information Loss in Stochastic Selection and History Accumulation**]
 :::
@@ -5771,12 +5819,12 @@ The machine-checked proofs establish the finite trajectory entropy chain rule, m
               Entropy increases (ΔS_tick ≥ 0). Time is directed.
 ```
 
-### 4.6.4.5 Commentary: Macroscopic Irreversibility {#4.6.4.5}
+### 4.6.4.4 Commentary: Macroscopic Irreversibility {#4.6.4.4}
 
 :::info[**Thermodynamic Arrow as the Result of Stochastic Selection and Historical Accumulation**]
 :::
 
-Trajectory entropy measures uncertainty in a sequence of graph states rather than uncertainty in its final member alone, following the Shannon entropy chain rule and Kullback-Leibler data-processing contraction under a common Markov kernel <Cite id="A.33" label="(Cover & Thomas, 2006)" />. Appending the next state adds a nonnegative conditional entropy, while concentration toward an absorbing class can reduce the instantaneous snapshot entropy. The two statements are compatible. Common-kernel KL contraction likewise compares two propagated ensembles and can hold with equality. Its physical interpretation depends on what the comparison ensemble represents, not just on the existence of a stochastic update.
+Trajectory entropy measures uncertainty in a sequence of graph states rather than uncertainty in its final member alone, following the Shannon entropy chain rule and Kullback-Leibler data-processing contraction under a common Markov kernel <Cite id="A.44" label="(Cover & Thomas, 2006)" />. Appending the next state adds a nonnegative conditional entropy, while concentration toward an absorbing class can reduce the instantaneous snapshot entropy. The two statements are compatible. Common-kernel KL contraction likewise compares two propagated ensembles and can hold with equality. Its physical interpretation depends on what the comparison ensemble represents, not just on the existence of a stochastic update.
 
 The creation record and full trajectory have distinct information content unless a reconstruction map is supplied. A trajectory can encode rejected trials only through their visible effects, and different realizations can have the same successor graph. Discarding those random details does not by itself identify two predecessor graphs or establish thermodynamic dissipation. A physical entropy-production law needs its forward and reverse processes and its environment accounting. The proved path and relative-entropy identities provide exact information-theoretic statements while keeping that additional thermodynamic identification explicit.
 
@@ -6008,55 +6056,7 @@ $$
 
 Q.E.D.
 
-### 4.6.5.2 Calculation: Degree-Three Drift Calculation {#4.6.5.2}
-
-:::note[**Foster-Lyapunov Drift Verification via Exact Event Enumeration of the Degree-Three Drift Fixture**]
-:::
-
-Verification of the degree-three triangle drift fixture (**Conditional Triangle Drift** <Ref id="4.6.5.1" label="§4.6.5.1" />) (**Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />) is based on the following protocols:
-
-1.  **Fixture:** Use the directed triangle with one outgoing tail and its single closing proposal.
-2.  **Outcome Law:** Evaluate the canonical addition and old-triangle deletion probabilities.
-3.  **Drift:** Sum the changes over the two addition outcomes and four deletion outcomes.
-
-```python
-from itertools import product
-from math import e, exp, isclose, pi, sqrt
-
-
-mu, lam = 1 / sqrt(2 * pi), e - 1
-p = exp(-2 * mu)
-q = min(1, (1 + 2 * lam) * exp(-2 * mu) / 2)
-old_triangle = {("a", "b"), ("b", "c"), ("c", "a")}
-new_triangle = {("b", "c"), ("c", "d"), ("d", "b")}
-old = old_triangle | {("c", "d")}
-delete_choices = [(None, 1 - q)] + [(edge, q / 3) for edge in sorted(old_triangle)]
-drift = 0.0
-for (add, add_weight), (edge, del_weight) in product(
-    [(False, 1 - p), (True, p)], delete_choices
-):
-    final = (old | ({("d", "b")} if add else set())) - {edge}
-    change = int(old_triangle <= final) + int(new_triangle <= final) - 1
-    drift += add_weight * del_weight * change
-
-assert isclose(drift, p * (1 - q / 3) - q)
-assert drift <= p - q < 0
-print(f"Enumerated one-tick triangle drift: {drift:.8f}")
-print(f"Site-summed upper bound: {p - q:.8f}")
-```
-
-**Simulation Results:**
-
-```text
-Enumerated one-tick triangle drift: -0.69848930
-Site-summed upper bound: -0.54856855
-```
-
-**Conclusion:**
-
-The enumerated drift is negative and lies below the site-summed bound. The fixture confirms the analytic one-tick value and inequality on this snapshot.
-
-### 4.6.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.5.3}
+### 4.6.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.5.2}
 
 :::note[**Lean 4 Encoding of Conditional Triangle Drift via Frozen-Tick Pushforward Marginals and Incidence Bounds**]
 :::
@@ -6068,9 +6068,13 @@ Type-theoretic certification of the conditional triangle drift decomposition and
 3.  **Scope Boundary:** Uniform bounded-degree graph snapshots and normalized independent-trial pushforward kernels are supplied as finite-tick hypotheses. Continuum partial-differential-equation limits remain outside this discrete-tick drift certificate.
 
 ```lean
-import QBDMathlib.Ch04.L4_6_3_EuclideanTransitionMeasure
-import QBDMathlib.Ch04.FrozenTickKernel
-import QBDMathlib.Ch04.FrozenTriangleMarginals
+module
+
+public import QBDMathlib.Ch04.L4_6_3_EuclideanTransitionMeasure
+public import QBDMathlib.Ch04.FrozenTickKernel
+public import QBDMathlib.Ch04.FrozenTriangleMarginals
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -6094,6 +6098,7 @@ theorem triangle_local_avoidance (q : ℝ) (overlap : ℕ) (h : overlap ≤ 3) :
   rw [Nat.cast_sub h]
   ring
 
+omit [Fintype C] in
 theorem independent_triangle_marginal {I : Type*} [Fintype I] [DecidableEq I]
     {O : I → Type*} [∀ i, Fintype (O i)] [DecidableEq C]
     (localLaw : ∀ i, FiniteLaw (O i)) (after : (∀ i, O i) → Finset C) (t : C)
@@ -6300,11 +6305,8 @@ private theorem triad_edges_no_reverse {N : ℕ} (t : CanonicalTriad N)
     | exact bc first
     | exact bc first.symm
     | exact ab second
-    | exact ab second.symm
-    | exact ac second
     | exact ac second.symm
-    | exact bc second
-    | exact bc second.symm)
+    | exact bc second)
 
 def canonicalActiveTriads {N : ℕ} (G : QBD.TimestampedGraph (Fin N)) :
     Finset (CanonicalTriad N) :=
@@ -6480,6 +6482,93 @@ theorem frozen_kernel_conditional_triangle_drift {N : ℕ} (G : QBD.TimestampedG
 
 end
 
+section DegreeThreeFixture
+
+noncomputable section
+
+-- §4.6.5.2 product law on addition choice and old-triangle edge deletion.
+def degreeThreeFixtureLaw (p q : ℝ) (hp : 0 ≤ p ∧ p ≤ 1) (hq : 0 ≤ q ∧ q ≤ 1) :
+    FiniteLaw (Bool × Option (Fin 3)) where
+  weight ω := (if ω.1 then p else 1 - p) * match ω.2 with | none => 1 - q | some _ => q / 3
+  nonneg ω := by
+    apply mul_nonneg
+    · split <;> linarith [hp.1, hp.2]
+    · cases ω.2 <;> linarith [hq.1, hq.2]
+  total := by
+    simp [Fintype.sum_prod_type]
+    ring
+
+-- Active triangles after the tick: `false` is the old triangle, `true` is the new triangle.
+def degreeThreeFixtureAfter (ω : Bool × Option (Fin 3)) : Finset Bool :=
+  Finset.univ.filter fun b => if b then ω.1 = true ∧ ω.2 ≠ some 1 else ω.2 = none
+
+-- Physical inverse-temperature modulus `μ = 1 / √(2π)` from §4.6.5.2.
+def degreeThreeMu : ℝ := 1 / Real.sqrt (2 * Real.pi)
+
+-- Physical catalytic coupling `λ = e - 1` from §4.6.5.2.
+def degreeThreeLambda : ℝ := Real.exp 1 - 1
+
+-- Fixture addition probability `p = e^{-2μ}`.
+def degreeThreeAddProb : ℝ := Real.exp (-2 * degreeThreeMu)
+
+-- Fixture deletion probability `q = min(1, (1 + 2λ) e^{-2μ} / 2)`.
+def degreeThreeDelProb : ℝ :=
+  min 1 ((1 + 2 * degreeThreeLambda) * degreeThreeAddProb / 2)
+
+/-- Exact enumerated one-tick triangle drift for the 8-outcome degree-3 fixture in §4.6.5.2. -/
+theorem degree_three_fixture_exact_drift (p q : ℝ) (hp : 0 ≤ p ∧ p ≤ 1) (hq : 0 ≤ q ∧ q ≤ 1) :
+    (∑ ω : Bool × Option (Fin 3), (degreeThreeFixtureLaw p q hp hq).weight ω *
+      (((degreeThreeFixtureAfter ω).card : ℝ) - 1)) = p * (1 - q / 3) - q := by
+  have h := conditional_triangle_drift (degreeThreeFixtureLaw p q hp hq) {false}
+    degreeThreeFixtureAfter
+  simp only [Finset.card_singleton, Nat.cast_one] at h
+  rw [h]
+  have hsdiff : (Finset.univ : Finset Bool) \ {false} = {true} := by decide
+  rw [hsdiff, Finset.sum_singleton, Finset.sum_singleton]
+  unfold triangleMarginal degreeThreeFixtureLaw degreeThreeFixtureAfter
+  simp [Fintype.sum_prod_type, Fin.sum_univ_three]
+  ring
+
+/-- At the physical constants `μ = 1/√(2π)` and `λ = e - 1`, the fixture drift is strictly
+negative and bounded above by `p - q < 0`. -/
+theorem degree_three_fixture_negative_drift :
+    let p := degreeThreeAddProb
+    let q := degreeThreeDelProb
+    ∃ (hp : 0 ≤ p ∧ p ≤ 1) (hq : 0 ≤ q ∧ q ≤ 1),
+      let drift := ∑ ω : Bool × Option (Fin 3), (degreeThreeFixtureLaw p q hp hq).weight ω *
+        (((degreeThreeFixtureAfter ω).card : ℝ) - 1)
+      drift = p * (1 - q / 3) - q ∧ drift ≤ p - q ∧ p - q < 0 := by
+  have hmu : 0 < degreeThreeMu := by
+    unfold degreeThreeMu
+    positivity
+  have hp_pos : 0 < degreeThreeAddProb := Real.exp_pos _
+  have hp_lt_one : degreeThreeAddProb < 1 := by
+    unfold degreeThreeAddProb
+    rw [Real.exp_lt_one_iff]
+    linarith
+  have he_gt_two : (2 : ℝ) < Real.exp 1 := by
+    linarith [Real.add_one_lt_exp (by norm_num : (1 : ℝ) ≠ 0)]
+  have hfactor : 1 < (1 + 2 * degreeThreeLambda) / 2 := by
+    unfold degreeThreeLambda
+    linarith
+  have hq_pos : 0 < degreeThreeDelProb := by
+    unfold degreeThreeDelProb
+    exact lt_min one_pos (by nlinarith)
+  have hq_le_one : degreeThreeDelProb ≤ 1 := min_le_left _ _
+  have hp_lt_q : degreeThreeAddProb < degreeThreeDelProb := by
+    unfold degreeThreeDelProb
+    exact lt_min hp_lt_one (by nlinarith)
+  refine ⟨⟨hp_pos.le, hp_lt_one.le⟩, ⟨hq_pos.le, hq_le_one⟩, ?_⟩
+  have exact := degree_three_fixture_exact_drift degreeThreeAddProb degreeThreeDelProb
+    ⟨hp_pos.le, hp_lt_one.le⟩ ⟨hq_pos.le, hq_le_one⟩
+  refine ⟨exact, ?_, by linarith⟩
+  rw [exact]
+  nlinarith [mul_nonneg hp_pos.le hq_pos.le]
+
+end
+
+end DegreeThreeFixture
+
 end QBDMathlib.Ch04
 
 #print axioms QBDMathlib.Ch04.canonical_active_triads_card
@@ -6487,20 +6576,21 @@ end QBDMathlib.Ch04
 #print axioms QBDMathlib.Ch04.frozen_kernel_triad_marginal
 #print axioms QBDMathlib.Ch04.frozen_kernel_old_triad_retention
 #print axioms QBDMathlib.Ch04.frozen_kernel_conditional_triangle_drift
+#print axioms QBDMathlib.Ch04.degree_three_fixture_negative_drift
 ```
 
 **Verification Summary:**
 
 The machine-checked proofs derive both birth and retention marginals directly from the normalized frozen-tick pushforward sampler, establish the exact expected change in the directed triangle count, and certify explicit upper and lower incidence bounds on one-tick drift. Continuum partial-differential-equation limits remain outside this finite-tick drift certificate. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the drift claims of **Conditional Triangle Drift** <Ref id="4.6.5" label="§4.6.5" />.
 
-### 4.6.5.4 Commentary: Foundation for the Continuum Limit {#4.6.5.4}
+### 4.6.5.3 Commentary: Foundation for the Continuum Limit {#4.6.5.3}
 
 :::info[**One-Tick Drift and Long-Time State Laws**]
 :::
 
 The exact product separates candidate supply from survival of the supports. An eligible chord with no stress or reciprocal competitor contributes a certain birth when its supporting edges are protected. When several deletion trials target the same edge, the categorical product gives its combined effect on each triangle. The site sum still provides a useful upper bound because it counts every possible new triangle containing an eligible chord.
 
-The ignition tree supplies a positive-drift example with protected supports. The degree-three fixture gives the opposite sign when an old triangle contributes a larger loss than the available birth. Extending either sign to a region of reachable states in the Foster-Lyapunov drift framework <Cite id="A.95" label="(Meyn & Tweedie, 2009)" /> requires uniform control of those opportunities and losses. A driven scalar equilibrium describes the stipulated mean-field closure, and identifying it with a microscopic stationary law requires an estimate for the driven kernel.
+The ignition tree supplies a positive-drift example with protected supports. The degree-three fixture gives the opposite sign when an old triangle contributes a larger loss than the available birth. Extending either sign to a region of reachable states in the Foster-Lyapunov drift framework <Cite id="A.129" label="(Meyn & Tweedie, 2009)" /> requires uniform control of those opportunities and losses. A driven scalar equilibrium describes the stipulated mean-field closure, and identifying it with a microscopic stationary law requires an estimate for the driven kernel.
 
 ---
 
@@ -6553,79 +6643,7 @@ Thus the output equals the input exactly when this set is empty. Together with S
 
 Q.E.D.
 
-### 4.6.6.2 Calculation: Reciprocal-Aware Quiescence Fixtures {#4.6.6.2}
-
-:::note[**Reciprocal-Aware Quiescence Fixtures via Finite Quiescence Checks on Three Timestamped Snapshots**]
-:::
-
-Verification of quiescence on the three explicit inputs (**Exact Unpumped Quiescence** <Ref id="4.6.6.1" label="§4.6.6.1" />) (**Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />) is based on the following protocols:
-
-1.  **Fixtures:** Construct a four-cycle, a single two-path, and an old triangle.
-2.  **Admission:** Check candidate uniqueness and the bounded increasing reverse path.
-3.  **Kernel:** Evaluate reciprocal cancellation in the triangle-free fixtures and test the triangle deletion event.
-
-```python
-from math import e, exp, log2, pi, sqrt
-
-import networkx as nx
-
-
-def candidates(graph):
-    result = set()
-    cutoff = int(log2(len(graph))) + 3
-    for v in graph:
-        for w in graph[v]:
-            for u in graph[w]:
-                if len({v, w, u}) < 3 or graph.has_edge(v, u) or graph.has_edge(u, v):
-                    continue
-                if any(z != w and graph.has_edge(z, u) for z in graph[v]):
-                    continue
-                height = 1 + max(data["height"] for _, _, data in graph.in_edges(u, data=True))
-                blocked = False
-                for path in nx.all_simple_paths(graph, v, u, cutoff=cutoff):
-                    heights = [graph[a][b]["height"] for a, b in zip(path, path[1:])]
-                    if (len(heights) >= 2 and heights[-1] < height
-                            and all(a < b for a, b in zip(heights, heights[1:]))):
-                        blocked = True
-                        break
-                if not blocked:
-                    result.add((u, v))
-    return result
-
-
-for name, edges, count, expected in [
-    ("four-cycle", [(0, 1, 0), (1, 2, 0), (2, 3, 0), (3, 0, 0)], 4, True),
-    ("two-path", [(0, 1, 0), (1, 2, 0)], 1, False),
-    ("triangle", [(0, 1, 0), (1, 2, 0), (2, 0, 1)], 0, False),
-]:
-    graph = nx.DiGraph()
-    graph.add_weighted_edges_from(edges, weight="height")
-    eligible = candidates(graph)
-    assert len(eligible) == count
-    retained = {(u, v) for u, v in eligible if (v, u) not in eligible}
-    triangles = [cycle for cycle in nx.simple_cycles(graph) if len(cycle) == 3]
-    positive_deletion = bool(triangles)
-    if positive_deletion:
-        q = min(1, (1 + 2 * (e - 1)) * exp(-2 / sqrt(2 * pi)) / 2)
-        assert q > 0
-    quiescent = not positive_deletion and not retained
-    assert quiescent == expected
-    print(f"{name}: {len(eligible)} eligible, quiescent={quiescent}")
-```
-
-**Simulation Results:**
-
-```text
-four-cycle: 4 eligible, quiescent=True
-two-path: 1 eligible, quiescent=False
-triangle: 0 eligible, quiescent=False
-```
-
-**Conclusion:**
-
-The four-cycle is quiescent, the path has a surviving addition, and the triangle has a positive deletion event. These outputs confirm the quiescence classification for all three fixtures.
-
-### 4.6.6.3 Type-Theoretic Validation via Lean 4 Core {#4.6.6.3}
+### 4.6.6.2 Type-Theoretic Validation via Lean 4 Core {#4.6.6.2}
 
 :::note[**Lean 4 Encoding of Exact Unpumped Quiescence via Fixed-Point Support Characterization**]
 :::
@@ -6637,7 +6655,11 @@ Type-theoretic certification of the exact fixed-point quiescence criterion estab
 3.  **Scope Boundary:** Quiescence consumes explicit support conditions for deletion triggers and triangle-free addition outcomes. Externally pumped boundary driving remains outside this unpumped fixed-point check.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -6664,11 +6686,11 @@ theorem exact_unpumped_quiescence {V Ω C : Type} {E eligible : Edge V → Prop}
     (addLegal : ∀ ω, IsLegalAdditionSet E (selected ω))
     (delLegal : ∀ ω, IsLegalDeletionSet E (deleted ω))
     (supportNonempty : ∃ ω, supported ω)
-    (trigger : ∀ c : C, ∃ ω e, supported ω ∧ deleted ω e)
-    (triangleFree : (∀ c : C, False) → ∀ ω, supported ω →
+    (trigger : ∀ _c : C, ∃ ω e, supported ω ∧ deleted ω e)
+    (triangleFree : (∀ _c : C, False) → ∀ ω, supported ω →
       (∀ e, selected ω e ↔ retainedAdditions eligible e) ∧ (∀ e, ¬ deleted ω e)) :
     (∀ ω, supported ω → ∀ e, evolutionEdges E (selected ω) (deleted ω) e ↔ E e) ↔
-      ((∀ c : C, False) ∧ ∀ e, eligible e → eligible (e.2, e.1)) := by
+      ((∀ _c : C, False) ∧ ∀ e, eligible e → eligible (e.2, e.1)) := by
   classical
   constructor
   · intro fixed
@@ -6697,7 +6719,7 @@ end QBD.Ch04
 
 The machine-checked proofs establish the exact fixed-point condition for evolved edges and confirm that unpumped snapshots lacking deletion triggers and surviving additions remain strictly quiescent. Driven open-boundary dynamics remain outside this unpumped fixed-point module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the quiescence claims of **Exact Unpumped Quiescence** <Ref id="4.6.6" label="§4.6.6" />.
 
-### 4.6.6.4 Commentary: Quiescence and Candidate Cancellation {#4.6.6.4}
+### 4.6.6.3 Commentary: Quiescence and Candidate Cancellation {#4.6.6.3}
 
 :::info[**Quiescence and Candidate Cancellation**]
 :::
@@ -6759,7 +6781,11 @@ Type-theoretic certification of the linear height ceiling and finite snapshot en
 3.  **Scope Boundary:** The bound applies over any finite logical horizon starting from bounded initial heights on a fixed vertex set. Infinite-horizon unbounded height growth is reduced separately by shift equivariance.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -6922,7 +6948,11 @@ Type-theoretic certification of the uniform height-shift equivariance establishe
 3.  **Scope Boundary:** Shift equivariance applies to active snapshot dynamics depending only on relative edge heights. Absolute birth-tick coordinates in the historical ledger are not shifted.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -6983,7 +7013,8 @@ theorem evolution_height_shift {N : Nat} {G G' : TimestampedGraph (Fin N)} {c : 
     · have old : G.edges e ∧ ¬ D e := ⟨present.1.resolve_right added, present.2⟩
       have old' : G'.edges e ∧ ¬ D e :=
         ⟨(congrFun same e).mp old.1, old.2⟩
-      simpa only [evolutionOperator, if_neg added, if_pos old, if_pos old'] using shift.2 e old.1
+      simpa only [evolutionOperator, ite_eq_right added, ite_eq_left old,
+        ite_eq_left old'] using shift.2 e old.1
 
 def normalizeActiveHeights {N : Nat} (G : TimestampedGraph (Fin N)) (minHeight : Nat) :
     TimestampedGraph (Fin N) :=
@@ -6997,7 +7028,7 @@ theorem bounded_shift_representative {N : Nat} (G : TimestampedGraph (Fin N)) (m
   have height (e : Edge (Fin N)) (active : G.edges e) :
       (normalizeActiveHeights G minHeight).H e = G.H e - minHeight := by
     unfold normalizeActiveHeights
-    exact if_pos active
+    exact ite_eq_left active
   refine ⟨⟨rfl, fun e active => ?_⟩, fun e active => ?_⟩
   · rw [height e active]
     have lower := (within e active).1
@@ -7050,7 +7081,39 @@ Quiescent states are identified by reciprocal filtering and deletion trials (**E
 
 Q.E.D.
 
-### 4.6.9.1 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.9.1}
+### 4.6.9.1 Example: Loss of a Height Label in One Tick {#4.6.9.1}
+
+:::tip[**Trajectory Entropy and Relative Entropy under a Shared Deletion**]
+:::
+
+**I. Two Active Triangles**
+
+Let $A$ and $B$ both have edges $a\to b$, $b\to c$ and $c\to a$. All heights vanish except that $c\to a$ has height one in $B$. This second state arises by restoring the closing edge. Take $\lambda=1/2$ and $\mu=(\ln2)/2$. Both triangles have deletion stress two and hence $q=\tfrac12(1+2\lambda)e^{-2\mu}=1/2$ (**Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />).
+
+**II. Four Outcomes from Each Input**
+
+There are no addition sites. The kernel $K$ assigns mass $1/2$ to retention and $1/6$ to each of three gaps. Starting from $A$ with certainty gives zero initial entropy. The first tick increases the full trajectory entropy by
+
+$$
+H(G_1\mid G_0=A)
+=-\tfrac12\ln\tfrac12-3\cdot\tfrac16\ln\tfrac16
+=\tfrac12\ln12.
+$$
+
+Deleting $c\to a$ gives the same active gap from either input. The other three outcomes preserve the distinguishing height.
+
+**III. Forgetting the Initial State**
+
+Compare $P=\delta_A$ with $R=(\delta_A+\delta_B)/2$. Initially $D(P\Vert R)=\ln2$. On the shared gap both output laws assign $1/6$. On every other output of positive $PK$ mass, $RK$ assigns half as much as $PK$ (**Emergent Dynamics** <Ref id="4.6.2" label="§4.6.2" />).
+
+$$
+D(PK\Vert RK)=\tfrac16\ln1+\left(\tfrac12+\tfrac26\right)\ln2
+=\tfrac56\ln2.
+$$
+
+Keeping the initial state in the observation instead gives likelihood ratio two on every trajectory from $A$. The loss of $\tfrac16\ln2$ occurs precisely when the final active graph alone represents the shared deletion outcome.
+
+### 4.6.9.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.9.2}
 
 :::note[**Lean 4 Encoding of Emergent Dynamics via Frozen-Tick Kernel Synthesis**]
 :::
@@ -7059,16 +7122,20 @@ Type-theoretic certification of the emergent-dynamics synthesis wired directly t
 
 1.  **Model:** The assembly module imports the certified Chapter 4 frozen-tick kernel, conditional triangle drift, quiescence, and irreversibility modules into a unified discrete-tick dynamical certificate.
 2.  **Certified Claims:** The module certifies conditional triangle drift, unpumped quiescence, positive trial-weight support, and the complete emergent-dynamics synthesis wired directly to the frozen-tick transition kernel in **Emergent Dynamics** <Ref id="4.6.9" label="§4.6.9" />.
-3.  **Scope Boundary:** The synthesis certifies discrete-tick transition dynamics on the normalized frozen-tick kernel; permutation invariance of the discrete evolution operator is certified in **Type-Theoretic Validation via Lean 4 Core** <Ref id="4.6.9.2" label="§4.6.9.2" />.
+3.  **Scope Boundary:** The synthesis certifies discrete-tick transition dynamics on the normalized frozen-tick kernel; permutation invariance of the discrete evolution operator is certified in **Type-Theoretic Validation via Lean 4 Core** <Ref id="4.6.9.3" label="§4.6.9.3" />.
 
 ```lean
-import QBDMathlib.Ch04.L4_6_3_EuclideanTransitionMeasure
-import QBDMathlib.Ch04.L4_6_4_ThermodynamicArrow
-import QBDMathlib.Ch04.L4_6_5_ConditionalTriangleDrift
-import QBDMathlib.Ch04.FrozenTickKernel
-import QBD.Ch04.L4_6_6_ExactUnpumpedQuiescence
-import QBD.Ch04.L4_6_7_FiniteHorizonHeightBound
-import QBD.Ch04.L4_6_8_CommonHeightShiftEquivariance
+module
+
+public import QBDMathlib.Ch04.L4_6_3_EuclideanTransitionMeasure
+public import QBDMathlib.Ch04.L4_6_4_ThermodynamicArrow
+public import QBDMathlib.Ch04.L4_6_5_ConditionalTriangleDrift
+public import QBDMathlib.Ch04.FrozenTickKernel
+public import QBD.Ch04.L4_6_6_ExactUnpumpedQuiescence
+public import QBD.Ch04.L4_6_7_FiniteHorizonHeightBound
+public import QBD.Ch04.L4_6_8_CommonHeightShiftEquivariance
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -7120,7 +7187,7 @@ end QBDMathlib.Ch04
 
 The machine-checked proofs wire the emergent-dynamics synthesis directly to the normalized frozen-tick transition kernel, combining conditional triangle drift, quiescence, and trial-weight positivity. Discrete scheduler permutation invariance is certified in the companion Core module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Emergent Dynamics** <Ref id="4.6.9" label="§4.6.9" />.
 
-### 4.6.9.2 Type-Theoretic Validation via Lean 4 Core {#4.6.9.2}
+### 4.6.9.3 Type-Theoretic Validation via Lean 4 Core {#4.6.9.3}
 
 :::note[**Lean 4 Encoding of Emergent Dynamics via Disjoint Scheduler Permutation Invariance**]
 :::
@@ -7132,7 +7199,11 @@ Type-theoretic certification of the scheduler confluence and permutation invaria
 3.  **Scope Boundary:** Permutation invariance holds for mutually disjoint local update sets. Conflicting overlapping updates are resolved prior to execution by covariant conflict resolution.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -7273,7 +7344,8 @@ The proof proceeds by construction of the normalized Perron vector, then derives
 │   └── 4.7.4.3 Commentary: Spectral Remainders under Conditioning
 │
 └── 4.7.5 Proof: Finite-Kernel Quasi-Stationarity
-    └── 4.7.5.1 Validation: Lean 4 and Mathlib
+    ├── 4.7.5.1 Example: Alternating Survivors at Fixed Exit Risk
+    └── 4.7.5.2 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -7326,7 +7398,11 @@ Type-theoretic certification of the Perron-Frobenius quasi-stationary characteri
 3.  **Scope Boundary:** The characterization assumes a finite active state space and irreducibility of the killed substochastic matrix. Infinite-state killed chains remain outside this finite-matrix certificate.
 
 ```lean
-import QBDMathlib.Ch04.PerronExistence
+module
+
+public import QBDMathlib.Ch04.PerronExistence
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -7381,7 +7457,8 @@ theorem qsd_iff_perron (Q : Matrix X X ℝ) {root : ℝ} (positive : 0 < root)
     simpa [one] using data.left_simple p.weight (rootEq ▸ eigen)
   · intro eq
     have eigen : p.weight ᵥ* Q = root • p.weight := by rw [eq, data.left_eigen]
-    have survival : mass (p.weight ᵥ* Q) = root := by rw [eigen, mass_smul, show mass p.weight = 1 from p.total, mul_one]
+    have survival : mass (p.weight ᵥ* Q) = root := by
+      rw [eigen, mass_smul, show mass p.weight = 1 from p.total, mul_one]
     refine ⟨survival.symm ▸ positive, ?_⟩
     funext x
     unfold conditioned
@@ -7429,7 +7506,7 @@ The machine-checked proofs establish exact equivalence between quasi-stationary 
 :::info[**Stationarity and Active Communication**]
 :::
 
-A quasi-stationary law is fixed after one transition conditioned on survival, following the finite-state Perron-Frobenius characterization of absorbing discrete-time Markov chains <Cite id="A.34" label="(Darroch & Seneta, 1965)" />. Before normalization the update loses mass and preserves the direction of the probability vector. The Perron eigenvalue records the retained fraction of mass from that law. Irreducibility gives a strictly positive eigenvector and makes that normalized choice unique in the finite active class.
+A quasi-stationary law is fixed after one transition conditioned on survival, following the finite-state Perron-Frobenius characterization of absorbing discrete-time Markov chains <Cite id="A.46" label="(Darroch & Seneta, 1965)" />. Before normalization the update loses mass and preserves the direction of the probability vector. The Perron eigenvalue records the retained fraction of mass from that law. Irreducibility gives a strictly positive eigenvector and makes that normalized choice unique in the finite active class.
 
 The active set specifies what counts as killing. Its matrix records only transitions that stay inside the set, so the choice of set matters for both the eigenvector and the retained mass. In an application to timestamped graph dynamics, the matrix must be justified for the actual state variables. Establishing communication on that class is a separate premise of the application. Positivity of the right eigenvector also excludes a distinct eigenvalue for a conditioned probability.
 
@@ -7489,8 +7566,12 @@ Type-theoretic certification of the exact geometric survival law established in 
 3.  **Scope Boundary:** Exact geometric survival holds when initialized at a quasi-stationary distribution. Convergence from arbitrary initial distributions is certified in the next spectral module.
 
 ```lean
-import QBDMathlib.Ch04.L4_7_2_PerronCharacterizationQSD
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import QBDMathlib.Ch04.L4_7_2_PerronCharacterizationQSD
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -7588,9 +7669,13 @@ Type-theoretic certification of the exponential conditioned convergence bounds e
 3.  **Scope Boundary:** Exponential convergence requires primitivity of the finite killed kernel so that the spectral remainder radius lies strictly below one. Periodic irreducible chains converge only in Cesàro mean.
 
 ```lean
-import QBDMathlib.Ch04.L4_7_2_PerronCharacterizationQSD
-import Mathlib.Analysis.Matrix.GelfandRadius
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import QBDMathlib.Ch04.L4_7_2_PerronCharacterizationQSD
+public import Mathlib.Analysis.Matrix.GelfandRadius
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -7617,6 +7702,7 @@ theorem perron_projection_power (P R : Matrix X X ℝ) (proj : P * P = P)
       rw [pow_succ, Matrix.mul_assoc, right, mul_zero]
     rw [pow_succ, ih, add_mul, mul_add, mul_add, proj, left, vanish, zero_add, add_zero, ← pow_succ]
 
+omit [DecidableEq X] in
 /-- Conditioning divides out the leading mass; the TV error is controlled by the remainder. -/
 theorem conditioned_remainder_bound (ν : FiniteLaw X) {b : ℝ} (b₀ : 0 < b)
     (e : X → ℝ) (small : (∑ x, |e x|) ≤ b / 2) :
@@ -7633,8 +7719,7 @@ theorem conditioned_remainder_bound (ν : FiniteLaw X) {b : ℝ} (b₀ : 0 < b)
         (e x - ν.weight x * d) / (b + d) := by
     unfold conditioned
     rw [normal]
-    field_simp
-    <;> ring
+    field_simp; ring
   have triangle : (∑ x, |e x - ν.weight x * d|) ≤ 2 * (∑ x, |e x|) := by
     calc
       _ ≤ ∑ x, (|e x| + ν.weight x * |d|) := by
@@ -7657,6 +7742,7 @@ theorem conditioned_remainder_bound (ν : FiniteLaw X) {b : ℝ} (b₀ : 0 < b)
     _ ≤ E / (b / 2) := div_le_div_of_nonneg_left E₀ (by positivity) dlow
     _ = _ := by ring
 
+omit [DecidableEq X] in
 theorem conditional_spectral_convergence (ν : FiniteLaw X) {b η : ℝ}
     (b₀ : 0 < b) (η₀ : 0 < η) (η₁ : η < 1) (e : ℕ → X → ℝ)
     (rate : ∃ A : ℝ, 0 ≤ A ∧ ∀ t, (∑ x, |e t x|) ≤ A * η ^ t) :
@@ -7674,6 +7760,7 @@ theorem conditional_spectral_convergence (ν : FiniteLaw X) {b η : ℝ}
       div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (bound t) (by norm_num)) b₀.le
     _ = _ := by ring
 
+omit [DecidableEq X] in
 theorem conditional_spectral_convergence_all_times (ν : FiniteLaw X) {b η : ℝ}
     (b₀ : 0 < b) (η₀ : 0 < η) (η₁ : η < 1) (e : ℕ → X → ℝ)
     (rate : ∃ A : ℝ, 0 ≤ A ∧ ∀ t, (∑ x, |e t x|) ≤ A * η ^ t) :
@@ -7772,7 +7859,44 @@ The left eigenvector gives survival mass $\lambda^t$ and its sum gives the mean 
 
 Q.E.D.
 
-### 4.7.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#4.7.5.1}
+### 4.7.5.1 Example: Alternating Survivors at Fixed Exit Risk {#4.7.5.1}
+
+:::tip[**Identical Survival Tails with Convergence and Periodic Alternation**]
+:::
+
+**I. Two Active States**
+
+Take active states $a,b$ and one absorbing exit. From either active state the exit probability per tick is $1/4$. Let the remaining mass follow the rows of the active matrix
+
+$$
+Q=\tfrac34\begin{pmatrix}3/4&1/4\\1/4&3/4\end{pmatrix}.
+$$
+
+Every entry is positive. Both column sums equal $3/4$, so the uniform row $\nu=(1/2,1/2)$ satisfies $\nu Q=(3/4)\nu$. Conditioning on survival restores $\nu$ (**Finite-Kernel Quasi-Stationarity** <Ref id="4.7.1" label="§4.7.1" />).
+
+**II. Survival from a Single State**
+
+Start at $a$ and let $T$ be the first exit tick. The common row sum gives the survival tail and mean directly.
+
+$$
+\Pr_a(T>n)=(3/4)^n,\qquad
+\mathbb E_a T=\sum_{n=0}^{\infty}(3/4)^n=4.
+$$
+
+Write $p_n$ for the conditional probability of $a$ given survival through tick $n$. Dividing out the survival factor gives $p_{n+1}=3p_n/4+(1-p_n)/4$. Each tick halves the distance from equilibrium, so $p_n=1/2+2^{-(n+1)}$.
+
+**III. Forced Alternation**
+
+Keep the exit probability fixed and send every survivor to the other state. The new matrix remains irreducible and preserves the same quasi-stationary law.
+
+$$
+Q'=\tfrac34\begin{pmatrix}0&1\\1&0\end{pmatrix},
+\qquad (Q')^2=\tfrac9{16}I.
+$$
+
+The survival tail and mean stay unchanged. From $a$ the conditioned probability of $a$ now alternates between one and zero. No power has all entries positive, and the conditioned law fails to converge despite the unchanged exit risk.
+
+### 4.7.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.7.5.2}
 
 :::note[**Lean 4 Encoding of Finite-Kernel Quasi-Stationarity via Irreducible Perron and Primitive Spectral Assembly**]
 :::
@@ -7784,10 +7908,14 @@ Type-theoretic certification of the complete quasi-stationarity and conditioned 
 3.  **Scope Boundary:** The certificate assumes a finite active state space with irreducible or primitive killed transition matrix. Infinite-state or non-autonomous time-varying kernels remain outside this finite-matrix assembly.
 
 ```lean
-import QBDMathlib.Ch04.L4_7_2_PerronCharacterizationQSD
-import QBDMathlib.Ch04.L4_7_3_GeometricLifetimeQSD
-import QBDMathlib.Ch04.L4_7_4_ConditionalSpectralConvergence
-import QBDMathlib.Ch04.PrimitiveSpectralGap
+module
+
+public import QBDMathlib.Ch04.L4_7_2_PerronCharacterizationQSD
+public import QBDMathlib.Ch04.L4_7_3_GeometricLifetimeQSD
+public import QBDMathlib.Ch04.L4_7_4_ConditionalSpectralConvergence
+public import QBDMathlib.Ch04.PrimitiveSpectralGap
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -8027,10 +8155,4094 @@ This runtime transforms the static tree into a living, breathing process. Howeve
 | $H_{\max}(t)$ | Maximum active edge causal height at logical tick $t$ | [§4.6.7.1](/monograph/rules/dynamics/4.6/#4.6.7.1) |
 | $\nu$ | Unique quasi-stationary distribution (normalized left Perron eigenvector) | [§4.7.2](/monograph/rules/dynamics/4.7/#4.7.2) |
 
+{/* LEAN-LIBRARY-DEPENDENCIES:START */}
+
+---
+
+### Lean Library Dependencies
+
+The following `QBD` and `QBDMathlib` modules are transitively imported by this chapter's Lean 4 formalizations and are not already printed in full in earlier subsections of this chapter.
+
+#### `QBD.Core.Graph` (`code/lean/QBD/Core/Graph.lean`)
+
+```lean
+module
+
+@[expose] public section
+
+namespace QBD
+
+universe u
+
+/-- An ordered pair of vertices. -/
+abbrev Edge (V : Type u) := V × V
+
+/-- A directed graph on the vertex type `V`. -/
+structure DiGraph (V : Type u) where
+  Adj : V → V → Prop
+
+/-- A Boolean adjacency table on a fixed finite vertex set. -/
+abbrev FinDiGraph (n : Nat) := Edge (Fin n) → Bool
+
+def FinDiGraph.toDiGraph {n : Nat} (G : FinDiGraph n) : DiGraph (Fin n) :=
+  ⟨fun u v => G (u, v) = true⟩
+
+def DiGraph.HasEdge {V : Type u} (G : DiGraph V) (e : Edge V) : Prop := G.Adj e.1 e.2
+
+def DiGraph.Bipartite {V : Type u} (G : DiGraph V) : Prop :=
+  ∃ side : V → Bool, ∀ ⦃u v⦄, G.Adj u v → side u ≠ side v
+
+def DiGraph.TwoPath {V : Type u} (G : DiGraph V) (v w u : V) : Prop :=
+  v ≠ w ∧ w ≠ u ∧ v ≠ u ∧ G.Adj v w ∧ G.Adj w u
+
+def DiGraph.TwoCycle {V : Type u} (G : DiGraph V) (u v : V) : Prop :=
+  u ≠ v ∧ G.Adj u v ∧ G.Adj v u
+
+def DiGraph.ThreeCycle {V : Type u} (G : DiGraph V) (v w u : V) : Prop :=
+  G.TwoPath v w u ∧ G.Adj u v
+
+/-- Nonempty directed reachability for an arbitrary relation. -/
+inductive Reachable {V : Type u} (adj : V → V → Prop) : V → V → Prop where
+  | single {u v} : adj u v → Reachable adj u v
+  | tail {u v w} : Reachable adj u v → adj v w → Reachable adj u w
+
+/-- No nonempty directed walk returns to its start. -/
+def DiGraph.DAG {V : Type u} (G : DiGraph V) : Prop :=
+  ∀ v, ¬ Reachable G.Adj v v
+
+/-- The active adjacency excludes self-edges and opposite orientations. -/
+def CausalAdjacency {n : Nat} (G : FinDiGraph n) : Prop :=
+  (∀ x, G (x, x) = false) ∧ (∀ u v, G (u, v) = true → G (v, u) = false)
+
+/-- The ordered pairs of different vertices. -/
+structure OffDiagonal (N : Nat) where
+  source : Fin N
+  target : Fin N
+  different : target ≠ source
+
+abbrev LoopFreeAdjacency (N : Nat) := OffDiagonal N → Bool
+
+def OffDiagonal.reverse {N : Nat} (edge : OffDiagonal N) : OffDiagonal N :=
+  ⟨edge.target, edge.source, Ne.symm edge.different⟩
+
+/-- Replace a single coordinate of a function. -/
+def updateAt {α : Type u} {β : Type v} [DecidableEq α]
+    (f : α → β) (key : α) (value : β) : α → β :=
+  fun x => if x = key then value else f x
+
+-- The incoming neighbors of a vertex in ambient vertex order.
+def inNeighbors {N : Nat} (G : FinDiGraph N) (x : Fin N) : List (Fin N) :=
+  (List.finRange N).filter (fun y => G (y, x))
+
+-- The outgoing neighbors of a vertex in ambient vertex order.
+def outNeighbors {N : Nat} (G : FinDiGraph N) (x : Fin N) : List (Fin N) :=
+  (List.finRange N).filter (fun y => G (x, y))
+
+-- Incoming degree counts the sources of present incoming edges.
+def d_in {N : Nat} (G : FinDiGraph N) (x : Fin N) : Nat := (inNeighbors G x).length
+
+-- Outgoing degree counts the targets of present outgoing edges.
+def d_out {N : Nat} (G : FinDiGraph N) (x : Fin N) : Nat := (outNeighbors G x).length
+
+-- Total incidence degree is the sum of the incoming and outgoing degrees.
+def d_tot {N : Nat} (G : FinDiGraph N) (x : Fin N) : Nat := d_in G x + d_out G x
+
+-- An active vertex has positive total incidence degree.
+def V_act {N : Nat} (G : FinDiGraph N) (x : Fin N) : Prop := 0 < d_tot G x
+
+end QBD
+```
+
+#### `QBD.Core.Walk` (`code/lean/QBD/Core/Walk.lean`)
+
+```lean
+module
+
+public import QBD.Core.Graph
+
+@[expose] public section
+
+namespace QBD
+
+universe u
+
+theorem Reachable.trans {V : Type u} {adj : V → V → Prop} {a b c : V}
+    (first : Reachable adj a b) (second : Reachable adj b c) : Reachable adj a c := by
+  induction second with
+  | single step => exact .tail first step
+  | tail _ step ih => exact .tail ih step
+
+/-- A directed walk, including the length-zero walk at any vertex. -/
+inductive Walk {V : Type u} (G : DiGraph V) : V → V → Type u where
+  | nil (v : V) : Walk G v v
+  | cons {u v w : V} : G.Adj u v → Walk G v w → Walk G u w
+
+namespace Walk
+
+variable {V : Type u} {G : DiGraph V} {u v w : V}
+
+def length : {a b : V} → Walk G a b → Nat
+  | _, _, .nil _ => 0
+  | _, _, .cons _ rest => rest.length + 1
+
+def vertices : {a b : V} → Walk G a b → List V
+  | _, _, .nil x => [x]
+  | x, _, .cons _ rest => x :: rest.vertices
+
+def edges : {a b : V} → Walk G a b → List (Edge V)
+  | _, _, .nil _ => []
+  | x, _, @cons _ _ _ y _ _ rest => (x, y) :: rest.edges
+
+theorem edge_adj (path : Walk G u v) {e : Edge V} (member : e ∈ path.edges) :
+    G.Adj e.1 e.2 := by
+  induction path with
+  | nil => simp [edges] at member
+  | cons step rest ih =>
+    rcases List.mem_cons.mp member with rfl | tail
+    · exact step
+    · exact ih tail
+
+theorem length_edges (path : Walk G u v) : path.edges.length = path.length := by
+  induction path with
+  | nil => rfl
+  | cons step rest ih => simp [edges, length, ih]
+
+def append : {a b c : V} → Walk G a b → Walk G b c → Walk G a c
+  | _, _, _, .nil _, second => second
+  | _, _, _, .cons step rest, second => .cons step (rest.append second)
+
+theorem length_append (first : Walk G u v) (second : Walk G v w) :
+    (first.append second).length = first.length + second.length := by
+  induction first with
+  | nil => simp [append, length]
+  | cons step rest ih => simp only [append, length, ih]; omega
+
+def snoc (p : Walk G u v) (step : G.Adj v w) : Walk G u w :=
+  p.append (.cons step (.nil w))
+
+@[simp] theorem length_snoc (p : Walk G u v) (step : G.Adj v w) :
+    (p.snoc step).length = p.length + 1 := by simp [snoc, length_append, length]
+
+theorem vertices_length (p : Walk G u v) : p.vertices.length = p.length + 1 := by
+  induction p with
+  | nil => rfl
+  | cons _ _ ih => simp [vertices, length, ih]
+
+theorem start_mem (p : Walk G u v) : u ∈ p.vertices := by cases p <;> exact List.mem_cons_self ..
+
+theorem end_mem (p : Walk G u v) : v ∈ p.vertices := by
+  induction p with
+  | nil => exact List.mem_cons_self ..
+  | cons _ _ ih => exact List.mem_cons_of_mem _ ih
+
+theorem exists_snoc (p : Walk G u v) :
+    (∃ eq : u = v, p = (eq ▸ Walk.nil u : Walk G u v)) ∨
+      ∃ (mid : V) (q : Walk G u mid) (step : G.Adj mid v), p = q.snoc step := by
+  induction p with
+  | nil => exact Or.inl ⟨rfl, rfl⟩
+  | cons first rest ih =>
+    rcases ih with ⟨eq, rfl⟩ | ⟨mid, q, step, rfl⟩
+    · cases eq
+      exact Or.inr ⟨_, .nil _, first, rfl⟩
+    · exact Or.inr ⟨mid, .cons first q, step, rfl⟩
+
+def map {H : DiGraph V} (includeEdge : ∀ ⦃a b⦄, G.Adj a b → H.Adj a b) :
+    {a b : V} → Walk G a b → Walk H a b
+  | _, _, .nil x => .nil x
+  | _, _, .cons step rest => .cons (includeEdge step) (map includeEdge rest)
+
+theorem length_map {H : DiGraph V} (includeEdge : ∀ ⦃a b⦄, G.Adj a b → H.Adj a b)
+    (p : Walk G u v) : (p.map includeEdge).length = p.length := by
+  induction p with
+  | nil => rfl
+  | cons _ rest ih => exact congrArg (· + 1) ih
+
+theorem vertices_map {H : DiGraph V} (includeEdge : ∀ ⦃a b⦄, G.Adj a b → H.Adj a b)
+    (p : Walk G u v) : (p.map includeEdge).vertices = p.vertices := by
+  induction p with
+  | nil => rfl
+  | cons _ rest ih => exact congrArg (_ :: ·) ih
+
+def reverse (symm : ∀ ⦃a b⦄, G.Adj a b → G.Adj b a) : {a b : V} → Walk G a b → Walk G b a
+  | _, _, .nil x => .nil x
+  | _, _, .cons step rest => (reverse symm rest).snoc (symm step)
+
+theorem predecessor (p : Walk G u v) {z : V} (visited : z ∈ p.vertices) (notStart : z ≠ u) :
+    ∃ x ∈ p.vertices, G.Adj x z := by
+  induction p with
+  | nil => exact False.elim (notStart (List.mem_singleton.mp visited))
+  | @cons a b c step rest ih =>
+    have tail := (List.mem_cons.mp visited).resolve_left notStart
+    by_cases atHead : z = b
+    · exact ⟨a, List.mem_cons_self .., atHead.symm ▸ step⟩
+    · obtain ⟨x, inside, edge⟩ := ih tail atHead
+      exact ⟨x, List.mem_cons_of_mem _ inside, edge⟩
+
+theorem vertices_snoc (p : Walk G u v) (step : G.Adj v w) :
+    (p.snoc step).vertices = p.vertices ++ [w] := by
+  induction p with
+  | nil => rfl
+  | cons _ _ ih => simp only [snoc, append, vertices, List.cons_append]; exact congrArg (_ :: ·) (ih step)
+
+theorem closed_predecessor (p : Walk G u u) (positive : 0 < p.length) {z : V}
+    (visited : z ∈ p.vertices) : ∃ x ∈ p.vertices, G.Adj x z := by
+  by_cases equal : z = u
+  · subst z
+    rcases p.exists_snoc with ⟨eq, rfl⟩ | ⟨x, q, step, rfl⟩
+    · exact False.elim (Nat.lt_irrefl 0 positive)
+    · exact ⟨x, by rw [vertices_snoc]; exact List.mem_append_left _ q.end_mem, step⟩
+  · exact p.predecessor visited equal
+
+theorem suffix (p : Walk G u v) {z : V} (visited : z ∈ p.vertices) : Nonempty (Walk G z v) := by
+  induction p with
+  | nil => obtain rfl := List.mem_singleton.mp visited; exact ⟨.nil _⟩
+  | cons step rest ih =>
+    rcases List.mem_cons.mp visited with rfl | tail
+    · exact ⟨.cons step rest⟩
+    · exact ih tail
+
+theorem simple_suffix (p : Walk G u v) (simple : p.vertices.Nodup) {z : V} (visited : z ∈ p.vertices) :
+    ∃ q : Walk G z v, q.vertices.Nodup := by
+  induction p with
+  | nil => obtain rfl := List.mem_singleton.mp visited; exact ⟨.nil _, simple⟩
+  | cons step rest ih =>
+    rcases List.mem_cons.mp visited with rfl | tail
+    · exact ⟨.cons step rest, simple⟩
+    · exact ih (List.nodup_cons.mp simple).2 tail
+
+theorem simple_prefix (p : Walk G u v) (simple : p.vertices.Nodup) {z : V} (visited : z ∈ p.vertices) :
+    ∃ q : Walk G u z, q.vertices.Nodup ∧ q.vertices ⊆ p.vertices := by
+  induction p with
+  | nil => obtain rfl := List.mem_singleton.mp visited; exact ⟨.nil _, simple, fun _ h => h⟩
+  | cons step rest ih =>
+    rcases List.mem_cons.mp visited with rfl | tail
+    · exact ⟨.nil _, by simp [vertices], fun _ h => List.mem_singleton.mp h ▸ List.mem_cons_self ..⟩
+    · obtain ⟨q, distinct, sub⟩ := ih (List.nodup_cons.mp simple).2 tail
+      refine ⟨.cons step q, List.nodup_cons.mpr ⟨fun h => (List.nodup_cons.mp simple).1 (sub h), distinct⟩, ?_⟩
+      intro a member
+      exact (List.mem_cons.mp member).elim (fun eq => List.mem_cons.mpr (Or.inl eq))
+        (fun h => List.mem_cons_of_mem _ (sub h))
+
+theorem exists_simple (p : Walk G u v) : ∃ q : Walk G u v, q.vertices.Nodup := by
+  classical
+  induction p with
+  | nil => exact ⟨.nil _, by simp [vertices]⟩
+  | @cons a b c step _ ih =>
+    obtain ⟨q, distinct⟩ := ih
+    by_cases repeated : a ∈ q.vertices
+    · exact q.simple_suffix distinct repeated
+    · exact ⟨.cons step q, List.nodup_cons.mpr ⟨repeated, distinct⟩⟩
+
+def IsSimple (path : Walk G u v) : Prop := path.vertices.Nodup
+
+/-- The endpoint is repeated once to close the walk. -/
+def IsCycle (path : Walk G u u) : Prop := 0 < path.length ∧ path.vertices.dropLast.Nodup
+
+theorem reachable_of_positive_length (path : Walk G u v) (positive : 0 < path.length) :
+    Reachable G.Adj u v := by
+  induction path with
+  | nil => exact False.elim (Nat.lt_irrefl 0 positive)
+  | cons step rest ih =>
+    cases rest with
+    | nil => exact .single step
+    | cons next tail => exact (.single step : Reachable G.Adj _ _).trans (ih (Nat.zero_lt_succ _))
+
+theorem exists_positive_walk (path : Reachable G.Adj u v) :
+    ∃ walk : Walk G u v, 0 < walk.length := by
+  induction path with
+  | single step => exact ⟨.cons step (.nil _), Nat.zero_lt_succ _⟩
+  | tail _ step ih =>
+    obtain ⟨walk, _⟩ := ih
+    refine ⟨walk.append (.cons step (.nil _)), ?_⟩
+    rw [length_append]
+    exact Nat.zero_lt_succ _
+
+theorem dag_iff_no_closed_walk : G.DAG ↔ ∀ x (walk : Walk G x x), walk.length = 0 := by
+  constructor
+  · intro dag x walk
+    by_cases zero : walk.length = 0
+    · exact zero
+    · exact False.elim (dag x (walk.reachable_of_positive_length (Nat.zero_lt_of_ne_zero zero)))
+  · intro noClosedWalk x reachable
+    obtain ⟨walk, positive⟩ := exists_positive_walk reachable
+    rw [noClosedWalk x walk] at positive
+    exact Nat.lt_irrefl 0 positive
+
+theorem no_cycle_in_dag (dag : G.DAG) (walk : Walk G u u) : ¬ walk.IsCycle :=
+  fun cycle => dag u (walk.reachable_of_positive_length cycle.1)
+
+end Walk
+
+end QBD
+```
+
+#### `QBD.Core.EdgePath` (`code/lean/QBD/Core/EdgePath.lean`)
+
+```lean
+module
+
+public import QBD.Core.Walk
+
+@[expose] public section
+
+namespace QBD
+
+universe u
+
+variable {V : Type u}
+
+/-- Ordered edge lists retain the endpoints of a directed walk. -/
+def DirectedEdgePath (E : Edge V → Prop) (start finish : V) : List (Edge V) → Prop
+  | [] => start = finish
+  | e :: rest => E e ∧ e.1 = start ∧ DirectedEdgePath E e.2 finish rest
+
+instance directedEdgePathDecidable [DecidableEq V] (E : Edge V → Prop) [DecidablePred E]
+    (start finish : V) (path : List (Edge V)) : Decidable (DirectedEdgePath E start finish path) :=
+  match path with
+  | [] => inferInstanceAs (Decidable (start = finish))
+  | e :: rest =>
+    letI := directedEdgePathDecidable E e.2 finish rest
+    inferInstanceAs (Decidable (E e ∧ e.1 = start ∧ DirectedEdgePath E e.2 finish rest))
+
+def IsEdgePathMonotone (height : Edge V → Nat) (path : List (Edge V)) : Prop :=
+  path.Pairwise (fun e next => height e < height next)
+
+def IsAdjacentHeightIncreasing (height : Edge V → Nat) : List (Edge V) → Prop
+  | [] => True
+  | [_] => True
+  | e :: next :: rest => height e < height next ∧ IsAdjacentHeightIncreasing height (next :: rest)
+
+def IsSimple (start : V) (path : List (Edge V)) : Prop := (start :: path.map Prod.snd).Nodup
+
+instance [DecidableEq V] (start : V) (path : List (Edge V)) : Decidable (IsSimple start path) :=
+  inferInstanceAs (Decidable (start :: path.map Prod.snd).Nodup)
+
+def edgesFrom (start : V) : List V → List (Edge V)
+  | [] => []
+  | next :: rest => (start, next) :: edgesFrom next rest
+
+def cycleEdges : List V → List (Edge V)
+  | [] => []
+  | start :: rest => edgesFrom start (rest ++ [start])
+
+def IsSimpleCycle (E : Edge V → Prop) (vertices : List V) : Prop :=
+  vertices ≠ [] ∧ vertices.Nodup ∧ ∀ e ∈ cycleEdges vertices, E e
+
+instance [DecidableEq V] (E : Edge V → Prop) [DecidablePred E] (vertices : List V) :
+    Decidable (IsSimpleCycle E vertices) := by
+  unfold IsSimpleCycle
+  infer_instance
+
+theorem DirectedEdgePath.append {E : Edge V → Prop} {a b c : V} {p q : List (Edge V)}
+    (first : DirectedEdgePath E a b p) (second : DirectedEdgePath E b c q) :
+    DirectedEdgePath E a c (p ++ q) := by
+  induction p generalizing a with
+  | nil => exact (show a = b from first) ▸ second
+  | cons e rest ih => exact ⟨first.1, first.2.1, ih first.2.2⟩
+
+theorem DirectedEdgePath.edgesFrom_rebuild {E : Edge V → Prop} {a b : V} {path : List (Edge V)}
+    (directed : DirectedEdgePath E a b path) : edgesFrom a (path.map Prod.snd) = path := by
+  induction path generalizing a with
+  | nil => rfl
+  | cons e rest ih =>
+    obtain ⟨_, source, tail⟩ := directed
+    rw [← source]
+    change (e.1, e.2) :: edgesFrom e.2 (rest.map Prod.snd) = e :: rest
+    rw [ih tail]
+
+theorem Walk.directedEdgePath {G : DiGraph V} {a b : V} (walk : Walk G a b) :
+    DirectedEdgePath G.HasEdge a b walk.edges := by
+  induction walk with
+  | nil => rfl
+  | cons step rest ih => exact ⟨step, rfl, ih⟩
+
+theorem Reachable.prepend {R : V → V → Prop} {a b c : V} (step : R a b)
+    (rest : Reachable R b c) : Reachable R a c := (Reachable.single step).trans rest
+
+theorem Reachable.first {R : V → V → Prop} {a b : V} (path : Reachable R a b) : ∃ x, R a x := by
+  induction path with
+  | single edge => exact ⟨_, edge⟩
+  | tail _ _ ih => exact ih
+
+/-- A nonempty relation chain with its number of steps. -/
+inductive RelationChain (R : V → V → Prop) : Nat → V → V → Prop where
+  | one {a b} : R a b → RelationChain R 1 a b
+  | cons {a b c m} : R a b → RelationChain R m b c → RelationChain R (m + 1) a c
+
+theorem RelationChain.toReachable {R : V → V → Prop} {m : Nat} {a b : V}
+    (chain : RelationChain R m a b) : Reachable R a b := by
+  induction chain with
+  | one edge => exact .single edge
+  | cons edge _ ih => exact .prepend edge ih
+
+theorem RelationChain.snoc {R : V → V → Prop} {m : Nat} {a b c : V}
+    (chain : RelationChain R m a b) (edge : R b c) : RelationChain R (m + 1) a c := by
+  induction chain with
+  | one first => exact .cons first (.one edge)
+  | cons first _ ih => exact .cons first (ih edge)
+
+theorem Reachable.toChain {R : V → V → Prop} {a b : V} (path : Reachable R a b) :
+    ∃ m, RelationChain R m a b := by
+  induction path with
+  | single edge => exact ⟨1, .one edge⟩
+  | tail _ edge ih =>
+    obtain ⟨m, initial⟩ := ih
+    exact ⟨m + 1, initial.snoc edge⟩
+
+end QBD
+```
+
+#### `QBD.Core.Finite` (`code/lean/QBD/Core/Finite.lean`)
+
+```lean
+module
+
+public import QBD.Core.Graph
+
+@[expose] public section
+
+namespace QBD
+
+universe u
+
+/-- Enumerate all lists of entries from a finite alphabet up to a length bound. -/
+def boundedLists {α : Type u} (alphabet : List α) : Nat → List (List α)
+  | 0 => [[]]
+  | bound + 1 => [] :: alphabet.flatMap (fun a => (boundedLists alphabet bound).map (a :: ·))
+
+theorem mem_boundedLists {n bound : Nat} {xs : List (Fin n)} (length : xs.length ≤ bound) :
+    xs ∈ boundedLists (List.finRange n) bound := by
+  induction bound generalizing xs with
+  | zero => simp [List.length_eq_zero_iff.mp (Nat.eq_zero_of_le_zero length), boundedLists]
+  | succ bound ih =>
+    cases xs with
+    | nil => simp [boundedLists]
+    | cons v rest =>
+      exact List.mem_cons_of_mem _ (List.mem_flatMap.mpr ⟨v, List.mem_finRange v,
+        List.mem_map.mpr ⟨rest, ih (by simpa using length), rfl⟩⟩)
+
+theorem nodup_fin_length {n : Nat} {xs : List (Fin n)} (distinct : xs.Nodup) : xs.length ≤ n := by
+  simpa using distinct.length_le_of_subset (fun v _ => List.mem_finRange v)
+
+instance finForallDecidable {n : Nat} (P : Fin n → Prop) [DecidablePred P] : Decidable (∀ v, P v) :=
+  decidable_of_iff (∀ v ∈ List.finRange n, P v)
+    ⟨fun all v => all v (List.mem_finRange v), fun all v _ => all v⟩
+
+-- Compress the indices of `Fin (n + 1)` after removing one index.
+def removeIndex {n : Nat} (hole x : Fin (n + 1)) (different : x ≠ hole) : Fin n :=
+  if below : x.val < hole.val then ⟨x.val, Nat.lt_of_lt_of_le below (Nat.le_of_lt_succ hole.isLt)⟩
+  else ⟨x.val - 1, by
+    have ne : x.val ≠ hole.val := fun eq => different (Fin.ext eq)
+    have bound := x.isLt
+    omega⟩
+
+-- Expand a compressed index, skipping the removed index.
+def insertIndex {n : Nat} (hole : Fin (n + 1)) (x : Fin n) : Fin (n + 1) :=
+  if x.val < hole.val then ⟨x.val, by omega⟩ else ⟨x.val + 1, by omega⟩
+
+-- The expanded index lies outside the hole.
+/-- The retained index is below the hole or its successor is strictly above it. -/
+theorem insertIndex_ne {n : Nat} (hole : Fin (n + 1)) (x : Fin n) :
+    insertIndex hole x ≠ hole := by
+  intro eq
+  have values := congrArg Fin.val eq
+  unfold insertIndex at values
+  split at values <;> simp only at values <;> omega
+
+-- Expansion recovers every original index other than the hole.
+/-- Compression subtracts one only above the deleted index, where expansion adds it back. -/
+private theorem insert_removeIndex {n : Nat} (hole x : Fin (n + 1)) (different : x ≠ hole) :
+    insertIndex hole (removeIndex hole x different) = x := by
+  have ne : x.val ≠ hole.val := fun eq => different (Fin.ext eq)
+  apply Fin.ext
+  unfold removeIndex
+  split <;> rename_i side
+  · unfold insertIndex
+    simp only [ite_eq_left side]
+  · have notBelow : ¬ x.val - 1 < hole.val := by omega
+    unfold insertIndex
+    simp only [ite_eq_right notBelow]
+    omega
+
+-- Compression recovers the index used to expand outside the hole.
+/-- Expanding and then deleting the skipped index leaves a compressed index unchanged. -/
+private theorem remove_insertIndex {n : Nat} (hole : Fin (n + 1)) (x : Fin n) :
+    removeIndex hole (insertIndex hole x) (insertIndex_ne hole x) = x := by
+  apply Fin.ext
+  by_cases below : x.val < hole.val
+  · have expandedBelow : (insertIndex hole x).val < hole.val := by
+      simpa only [insertIndex, ite_eq_left below] using below
+    rw [removeIndex, dite_eq_left expandedBelow]
+    simp only [insertIndex, ite_eq_left below]
+  · have expandedNotBelow : ¬ (insertIndex hole x).val < hole.val := by
+      simp only [insertIndex, ite_eq_right below]
+      omega
+    rw [removeIndex, dite_eq_right expandedNotBelow]
+    change (insertIndex hole x).val - 1 = x.val
+    simp only [insertIndex, ite_eq_right below]
+    omega
+
+-- Injecting into a finite index type cannot increase its cardinality.
+/-- Delete the last source index and its image, then apply induction on the target size. -/
+theorem injective_history_capacity {h M : Nat} (encode : Fin h → Fin M)
+    (injective : ∀ ⦃i j⦄, encode i = encode j → i = j) : h ≤ M := by
+  induction M generalizing h with
+  | zero =>
+    cases h with
+    | zero => exact Nat.le_refl _
+    | succ h => exact Fin.elim0 (encode ⟨0, Nat.zero_lt_succ h⟩)
+  | succ M ih =>
+    cases h with
+    | zero => exact Nat.zero_le _
+    | succ h =>
+      let hole := encode (Fin.last h)
+      have avoids (i : Fin h) : encode i.castSucc ≠ hole := by
+        intro eq
+        have same := congrArg Fin.val (injective eq)
+        exact (Nat.ne_of_lt i.isLt) same
+      let reduced (i : Fin h) := removeIndex hole (encode i.castSucc) (avoids i)
+      have reducedInjective : ∀ ⦃i j⦄, reduced i = reduced j → i = j := by
+        intro i j eq
+        have expanded := congrArg (insertIndex hole) eq
+        change insertIndex hole (removeIndex hole _ _) = insertIndex hole (removeIndex hole _ _) at expanded
+        rw [insert_removeIndex, insert_removeIndex] at expanded
+        have same := congrArg Fin.val (injective expanded)
+        exact Fin.ext same
+      exact Nat.succ_le_succ (ih reduced reducedInjective)
+
+-- Pigeonhole collisions can be given in increasing observation order.
+/-- If all distinct indices had distinct images, capacity would imply `m + 1 ≤ m`. -/
+theorem finite_pigeonhole (m : Nat) (f : Fin (m + 1) → Fin m) :
+    ∃ i j, i < j ∧ f i = f j := by
+  classical
+  by_cases collision : ∃ i j, i < j ∧ f i = f j
+  · exact collision
+  · have injective : ∀ ⦃i j⦄, f i = f j → i = j := by
+      intro i j same
+      rcases Nat.lt_trichotomy i.val j.val with before | equal | after
+      · exact False.elim (collision ⟨i, j, before, same⟩)
+      · exact Fin.ext equal
+      · exact False.elim (collision ⟨j, i, after, same.symm⟩)
+    exact False.elim ((Nat.not_succ_le_self m) (injective_history_capacity f injective))
+
+-- Row-major indexing of a product of two finite index types.
+def productIndex {m n : Nat} (row : Fin m) (column : Fin n) : Fin (m * n) :=
+  ⟨row.val * n + column.val, by
+    have up := Nat.mul_le_mul_right n (Nat.succ_le_of_lt row.isLt)
+    rw [Nat.succ_mul] at up
+    omega⟩
+
+-- Quotient and remainder recover both coordinates of a product index.
+/-- The column is strictly less than the row width, so it cannot carry into the row. -/
+private theorem productIndex_injective {m n : Nat} {a c : Fin m} {b d : Fin n}
+    (equal : productIndex a b = productIndex c d) : a = c ∧ b = d := by
+  have positive := Nat.lt_of_le_of_lt (Nat.zero_le _) b.isLt
+  have values : a.val * n + b.val = c.val * n + d.val := congrArg Fin.val equal
+  have columns := congrArg (· % n) values
+  rw [Nat.mul_add_mod_self_right, Nat.mul_add_mod_self_right,
+    Nat.mod_eq_of_lt b.isLt, Nat.mod_eq_of_lt d.isLt] at columns
+  refine ⟨Fin.ext ?_, Fin.ext columns⟩
+  have rows := congrArg (· / n) values
+  rw [Nat.add_comm (a.val * n), Nat.add_comm (c.val * n),
+    Nat.add_mul_div_right _ _ positive, Nat.add_mul_div_right _ _ positive,
+    Nat.div_eq_of_lt b.isLt, Nat.div_eq_of_lt d.isLt, Nat.zero_add, Nat.zero_add] at rows
+  exact rows
+
+/-- More observations than an injective finite state code can represent force recurrence. -/
+theorem finite_trajectory_recurrence {S : Type u} (m : Nat) (encode : S → Fin m)
+    (injective : ∀ ⦃a b⦄, encode a = encode b → a = b) (trajectory : Fin (m + 1) → S) :
+    ∃ i j, i < j ∧ trajectory i = trajectory j := by
+  obtain ⟨i, j, ordered, collision⟩ := finite_pigeonhole m (fun t => encode (trajectory t))
+  exact ⟨i, j, ordered, injective collision⟩
+
+-- The two endpoints determine an off-diagonal pair.
+/-- Proofs of different endpoints identify the same edge once its endpoints agree. -/
+private theorem offDiagonal_ext {N : Nat} {a b : OffDiagonal N}
+    (source : a.source = b.source) (target : a.target = b.target) : a = b := by
+  cases a
+  cases b
+  cases source
+  cases target
+  rfl
+
+-- Index each source row by the targets remaining after removing its diagonal entry.
+def offDiagonalIndex : {N : Nat} → OffDiagonal N → Fin (N * (N - 1))
+  | 0, edge => Fin.elim0 edge.source
+  | _n + 1, edge => productIndex edge.source (removeIndex edge.source edge.target edge.different)
+
+-- Recover the source and the target from an off-diagonal coordinate.
+def offDiagonalAt : {N : Nat} → Fin (N * (N - 1)) → OffDiagonal N
+  | 0, i => Fin.elim0 i
+  | n + 1, i =>
+    have positive : 0 < n := by
+      have bound := i.isLt
+      change i.val < (n + 1) * n at bound
+      by_cases zero : n = 0
+      · simp [zero] at bound
+      · omega
+    let source : Fin (n + 1) := ⟨i.val / n, (Nat.div_lt_iff_lt_mul positive).2 i.isLt⟩
+    let column : Fin n := ⟨i.val % n, Nat.mod_lt _ positive⟩
+    ⟨source, insertIndex source column, insertIndex_ne source column⟩
+
+-- Every ordered pair is recovered from its coordinate.
+/-- Quotient and remainder recover the compressed position, then expansion skips the diagonal. -/
+theorem offDiagonal_at_index {N : Nat} (edge : OffDiagonal N) :
+    offDiagonalAt (offDiagonalIndex edge) = edge := by
+  cases N with
+  | zero => exact Fin.elim0 edge.source
+  | succ n =>
+    obtain ⟨source, target, different⟩ := edge
+    let column := removeIndex source target different
+    have positive := Nat.lt_of_le_of_lt (Nat.zero_le _) column.isLt
+    have row : (source.val * n + column.val) / n = source.val := by
+      rw [Nat.add_comm, Nat.add_mul_div_right _ _ positive, Nat.div_eq_of_lt column.isLt, Nat.zero_add]
+    have col : (source.val * n + column.val) % n = column.val := Nat.mul_add_mod_of_lt column.isLt
+    have sameSource : (offDiagonalAt (offDiagonalIndex ⟨source, target, different⟩)).source = source :=
+      Fin.ext row
+    have sameColumn : (⟨(source.val * n + column.val) % n, Nat.mod_lt _ positive⟩ : Fin n) = column :=
+      Fin.ext col
+    have sameTarget : (offDiagonalAt (offDiagonalIndex ⟨source, target, different⟩)).target = target := by
+      change insertIndex (offDiagonalAt (offDiagonalIndex ⟨source, target, different⟩)).source
+        ⟨(source.val * n + column.val) % n, Nat.mod_lt _ positive⟩ = target
+      rw [sameSource, sameColumn, insert_removeIndex]
+    exact offDiagonal_ext sameSource sameTarget
+
+-- Every coordinate is recovered from its ordered pair.
+/-- Deleting the expanded target position recovers the remainder in the division algorithm. -/
+theorem offDiagonal_index_at {N : Nat} (i : Fin (N * (N - 1))) :
+    offDiagonalIndex (offDiagonalAt i) = i := by
+  cases N with
+  | zero => exact Fin.elim0 i
+  | succ n =>
+    have positive : 0 < n := by
+      have bound := i.isLt
+      change i.val < (n + 1) * n at bound
+      by_cases zero : n = 0
+      · simp [zero] at bound
+      · omega
+    let source := (offDiagonalAt i).source
+    let column : Fin n := ⟨i.val % n, Nat.mod_lt _ positive⟩
+    change productIndex source (removeIndex source (insertIndex source column) (insertIndex_ne _ _)) = i
+    rw [remove_insertIndex]
+    apply Fin.ext
+    change i.val / n * n + i.val % n = i.val
+    rw [Nat.mul_comm, Nat.add_comm, Nat.mod_add_div]
+
+-- Encode a finite Boolean vector by adding the last bit as the least significant digit.
+def bitVectorCode : (n : Nat) → (Fin n → Bool) → Fin (2 ^ n)
+  | 0, _ => ⟨0, by decide⟩
+  | n + 1, bits =>
+    let earlier := bitVectorCode n (fun i => bits i.castSucc)
+    let digit := (bits (Fin.last n)).toNat
+    ⟨2 * earlier.val + digit, by
+      have digitBound : digit < 2 := by
+        dsimp [digit]
+        cases bits (Fin.last n) <;> decide
+      have prefixBound := earlier.isLt
+      rw [Nat.pow_succ, Nat.mul_comm (2 ^ n)]
+      omega⟩
+
+-- Boolean vector codes distinguish all coordinates.
+/-- Equality of codes gives equality of the final bit and of the two prefix codes. -/
+private theorem bitVectorCode_injective (n : Nat) {a b : Fin n → Bool}
+    (same : bitVectorCode n a = bitVectorCode n b) : a = b := by
+  induction n with
+  | zero => funext i; exact Fin.elim0 i
+  | succ n ih =>
+    have values := congrArg Fin.val same
+    change 2 * (bitVectorCode n (fun i => a i.castSucc)).val + (a (Fin.last n)).toNat =
+      2 * (bitVectorCode n (fun i => b i.castSucc)).val + (b (Fin.last n)).toNat at values
+    have digitBound (digit : Bool) : digit.toNat < 2 := by cases digit <;> decide
+    have aDigit := digitBound (a (Fin.last n))
+    have bDigit := digitBound (b (Fin.last n))
+    have digits : (a (Fin.last n)).toNat = (b (Fin.last n)).toNat := by omega
+    have sameLast : a (Fin.last n) = b (Fin.last n) := by
+      revert digits
+      cases a (Fin.last n) <;> cases b (Fin.last n) <;> decide
+    have sameEarlier : (bitVectorCode n (fun i => a i.castSucc)).val =
+        (bitVectorCode n (fun i => b i.castSucc)).val := by omega
+    have prefixes := ih (Fin.ext sameEarlier)
+    funext i
+    exact Fin.lastCases sameLast (fun j => congrFun prefixes j) i
+
+/-- Encode each off-diagonal adjacency bit into a finite state index. -/
+def loopFreeAdjacencyCode (N : Nat) (adjacency : LoopFreeAdjacency N) : Fin (2 ^ (N * (N - 1))) :=
+  bitVectorCode _ (fun i => adjacency (offDiagonalAt i))
+
+theorem loopFreeAdjacencyCode_injective {N : Nat} {a b : LoopFreeAdjacency N}
+    (equal : loopFreeAdjacencyCode N a = loopFreeAdjacencyCode N b) : a = b := by
+  funext edge
+  have bits := congrFun (bitVectorCode_injective _ equal) (offDiagonalIndex edge)
+  simpa only [offDiagonal_at_index] using bits
+
+-- The active ordered pairs of an adjacency, listed in coordinate order.
+def activeEdges {N : Nat} (adjacency : LoopFreeAdjacency N) : List (OffDiagonal N) :=
+  (List.ofFn (fun i : Fin (N * (N - 1)) => offDiagonalAt i)).filter adjacency
+
+-- Count the active ordered pairs at a snapshot.
+def edgeCount {N : Nat} (adjacency : LoopFreeAdjacency N) : Nat := (activeEdges adjacency).length
+
+-- An active edge excludes the reversed edge at the same snapshot.
+def AsymmetricAdjacency {N : Nat} (adjacency : LoopFreeAdjacency N) : Prop :=
+  ∀ edge, adjacency edge = true → adjacency edge.reverse = false
+
+-- The active list is duplicate-free and contains precisely the present edges.
+/-- The off-diagonal coordinates enumerate distinct edges, and filtering preserves distinctness. -/
+private theorem activeEdges_spec {N : Nat} (adjacency : LoopFreeAdjacency N) :
+    (activeEdges adjacency).Nodup ∧ ∀ edge, edge ∈ activeEdges adjacency ↔ adjacency edge = true := by
+  constructor
+  · have allDistinct : (List.ofFn (fun i : Fin (N * (N - 1)) => offDiagonalAt i)).Nodup := by
+      apply List.nodup_iff_eq_of_getElem_eq.2
+      intro i j hi hj eq
+      simp only [List.getElem_ofFn] at eq
+      have indices := congrArg offDiagonalIndex eq
+      rw [offDiagonal_index_at, offDiagonal_index_at] at indices
+      exact congrArg Fin.val indices
+    exact allDistinct.filter _
+  · intro edge
+    unfold activeEdges
+    rw [List.mem_filter]
+    refine ⟨And.right, fun present => ⟨?_, present⟩⟩
+    exact List.mem_ofFn.2 ⟨offDiagonalIndex edge, offDiagonal_at_index edge⟩
+
+-- An asymmetric loop-free graph uses at most half the off-diagonal pairs.
+/-- Assign each active edge both its own coordinate and the unused reverse coordinate.
+    Asymmetry separates the two classes, and reversal is injective. -/
+theorem asymmetric_adjacency_edge_bound {N : Nat} (adjacency : LoopFreeAdjacency N)
+    (asymmetric : AsymmetricAdjacency adjacency) :
+    2 * edgeCount adjacency ≤ N * (N - 1) ∧ edgeCount adjacency ≤ N * (N - 1) / 2 := by
+  let edges := activeEdges adjacency
+  let count := edgeCount adjacency
+  have posInList (i : Fin (2 * count)) : i.val / 2 < edges.length := by
+    change i.val / 2 < count
+    have bound := i.isLt
+    omega
+  let edgeAt (i : Fin (2 * count)) := edges[i.val / 2]'(posInList i)
+  let oriented (i : Fin (2 * count)) := if i.val % 2 = 0 then edgeAt i else (edgeAt i).reverse
+  have present (i : Fin (2 * count)) : adjacency (edgeAt i) = true :=
+    (activeEdges_spec adjacency).2 _ |>.1 (List.getElem_mem (posInList i))
+  have sameEdgeIndex {i j : Fin (2 * count)} (eq : edgeAt i = edgeAt j) : i.val / 2 = j.val / 2 :=
+    (activeEdges_spec adjacency).1.eq_of_getElem_eq (posInList i) (posInList j) eq
+  have sameOrientation {i j : Fin (2 * count)} (eq : oriented i = oriented j) : i = j := by
+    have orientation (k : Fin (2 * count)) : adjacency (oriented k) = decide (k.val % 2 = 0) := by
+      by_cases even : k.val % 2 = 0
+      · simpa [oriented, even] using present k
+      · simpa [oriented, even] using asymmetric (edgeAt k) (present k)
+    have parityTest := congrArg adjacency eq
+    rw [orientation, orientation] at parityTest
+    have parity : i.val % 2 = j.val % 2 := by
+      by_cases even : i.val % 2 = 0 <;> by_cases other : j.val % 2 = 0 <;>
+        simp [even, other] at parityTest <;> omega
+    have original : edgeAt i = edgeAt j := by
+      by_cases even : i.val % 2 = 0
+      · have other : j.val % 2 = 0 := parity ▸ even
+        simpa [oriented, even, other] using eq
+      · have other : ¬ j.val % 2 = 0 := parity ▸ even
+        have reversed : (edgeAt i).reverse = (edgeAt j).reverse := by
+          simpa [oriented, even, other] using eq
+        exact congrArg OffDiagonal.reverse reversed
+    have positions := sameEdgeIndex original
+    apply Fin.ext
+    omega
+  have doubled : 2 * count ≤ N * (N - 1) :=
+    injective_history_capacity (fun i => offDiagonalIndex (oriented i)) (by
+      intro i j eq
+      exact sameOrientation (by simpa only [offDiagonal_at_index] using congrArg offDiagonalAt eq))
+  exact ⟨doubled, (Nat.le_div_iff_mul_le (by decide : 0 < 2)).2
+    (by rwa [Nat.mul_comm count 2])⟩
+
+-- An unordered pair of distinct vertices, represented in canonical increasing order.
+structure OrderedPair (N : Nat) where
+  source : Fin N
+  target : Fin N
+  ordered : source.val < target.val
+
+-- Enumerate all strictly increasing vertex pairs in `Fin N`.
+def orderedPairs : (N : Nat) → List (OrderedPair N)
+  | 0 => []
+  | n + 1 =>
+    (orderedPairs n).map (fun p => ⟨p.source.castSucc, p.target.castSucc, p.ordered⟩) ++
+      (List.finRange n).map (fun i => ⟨i.castSucc, Fin.last n, i.isLt⟩)
+
+private theorem mul_succ_step (k : Nat) : (k + 2) * (k + 1) = (k + 1) * k + 2 * (k + 1) := by
+  calc
+    (k + 2) * (k + 1) = (k + 1) * (k + 2) := Nat.mul_comm _ _
+    _ = (k + 1) * k + (k + 1) * 2 := Nat.mul_add (k + 1) k 2
+    _ = (k + 1) * k + 2 * (k + 1) := by rw [Nat.mul_comm (k + 1) 2]
+
+private theorem even_mul_pred (n : Nat) : 2 ∣ n * (n - 1) := by
+  induction n with
+  | zero => exact ⟨0, rfl⟩
+  | succ k ih =>
+    cases k with
+    | zero => exact ⟨0, rfl⟩
+    | succ m =>
+      obtain ⟨q, hq⟩ := ih
+      refine ⟨q + (m + 1), ?_⟩
+      simp only [Nat.succ_sub_one] at hq ⊢
+      rw [mul_succ_step, hq]
+      omega
+
+-- There are exactly `N * (N - 1) / 2` unordered pairs of distinct vertices.
+theorem orderedPairs_length (N : Nat) : (orderedPairs N).length = N * (N - 1) / 2 := by
+  induction N with
+  | zero => rfl
+  | succ n ih =>
+    simp only [orderedPairs, List.length_append, List.length_map, List.length_finRange, ih,
+      Nat.succ_sub_one]
+    cases n with
+    | zero => rfl
+    | succ k =>
+      obtain ⟨q, hq⟩ := even_mul_pred (k + 1)
+      simp only [Nat.succ_sub_one] at hq ⊢
+      rw [mul_succ_step, hq, ← Nat.mul_add, Nat.mul_div_cancel_left _ (by decide : 0 < 2),
+        Nat.mul_div_cancel_left _ (by decide : 0 < 2)]
+
+-- Every strictly increasing pair appears in the canonical enumeration.
+theorem orderedPairs_complete {N : Nat} (p : OrderedPair N) : p ∈ orderedPairs N := by
+  induction N with
+  | zero => exact Fin.elim0 p.source
+  | succ n ih =>
+    simp only [orderedPairs, List.mem_append, List.mem_map, List.mem_finRange, true_and]
+    by_cases hLast : p.target.val = n
+    · right
+      have hsLt : p.source.val < n := by have := p.ordered; omega
+      refine ⟨⟨p.source.val, hsLt⟩, ?_⟩
+      cases p with
+      | mk s t ord =>
+        have hs : (⟨s.val, hsLt⟩ : Fin n).castSucc = s := Fin.ext rfl
+        have ht : Fin.last n = t := Fin.ext hLast.symm
+        cases hs; cases ht; rfl
+    · left
+      have htLt : p.target.val < n := by
+        have := p.target.isLt
+        omega
+      have hsLt : p.source.val < n := Nat.lt_trans p.ordered htLt
+      refine ⟨⟨⟨p.source.val, hsLt⟩, ⟨p.target.val, htLt⟩, p.ordered⟩, ih _, ?_⟩
+      cases p; rfl
+
+-- Encode a list of ternary digits into `Fin (3 ^ digits.length)`.
+def ternaryListCode : (digits : List (Fin 3)) → Fin (3 ^ digits.length)
+  | [] => ⟨0, by decide⟩
+  | d :: rest =>
+    let tailCode := ternaryListCode rest
+    ⟨d.val + 3 * tailCode.val, by
+      have hd := d.isLt
+      have ht := tailCode.isLt
+      rw [List.length_cons, Nat.pow_succ, Nat.mul_comm (3 ^ rest.length)]
+      omega⟩
+
+private theorem ternaryListCode_injective :
+    ∀ {a b : List (Fin 3)}, a.length = b.length →
+      (ternaryListCode a).val = (ternaryListCode b).val → a = b
+  | [], [], _, _ => rfl
+  | _ :: _, [], h, _ => by simp at h
+  | [], _ :: _, h, _ => by simp at h
+  | da :: ra, db :: rb, hLen, hVal => by
+    have hLen' : ra.length = rb.length := by simpa using hLen
+    change da.val + 3 * (ternaryListCode ra).val = db.val + 3 * (ternaryListCode rb).val at hVal
+    have hda := da.isLt
+    have hdb := db.isLt
+    have hDigit : da.val = db.val := by omega
+    have hTail : (ternaryListCode ra).val = (ternaryListCode rb).val := by omega
+    rw [Fin.ext hDigit, ternaryListCode_injective hLen' hTail]
+
+-- Canonical forward and reverse off-diagonal edges of a strictly increasing pair.
+def OrderedPair.forward {N : Nat} (p : OrderedPair N) : OffDiagonal N :=
+  ⟨p.source, p.target, fun h => Nat.ne_of_gt p.ordered (congrArg Fin.val h)⟩
+
+def OrderedPair.backward {N : Nat} (p : OrderedPair N) : OffDiagonal N :=
+  ⟨p.target, p.source, fun h => Nat.ne_of_lt p.ordered (congrArg Fin.val h)⟩
+
+-- Ternary state of an unordered pair under an asymmetric adjacency: 0 absent, 1 forward, 2 reverse.
+def pairOrientationState {N : Nat} (adjacency : LoopFreeAdjacency N) (p : OrderedPair N) : Fin 3 :=
+  if adjacency p.forward then ⟨1, by decide⟩
+  else if adjacency p.backward then ⟨2, by decide⟩
+  else ⟨0, by decide⟩
+
+/-- Encode an asymmetric loop-free adjacency into `Fin (3 ^ (N * (N - 1) / 2))`. -/
+def asymmetricAdjacencyCode (N : Nat) (adjacency : LoopFreeAdjacency N) :
+    Fin (3 ^ (N * (N - 1) / 2)) :=
+  let digits := (orderedPairs N).map (pairOrientationState adjacency)
+  have hLen : digits.length = N * (N - 1) / 2 := by
+    simp [digits, orderedPairs_length]
+  Fin.cast (congrArg (3 ^ ·) hLen) (ternaryListCode digits)
+
+theorem asymmetricAdjacencyCode_injective {N : Nat} {a b : LoopFreeAdjacency N}
+    (ha : AsymmetricAdjacency a) (hb : AsymmetricAdjacency b)
+    (equal : asymmetricAdjacencyCode N a = asymmetricAdjacencyCode N b) : a = b := by
+  have hVal : (ternaryListCode ((orderedPairs N).map (pairOrientationState a))).val =
+      (ternaryListCode ((orderedPairs N).map (pairOrientationState b))).val := by
+    simpa [asymmetricAdjacencyCode] using congrArg Fin.val equal
+  have hList : (orderedPairs N).map (pairOrientationState a) =
+      (orderedPairs N).map (pairOrientationState b) :=
+    ternaryListCode_injective (by simp) hVal
+  have hPair : ∀ p : OrderedPair N, pairOrientationState a p = pairOrientationState b p := by
+    intro p
+    have hMem := orderedPairs_complete p
+    have hEq : ∀ (xs : List (OrderedPair N)),
+        xs.map (pairOrientationState a) = xs.map (pairOrientationState b) →
+        ∀ x ∈ xs, pairOrientationState a x = pairOrientationState b x := by
+      intro xs
+      induction xs with
+      | nil => intro _ _ h; cases h
+      | cons y ys ih =>
+        intro h x hx
+        simp only [List.map_cons, List.cons.injEq] at h
+        rcases List.mem_cons.1 hx with rfl | hTail
+        · exact h.1
+        · exact ih h.2 x hTail
+    exact hEq (orderedPairs N) hList p hMem
+  funext edge
+  obtain ⟨u, v, hne⟩ := edge
+  have hLtOrGt : u.val < v.val ∨ v.val < u.val := by
+    have : v.val ≠ u.val := fun h => hne (Fin.ext h)
+    omega
+  rcases hLtOrGt with hlt | hgt
+  · let p : OrderedPair N := ⟨u, v, hlt⟩
+    have hEdge : (⟨u, v, hne⟩ : OffDiagonal N) = p.forward := rfl
+    rw [hEdge]
+    have hp := congrArg Fin.val (hPair p)
+    unfold pairOrientationState at hp
+    cases hau : a p.forward <;> cases hbu : b p.forward
+    · rfl
+    · simp only [hau, hbu, Bool.false_eq_true, ↓reduceIte] at hp
+      split at hp <;> simp at hp
+    · simp only [hau, hbu, Bool.false_eq_true, ↓reduceIte] at hp
+      split at hp <;> simp at hp
+    · rfl
+  · let p : OrderedPair N := ⟨v, u, hgt⟩
+    have hEdge : (⟨u, v, hne⟩ : OffDiagonal N) = p.backward := rfl
+    rw [hEdge]
+    have hp := congrArg Fin.val (hPair p)
+    unfold pairOrientationState at hp
+    cases hau : a p.backward <;> cases hbu : b p.backward
+    · rfl
+    · have hbRev : b p.forward = false := hb p.backward hbu
+      simp only [hau, hbu, hbRev, Bool.false_eq_true, ↓reduceIte] at hp
+      split at hp <;> simp at hp
+    · have haRev : a p.forward = false := ha p.backward hau
+      simp only [hau, hbu, haRev, Bool.false_eq_true, ↓reduceIte] at hp
+      split at hp <;> simp at hp
+    · rfl
+
+-- Sum a natural quantity over the vertices or other indices of a finite type.
+def finSum {n : Nat} (f : Fin n → Nat) : Nat := ((List.finRange n).map f).sum
+
+end QBD
+```
+
+#### `QBD.Core.Timestamp` (`code/lean/QBD/Core/Timestamp.lean`)
+
+```lean
+module
+
+public import QBD.Core.Walk
+
+@[expose] public section
+
+namespace QBD
+
+universe u
+
+/-- A directed adjacency table and the creation height at each coordinate. -/
+structure TimestampedGraph (V : Type u) (Membership : Type := Bool) where
+  E : Edge V → Membership
+  H : Edge V → Nat
+
+theorem TimestampedGraph.ext {V : Type u} {Membership : Type}
+    {first second : TimestampedGraph V Membership}
+    (adjacency : first.E = second.E) (heights : first.H = second.H) : first = second := by
+  cases first
+  cases second
+  exact (TimestampedGraph.mk.injEq ..).mpr ⟨adjacency, heights⟩
+
+def TimestampedGraph.toDiGraph {V : Type u} (G : TimestampedGraph V) : DiGraph V :=
+  ⟨fun u v => G.E (u, v) = true⟩
+
+abbrev TimestampedGraph.edges {V : Type u} (G : TimestampedGraph V) (e : Edge V) : Prop :=
+  G.E e = true
+
+abbrev TimestampedGraph.height {V : Type u} (G : TimestampedGraph V) : Edge V → Nat := G.H
+
+@[simp] theorem TimestampedGraph.toDiGraph_adj {V : Type u} (G : TimestampedGraph V) (a b : V) :
+    G.toDiGraph.Adj a b ↔ G.edges (a, b) := Iff.rfl
+
+instance {V : Type u} (G : TimestampedGraph V) (a b : V) : Decidable (G.toDiGraph.Adj a b) :=
+  inferInstanceAs (Decidable (G.E (a, b) = true))
+
+def TimestampedGraph.ofOptionalHeights {V : Type u} (heightAt : Edge V → Option Nat) : TimestampedGraph V :=
+  ⟨fun e => (heightAt e).isSome, fun e => (heightAt e).getD 0⟩
+
+abbrev RelTimestampedGraph (V : Type u) := TimestampedGraph V Prop
+
+abbrev RelTimestampedGraph.edges {V : Type u} (G : RelTimestampedGraph V) : Edge V → Prop := G.E
+
+abbrev RelTimestampedGraph.height {V : Type u} (G : RelTimestampedGraph V) : Edge V → Nat := G.H
+
+def TimestampedGraph.toRel {V : Type u} (G : TimestampedGraph V) : RelTimestampedGraph V :=
+  ⟨G.edges, G.H⟩
+
+@[simp] theorem TimestampedGraph.toRel_edges {V : Type u} (G : TimestampedGraph V) (e : Edge V) :
+    G.toRel.edges e ↔ G.edges e := Iff.rfl
+
+@[simp] theorem TimestampedGraph.toRel_height {V : Type u} (G : TimestampedGraph V) (e : Edge V) :
+    G.toRel.height e = G.height e := rfl
+
+/-- The heights increase across direct dependencies between occurrences. -/
+def StrictCausalMonotonicity {Ω : Type u} (D : Ω → Ω → Prop) (h : Ω → Nat) : Prop :=
+  ∀ ⦃ω η⦄, D ω η → h ω < h η
+
+theorem StrictCausalMonotonicity.onReachable {Ω : Type u} {D : Ω → Ω → Prop} {h : Ω → Nat}
+    (monotone : StrictCausalMonotonicity D h) : StrictCausalMonotonicity (Reachable D) h := by
+  intro ω η path
+  induction path with
+  | single step => exact monotone step
+  | tail _ step ih => exact Nat.lt_trans ih (monotone step)
+
+theorem StrictCausalMonotonicity.dag {Ω : Type u} {D : Ω → Ω → Prop} {h : Ω → Nat}
+    (monotone : StrictCausalMonotonicity D h) : (DiGraph.mk D).DAG :=
+  fun ω loop => Nat.lt_irrefl (h ω) (monotone.onReachable loop)
+
+variable {Ω : Type u}
+
+-- An attained maximum among zero and the heights of the selected elements.
+def AttainedHeightMaximum (selected : Ω → Prop) (h : Ω → Nat) (m : Nat) : Prop :=
+  (∀ ω, selected ω → h ω ≤ m) ∧ (m = 0 ∨ ∃ ω, selected ω ∧ m = h ω)
+
+/-- The maximum active incoming height, with zero included for a source without incoming edges. -/
+def TimestampedGraph.incomingMaximum {N : Nat} (G : TimestampedGraph (Fin N)) (source : Fin N) : Nat :=
+  (0 :: (inNeighbors G.E source).map (fun x => G.H (x, source))).max (by simp)
+
+theorem TimestampedGraph.incomingMaximum_spec {N : Nat} (G : TimestampedGraph (Fin N))
+    (source : Fin N) : AttainedHeightMaximum (fun x => G.E (x, source) = true)
+      (fun x => G.H (x, source)) (G.incomingMaximum source) := by
+  constructor
+  · intro x incoming
+    have listed : x ∈ inNeighbors G.E source := by simpa [inNeighbors] using incoming
+    have listedHeight : G.H (x, source) ∈ (inNeighbors G.E source).map (fun y => G.H (y, source)) :=
+      List.mem_map.2 ⟨x, listed, rfl⟩
+    have heightListed := List.mem_cons_of_mem 0 listedHeight
+    exact List.le_max_of_mem heightListed
+  · have member : G.incomingMaximum source ∈ 0 :: (inNeighbors G.E source).map (fun x => G.H (x, source)) :=
+      List.max_mem _
+    rcases List.mem_cons.1 member with zero | heightListed
+    · exact Or.inl zero
+    · obtain ⟨x, listed, height⟩ := List.mem_map.1 heightListed
+      exact Or.inr ⟨x, by simpa [inNeighbors] using listed, height.symm⟩
+
+-- The shifted attained maximum at a later creation occurrence.
+def ShiftedSourceMaximum (D : Ω → Ω → Prop) (h : Ω → Nat) (η : Ω) : Prop :=
+  (1 ≤ h η ∧ ∀ ω, D ω η → h ω + 1 ≤ h η) ∧
+  (h η = 1 ∨ ∃ ω, D ω η ∧ h η = h ω + 1)
+
+-- The birth conditions on direct dependencies between creation occurrences.
+structure CausalBirthRules (birth : Ω → Nat) (D : Ω → Ω → Prop) : Prop where
+  initial_no_predecessors : ∀ η, birth η = 0 → ∀ ω, ¬ D ω η
+  predecessor_earlier : ∀ {ω η}, D ω η → birth ω < birth η
+
+-- Zero initialization and the source-maximum recurrence at later births.
+def SourceMaximumHeight (birth : Ω → Nat) (D : Ω → Ω → Prop) (h : Ω → Nat) : Prop :=
+  (∀ η, birth η = 0 → h η = 0) ∧
+  (∀ η, 0 < birth η → ShiftedSourceMaximum D h η)
+
+-- The later-birth floor and direct dependency bounds on a natural labeling.
+def AdmissibleLabeling (birth : Ω → Nat) (D : Ω → Ω → Prop) (c : Ω → Nat) : Prop :=
+  (∀ η, 0 < birth η → 1 ≤ c η) ∧ (∀ ω η, D ω η → c ω + 1 ≤ c η)
+
+-- An admissible labeling bounded above pointwise by every admissible labeling.
+def PointwiseLeastAdmissible (birth : Ω → Nat) (D : Ω → Ω → Prop) (h : Ω → Nat) : Prop :=
+  AdmissibleLabeling birth D h ∧ ∀ c, AdmissibleLabeling birth D c → ∀ η, h η ≤ c η
+
+-- The unshifted and shifted source-maximum specifications are equivalent.
+/-- Adding one to an attained maximum with floor zero gives exactly the attained maximum
+    of successor heights with floor one. Subtracting one recovers the original maximum. -/
+theorem source_max_shifted_iff (D : Ω → Ω → Prop) (h : Ω → Nat) (η : Ω) :
+    (∃ m, AttainedHeightMaximum (fun ω => D ω η) h m ∧ h η = 1 + m) ↔
+    ShiftedSourceMaximum D h η := by
+  constructor
+  · intro ⟨m, ⟨bounds, attained⟩, recurrence⟩
+    rw [Nat.add_comm 1 m] at recurrence
+    refine ⟨⟨?_, ?_⟩, ?_⟩
+    · rw [recurrence]
+      exact Nat.succ_le_succ (Nat.zero_le m)
+    · intro ω predecessor
+      rw [recurrence]
+      exact Nat.succ_le_succ (bounds ω predecessor)
+    · rcases attained with zero | ⟨ω, predecessor, equal⟩
+      · exact Or.inl (recurrence.trans (congrArg (· + 1) zero))
+      · exact Or.inr ⟨ω, predecessor, recurrence.trans (congrArg (· + 1) equal)⟩
+  · intro ⟨⟨floor, bounds⟩, attained⟩
+    have recurrence : h η = (h η - 1) + 1 := (Nat.sub_add_cancel floor).symm
+    refine ⟨h η - 1, ⟨?_, ?_⟩, recurrence.trans (Nat.add_comm _ _)⟩
+    · intro ω predecessor
+      have bound := bounds ω predecessor
+      rw [recurrence] at bound
+      exact Nat.le_of_succ_le_succ bound
+    · rcases attained with one | ⟨ω, predecessor, equal⟩
+      · exact Or.inl (congrArg (· - 1) one)
+      · exact Or.inr ⟨ω, predecessor, (congrArg (· - 1) equal).trans (Nat.add_sub_cancel _ _)⟩
+
+-- The source-maximum height is admissible.
+/-- The shifted recurrence supplies the later-birth floor and every direct dependency bound. -/
+theorem source_max_is_admissible {birth : Ω → Nat} {D : Ω → Ω → Prop} {h : Ω → Nat}
+    (birthRules : CausalBirthRules birth D) (source : SourceMaximumHeight birth D h) :
+    AdmissibleLabeling birth D h := by
+  constructor
+  · intro η later
+    exact (source.2 η later).1.1
+  · intro ω η predecessor
+    rcases Nat.eq_zero_or_pos (birth η) with initial | later
+    · exact False.elim (birthRules.initial_no_predecessors η initial ω predecessor)
+    · exact (source.2 η later).1.2 ω predecessor
+
+end QBD
+```
+
+#### `QBD.Core` (`code/lean/QBD/Core.lean`)
+
+```lean
+module
+
+public import QBD.Core.Graph
+public import QBD.Core.Walk
+public import QBD.Core.EdgePath
+public import QBD.Core.Finite
+public import QBD.Core.Timestamp
+```
+
+#### `QBD.Ch01.Defs` (`code/lean/QBD/Ch01/Defs.lean`)
+
+```lean
+module
+
+public import QBD.Core
+
+@[expose] public section
+
+namespace QBD.Ch01
+
+universe u v
+
+/-- §1.2.3 Directed path, including paths of length zero. -/
+abbrev DirectedPath {V : Type u} (G : DiGraph V) (a b : V) := Walk G a b
+
+/-- §1.2.5 Simple directed two-path. -/
+abbrev TwoPath {V : Type u} (G : DiGraph V) (a b c : V) := G.TwoPath a b c
+
+/-- §1.2.6 Positive-length closed path, simple before returning to its start. -/
+abbrev Cycle {V : Type u} {G : DiGraph V} {a : V} (path : DirectedPath G a a) := path.IsCycle
+
+/-- §1.2.7 Directed two-cycle. -/
+abbrev TwoCycle {V : Type u} (G : DiGraph V) (a b : V) := G.TwoCycle a b
+
+/-- §1.2.8 Directed three-cycle. -/
+abbrev ThreeCycle {V : Type u} (G : DiGraph V) (a b c : V) := G.ThreeCycle a b c
+
+/-- §1.3.2 Proper duration from the path length and its edge heights in path order. -/
+def emergentPhysicalTime {V : Type u} {Duration : Type v} {a b : V}
+    (G : TimestampedGraph V) (f : Nat → List Nat → Duration)
+    (path : DirectedPath G.toDiGraph a b) : Duration :=
+  f path.length (path.edges.map G.H)
+
+/-- §1.3.3 Global logical time counts forward updates from zero. -/
+abbrev LogicalTime := Nat
+
+/-- §1.4.2 A persistent abstract event in a fixed ambient vertex type. -/
+abbrev AbstractEvent (N : Nat) := Fin N
+
+/-- An edge creation record, with separate birth tick and causal height. -/
+structure CreationOccurrence (N : Nat) where
+  edge : Edge (AbstractEvent N)
+  birth : LogicalTime
+  height : Nat
+  deriving DecidableEq
+
+/-- §1.4.1 The active graph, its birth coordinates, and the retained creation ledger. -/
+structure CausalGraphSubstrate (N : Nat) where
+  tick : LogicalTime
+  snapshot : TimestampedGraph (AbstractEvent N)
+  activeBirth : Edge (AbstractEvent N) → LogicalTime
+  ledger : List (CreationOccurrence N)
+
+/-- §1.4.3 A causal relation is an ordered pair present in the active graph. -/
+abbrev CausalRelation {N : Nat} (G : CausalGraphSubstrate N) :=
+  {e : Edge (AbstractEvent N) // G.snapshot.E e = true}
+
+/-- §1.4.4 The height of the active occurrence of a causal relation. -/
+def creationTimestamp {N : Nat} (G : CausalGraphSubstrate N) (e : CausalRelation G) : Nat :=
+  G.snapshot.H e.val
+
+def CausalGraphSubstrate.activeOccurrence {N : Nat} (G : CausalGraphSubstrate N)
+    (e : CausalRelation G) : CreationOccurrence N :=
+  ⟨e.val, G.activeBirth e.val, creationTimestamp G e⟩
+
+/-- The spatial and historical invariants of a well-formed substrate snapshot. -/
+def CausalGraphSubstrate.Valid {N : Nat} (G : CausalGraphSubstrate N) : Prop :=
+  CausalAdjacency G.snapshot.E ∧
+  (∀ e, G.snapshot.E e = false → G.snapshot.H e = 0) ∧
+  (∀ e : CausalRelation G, G.activeOccurrence e ∈ G.ledger) ∧
+  (G.ledger.map (fun ω => (ω.edge, ω.birth))).Nodup ∧
+  (∀ ω ∈ G.ledger, ω.birth ≤ G.tick) ∧
+  (∀ ω ∈ G.ledger, ω.birth = 0 → ω.height = 0)
+
+/-- §1.4.4 Height assigned to a new edge from `source`, using the input snapshot. -/
+def newCreationHeight {N : Nat} (G : TimestampedGraph (AbstractEvent N))
+    (source : AbstractEvent N) : Nat :=
+  1 + G.incomingMaximum source
+
+def addRecordedEdge {V : Type u} [DecidableEq V] (e : Edge V) (height : Nat)
+    (G : TimestampedGraph V) : TimestampedGraph V :=
+  ⟨updateAt G.E e true, updateAt G.H e height⟩
+
+def deleteRecordedEdge {V : Type u} [DecidableEq V] (e : Edge V)
+    (G : TimestampedGraph V) : TimestampedGraph V × Nat :=
+  (⟨updateAt G.E e false, updateAt G.H e 0⟩, G.H e)
+
+def addAdjacency {N : Nat} (u v : Fin N) (G : FinDiGraph N) : FinDiGraph N :=
+  updateAt G (u, v) true
+
+def delAdjacency {N : Nat} (u v : Fin N) (G : FinDiGraph N) : FinDiGraph N :=
+  updateAt G (u, v) false
+
+inductive VacuumTask (N : Nat) where
+  | add (u v : AbstractEvent N)
+  | del (u v : AbstractEvent N)
+
+def VacuumTask.result {N : Nat} (task : VacuumTask N) (G : FinDiGraph N) : FinDiGraph N :=
+  match task with
+  | .add u v => addAdjacency u v G
+  | .del u v => delAdjacency u v G
+
+def VacuumTask.Legal {N : Nat} (task : VacuumTask N) (G : FinDiGraph N) : Prop :=
+  match task with
+  | .add u v => u ≠ v ∧ G (u, v) = false ∧ G (v, u) = false
+  | .del u v => u ≠ v ∧ G (u, v) = true
+
+/-- §1.5.1 Elementary tasks admissible at the input snapshot. -/
+abbrev ElementaryTaskSpace {N : Nat} (G : CausalGraphSubstrate N) :=
+  {task : VacuumTask N // task.Legal G.snapshot.E}
+
+/-- §1.5.2 Insert one edge with its source-side height and append its creation record. -/
+def edgeAdditionTask {N : Nat} (G : CausalGraphSubstrate N) (u v : AbstractEvent N)
+    (_legal : (VacuumTask.add u v).Legal G.snapshot.E) : CausalGraphSubstrate N :=
+  let height := newCreationHeight G.snapshot u
+  let birth := G.tick + 1
+  { tick := birth
+    snapshot := addRecordedEdge (u, v) height G.snapshot
+    activeBirth := updateAt G.activeBirth (u, v) birth
+    ledger := G.ledger ++ [⟨(u, v), birth, height⟩] }
+
+/-- §1.5.3 Delete an active edge while retaining its record in the ledger. -/
+def edgeDeletionTask {N : Nat} (G : CausalGraphSubstrate N) (u v : AbstractEvent N)
+    (_legal : (VacuumTask.del u v).Legal G.snapshot.E) : CausalGraphSubstrate N :=
+  { tick := G.tick + 1
+    snapshot := (deleteRecordedEdge (u, v) G.snapshot).1
+    activeBirth := updateAt G.activeBirth (u, v) 0
+    ledger := G.ledger }
+
+def ElementaryTaskSpace.apply {N : Nat} {G : CausalGraphSubstrate N} :
+    ElementaryTaskSpace G → CausalGraphSubstrate N
+  | ⟨.add u v, legal⟩ => edgeAdditionTask G u v legal
+  | ⟨.del u v, legal⟩ => edgeDeletionTask G u v legal
+
+end QBD.Ch01
+```
+
+#### `QBD.Ch01.L1_3_5_FiniteInformationSubstrate` (`code/lean/QBD/Ch01/L1_3_5_FiniteInformationSubstrate.lean`)
+
+```lean
+module
+
+public import QBD.Ch01.Defs
+
+@[expose] public section
+
+namespace QBD.Ch01
+
+-- Ordered endpoint pairs of simple two-paths through a given middle vertex.
+def simpleTwoPathsThrough {N : Nat} (G : FinDiGraph N) (w : Fin N) : List (Fin N × Fin N) :=
+  ((inNeighbors G w).flatMap (fun v => (outNeighbors G w).map (fun u => (v, u)))).filter
+    (fun (v, u) => decide (v ≠ w ∧ w ≠ u ∧ v ≠ u))
+
+-- Count simple directed two-paths by their unique middle vertex.
+def simpleTwoPathCount {N : Nat} (G : FinDiGraph N) : Nat :=
+  finSum (fun w => (simpleTwoPathsThrough G w).length)
+
+-- Project every simple two-path to its ordered return chord and deduplicate the result.
+def candidateChords {N : Nat} (G : FinDiGraph N) : List (Fin N × Fin N) :=
+  ((List.finRange N).flatMap (fun w => (simpleTwoPathsThrough G w).map Prod.swap)).eraseDups
+
+-- Count the distinct ordered return chords supported by the graph's simple two-paths.
+def candidateChordCount {N : Nat} (G : FinDiGraph N) : Nat := (candidateChords G).length
+
+-- Keep exactly the simple two-paths that start at the least vertex and close into a directed cycle.
+def canonicalTrianglesThrough {N : Nat} (G : FinDiGraph N) (w : Fin N) : List (Fin N × Fin N) :=
+  (simpleTwoPathsThrough G w).filter (fun (v, u) => decide (v < w ∧ v < u) && G (u, v))
+
+-- Count each directed triangle by the middle vertex of its least-start rotation.
+def directedTriangleCount {N : Nat} (G : FinDiGraph N) : Nat :=
+  finSum (fun w => (canonicalTrianglesThrough G w).length)
+
+-- Pointwise bounds survive summation over a finite list.
+/-- Adding the pointwise inequality at each list element bounds the sum. -/
+private theorem sum_map_le {α : Type} {f g : α → Nat} (bound : ∀ x, f x ≤ g x) (xs : List α) :
+    (xs.map f).sum ≤ (xs.map g).sum := by
+  induction xs with
+  | nil => exact Nat.le_refl _
+  | cons x xs ih => exact Nat.add_le_add (bound x) ih
+
+-- Summing a constant once per list element multiplies it by the length.
+/-- Induction adds one copy of the constant for each element. -/
+private theorem sum_map_const {α : Type} (xs : List α) (c : Nat) :
+    (xs.map (fun _ => c)).sum = xs.length * c := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih => simp [ih, Nat.succ_mul, Nat.add_comm]
+
+-- The endpoint list contains exactly the simple two-paths through its middle vertex.
+/-- Membership requires the two directed edges and all three pairwise distinctness conditions. -/
+theorem simple_two_path_membership {N : Nat} (G : FinDiGraph N) (v w u : Fin N) :
+    (v, u) ∈ simpleTwoPathsThrough G w ↔
+      G (v, w) = true ∧ G (w, u) = true ∧ v ≠ w ∧ w ≠ u ∧ v ≠ u := by
+  simp only [simpleTwoPathsThrough, List.mem_filter, List.mem_flatMap, List.mem_map,
+    inNeighbors, outNeighbors, List.mem_finRange, true_and, Prod.mk.injEq, decide_eq_true_eq]
+  constructor
+  · rintro ⟨⟨source, incoming, target, outgoing, rfl, rfl⟩, distinct⟩
+    exact ⟨incoming, outgoing, distinct⟩
+  · rintro ⟨incoming, outgoing, distinct⟩
+    exact ⟨⟨v, incoming, u, outgoing, rfl, rfl⟩, distinct⟩
+
+-- Pairing distinct entries from two lists enumerates each ordered pair once.
+/-- Each row is duplicate-free by distinct right entries, and different rows have different left entries. -/
+private theorem paired_neighbors_nodup {α : Type} {xs ys : List α}
+    (left : xs.Nodup) (right : ys.Nodup) :
+    (xs.flatMap (fun x => ys.map (fun y => (x, y)))).Nodup := by
+  induction xs with
+  | nil => exact List.nodup_nil
+  | cons x xs ih =>
+    obtain ⟨fresh, rest⟩ := List.nodup_cons.1 left
+    rw [List.flatMap_cons, List.nodup_append]
+    refine ⟨?_, ih rest, ?_⟩
+    · exact List.Pairwise.map (fun y => (x, y)) (fun _ _ different eq => different (congrArg Prod.snd eq)) right
+    · intro first inRow second inRest equal
+      subst second
+      obtain ⟨y, _, firstPair⟩ := List.mem_map.1 inRow
+      obtain ⟨z, inOtherRow, inOtherMap⟩ := List.mem_flatMap.1 inRest
+      obtain ⟨q, _, otherPair⟩ := List.mem_map.1 inOtherMap
+      have same : x = z := congrArg Prod.fst (firstPair.trans otherPair.symm)
+      exact fresh (same.symm ▸ inOtherRow)
+
+-- Each simple two-path is counted once in its middle-vertex list.
+/-- Filtering the duplicate-free list of incoming and outgoing neighbor pairs preserves distinctness. -/
+theorem simple_two_path_nodup {N : Nat} (G : FinDiGraph N) (w : Fin N) :
+    (simpleTwoPathsThrough G w).Nodup := by
+  unfold simpleTwoPathsThrough
+  exact (paired_neighbors_nodup ((List.nodup_finRange N).filter _) ((List.nodup_finRange N).filter _)).filter _
+
+-- Deduplication preserves distinct entries and never increases length.
+/-- Retain the head and remove all its copies from the tail before continuing. -/
+private theorem eraseDups_distinct_and_shorter {α : Type} [BEq α] [LawfulBEq α] (xs : List α) :
+    xs.eraseDups.Nodup ∧ xs.eraseDups.length ≤ xs.length := by
+  induction size : xs.length using Nat.strongRecOn generalizing xs with
+  | ind n ih =>
+    rw [← size]
+    cases xs with
+    | nil => exact ⟨List.nodup_nil, Nat.le_refl _⟩
+    | cons x tail =>
+      let remaining := tail.filter (fun y => !y == x)
+      have lengthBound : remaining.length ≤ tail.length := List.length_filter_le _ _
+      have decreases : remaining.length < n := size ▸ Nat.lt_succ_of_le lengthBound
+      obtain ⟨distinct, shorter⟩ := ih remaining.length decreases remaining rfl
+      rw [List.eraseDups_cons, List.nodup_cons]
+      refine ⟨⟨?_, distinct⟩, Nat.succ_le_succ (Nat.le_trans shorter lengthBound)⟩
+      intro member
+      have kept := (List.mem_filter.1 (List.mem_eraseDups.1 member)).2
+      simp at kept
+
+-- The candidate list contains every supported ordered return chord exactly once.
+/-- Projection sends `(v, w, u)` to `(u, v)` and deduplication retains its membership. -/
+theorem candidate_chords_spec {N : Nat} (G : FinDiGraph N) :
+    (candidateChords G).Nodup ∧ ∀ u v, (u, v) ∈ candidateChords G ↔
+      ∃ w, (v, u) ∈ simpleTwoPathsThrough G w := by
+  refine ⟨(eraseDups_distinct_and_shorter _).1, ?_⟩
+  intro u v
+  simp only [candidateChords, List.mem_eraseDups, List.mem_flatMap, List.mem_finRange,
+    true_and, List.mem_map]
+  constructor
+  · rintro ⟨w, ⟨v', u'⟩, path, equal⟩
+    obtain ⟨rfl, rfl⟩ := Prod.mk.injEq .. |>.mp equal
+    exact ⟨w, path⟩
+  · rintro ⟨w, path⟩
+    exact ⟨w, (v, u), path, rfl⟩
+
+-- The number of distinct supported chords is bounded by the simple two-path count.
+/-- The projection produces one list entry per path, and deduplication can only reduce its length. -/
+theorem candidate_chord_count_le_two_paths {N : Nat} (G : FinDiGraph N) :
+    candidateChordCount G ≤ simpleTwoPathCount G := by
+  unfold candidateChordCount candidateChords simpleTwoPathCount finSum
+  refine Nat.le_trans (eraseDups_distinct_and_shorter _).2 ?_
+  rw [List.length_flatMap]
+  simp only [List.length_map]
+  exact Nat.le_refl _
+
+-- The triangle list at a middle vertex contains exactly the canonical directed cycles through it.
+/-- Closing the path supplies the third edge. The strictly least start selects one rotation
+    per cycle, and each selected path occurs once in its middle-vertex list. -/
+theorem canonical_triangles_spec {N : Nat} (G : FinDiGraph N) (w : Fin N) :
+    (canonicalTrianglesThrough G w).Nodup ∧ ∀ v u, (v, u) ∈ canonicalTrianglesThrough G w ↔
+      G (v, w) = true ∧ G (w, u) = true ∧ G (u, v) = true ∧ v < w ∧ v < u ∧ w ≠ u := by
+  refine ⟨(simple_two_path_nodup G w).filter _, ?_⟩
+  intro v u
+  simp only [canonicalTrianglesThrough, List.mem_filter, simple_two_path_membership,
+    Bool.and_eq_true, decide_eq_true_eq]
+  constructor
+  · rintro ⟨⟨first, second, _, middleNe, _⟩, ⟨least, closes⟩⟩
+    exact ⟨first, second, closes, least.1, least.2, middleNe⟩
+  · rintro ⟨first, second, closes, beforeMiddle, beforeLast, middleNe⟩
+    exact ⟨⟨first, second, fun eq => (Nat.ne_of_lt beforeMiddle) (congrArg Fin.val eq),
+      middleNe, fun eq => (Nat.ne_of_lt beforeLast) (congrArg Fin.val eq)⟩,
+      ⟨⟨beforeMiddle, beforeLast⟩, closes⟩⟩
+
+-- The number of canonical directed triangles is bounded by the simple two-path count.
+/-- At each middle vertex, the triangle list is a filter of the simple two-path list. -/
+theorem directed_triangle_count_le_two_paths {N : Nat} (G : FinDiGraph N) :
+    directedTriangleCount G ≤ simpleTwoPathCount G :=
+  sum_map_le (fun _ => List.length_filter_le _ _) _
+
+-- Count the full neighbor-pair list for one middle vertex.
+/-- Each incoming neighbor gives a row with exactly one pair per outgoing neighbor. -/
+private theorem two_path_count_at_le_degree_product {N : Nat} (G : FinDiGraph N) (w : Fin N) :
+    (simpleTwoPathsThrough G w).length ≤ d_in G w * d_out G w := by
+  unfold simpleTwoPathsThrough
+  refine Nat.le_trans (List.length_filter_le _ _) ?_
+  rw [List.length_flatMap]
+  simpa only [List.length_map, d_in, d_out, sum_map_const] using
+    (Nat.le_refl ((inNeighbors G w).length * (outNeighbors G w).length))
+
+-- Count simple two-paths by the degree product and the uniform degree bound.
+/-- Each middle vertex contributes at most its incoming times outgoing degree, which is at most `Δ²`. -/
+theorem two_path_count_bound {N : Nat} (G : FinDiGraph N) (Δ : Nat)
+    (degreeBound : ∀ w, d_in G w ≤ Δ ∧ d_out G w ≤ Δ) :
+    simpleTwoPathCount G ≤ finSum (fun w => d_in G w * d_out G w) ∧
+      finSum (fun w => d_in G w * d_out G w) ≤ N * Δ ^ 2 := by
+  refine ⟨sum_map_le (two_path_count_at_le_degree_product G) _, ?_⟩
+  have pointwise (w : Fin N) : d_in G w * d_out G w ≤ Δ ^ 2 := by
+    rw [Nat.pow_succ, Nat.pow_one]
+    exact Nat.mul_le_mul (degreeBound w).1 (degreeBound w).2
+  have total := sum_map_le pointwise (List.finRange N)
+  simpa only [finSum, sum_map_const, List.length_finRange] using total
+
+-- The snapshot exponent is bounded by three times the uniform path-count bound.
+/-- At most one return chord and at most one triangle per supporting path yield `A + 2C ≤ 3NΔ²`. -/
+theorem trial_exponent_bound {N : Nat} (G : FinDiGraph N) (Δ A C : Nat)
+    (degreeBound : ∀ w, d_in G w ≤ Δ ∧ d_out G w ≤ Δ)
+    (additions : A ≤ simpleTwoPathCount G) (deletions : C ≤ simpleTwoPathCount G) :
+    A + 2 * C ≤ 3 * Δ ^ 2 * N := by
+  obtain ⟨paths, products⟩ := two_path_count_bound G Δ degreeBound
+  have count := Nat.le_trans paths products
+  rw [Nat.mul_assoc, Nat.mul_comm (Δ ^ 2) N]
+  omega
+
+-- The concrete graph-derived trial exponent requires only the uniform degree bound.
+/-- Distinct supported return chords and canonical directed triangles are both bounded by
+    the same simple two-path count, so the snapshot exponent bound applies directly. -/
+theorem graph_trial_exponent_bound {N : Nat} (G : FinDiGraph N) (Δ : Nat)
+    (degreeBound : ∀ w, d_in G w ≤ Δ ∧ d_out G w ≤ Δ) :
+    candidateChordCount G + 2 * directedTriangleCount G ≤ 3 * Δ ^ 2 * N :=
+  trial_exponent_bound G Δ (candidateChordCount G) (directedTriangleCount G) degreeBound
+    (candidate_chord_count_le_two_paths G) (directed_triangle_count_le_two_paths G)
+
+-- Sum the quantities at ticks `0` through `T - 1`.
+def tickSum (f : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | T + 1 => tickSum f T + f T
+
+-- The product of all deletion-trial outcome counts.
+def deletionOutcomeProduct {C : Nat} (d : Fin C → Nat) : Nat := (List.ofFn d).prod
+
+-- Support of the list of realized trial outcomes in a frozen snapshot.
+/-- Each deletion trial contributes at most `4 = 2 ^ 2` possible outcomes. The binary
+    addition outcomes contribute a factor of `2 ^ A` to the Cartesian product size. -/
+theorem support_product_bound (A : Nat) {C : Nat} (d : Fin C → Nat) (bound : ∀ j, d j ≤ 4) :
+    2 ^ A * deletionOutcomeProduct d ≤ 2 ^ (A + 2 * C) := by
+  have productBound : ∀ {n : Nat} (f : Fin n → Nat), (∀ j, f j ≤ 4) →
+      deletionOutcomeProduct f ≤ 2 ^ (2 * n) := by
+    intro n
+    induction n with
+    | zero => intro f _; simp [deletionOutcomeProduct]
+    | succ n ih =>
+      intro f bounded
+      have rest := ih (fun j => f j.succ) (fun j => bounded j.succ)
+      change (List.ofFn f).prod ≤ 2 ^ (2 * (n + 1))
+      rw [List.ofFn_succ, List.prod_cons, Nat.mul_succ, Nat.pow_add, Nat.mul_comm (2 ^ (2 * n))]
+      exact Nat.mul_le_mul (bounded 0) rest
+  rw [Nat.pow_add]
+  exact Nat.mul_le_mul_left _ (productBound d bound)
+
+-- Linear vertex growth gives the time-dependent bound on the snapshot exponent.
+/-- Substitute the bound `N ≤ a + b * t` into the snapshot counting inequality. -/
+theorem trial_exponent_linear_growth {N : Nat} (G : FinDiGraph N) (Δ A C a b t : Nat)
+    (degreeBound : ∀ w, d_in G w ≤ Δ ∧ d_out G w ≤ Δ)
+    (additions : A ≤ simpleTwoPathCount G) (deletions : C ≤ simpleTwoPathCount G)
+    (growth : N ≤ a + b * t) : A + 2 * C ≤ 3 * Δ ^ 2 * (a + b * t) :=
+  Nat.le_trans (trial_exponent_bound G Δ A C degreeBound additions deletions)
+    (Nat.mul_le_mul_left _ growth)
+
+-- A pointwise comparison remains valid after summation over a horizon.
+/-- The new tick at each induction step contributes its pointwise inequality. -/
+private theorem tickSum_mono {f g : Nat → Nat} {T : Nat} (bound : ∀ t, t < T → f t ≤ g t) :
+    tickSum f T ≤ tickSum g T := by
+  induction T with
+  | zero => exact Nat.le_refl _
+  | succ T ih =>
+    exact Nat.add_le_add (ih (fun t ht => bound t (Nat.lt_trans ht (Nat.lt_succ_self T))))
+      (bound T (Nat.lt_succ_self T))
+
+-- A constant factor can be taken out of a tick sum.
+/-- Distributivity gives the factorization at every successor horizon. -/
+private theorem tickSum_mul (c : Nat) (f : Nat → Nat) (T : Nat) :
+    tickSum (fun t => c * f t) T = c * tickSum f T := by
+  induction T with
+  | zero => simp [tickSum]
+  | succ T ih => simp only [tickSum, ih, Nat.mul_add]
+
+-- Sum an affine bound by counting the constant term and summing the tick indices.
+/-- Induction gives `a * T` for the constant term and `b` times the sum of tick indices. -/
+private theorem tickSum_affine (a b T : Nat) :
+    tickSum (fun t => a + b * t) T = a * T + b * tickSum id T := by
+  induction T with
+  | zero => simp [tickSum]
+  | succ T ih =>
+    simp only [tickSum, ih, id, Nat.mul_succ a T, Nat.mul_add]
+    ac_rfl
+
+-- Exact twice-triangular sum of the tick indices.
+/-- Doubling the sum of tick indices below `T` gives the product `T * (T - 1)`. -/
+theorem twice_tick_index_sum (T : Nat) : 2 * tickSum id T = T * (T - 1) := by
+  induction T with
+  | zero => rfl
+  | succ T ih =>
+    rw [tickSum, Nat.mul_add, ih]
+    cases T with
+    | zero => rfl
+    | succ k =>
+      simp only [id, Nat.succ_sub_one]
+      rw [Nat.succ_mul (k + 1) (k + 1), Nat.mul_succ (k + 1) k]
+      omega
+
+-- Exact doubled horizon sum of the affine exponent bound.
+/-- Factor out the degree coefficient and apply the twice-triangular identity to the linear term. -/
+theorem twice_quadratic_horizon_sum (Δ a b T : Nat) :
+    2 * tickSum (fun t => 3 * Δ ^ 2 * (a + b * t)) T =
+      3 * Δ ^ 2 * (2 * a * T + b * T * (T - 1)) := by
+  rw [tickSum_mul, tickSum_affine]
+  calc
+    _ = 3 * Δ ^ 2 * (2 * a * T + b * (2 * tickSum id T)) := by
+      rw [Nat.mul_left_comm 2, Nat.mul_add]
+      congr 1 <;> ac_rfl
+    _ = _ := by rw [twice_tick_index_sum, Nat.mul_assoc b]
+
+-- The sum of trial exponents is bounded by the quadratic horizon expression.
+/-- Substitute the per-tick affine bounds and replace the index sum by its exact closed form.
+    The numerator of the division by two is even by the doubled index-sum identity. -/
+theorem trial_exponent_horizon_bound (A C : Nat → Nat) (Δ a b T : Nat)
+    (pointwise : ∀ t, t < T → A t + 2 * C t ≤ 3 * Δ ^ 2 * (a + b * t)) :
+    tickSum (fun t => A t + 2 * C t) T ≤
+      3 * Δ ^ 2 * (a * T + b * T * (T - 1) / 2) := by
+  refine Nat.le_trans (tickSum_mono pointwise) ?_
+  rw [tickSum_mul, tickSum_affine, Nat.mul_assoc b, ← twice_tick_index_sum]
+  have exactDivision : b * (2 * tickSum id T) / 2 = b * tickSum id T := by
+    rw [Nat.mul_comm 2, ← Nat.mul_assoc, Nat.mul_div_cancel _ (by decide : 0 < 2)]
+  rw [exactDivision]
+  exact Nat.le_refl _
+
+-- Apply the horizon bound to a family of snapshots with uniformly bounded degrees.
+/-- The graph hypotheses at each tick give the pointwise trial bounds consumed by the horizon sum. -/
+theorem substrate_horizon_bound (N A C : Nat → Nat) (G : (t : Nat) → FinDiGraph (N t)) (Δ a b T : Nat)
+    (degreeBound : ∀ t, t < T → ∀ w, d_in (G t) w ≤ Δ ∧ d_out (G t) w ≤ Δ)
+    (additions : ∀ t, t < T → A t ≤ simpleTwoPathCount (G t))
+    (deletions : ∀ t, t < T → C t ≤ simpleTwoPathCount (G t))
+    (growth : ∀ t, t < T → N t ≤ a + b * t) :
+    tickSum (fun t => A t + 2 * C t) T ≤ 3 * Δ ^ 2 * (a * T + b * T * (T - 1) / 2) :=
+  trial_exponent_horizon_bound A C Δ a b T (fun t ht =>
+    trial_exponent_linear_growth (G t) Δ (A t) (C t) a b t
+      (degreeBound t ht) (additions t ht) (deletions t ht) (growth t ht))
+
+/-- The quadratic horizon bound with both trial counts derived from each input graph. -/
+theorem graph_trial_exponent_horizon_bound (N : Nat → Nat) (G : (t : Nat) → FinDiGraph (N t))
+    (Δ a b T : Nat) (degreeBound : ∀ t, t < T → ∀ w, d_in (G t) w ≤ Δ ∧ d_out (G t) w ≤ Δ)
+    (growth : ∀ t, t < T → N t ≤ a + b * t) :
+    tickSum (fun t => candidateChordCount (G t) + 2 * directedTriangleCount (G t)) T ≤
+      3 * Δ ^ 2 * (a * T + b * T * (T - 1) / 2) :=
+  trial_exponent_horizon_bound (fun t => candidateChordCount (G t))
+    (fun t => directedTriangleCount (G t)) Δ a b T fun t within =>
+      Nat.le_trans (graph_trial_exponent_bound (G t) Δ (degreeBound t within))
+        (Nat.mul_le_mul_left _ (growth t within))
+
+end QBD.Ch01
+
+#print axioms QBD.Ch01.support_product_bound
+#print axioms QBD.Ch01.substrate_horizon_bound
+#print axioms QBD.Ch01.graph_trial_exponent_horizon_bound
+```
+
+#### `QBD.Ch01.L1_5_5_RelationalVertexEmergence` (`code/lean/QBD/Ch01/L1_5_5_RelationalVertexEmergence.lean`)
+
+```lean
+module
+
+public import QBD.Ch01.Defs
+
+@[expose] public section
+
+namespace QBD.Ch01
+
+-- The ambient vertex set in its canonical order, including isolated vertices.
+def ambientVertices {N : Nat} (_G : FinDiGraph N) : List (Fin N) := List.finRange N
+
+-- All snapshots of a run, including the input and final snapshots.
+def vacuumTrace {N : Nat} (G : FinDiGraph N) : List (VacuumTask N) → List (FinDiGraph N)
+  | [] => [G]
+  | task :: rest => G :: vacuumTrace (task.result G) rest
+
+-- Every task in a sequence is checked against its own input snapshot.
+def LegalVacuumSequence {N : Nat} (G : FinDiGraph N) : List (VacuumTask N) → Prop
+  | [] => True
+  | task :: rest => task.Legal G ∧ LegalVacuumSequence (task.result G) rest
+
+-- Positive total degree is exactly edge incidence.
+/-- A vertex is active precisely when it is the source or target of some present directed edge. -/
+theorem active_vertex_iff_incident {N : Nat} (G : FinDiGraph N) (x : Fin N) :
+    V_act G x ↔ ∃ y, G (y, x) = true ∨ G (x, y) = true := by
+  have incoming : 0 < d_in G x ↔ ∃ y, G (y, x) = true := by
+    simp only [d_in, inNeighbors, ← List.countP_eq_length_filter,
+      List.countP_pos_iff, List.mem_finRange, true_and]
+  have outgoing : 0 < d_out G x ↔ ∃ y, G (x, y) = true := by
+    simp only [d_out, outNeighbors, ← List.countP_eq_length_filter,
+      List.countP_pos_iff, List.mem_finRange, true_and]
+  constructor
+  · intro active
+    have positive : 0 < d_in G x ∨ 0 < d_out G x := by
+      change 0 < d_in G x + d_out G x at active
+      omega
+    rcases positive with input | output
+    · obtain ⟨y, edge⟩ := incoming.1 input
+      exact ⟨y, Or.inl edge⟩
+    · obtain ⟨y, edge⟩ := outgoing.1 output
+      exact ⟨y, Or.inr edge⟩
+  · rintro ⟨y, edge | edge⟩
+    · have positive := incoming.2 ⟨y, edge⟩
+      change 0 < d_in G x + d_out G x
+      omega
+    · have positive := outgoing.2 ⟨y, edge⟩
+      change 0 < d_in G x + d_out G x
+      omega
+
+-- A one-coordinate update replaces exactly one contribution to a duplicate-free count.
+/-- The updated count plus the old bit equals the old count plus the new bit when the key
+    occurs. With the key absent, the old and new contributions are both zero. -/
+private theorem countP_updateAt {α : Type} [DecidableEq α] (f : α → Bool) (key : α) (value : Bool)
+    (xs : List α) (distinct : xs.Nodup) :
+    xs.countP (updateAt f key value) + (if key ∈ xs then (f key).toNat else 0) =
+      xs.countP f + (if key ∈ xs then value.toNat else 0) := by
+  induction xs with
+  | nil => simp
+  | cons x tail ih =>
+    obtain ⟨fresh, rest⟩ := List.nodup_cons.1 distinct
+    by_cases here : x = key
+    · subst x
+      have unchanged : tail.countP (updateAt f key value) = tail.countP f := by
+        apply List.countP_congr
+        intro y member
+        have different : y ≠ key := fun equal => fresh (equal ▸ member)
+        simp [updateAt, different]
+      rw [List.countP_cons, List.countP_cons, unchanged]
+      simp only [List.mem_cons, true_or]
+      cases f key <;> cases value <;> simp [updateAt, Bool.toNat, Nat.add_comm, Nat.add_left_comm]
+    · have unchanged : updateAt f key value x = f x := by simp [updateAt, here]
+      rw [List.countP_cons, List.countP_cons, unchanged]
+      simp only [List.mem_cons, Ne.symm here, false_or]
+      have counts := ih rest
+      omega
+
+-- Outgoing degree changes only in the row of the edited edge's source.
+/-- Apply the one-coordinate count identity to the source row. All other rows are unchanged. -/
+private theorem out_degree_update {N : Nat} (G : FinDiGraph N) (u v x : Fin N) (value : Bool) :
+    d_out (updateAt G (u, v) value) x + (if x = u then (G (u, v)).toNat else 0) =
+      d_out G x + (if x = u then value.toNat else 0) := by
+  by_cases source : x = u
+  · subst x
+    have counts := countP_updateAt (fun y => G (u, y)) v value (List.finRange N) (List.nodup_finRange N)
+    unfold updateAt at counts
+    simpa [d_out, outNeighbors, ← List.countP_eq_length_filter, updateAt] using counts
+  · simp [d_out, outNeighbors, updateAt, source]
+
+-- Incoming degree changes only in the column of the edited edge's target.
+/-- Apply the one-coordinate count identity to the target column. All other columns are unchanged. -/
+private theorem in_degree_update {N : Nat} (G : FinDiGraph N) (u v x : Fin N) (value : Bool) :
+    d_in (updateAt G (u, v) value) x + (if x = v then (G (u, v)).toNat else 0) =
+      d_in G x + (if x = v then value.toNat else 0) := by
+  by_cases target : x = v
+  · subst x
+    have counts := countP_updateAt (fun y => G (y, v)) u value (List.finRange N) (List.nodup_finRange N)
+    unfold updateAt at counts
+    simpa [d_in, inNeighbors, ← List.countP_eq_length_filter, updateAt] using counts
+  · simp [d_in, inNeighbors, updateAt, target]
+
+-- The outgoing degree change from inserting an absent pair.
+/-- Only the source gains an outgoing edge. -/
+theorem add_out_degree {N : Nat} (G : FinDiGraph N) (u v x : Fin N) (absent : G (u, v) = false) :
+    d_out (addAdjacency u v G) x = d_out G x + (if x = u then 1 else 0) := by
+  simpa [addAdjacency, absent, Bool.toNat] using out_degree_update G u v x true
+
+-- The incoming degree change from inserting an absent pair.
+/-- Only the target gains an incoming edge. -/
+theorem add_in_degree {N : Nat} (G : FinDiGraph N) (u v x : Fin N) (absent : G (u, v) = false) :
+    d_in (addAdjacency u v G) x = d_in G x + (if x = v then 1 else 0) := by
+  simpa [addAdjacency, absent, Bool.toNat] using in_degree_update G u v x true
+
+-- The total incidence change from inserting an absent pair.
+/-- Sum the outgoing and incoming changes to add one contribution at each endpoint. -/
+theorem add_total_degree {N : Nat} (G : FinDiGraph N) (u v x : Fin N) (absent : G (u, v) = false) :
+    d_tot (addAdjacency u v G) x = d_tot G x + (if x = u then 1 else 0) + (if x = v then 1 else 0) := by
+  unfold d_tot
+  rw [add_out_degree G u v x absent, add_in_degree G u v x absent]
+  ac_rfl
+
+-- Addition activates both endpoints and retains all previously active vertices.
+/-- The degree increments make each endpoint active and leave all other degrees unchanged. -/
+theorem add_active_vertices {N : Nat} (G : FinDiGraph N) (u v x : Fin N) (absent : G (u, v) = false) :
+    V_act (addAdjacency u v G) x ↔ V_act G x ∨ x = u ∨ x = v := by
+  unfold V_act
+  rw [add_total_degree G u v x absent]
+  by_cases source : x = u <;> by_cases target : x = v <;> simp [source, target] <;> omega
+
+-- The outgoing degree change from deleting a present pair.
+/-- The source loses one outgoing incidence. The additive form avoids truncated subtraction. -/
+theorem del_out_degree {N : Nat} (G : FinDiGraph N) (u v x : Fin N) (present : G (u, v) = true) :
+    d_out (delAdjacency u v G) x + (if x = u then 1 else 0) = d_out G x := by
+  simpa [delAdjacency, present, Bool.toNat] using out_degree_update G u v x false
+
+-- The incoming degree change from deleting a present pair.
+/-- The target loses one incoming incidence. The additive form records the exact loss. -/
+theorem del_in_degree {N : Nat} (G : FinDiGraph N) (u v x : Fin N) (present : G (u, v) = true) :
+    d_in (delAdjacency u v G) x + (if x = v then 1 else 0) = d_in G x := by
+  simpa [delAdjacency, present, Bool.toNat] using in_degree_update G u v x false
+
+-- The total incidence change from deleting a present pair.
+/-- Add the incoming and outgoing losses to the new degree to recover the old degree. -/
+theorem del_total_degree {N : Nat} (G : FinDiGraph N) (u v x : Fin N) (present : G (u, v) = true) :
+    d_tot (delAdjacency u v G) x + (if x = u then 1 else 0) + (if x = v then 1 else 0) = d_tot G x := by
+  have output := del_out_degree G u v x present
+  have input := del_in_degree G u v x present
+  unfold d_tot
+  omega
+
+-- Deletion removes an endpoint from the active set exactly at old degree one.
+/-- Distinct endpoints lose one incidence each, and every other total degree is unchanged. -/
+theorem del_active_vertices {N : Nat} (G : FinDiGraph N) (u v x : Fin N)
+    (distinct : u ≠ v) (present : G (u, v) = true) :
+    V_act (delAdjacency u v G) x ↔ V_act G x ∧ ¬ ((x = u ∨ x = v) ∧ d_tot G x = 1) := by
+  have oneLoss {old new : Nat} (loss : new + 1 = old) : 0 < new ↔ 0 < old ∧ old ≠ 1 := by
+    constructor
+    · intro positive
+      exact ⟨by omega, fun one => by omega⟩
+    · intro ⟨_, notOne⟩
+      exact Nat.pos_of_ne_zero (fun zero => notOne (by omega))
+  have balance := del_total_degree G u v x present
+  unfold V_act
+  by_cases source : x = u
+  · have target : x ≠ v := fun equal => distinct (source.symm.trans equal)
+    rw [ite_eq_left source, ite_eq_right target, Nat.add_zero] at balance
+    simp only [show x = u ∨ x = v from Or.inl source, true_and]
+    exact oneLoss balance
+  · by_cases target : x = v
+    · rw [ite_eq_right source, ite_eq_left target, Nat.add_zero] at balance
+      simp only [show x = u ∨ x = v from Or.inr target, true_and]
+      exact oneLoss balance
+    · simp only [ite_eq_right source, ite_eq_right target, Nat.add_zero] at balance
+      simp [source, target, balance]
+
+-- Legal primitive tasks preserve irreflexivity and asymmetry.
+/-- The diagonal is untouched. Insertion checks the reverse edge, and deletion only removes an edge. -/
+theorem vacuum_task_preserves_causality {N : Nat} (G : FinDiGraph N) (task : VacuumTask N)
+    (causal : CausalAdjacency G) (legal : task.Legal G) : CausalAdjacency (task.result G) := by
+  have diagonalUnchanged (u v x : Fin N) (different : u ≠ v) (value : Bool) :
+      updateAt G (u, v) value (x, x) = false := by
+    have other : (x, x) ≠ (u, v) := by
+      intro equal
+      obtain ⟨source, target⟩ := Prod.mk.injEq .. |>.mp equal
+      exact different (source.symm.trans target)
+    simp [updateAt, other, causal.1 x]
+  cases task with
+  | add u v =>
+    obtain ⟨different, _, reverseAbsent⟩ := legal
+    refine ⟨fun x => diagonalUnchanged u v x different true, ?_⟩
+    intro x y present
+    change updateAt G (u, v) true (x, y) = true at present
+    change updateAt G (u, v) true (y, x) = false
+    by_cases edited : (x, y) = (u, v)
+    · obtain ⟨rfl, rfl⟩ := Prod.mk.injEq .. |>.mp edited
+      simp [updateAt, Ne.symm different, reverseAbsent]
+    · have wasPresent : G (x, y) = true := by simpa [updateAt, edited] using present
+      have reverseUnedited : (y, x) ≠ (u, v) := by
+        intro equal
+        obtain ⟨rfl, rfl⟩ := Prod.mk.injEq .. |>.mp equal
+        rw [reverseAbsent] at wasPresent
+        contradiction
+      simp [updateAt, reverseUnedited, causal.2 x y wasPresent]
+  | del u v =>
+    obtain ⟨different, _⟩ := legal
+    refine ⟨fun x => diagonalUnchanged u v x different false, ?_⟩
+    intro x y present
+    change updateAt G (u, v) false (x, y) = true at present
+    change updateAt G (u, v) false (y, x) = false
+    have wasPresent : G (x, y) = true := by
+      unfold updateAt at present
+      split at present
+      · contradiction
+      · exact present
+    unfold updateAt
+    split
+    · rfl
+    · exact causal.2 x y wasPresent
+
+-- Ambient vertices and incidence throughout any finite primitive sequence.
+/-- Every snapshot stays on the same `Fin N`. Its ambient enumeration is unchanged,
+    and its active vertices are precisely the endpoints of its present edges. -/
+theorem ambient_vertex_set_invariant {N : Nat} (G : FinDiGraph N) (tasks : List (VacuumTask N)) :
+    ∀ S ∈ vacuumTrace G tasks,
+      ambientVertices S = ambientVertices G ∧ (ambientVertices S).length = N ∧
+      (∀ x, V_act S x ↔ ∃ y, S (y, x) = true ∨ S (x, y) = true) := by
+  intro S _
+  exact ⟨rfl, List.length_finRange, active_vertex_iff_incident S⟩
+
+-- Causal adjacency holds at every step of a finite legal sequence.
+/-- Induction checks each legal edit against its input and propagates the causal adjacency conditions. -/
+theorem vacuum_trace_preserves_causality {N : Nat} (G : FinDiGraph N) (tasks : List (VacuumTask N))
+    (causal : CausalAdjacency G) (legal : LegalVacuumSequence G tasks) :
+    ∀ S ∈ vacuumTrace G tasks, CausalAdjacency S := by
+  induction tasks generalizing G with
+  | nil =>
+    intro S member
+    have same : S = G := by simpa [vacuumTrace] using member
+    exact same.symm ▸ causal
+  | cons task rest ih =>
+    intro S member
+    rcases List.mem_cons.1 member with same | later
+    · exact same.symm ▸ causal
+    · exact ih (task.result G) (vacuum_task_preserves_causality G task causal legal.1) legal.2 S later
+
+/-- The vertex type belongs to the graph state, and can vary between initial states. -/
+structure DynamicCausalGraph where
+  V : Type u
+  decEq : DecidableEq V
+  edges : Edge V → Bool
+
+/-- Each primitive is indexed by the state whose vertices it edits. -/
+inductive DynamicEdit (G : DynamicCausalGraph.{u}) where
+  | add (source target : G.V)
+  | del (source target : G.V)
+
+def DynamicEdit.endpoints {G : DynamicCausalGraph.{u}} : DynamicEdit G → Edge G.V
+  | .add u v | .del u v => (u, v)
+
+def DynamicEdit.apply {G : DynamicCausalGraph.{u}} (edit : DynamicEdit G) : DynamicCausalGraph.{u} :=
+  letI := G.decEq
+  { G with edges := updateAt G.edges edit.endpoints (match edit with | .add .. => true | .del .. => false) }
+
+def DynamicCausalGraph.Incident (G : DynamicCausalGraph.{u}) (x : G.V) : Prop :=
+  ∃ y, G.edges (y, x) = true ∨ G.edges (x, y) = true
+
+/-- A primitive leaves incidence unchanged away from its two endpoints. -/
+theorem dynamic_edit_preserves_carrier {G : DynamicCausalGraph.{u}} (edit : DynamicEdit G) :
+    edit.apply.V = G.V ∧ ∀ x : G.V, x ≠ edit.endpoints.1 → x ≠ edit.endpoints.2 →
+      (edit.apply.Incident x ↔ G.Incident x) := by
+  refine ⟨rfl, ?_⟩
+  intro x notSource notTarget
+  have incoming (y : G.V) : (y, x) ≠ edit.endpoints :=
+    fun equal => notTarget (congrArg Prod.snd equal)
+  have outgoing (y : G.V) : (x, y) ≠ edit.endpoints :=
+    fun equal => notSource (congrArg Prod.fst equal)
+  simp [DynamicCausalGraph.Incident, DynamicEdit.apply, updateAt, incoming, outgoing]
+
+/-- Each subsequent primitive edits the graph resulting from its predecessor. -/
+inductive DynamicTrace : DynamicCausalGraph.{u} → Type (u + 1) where
+  | nil (G) : DynamicTrace G
+  | cons {G} (edit : DynamicEdit G) (rest : DynamicTrace edit.apply) : DynamicTrace G
+
+def DynamicTrace.resultEdges {G : DynamicCausalGraph.{u}} : DynamicTrace G → Edge G.V → Bool
+  | .nil G => G.edges
+  | .cons _ rest => rest.resultEdges
+
+def DynamicTrace.apply {G : DynamicCausalGraph.{u}} (trace : DynamicTrace G) : DynamicCausalGraph.{u} :=
+  { G with edges := trace.resultEdges }
+
+def DynamicTrace.Touches {G : DynamicCausalGraph.{u}} : DynamicTrace G → G.V → Prop
+  | .nil _, _ => False
+  | .cons edit rest, x => x = edit.endpoints.1 ∨ x = edit.endpoints.2 ∨ rest.Touches x
+
+/-- Incidence can change over a finite trace only at a vertex touched by some edit. -/
+theorem dynamic_trace_preserves_carrier {G : DynamicCausalGraph.{u}} (trace : DynamicTrace G) :
+    trace.apply.V = G.V ∧ ∀ x : G.V, ¬ trace.Touches x →
+      (trace.apply.Incident x ↔ G.Incident x) := by
+  refine ⟨rfl, ?_⟩
+  induction trace with
+  | nil => intro x _; rfl
+  | cons edit rest ih =>
+    intro x untouched
+    change ¬ (x = edit.endpoints.1 ∨ x = edit.endpoints.2 ∨ rest.Touches x) at untouched
+    exact (ih x (fun touched => untouched (Or.inr (Or.inr touched)))).trans
+      ((dynamic_edit_preserves_carrier edit).2 x
+        (fun equal => untouched (Or.inl equal)) (fun equal => untouched (Or.inr (Or.inl equal))))
+
+end QBD.Ch01
+
+#print axioms QBD.Ch01.ambient_vertex_set_invariant
+#print axioms QBD.Ch01.vacuum_trace_preserves_causality
+#print axioms QBD.Ch01.dynamic_edit_preserves_carrier
+#print axioms QBD.Ch01.dynamic_trace_preserves_carrier
+```
+
+#### `QBD.Ch02.Defs` (`code/lean/QBD/Ch02/Defs.lean`)
+
+```lean
+module
+
+public import QBD.Core
+public import QBD.Ch01.Defs
+
+@[expose] public section
+
+namespace QBD.Ch02
+
+universe u
+
+/-- §2.1.1 Axiom 1. Each active edge has distinct endpoints and excludes its reverse. -/
+def DirectedCausalLink {V : Type u} (E : V → V → Prop) : Prop :=
+  ∀ u v, E u v → u ≠ v ∧ ¬ E v u
+
+/-- Exclude a direct bypass and alternative middle vertices. -/
+def UniqueTwoPathSupport {V : Type u} (E : V → V → Prop) (v w u : V) : Prop :=
+  ¬ E v u ∧ (∀ x, E v x ∧ E x u → x = w)
+
+def IsCompliant2Path {V : Type u} (E : V → V → Prop) (v w u : V) : Prop :=
+  E v w ∧ E w u ∧ UniqueTwoPathSupport E v w u
+
+/-- §2.3.1 Axiom 2. The return chord of this simple two-path passes candidate-relative PUC. -/
+def GeometricConstructibility {V : Type u} (G : DiGraph V) (v w u : V) : Prop :=
+  G.TwoPath v w u ∧ UniqueTwoPathSupport G.Adj v w u
+
+/-- A simple directed witness with at least two edges and strictly increasing active heights. -/
+def IsMediatedPath {V : Type u} (G : RelTimestampedGraph V) (a b : V)
+    (path : List (Edge V)) : Prop :=
+  2 ≤ path.length ∧ DirectedEdgePath G.edges a b path ∧
+    IsEdgePathMonotone G.height path ∧ IsSimple a path
+
+def Mediated {V : Type u} (G : RelTimestampedGraph V) (a b : V) : Prop :=
+  ∃ path, IsMediatedPath G a b path
+
+/-- §2.7.1 Axiom 3. The nonempty closure of effective influence is irreflexive. -/
+def AcyclicEffectiveCausality {V : Type u} (G : RelTimestampedGraph V) : Prop :=
+  (DiGraph.mk (Mediated G)).DAG
+
+def ThreeDistinct {V : Type u} (v w u : V) : Prop := v ≠ w ∧ v ≠ u ∧ w ≠ u
+
+structure FourDistinct {V : Type u} (v w u x : V) : Prop where
+  vw : v ≠ w
+  vu : v ≠ u
+  vx : v ≠ x
+  wu : w ≠ u
+  wx : w ≠ x
+  ux : u ≠ x
+
+def IsCreationHeight {V : Type u} (G : RelTimestampedGraph V) (source : V) (height : Nat) : Prop :=
+  ∃ m, height = 1 + m ∧ AttainedHeightMaximum (fun x => G.edges (x, source))
+    (fun x => G.height (x, source)) m
+
+end QBD.Ch02
+```
+
+#### `QBD.Ch03.Defs` (`code/lean/QBD/Ch03/Defs.lean`)
+
+```lean
+module
+
+public import QBD.Core
+public import QBD.Ch01.Defs
+public import QBD.Ch02.Defs
+
+@[expose] public section
+
+namespace QBD.Ch03
+
+universe u
+
+/-- §3.1.2. An initial rooted digraph with bounded branching and reachability,
+and a unique parent wherever one exists. -/
+structure VacuumTopology (N : Nat) where
+  E : FinDiGraph N
+  r : Fin N
+  branching : Nat
+  horizon : Nat
+  root_no_incoming : ∀ x, E (x, r) = false
+  non_reconvergence : ∀ x y z, E (x, z) = true → E (y, z) = true → x = y
+  bounded_branching : ∀ x, d_out E x ≤ branching
+  reachable : ∀ v, ∃ p : Walk E.toDiGraph r v, p.length ≤ horizon
+
+namespace VacuumTopology
+
+variable {N : Nat} (G : VacuumTopology N)
+
+abbrev D (x y : Fin N) : Prop := G.E (x, y) = true
+abbrev U (x y : Fin N) : Prop := G.D x y ∨ G.D y x
+abbrev directed : DiGraph (Fin N) := G.E.toDiGraph
+abbrev undirected : DiGraph (Fin N) := ⟨G.U⟩
+abbrev parents := inNeighbors G.E
+abbrev children := outNeighbors G.E
+abbrev indegree := d_in G.E
+abbrev outdegree := d_out G.E
+
+def initialSnapshot : TimestampedGraph (Fin N) := ⟨G.E, fun _ => 0⟩
+
+noncomputable def rootPath (v : Fin N) : Walk G.directed G.r v := Classical.choose (G.reachable v)
+
+noncomputable def depth (v : Fin N) : Nat := (G.rootPath v).length
+
+structure RegularBranching (b : Nat) : Prop where
+  degree_bound : 3 ≤ b
+  root_degree : G.outdegree G.r = b
+  internal_degree : ∀ v, v ≠ G.r → 0 < G.outdegree v → G.outdegree v = b - 1
+
+end VacuumTopology
+
+/-- §3.2.1. A full outward trivalent fragment with a common positive leaf depth. -/
+structure RegularBetheFragment {N : Nat} (G : VacuumTopology N) (d : Nat) : Prop where
+  positive_depth : 0 < d
+  branching : G.RegularBranching 3
+  depth_bound : ∀ v, G.depth v ≤ d
+  leaves_at_depth : ∀ v, G.outdegree v = 0 ↔ G.depth v = d
+
+/-- §3.3.1. A timestamped active snapshot with finite vertex and active-edge labels. -/
+structure AnnotatedStateSpace (N vertexLabels edgeLabels : Nat) where
+  snapshot : TimestampedGraph (Fin N)
+  vertexLabel : Fin N → Fin vertexLabels
+  edgeLabel : {e : Edge (Fin N) // snapshot.edges e} → Fin edgeLabels
+
+structure GraphAutomorphism (V : Type u) (E : Edge V → Prop) where
+  perm : V → V
+  bijective : Function.Injective perm ∧ ∀ y, ∃ x, perm x = y
+  preserves_edges : ∀ u v, E (perm u, perm v) ↔ E (u, v)
+
+structure AnnotatedAutomorphism {N nv ne : Nat} (G : AnnotatedStateSpace N nv ne) extends
+    GraphAutomorphism (Fin N) G.snapshot.edges where
+  height : ∀ u v, G.snapshot.edges (u, v) →
+    G.snapshot.height (perm u, perm v) = G.snapshot.height (u, v)
+  vertex : ∀ u, G.vertexLabel (perm u) = G.vertexLabel u
+  edge : ∀ u v (active : G.snapshot.edges (u, v)),
+    G.edgeLabel ⟨(perm u, perm v), (preserves_edges u v).mpr active⟩ = G.edgeLabel ⟨(u, v), active⟩
+
+/-- §3.3.2. Eligibility, footprints, proposals, and deterministic joint updates respect relabeling. -/
+structure FormalSymmetryFramework (Symmetry State Site Footprint Proposal : Type u) where
+  relabelState : Symmetry → State → State
+  relabelSite : Symmetry → Site → Site
+  relabelFootprint : Symmetry → Footprint → Footprint
+  relabelProposal : Symmetry → Proposal → Proposal
+  footprint : Site → Footprint
+  proposal : Site → Proposal
+  eligible : State → Site → Prop
+  update : State → (Site → Prop) → State
+  site_bijective : ∀ g, Function.Injective (relabelSite g) ∧ ∀ y, ∃ x, relabelSite g x = y
+  footprint_equivariant : ∀ g s, footprint (relabelSite g s) = relabelFootprint g (footprint s)
+  proposal_equivariant : ∀ g s, proposal (relabelSite g s) = relabelProposal g (proposal s)
+  eligibility_equivariant : ∀ g x s, eligible (relabelState g x) (relabelSite g s) ↔ eligible x s
+  joint_equivariant : ∀ g x selected, relabelState g (update x selected) =
+    update (relabelState g x) (fun s => ∃ t, selected t ∧ relabelSite g t = s)
+
+/-- §3.5.1. A fixed mask on the off-diagonal occupancy basis. -/
+structure GeneralizedStabilizerFormulation (N : Nat) where
+  forbidden : OffDiagonal N → Bool
+
+namespace GeneralizedStabilizerFormulation
+
+variable {N : Nat} (F : GeneralizedStabilizerFormulation N)
+
+def Valid (x : LoopFreeAdjacency N) : Prop :=
+  AsymmetricAdjacency x ∧ ∀ e, F.forbidden e = true → x e = false
+
+abbrev Configurations := {x : LoopFreeAdjacency N // F.Valid x}
+
+def cycleKeeps (x : LoopFreeAdjacency N) (e : OffDiagonal N) : Bool := !(x e && x e.reverse)
+
+def localityKeeps (x : LoopFreeAdjacency N) (e : OffDiagonal N) : Bool := !(F.forbidden e && x e)
+
+end GeneralizedStabilizerFormulation
+
+end QBD.Ch03
+```
+
+#### `QBD.Ch04.Defs` (`code/lean/QBD/Ch04/Defs.lean`)
+
+```lean
+module
+
+public import QBD.Ch01.L1_3_5_FiniteInformationSubstrate
+public import QBD.Ch01.L1_5_5_RelationalVertexEmergence
+public import QBD.Ch02.Defs
+public import QBD.Ch03.Defs
+
+@[expose] public section
+
+open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
+
+namespace QBD.Ch04
+
+universe u
+
+/-- §4.1.1. Snapshot morphisms are typed directed edge lists. -/
+abbrev CausHom {V : Type u} (G : RelTimestampedGraph V) (a b : V) :=
+  {p : List (Edge V) // DirectedEdgePath G.edges a b p}
+
+def causId {V : Type u} (G : RelTimestampedGraph V) (a : V) : CausHom G a a := ⟨[], rfl⟩
+
+def causComp {V : Type u} {G : RelTimestampedGraph V} {a b c : V}
+    (p : CausHom G a b) (q : CausHom G b c) : CausHom G a c :=
+  ⟨p.val ++ q.val, p.property.append q.property⟩
+
+/-- §4.1.2. Historical objects are predicates on immutable creation occurrences. -/
+abbrev History (N : Nat) := CreationOccurrence N → Prop
+
+def HistoricalInclusion {α : Type u} (A B : α → Prop) : Prop := ∀ e, A e → B e
+
+def historyInclude {α : Type u} {A B : α → Prop} (h : HistoricalInclusion A B)
+    (x : Subtype A) : Subtype B := ⟨x.val, h x.val x.property⟩
+
+def historySupport {N : Nat} (A : History N) (e : Edge (Fin N)) : Prop :=
+  ∃ w, A w ∧ w.edge = e
+
+/-- §4.2.8. Eligible morphisms encode mediated influence. -/
+abbrev EffectiveHom {V : Type u} (G : RelTimestampedGraph V) (a b : V) :=
+  {p : CausHom G a b // IsMediatedPath G a b p.val}
+
+/-- §4.3.1. An annotated graph has a global three-bit diagnostic at each ordered triple. -/
+abbrev Graph (V : Type) := Edge V → Bool
+abbrev Field (V : Type) := (V × V × V) → Fin 3 → Bool
+
+def add {V : Type} (a b : Field V) : Field V :=
+  fun p i => xor (a p i) (b p i)
+
+def observe {V : Type} (E : Graph V) : Field V :=
+  fun p i => match i.val with
+    | 0 => xor (E (p.1, p.2.1)) (E (p.2.1, p.2.2))
+    | 1 => xor (E (p.2.1, p.2.2)) (E (p.2.2, p.1))
+    | _ => xor (E (p.2.2, p.1)) (E (p.1, p.2.1))
+
+def edgeDifference {V : Type} (E F : Graph V) : Graph V :=
+  fun e => xor (E e) (F e)
+
+def transport {V : Type} (E F : Graph V) (b : Field V) : Field V :=
+  add b (add (observe E) (observe F))
+
+/-- §4.3.2. The awareness lift transports diagnostics along the graph change. -/
+def lift {V A B : Type} (E F : Graph V) (k : A → B)
+    (x : A × Field V) : B × Field V :=
+  (k x.1, transport E F x.2)
+
+/-- §4.3.3. Context extraction is projection to the base. -/
+def extract {A S : Type} (x : A × S) : A := x.1
+
+/-- §4.3.4. The meta-check copies the same diagnostic field. -/
+def duplicate {A S : Type} (x : A × S) : (A × S) × S := (x, x.2)
+
+abbrev BitVector (n : Nat) := Fin n → Bool
+def zeroVec (n : Nat) : BitVector n := fun _ => false
+def xorVec {n : Nat} (a b : BitVector n) : BitVector n := fun i => xor (a i) (b i)
+def shiftOp {n : Nat} (offset x : BitVector n) : BitVector n := xorVec x offset
+def IsAffineShift {n : Nat} (k : BitVector n → BitVector n) (offset : BitVector n) : Prop :=
+  k (zeroVec n) = offset ∧ ∀ x y, k (xorVec x y) = xorVec (k x) y
+
+/-- §4.5.3. Addition candidates are absent return chords with PUC and AEC checks. -/
+def AdditionMode {N : Nat} (G : TimestampedGraph (Fin N)) (v w u : Fin N) : Prop :=
+  GeometricConstructibility G.toDiGraph v w u ∧
+    Ch02.ThreeDistinct v w u ∧ ¬ G.edges (u, v) ∧
+    AcyclicEffectiveCausality ((addRecordedEdge (u, v) (newCreationHeight G u) G).toRel)
+
+/-- §4.5.4. Deletion candidates are old directed triangles. -/
+def DeletionMode {N : Nat} (G : TimestampedGraph (Fin N)) (v w u : Fin N) : Prop :=
+  Ch02.ThreeDistinct v w u ∧ G.toDiGraph.ThreeCycle v w u
+
+def vertexStress {N : Nat} (G : TimestampedGraph (Fin N)) (v : Fin N) : Nat :=
+  finSum fun middle => ((canonicalTrianglesThrough G.E middle).filter
+    (fun (first, last) => decide (v = first ∨ v = middle ∨ v = last))).length
+
+def additionStress {N : Nat} (G : TimestampedGraph (Fin N)) (v w u : Fin N) : Nat :=
+  vertexStress G v + vertexStress G w + vertexStress G u
+
+def deletionStress {N : Nat} (G : TimestampedGraph (Fin N)) (v w u : Fin N) : Nat :=
+  additionStress G v w u - 1
+
+/-- §4.5.1. The discrete scan yields candidates with data for weighting the frozen proposals. -/
+structure UniversalConstructor {N : Nat} (G : TimestampedGraph (Fin N)) where
+  additions : (Fin N × Fin N × Fin N) → Prop
+  deletions : (Fin N × Fin N × Fin N) → Prop
+  additions_spec : ∀ v w u, additions (v, w, u) ↔ AdditionMode G v w u
+  deletions_spec : ∀ v w u, deletions (v, w, u) ↔ DeletionMode G v w u
+
+def scanConstructor {N : Nat} (G : TimestampedGraph (Fin N)) : UniversalConstructor G where
+  additions p := AdditionMode G p.1 p.2.1 p.2.2
+  deletions p := DeletionMode G p.1 p.2.1 p.2.2
+  additions_spec _ _ _ := Iff.rfl
+  deletions_spec _ _ _ := Iff.rfl
+
+def IsLegalAdditionSet {V : Type u} (E A : Edge V → Prop) : Prop := ∀ e, A e → ¬ E e
+def IsLegalDeletionSet {V : Type u} (E D : Edge V → Prop) : Prop := ∀ e, D e → E e
+
+def merge_edge {V : Type u} (E : Edge V → Prop) (e : Edge V) : Edge V → Prop :=
+  fun x => E x ∨ x = e
+
+/-- §4.6.1. Reciprocal winners cancel before frozen deletions are applied. -/
+def retainedAdditions {V : Type u} (A : Edge V → Prop) (e : Edge V) : Prop :=
+  A e ∧ ¬ A (e.2, e.1)
+
+def evolutionEdges {V : Type u} (E A D : Edge V → Prop) (e : Edge V) : Prop :=
+  (E e ∨ A e) ∧ ¬ D e
+
+noncomputable def evolutionOperator {N : Nat} (G : TimestampedGraph (Fin N))
+    (A D : Edge (Fin N) → Prop) : TimestampedGraph (Fin N) := by
+  classical
+  exact ⟨fun e => decide (evolutionEdges G.edges (retainedAdditions A) D e),
+    fun e => if retainedAdditions A e then newCreationHeight G e.1
+      else if G.edges e ∧ ¬ D e then G.H e else 0⟩
+
+/-- Apply the realization to the substrate, appending a record for each retained birth. -/
+noncomputable def evolveSubstrate {N : Nat} (G : CausalGraphSubstrate N)
+    (A D : Edge (Fin N) → Prop) : CausalGraphSubstrate N := by
+  classical
+  let new := (List.finRange N).flatMap fun u =>
+    (List.finRange N).filterMap fun v =>
+      if retainedAdditions A (u, v) then
+        some (CreationOccurrence.mk (u, v) (G.tick + 1) (newCreationHeight G.snapshot u))
+      else none
+  exact ⟨G.tick + 1, evolutionOperator G.snapshot A D,
+    fun e => if retainedAdditions A e then G.tick + 1 else G.activeBirth e,
+    G.ledger ++ new⟩
+
+end QBD.Ch04
+```
+
+#### `QBD.Ch03.L3_1_5_ExclusionOfCyclicPaths` (`code/lean/QBD/Ch03/L3_1_5_ExclusionOfCyclicPaths.lean`)
+
+```lean
+module
+
+public import QBD.Ch03.Defs
+
+@[expose] public section
+
+namespace QBD.Ch03.VacuumTopology
+
+universe u
+
+variable {N : Nat} (G : VacuumTopology N)
+
+private theorem first_entry {V : Type u} {H : DiGraph V} {a b : V}
+    (p : Walk H a b) {inside : V → Prop} [DecidablePred inside]
+    (outside : ¬ inside a) (entered : inside b) :
+    ∃ x y, ¬ inside x ∧ inside y ∧ H.Adj x y := by
+  induction p with
+  | nil => exact False.elim (outside entered)
+  | @cons x y _ edge _ ih =>
+    by_cases next : inside y
+    · exact ⟨x, y, outside, next, edge⟩
+    · exact ih next entered
+
+/-- The first root-path edge entering a closed walk conflicts with an incoming edge
+from inside that walk. The argument applies to every positive-length closed walk. -/
+theorem no_directed_cycle (v : Fin N) (c : Walk G.directed v v) : ¬0 < c.length := by
+  intro hc
+  have rootOutside : G.r ∉ c.vertices := by
+    intro hr
+    obtain ⟨x, _, hxr⟩ := c.closed_predecessor hc hr
+    have ht : G.E (x, G.r) = true := hxr
+    rw [G.root_no_incoming x] at ht
+    contradiction
+  obtain ⟨p, _⟩ := G.reachable v
+  obtain ⟨y, z, hy, hz, hyz⟩ :=
+    first_entry p (inside := fun x => x ∈ c.vertices) rootOutside c.end_mem
+  obtain ⟨x, hx, hxz⟩ := c.closed_predecessor hc hz
+  exact hy (G.non_reconvergence x y z hxz hyz ▸ hx)
+
+end QBD.Ch03.VacuumTopology
+
+#print axioms QBD.Ch03.VacuumTopology.no_directed_cycle
+```
+
+#### `QBD.Ch03.L3_1_8_PathUniquenessAndSparsity` (`code/lean/QBD/Ch03/L3_1_8_PathUniquenessAndSparsity.lean`)
+
+```lean
+module
+
+public import QBD.Ch03.L3_1_5_ExclusionOfCyclicPaths
+
+@[expose] public section
+
+namespace QBD.Ch03.VacuumTopology
+
+universe u
+
+variable {N : Nat} (G : VacuumTopology N)
+
+theorem all_directed_walks_simple_and_bounded {x y : Fin N} (p : Walk G.directed x y) :
+    p.vertices.Nodup ∧ p.length ≤ N - 1 := by
+  have simple : p.vertices.Nodup := by
+    induction p with
+    | nil => simp [Walk.vertices]
+    | @cons a b c step rest ih =>
+      refine List.nodup_cons.mpr ⟨?_, ih⟩
+      intro repeated
+      obtain ⟨initial, _, _⟩ := rest.simple_prefix ih repeated
+      exact G.no_directed_cycle a (.cons step initial) (Nat.zero_lt_succ _)
+  have bound := nodup_fin_length simple
+  rw [p.vertices_length] at bound
+  exact ⟨simple, by omega⟩
+
+private theorem root_walk_eq {v : Fin N} (p q : Walk G.directed G.r v) : p = q := by
+  have unique (length : Nat) : ∀ {v : Fin N} (p q : Walk G.directed G.r v), p.length = length → p = q := by
+    induction length using Nat.strongRecOn with
+    | ind length ih =>
+      intro v p q len
+      rcases p.exists_snoc with ⟨equal, rfl⟩ | ⟨parent, before, step, rfl⟩
+      · subst v
+        rcases q.exists_snoc with ⟨_, rfl⟩ | ⟨other, early, last, rfl⟩
+        · rfl
+        · exact False.elim (G.no_directed_cycle G.r (early.snoc last) (by simp))
+      · rcases q.exists_snoc with ⟨equal, rfl⟩ | ⟨other, early, last, rfl⟩
+        · subst v
+          exact False.elim (G.no_directed_cycle G.r (before.snoc step) (by simp))
+        · have same := G.non_reconvergence parent other v step last
+          subst other
+          have shorter : before.length < length := by simp at len; omega
+          rw [ih before.length shorter before early rfl]
+  exact unique p.length p q rfl
+
+theorem unique_root_path (v : Fin N) :
+    ∃ p : Walk G.directed G.r v, p.vertices.Nodup ∧ ∀ q : Walk G.directed G.r v, q = p :=
+  ⟨G.rootPath v, (G.all_directed_walks_simple_and_bounded (G.rootPath v)).1, fun q => G.root_walk_eq q _⟩
+
+theorem root_path_length_eq_depth {v : Fin N} (p : Walk G.directed G.r v) : p.length = G.depth v :=
+  congrArg Walk.length (G.root_walk_eq p (G.rootPath v))
+
+-- Enumerate all directed edges grouped by their target.
+def edges : List (Fin N × Fin N) :=
+  (List.finRange N).flatMap (fun v => (G.parents v).map (fun x => (x, v)))
+
+-- Count the entries of the directed edge list.
+def edgeCount : Nat := G.edges.length
+
+-- The edge enumeration reflects Boolean adjacency.
+/-- An ordered pair is enumerated precisely when the corresponding edge exists. -/
+theorem mem_edges {x y : Fin N} : (x, y) ∈ G.edges ↔ G.D x y := by
+  simp only [edges, parents, inNeighbors, List.mem_flatMap, List.mem_finRange, true_and,
+    List.mem_map, List.mem_filter, Prod.mk.injEq, D]
+  constructor
+  · rintro ⟨v, a, ha, rfl, rfl⟩
+    exact ha
+  · intro h
+    exact ⟨y, x, h, rfl, rfl⟩
+
+-- No directed edge is enumerated twice.
+/-- Each target has distinct parents, and distinct targets give disjoint groups. -/
+theorem edges_nodup : G.edges.Nodup := by
+  unfold edges List.Nodup
+  rw [List.pairwise_flatMap]
+  constructor
+  · intro v _
+    rw [List.pairwise_map]
+    exact ((List.nodup_finRange N).filter (fun a => G.E (a, v))).imp
+      (fun h eq => h (congrArg Prod.fst eq))
+  · apply (List.nodup_finRange N).imp
+    intro v w h e he f hf eq
+    obtain ⟨a, _, rfl⟩ := List.mem_map.mp he
+    obtain ⟨b, _, rfl⟩ := List.mem_map.mp hf
+    exact h (congrArg Prod.snd eq)
+
+-- Indegree classification (§3.1.8).
+/-- The root has no incoming edges. Each other vertex has exactly one, given
+by the last edge of its root path and the non-reconvergence premise. -/
+theorem nonroot_indegree_one :
+    G.indegree G.r = 0 ∧ ∀ v, v ≠ G.r → G.indegree v = 1 := by
+  refine ⟨?_, ?_⟩
+  · simp [indegree, d_in, inNeighbors, G.root_no_incoming]
+  · intro v hvr
+    rcases (G.rootPath v).exists_snoc with ⟨equal, _⟩ | ⟨parent, _, h, _⟩
+    · exact (hvr equal.symm).elim
+    ·
+      have same : (fun x => G.E (x, v)) = (fun x => x == parent) := by
+        funext x
+        apply Bool.eq_iff_iff.mpr
+        simp only [beq_iff_eq]
+        exact ⟨fun hx => G.non_reconvergence x parent v hx h, fun hx => hx.symm ▸ h⟩
+      change ((List.finRange N).filter (fun x => G.E (x, v))).length = 1
+      rw [same, ← List.count_eq_length_filter]
+      exact (List.nodup_finRange N).count_of_mem (List.mem_finRange parent)
+
+-- Summing zero-one weights is counting the entries with weight one.
+/-- The sum of an indicator over a list equals the number of entries satisfying it. -/
+theorem sum_indicator {V : Type u} (p : V → Bool) (xs : List V) :
+    (xs.map (fun x => if p x then 1 else 0)).sum = xs.countP p := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [List.map_cons, List.sum_cons, ih, List.countP_cons]
+    exact Nat.add_comm _ _
+
+-- Exact tree sparsity (§3.1.8).
+/-- Grouping edges by target counts each edge once. Every vertex contributes one
+incoming edge except the root, so the indegree sum is the vertex count minus one. -/
+theorem tree_edge_count :
+    G.edgeCount = ((List.finRange N).map G.indegree).sum ∧
+    ((List.finRange N).map G.indegree).sum = N - 1 := by
+  constructor
+  · simp [edgeCount, edges, List.length_flatMap]
+    rfl
+  · let nonroot : Fin N → Bool := fun v => ¬(v == G.r)
+    have weights : G.indegree = (fun v => if nonroot v then 1 else 0) := by
+      funext v
+      by_cases h : v = G.r
+      · simp [nonroot, h, G.nonroot_indegree_one.1]
+      · simp [nonroot, h, G.nonroot_indegree_one.2 v h]
+    rw [weights, sum_indicator]
+    have total := List.length_eq_countP_add_countP (fun v => v == G.r)
+      (l := List.finRange N)
+    have rootOnce := (List.nodup_finRange N).count_of_mem (List.mem_finRange G.r)
+    rw [List.count_eq_countP] at rootOnce
+    rw [List.length_finRange, rootOnce] at total
+    change N = 1 + (List.finRange N).countP nonroot at total
+    omega
+
+end QBD.Ch03.VacuumTopology
+
+#print axioms QBD.Ch03.VacuumTopology.all_directed_walks_simple_and_bounded
+#print axioms QBD.Ch03.VacuumTopology.unique_root_path
+#print axioms QBD.Ch03.VacuumTopology.nonroot_indegree_one
+#print axioms QBD.Ch03.VacuumTopology.tree_edge_count
+```
+
+#### `QBD.Ch03.L3_2_14_ExtensiveLeafBoundary` (`code/lean/QBD/Ch03/L3_2_14_ExtensiveLeafBoundary.lean`)
+
+```lean
+module
+
+public import QBD.Ch03.L3_1_8_PathUniquenessAndSparsity
+
+@[expose] public section
+
+namespace QBD.Ch03.VacuumTopology
+
+universe u
+
+variable {N : Nat} (G : VacuumTopology N)
+
+-- Distinctness is preserved by mapping with a left inverse.
+/-- An injective map preserves the absence of duplicates. -/
+theorem nodup_map_of_left_inverse {α β : Type} {xs : List α}
+    (f : α → β) (key : β → α) (hkey : ∀ x, key (f x) = x) (hs : xs.Nodup) :
+    (xs.map f).Nodup := by
+  unfold List.Nodup
+  rw [List.pairwise_map]
+  exact hs.imp (fun h eq => h (by simpa only [hkey] using congrArg key eq))
+
+-- Distinct groups with distinct entries each have distinct combined entries.
+/-- If each entry determines its grouping key, flattening duplicate-free groups
+over duplicate-free keys preserves distinctness. -/
+theorem nodup_grouped {α β : Type} {xs : List α} (group : α → List β) (key : β → α)
+    (hs : xs.Nodup) (hg : ∀ x, (group x).Nodup)
+    (hkey : ∀ x y, y ∈ group x → key y = x) : (xs.flatMap group).Nodup := by
+  unfold List.Nodup
+  rw [List.pairwise_flatMap]
+  refine ⟨fun x _ => hg x, hs.imp ?_⟩
+  intro x y h a ha b hb eq
+  exact h ((hkey x a ha).symm.trans ((congrArg key eq).trans (hkey y b hb)))
+
+-- Directed edges enumerated by their sources.
+private def edgesBySource : List (Fin N × Fin N) :=
+  (List.finRange N).flatMap (fun v => (G.children v).map (fun x => (v, x)))
+
+-- The source-grouped edge enumeration reflects adjacency.
+/-- The source-grouped list contains exactly the directed edges of the graph. -/
+private theorem mem_edgesBySource {x y : Fin N} : (x, y) ∈ G.edgesBySource ↔ G.D x y := by
+  simp only [edgesBySource, children, outNeighbors, List.mem_flatMap, List.mem_finRange, true_and,
+    List.mem_map, List.mem_filter, Prod.mk.injEq, D]
+  constructor
+  · rintro ⟨v, a, ha, rfl, rfl⟩
+    exact ha
+  · intro h
+    exact ⟨x, y, h, rfl, rfl⟩
+
+-- The source-grouped edge list is duplicate-free.
+/-- The source identifies its group, and each child occurs once within that group. -/
+private theorem edgesBySource_nodup : G.edgesBySource.Nodup := by
+  apply nodup_grouped _ Prod.fst (List.nodup_finRange N)
+  · intro v
+    exact nodup_map_of_left_inverse _ Prod.snd (fun _ => rfl)
+      ((List.nodup_finRange N).filter fun x => G.E (v, x))
+  · intro v e he
+    obtain ⟨x, _, rfl⟩ := List.mem_map.mp he
+    rfl
+
+-- Outdegree handshaking.
+/-- Counting each edge at its source gives the same total as counting at its target. -/
+theorem edge_count_eq_outdegree_sum :
+    G.edgeCount = ((List.finRange N).map G.outdegree).sum := by
+  have equalLength : G.edges.length = G.edgesBySource.length := by
+    apply Nat.le_antisymm
+    · exact G.edges_nodup.length_le_of_subset (fun {e} h => by
+        rcases e with ⟨x, y⟩
+        exact G.mem_edgesBySource.mpr (G.mem_edges.mp h))
+    · exact G.edgesBySource_nodup.length_le_of_subset (fun {e} h => by
+        rcases e with ⟨x, y⟩
+        exact G.mem_edges.mpr (G.mem_edgesBySource.mp h))
+  rw [edgeCount, equalLength, edgesBySource, List.length_flatMap]
+  simp only [List.length_map]
+  rfl
+
+-- Leaf routing exclusion (§3.2.14).
+/-- A leaf has no outgoing edge and therefore cannot start a two-path
+or serve as its middle vertex. -/
+theorem leaf_routing_exclusion (v : Fin N) (h : G.outdegree v = 0) :
+    (∀ x y, ¬(G.D v x ∧ G.D x y)) ∧ (∀ x y, ¬(G.D x v ∧ G.D v y)) := by
+  have noEdge (x : Fin N) (hx : G.D v x) : False := by
+    have hx' : x ∈ G.children v := List.mem_filter.mpr ⟨List.mem_finRange x, hx⟩
+    have empty : G.children v = [] := List.length_eq_zero_iff.mp h
+    rw [empty] at hx'
+    exact List.not_mem_nil hx'
+  exact ⟨fun x _ hp => noEdge x hp.1, fun _ y hp => noEdge y hp.2⟩
+
+-- An internal vertex has a positive outdegree.
+def isInternal (v : Fin N) : Bool := decide (0 < G.outdegree v)
+
+-- The number of internal vertices includes the root when it has children.
+def internalCount : Nat := (List.finRange N).countP G.isInternal
+
+-- Leaves are precisely the vertices of outdegree zero.
+def leafCount : Nat := (List.finRange N).countP (fun v => ¬G.isInternal v)
+
+/-- Summing a fixed weight on selected entries multiplies their count by that weight. -/
+theorem sum_selected {α : Type} (p : α → Bool) (weight : Nat) (xs : List α) :
+    (xs.map (fun x => if p x then weight else 0)).sum = weight * xs.countP p := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    by_cases h : p x <;> simp [h, ih, Nat.mul_add, Nat.add_comm]
+
+-- Addition of two vertex weights.
+/-- The sum of pointwise sums equals the sum of the two totals. -/
+theorem sum_weights_add {α : Type} (f g : α → Nat) (xs : List α) :
+    (xs.map (fun x => f x + g x)).sum = (xs.map f).sum + (xs.map g).sum := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih => simp [ih, Nat.add_assoc, Nat.add_left_comm]
+
+-- Exact finite counts for a regular outward fragment.
+structure BetheCounts (b : Nat) : Prop where
+  partition : N = G.internalCount + G.leafCount
+  internal_positive : 1 ≤ G.internalCount
+  indegree_sum : G.edgeCount = ((List.finRange N).map G.indegree).sum
+  outdegree_sum : G.edgeCount = ((List.finRange N).map G.outdegree).sum
+  edge_count : G.edgeCount = N - 1
+  branching_count : G.edgeCount = (b - 1) * G.internalCount + 1
+  handshaking : N - 1 = (b - 1) * G.internalCount + 1
+  internal_scaled : (b - 1) * G.internalCount = N - 2
+  leaf_count : G.leafCount = (b - 2) * G.internalCount + 2
+  leaf_scaled : (b - 1) * G.leafCount = (b - 2) * N + 2
+
+-- Extensive leaf boundary (§3.2.14).
+/-- The root adds one to the uniform internal outdegree contribution.
+Equating the indegree and outdegree sums yields both exact leaf formulas. -/
+theorem bethe_handshaking {b : Nat} (h : G.RegularBranching b) : G.BetheCounts b := by
+  have partition : N = G.internalCount + G.leafCount := by
+    simpa only [List.length_finRange, internalCount, leafCount] using
+      List.length_eq_countP_add_countP G.isInternal (l := List.finRange N)
+  have rootInternal : G.isInternal G.r = true := by
+    have hb := h.degree_bound
+    simp [isInternal, h.root_degree, show 0 < b by omega]
+  have positive : 1 ≤ G.internalCount := by
+    apply Nat.succ_le_of_lt
+    exact List.countP_pos_iff.mpr ⟨G.r, List.mem_finRange G.r, rootInternal⟩
+  have rootOnce := (List.nodup_finRange N).count_of_mem (List.mem_finRange G.r)
+  rw [List.count_eq_countP] at rootOnce
+  have weights : G.outdegree = fun v =>
+      (if G.isInternal v then b - 1 else 0) + (if v == G.r then 1 else 0) := by
+    funext v
+    by_cases hr : v = G.r
+    · subst v
+      simp only [rootInternal, beq_self_eq_true, ite_true, h.root_degree]
+      have := h.degree_bound
+      omega
+    · by_cases hp : 0 < G.outdegree v
+      · simp [hr, isInternal, h.internal_degree v hr hp]
+      · simp [hr, isInternal, show G.outdegree v = 0 by omega]
+  have branch : G.edgeCount = (b - 1) * G.internalCount + 1 := by
+    rw [G.edge_count_eq_outdegree_sum, weights, sum_weights_add, sum_selected, sum_indicator,
+      rootOnce, internalCount]
+  have edgesN := G.tree_edge_count.1.trans G.tree_edge_count.2
+  have handshake := edgesN.symm.trans branch
+  have hb := h.degree_bound
+  have factor : b - 1 = (b - 2) + 1 := by omega
+  have leaves : G.leafCount = (b - 2) * G.internalCount + 2 := by
+    rw [factor, Nat.add_mul, Nat.one_mul] at handshake
+    omega
+  refine ⟨partition, positive, G.tree_edge_count.1, G.edge_count_eq_outdegree_sum,
+    edgesN, branch, handshake, by omega, leaves, ?_⟩
+  calc
+    (b - 1) * G.leafCount = (b - 2) * G.leafCount + G.leafCount := by
+      rw [factor, Nat.add_mul, Nat.one_mul]
+    _ = (b - 2) * N + 2 := by
+      have expanded := congrArg (fun n => (b - 2) * n) partition
+      change (b - 2) * N = (b - 2) * (G.internalCount + G.leafCount) at expanded
+      rw [Nat.mul_add] at expanded
+      omega
+
+-- Exact leaf and internal counts for the trivalent case.
+/-- At coordination three, there are two more leaves than internal vertices. -/
+theorem trivalent_counts (h : G.RegularBranching 3) :
+    G.leafCount = G.internalCount + 2 ∧ 2 * G.internalCount = N - 2 ∧
+    2 * G.leafCount = N + 2 := by
+  have counts := G.bethe_handshaking h
+  exact ⟨by simpa using counts.leaf_count, counts.internal_scaled,
+    by simpa using counts.leaf_scaled⟩
+
+end QBD.Ch03.VacuumTopology
+
+#print axioms QBD.Ch03.VacuumTopology.edge_count_eq_outdegree_sum
+#print axioms QBD.Ch03.VacuumTopology.leaf_routing_exclusion
+#print axioms QBD.Ch03.VacuumTopology.bethe_handshaking
+#print axioms QBD.Ch03.VacuumTopology.trivalent_counts
+```
+
+#### `QBD.Ch02.L2_7_7_LoopErasureOfReverseWitnesses` (`code/lean/QBD/Ch02/L2_7_7_LoopErasureOfReverseWitnesses.lean`)
+
+```lean
+module
+
+public import QBD.Ch02.Defs
+
+@[expose] public section
+
+namespace QBD.Ch02
+
+variable {V : Type}
+
+-- A reverse walk has the same endpoint, length, and terminal-height tests as the guard.
+def IsReverseWalk (G : RelTimestampedGraph V) (L h : Nat) (v u : V) (path : List (Edge V)) : Prop :=
+  2 ≤ path.length ∧ path.length ≤ L ∧ DirectedEdgePath G.edges v u path ∧
+    IsEdgePathMonotone G.height path ∧ ∃ last, path.getLast? = some last ∧ G.height last < h
+
+-- A simple witness passes the walk tests and visits each vertex only once.
+def IsReversePath (G : RelTimestampedGraph V) (L h : Nat) (v u : V) (path : List (Edge V)) : Prop :=
+  IsReverseWalk G L h v u path ∧ IsSimple v path
+
+-- Equivalence of the pairwise and adjacent height tests.
+/-- Natural-number transitivity extends each adjacent comparison to all later edges. -/
+theorem edge_monotone_iff_adjacent (height : Edge V → Nat) (path : List (Edge V)) :
+    IsEdgePathMonotone height path ↔ IsAdjacentHeightIncreasing height path := by
+  induction path with
+  | nil => simp [IsEdgePathMonotone, IsAdjacentHeightIncreasing]
+  | cons e tail ih =>
+    cases tail with
+    | nil => simp [IsEdgePathMonotone, IsAdjacentHeightIncreasing]
+    | cons next rest =>
+      constructor
+      · intro increasing
+        obtain ⟨lower, increasingTail⟩ := List.pairwise_cons.mp increasing
+        exact ⟨lower next (by simp), ih.mp increasingTail⟩
+      · rintro ⟨lt, adjacentTail⟩
+        have increasingTail := ih.mpr adjacentTail
+        refine List.pairwise_cons.mpr ⟨?_, increasingTail⟩
+        intro later member
+        rcases List.mem_cons.mp member with rfl | laterInRest
+        · exact lt
+        · exact Nat.lt_trans lt ((List.pairwise_cons.mp increasingTail).1 later laterInRest)
+
+-- A suffix can start at any visited vertex.
+/-- Dropping the prefix to a visited vertex preserves the endpoint and simplicity of the suffix. -/
+private theorem simple_suffix {E : Edge V → Prop} {a b v : V} {path : List (Edge V)}
+    (directed : DirectedEdgePath E a b path) (simple : IsSimple a path)
+    (visited : v ∈ a :: path.map Prod.snd) :
+    ∃ suffix, List.Sublist suffix path ∧ DirectedEdgePath E v b suffix ∧ IsSimple v suffix := by
+  induction path generalizing a with
+  | nil =>
+    have eq : v = a := by simpa using visited
+    exact ⟨[], .slnil, eq.trans directed, by simp [IsSimple]⟩
+  | cons e rest ih =>
+    rcases List.mem_cons.mp visited with eq | later
+    · subst v
+      exact ⟨e :: rest, List.Sublist.refl _, directed, simple⟩
+    · obtain ⟨_, _, tail⟩ := directed
+      have tailSimple := (List.nodup_cons.mp simple).2
+      obtain ⟨suffix, sub, connects, suffixSimple⟩ := ih tail tailSimple later
+      exact ⟨suffix, sub.cons e, connects, suffixSimple⟩
+
+-- Loop erasure as a subsequence of original edges.
+/-- Erase loops in the tail first. If the initial vertex occurs in that tail, erase through
+its next occurrence. Otherwise prepend the initial edge to the simple tail. -/
+theorem erase_loops [DecidableEq V] {E : Edge V → Prop} {a b : V} {path : List (Edge V)}
+    (directed : DirectedEdgePath E a b path) :
+    ∃ simple, List.Sublist simple path ∧ DirectedEdgePath E a b simple ∧ IsSimple a simple := by
+  induction path generalizing a with
+  | nil => exact ⟨[], .slnil, directed, by simp [IsSimple]⟩
+  | cons e rest ih =>
+    obtain ⟨present, source, tail⟩ := directed
+    obtain ⟨simple, sub, connects, noRepeat⟩ := ih tail
+    by_cases repeated : a ∈ e.2 :: simple.map Prod.snd
+    · obtain ⟨suffix, suffixSub, suffixPath, suffixSimple⟩ :=
+        simple_suffix connects noRepeat repeated
+      exact ⟨suffix, (suffixSub.trans sub).cons e, suffixPath, suffixSimple⟩
+    · exact ⟨e :: simple, sub.cons_cons e, ⟨present, source, connects⟩,
+        List.nodup_cons.mpr ⟨repeated, noRepeat⟩⟩
+
+-- The absence of a direct bypass forces mediation.
+/-- Distinct endpoints with no direct edge require at least two edges in any directed walk. -/
+theorem path_length_at_least_two {E : Edge V → Prop} {v u : V} {path : List (Edge V)}
+    (distinct : v ≠ u) (noBypass : ¬ E (v, u)) (directed : DirectedEdgePath E v u path) :
+    2 ≤ path.length := by
+  cases path with
+  | nil => exact False.elim (distinct directed)
+  | cons e rest =>
+    cases rest with
+    | nil =>
+      obtain ⟨present, source, target⟩ := directed
+      have eq : e = (v, u) := Prod.ext source target
+      exact False.elim (noBypass (eq ▸ present))
+    | cons => simp
+
+-- The terminal height bounds every edge of an increasing walk.
+/-- All members of an increasing edge list lie below any strict bound on its final height. -/
+private theorem increasing_below_last {H : Edge V → Nat} {path : List (Edge V)}
+    {last : Edge V} {h : Nat} (monotone : IsEdgePathMonotone H path)
+    (endpoint : path.getLast? = some last) (below : H last < h) :
+    ∀ e ∈ path, H e < h := by
+  obtain ⟨pre, rfl⟩ := List.getLast?_eq_some_iff.mp endpoint
+  intro e member
+  rcases List.mem_append.mp member with inPre | inLast
+  · have lt := (List.pairwise_append.mp monotone).2.2 e inPre last (by simp)
+    exact Nat.lt_trans lt below
+  · simpa using (show H e < h from (List.mem_singleton.mp inLast).symm ▸ below)
+
+-- Exact loop-erasure equivalence at a common horizon.
+/-- The simple witness is an edge subsequence, preserves the terminal height bound, and
+still has at least two edges because the endpoints are distinct and the bypass is absent. -/
+theorem loop_erasure_reverse_witness [DecidableEq V] (G : RelTimestampedGraph V)
+    (v u : V) (distinct : v ≠ u) (noBypass : ¬ G.edges (v, u)) (L h : Nat) :
+    (∃ path, IsReverseWalk G L h v u path) ↔ (∃ path, IsReversePath G L h v u path) := by
+  constructor
+  · rintro ⟨path, _, upper, directed, monotone, last, endpoint, below⟩
+    obtain ⟨simple, sub, connects, noRepeat⟩ := erase_loops directed
+    have lower := path_length_at_least_two distinct noBypass connects
+    have nonempty : simple ≠ [] := List.length_pos_iff.mp (by omega)
+    have lastBound := increasing_below_last monotone endpoint below
+    refine ⟨simple, ⟨lower, Nat.le_trans sub.length_le upper, connects,
+      List.Pairwise.sublist sub monotone, simple.getLast nonempty,
+      List.getLast?_eq_some_getLast nonempty, ?_⟩, noRepeat⟩
+    exact lastBound _ (sub.subset (List.getLast_mem nonempty))
+  · rintro ⟨path, walk, _⟩
+    exact ⟨path, walk⟩
+
+-- The comparison of bounded misses used in the assembly proof.
+/-- An unbounded qualifying walk missed at cutoff L exists exactly when an unbounded
+qualifying simple path is missed at the same cutoff. Each unbounded witness has finite length. -/
+theorem reverse_witness_miss_equivalence [DecidableEq V] (G : RelTimestampedGraph V)
+    (v u : V) (distinct : v ≠ u) (noBypass : ¬ G.edges (v, u)) (L h : Nat) :
+    ((∃ bound path, IsReverseWalk G bound h v u path) ∧ ¬ (∃ path, IsReverseWalk G L h v u path)) ↔
+    ((∃ bound path, IsReversePath G bound h v u path) ∧ ¬ (∃ path, IsReversePath G L h v u path)) := by
+  have comparison (bound : Nat) := loop_erasure_reverse_witness G v u distinct noBypass bound h
+  exact and_congr
+    ⟨fun ⟨bound, witness⟩ => ⟨bound, (comparison bound).mp witness⟩,
+      fun ⟨bound, witness⟩ => ⟨bound, (comparison bound).mpr witness⟩⟩
+    (not_congr (comparison L))
+
+/-- The strict adjacent comparisons along the list imply a strict first-to-last comparison. -/
+theorem edge_path_monotonicity_transitive (H : Edge V → Nat)
+    (first last : Edge V) (rest : List (Edge V))
+    (monotone : IsAdjacentHeightIncreasing H (first :: rest ++ [last])) : H first < H last := by
+  have pairwise := (edge_monotone_iff_adjacent H _).mpr monotone
+  exact (List.pairwise_cons.mp pairwise).1 last (by simp)
+
+/-- Strict increase over the list and across a closing comparison is impossible. -/
+theorem edge_monotone_no_causal_cycle (H : Edge V → Nat) (first last : Edge V)
+    (rest : List (Edge V)) (monotone : IsAdjacentHeightIncreasing H (first :: rest ++ [last]))
+    (closes : H last < H first) : False :=
+  Nat.lt_asymm (edge_path_monotonicity_transitive H first last rest monotone) closes
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.edge_monotone_iff_adjacent
+#print axioms QBD.Ch02.erase_loops
+#print axioms QBD.Ch02.loop_erasure_reverse_witness
+#print axioms QBD.Ch02.reverse_witness_miss_equivalence
+```
+
+#### `QBDMathlib.Core.Entropy` (`code/lean-mathlib/QBDMathlib/Core/Entropy.lean`)
+
+```lean
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+
+@[expose] public section
+
+namespace QBDMathlib
+
+noncomputable section
+
+variable {X Y : Type*} [Fintype X] [Fintype Y]
+
+/-- A finite outcome law with real probabilities. -/
+structure FiniteLaw (Ω : Type*) [Fintype Ω] where
+  weight : Ω → ℝ
+  nonneg : ∀ x, 0 ≤ weight x
+  total : ∑ x, weight x = 1
+
+/-- Total real mass of a finite weight function. -/
+def mass (p : X → ℝ) : ℝ := ∑ x, p x
+
+/-- Natural-logarithm Shannon entropy on a finite type. -/
+def shannonEntropy (p : X → ℝ) : ℝ :=
+  ∑ x, -(p x * Real.log (p x))
+
+/-- Shannon entropy as the negation of the positive-log product sum. -/
+theorem shannonEntropy_eq_neg_sum (p : X → ℝ) :
+    shannonEntropy p = -∑ x, p x * Real.log (p x) := by
+  simp [shannonEntropy]
+
+/-- Finite Kullback-Leibler divergence (natural logarithm). -/
+def finiteKL (p q : X → ℝ) : ℝ :=
+  ∑ x, p x * Real.log (p x / q x)
+
+private theorem neg_mul_log_mul (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    -(a * b * Real.log (a * b)) =
+      b * (-(a * Real.log a)) + a * (-(b * Real.log b)) := by
+  rcases ha.eq_or_lt with zero | pos
+  · simp [← zero]
+  rcases hb.eq_or_lt with zero | positive
+  · simp [← zero]
+  rw [Real.log_mul pos.ne' positive.ne']
+  ring
+
+/-- Chain rule for the Shannon entropy of a joint finite law factored by a kernel. -/
+theorem trajectory_entropy_chain_rule (p : FiniteLaw X) (K : X → FiniteLaw Y) :
+    shannonEntropy (fun xy : X × Y => p.weight xy.1 * (K xy.1).weight xy.2) =
+      shannonEntropy p.weight + ∑ x, p.weight x * shannonEntropy (K x).weight := by
+  unfold shannonEntropy
+  rw [Fintype.sum_prod_type]
+  calc
+    _ = ∑ x, (-(p.weight x * Real.log (p.weight x)) +
+        p.weight x * ∑ y, -((K x).weight y * Real.log ((K x).weight y))) := by
+      apply Finset.sum_congr rfl
+      intro x _
+      simp_rw [neg_mul_log_mul _ _ (p.nonneg x) ((K x).nonneg _), Finset.sum_add_distrib,
+        ← Finset.mul_sum, ← Finset.sum_mul, (K x).total, one_mul]
+    _ = _ := Finset.sum_add_distrib
+
+/-- Monotonicity of finite joint Shannon entropy under kernel extension. -/
+theorem trajectory_entropy_monotone (p : FiniteLaw X) (K : X → FiniteLaw Y) :
+    shannonEntropy p.weight ≤
+      shannonEntropy (fun xy : X × Y => p.weight xy.1 * (K xy.1).weight xy.2) := by
+  rw [trajectory_entropy_chain_rule]
+  apply le_add_of_nonneg_right
+  apply Finset.sum_nonneg
+  intro x _
+  apply mul_nonneg (p.nonneg x)
+  apply Finset.sum_nonneg
+  intro y _
+  have leOne : (K x).weight y ≤ 1 := by
+    rw [← (K x).total]
+    exact Finset.single_le_sum (fun z _ => (K x).nonneg z) (Finset.mem_univ y)
+  exact neg_nonneg.mpr (mul_nonpos_of_nonneg_of_nonpos ((K x).nonneg y)
+    (Real.log_nonpos ((K x).nonneg y) leOne))
+
+private theorem relative_term_lower {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (support : 0 < a → 0 < b) : a - b ≤ a * Real.log (a / b) := by
+  rcases ha.eq_or_lt with zero | pos
+  · simpa [← zero] using (neg_nonpos.mpr hb)
+  have bp := support pos
+  have logBound := mul_le_mul_of_nonneg_left
+    (Real.log_le_sub_one_of_pos (div_pos bp pos)) ha
+  rw [Real.log_div bp.ne' pos.ne'] at logBound
+  rw [Real.log_div pos.ne' bp.ne']
+  have clear : a * (b / a - 1) = b - a := by field_simp
+  rw [clear] at logBound
+  linarith
+
+/-- Log-sum inequality with the support condition for finite real KL. -/
+theorem finite_log_sum (a b : X → ℝ) (ha : ∀ x, 0 ≤ a x) (hb : ∀ x, 0 ≤ b x)
+    (support : ∀ x, 0 < a x → 0 < b x) :
+    mass a * Real.log (mass a / mass b) ≤ finiteKL a b := by
+  classical
+  by_cases zero : mass a = 0
+  · have zeroAt (x : X) : a x = 0 := by
+      have bound : a x ≤ mass a := Finset.single_le_sum (fun y _ => ha y) (Finset.mem_univ x)
+      linarith [ha x]
+    simp [zero, finiteKL, zeroAt]
+  have ap : 0 < mass a := lt_of_le_of_ne (Finset.sum_nonneg (fun x _ => ha x)) (Ne.symm zero)
+  have bp : 0 < mass b := by
+    by_contra! notPos
+    have allZero : ∀ x, a x = 0 := by
+      intro x
+      have bound : b x ≤ mass b := Finset.single_le_sum (fun y _ => hb y) (Finset.mem_univ x)
+      by_contra ne
+      have := support x (lt_of_le_of_ne (ha x) (Ne.symm ne))
+      linarith
+    exact zero (by simp [mass, allZero])
+  let ratio := mass a / mass b
+  have ratioPos : 0 < ratio := div_pos ap bp
+  have expand (x : X) :
+      a x * Real.log (a x / (b x * ratio)) =
+        a x * Real.log (a x / b x) - a x * Real.log ratio := by
+    rcases (ha x).eq_or_lt with h | h
+    · simp [← h]
+    rw [show a x / (b x * ratio) = (a x / b x) / ratio by ring,
+      Real.log_div (div_pos h (support x h)).ne' ratioPos.ne']
+    ring
+  have sumBound := Finset.sum_le_sum (s := (Finset.univ : Finset X)) (fun x _ =>
+    relative_term_lower (ha x) (mul_nonneg (hb x) ratioPos.le)
+      (fun positive => mul_pos (support x positive) ratioPos))
+  simp_rw [expand, Finset.sum_sub_distrib, ← Finset.sum_mul] at sumBound
+  change mass a - mass b * ratio ≤ finiteKL a b - mass a * Real.log ratio at sumBound
+  have cancel : mass b * ratio = mass a := by dsimp [ratio]; field_simp
+  rw [cancel, sub_self] at sumBound
+  exact sub_nonneg.mp sumBound
+
+end
+
+end QBDMathlib
+```
+
+#### `QBDMathlib.Ch04.Defs` (`code/lean-mathlib/QBDMathlib/Ch04/Defs.lean`)
+
+```lean
+module
+
+public import QBD.Ch04.Defs
+public import QBDMathlib.Core.Entropy
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.LinearAlgebra.Matrix.Notation
+
+@[expose] public section
+
+open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
+open scoped Matrix
+
+namespace QBDMathlib.Ch04
+
+noncomputable section
+
+/-- §4.4. Dimensionless reference coordinates for the constitutive model. -/
+def informationModulus : ℝ := Real.log 2
+def BernoulliReference : ℝ := 1 / 2
+def channelEnergy : ℝ := informationModulus / 3
+def geometricSelfEnergy : ℝ := (1 / 2 : ℝ) ^ 6
+def catalysisCoefficient : ℝ := Real.exp 1 - 1
+def frictionCoefficient : ℝ := 1 / Real.sqrt (2 * Real.pi)
+
+/-- §4.5. Thermodynamic and operational weights. -/
+def freeEnergy (temperature energy entropy : ℝ) : ℝ := energy - temperature * entropy
+def thermoAcceptance (temperature energy entropy : ℝ) : ℝ :=
+  min 1 (Real.exp (-(freeEnergy temperature energy entropy) / temperature))
+
+def additionTension (friction stress : ℝ) : ℝ := Real.exp (-friction * stress)
+def deletionTension (friction catalysis stress : ℝ) : ℝ :=
+  (1 + catalysis * stress) * additionTension friction stress
+
+def additionProbability (friction stress : ℝ) : ℝ := additionTension friction stress
+def deletionProbability (friction catalysis stress : ℝ) : ℝ :=
+  min 1 ((1 / 2) * deletionTension friction catalysis stress)
+
+def weightedAddition {N : ℕ} (G : TimestampedGraph (Fin N)) (friction : ℝ)
+    (v w u : Fin N) : ℝ := additionProbability friction (additionStress G v w u)
+
+def weightedDeletion {N : ℕ} (G : TimestampedGraph (Fin N)) (friction catalysis : ℝ)
+    (v w u : Fin N) : ℝ := deletionProbability friction catalysis (deletionStress G v w u)
+
+def triangleDeletionWeight (q : ℝ) : Option (Fin 3) → ℝ
+  | none => 1 - q
+  | some _ => q / 3
+
+def pushWeight {Ω X : Type*} [Fintype Ω] [DecidableEq X] (realize : Ω → X) (w : Ω → ℝ)
+    (x : X) : ℝ := ∑ ω, if realize ω = x then w ω else 0
+
+def rowStep {X Y : Type*} [Fintype X] (p : X → ℝ) (K : X → Y → ℝ) (y : Y) : ℝ :=
+  ∑ x, p x * K x y
+
+/-- §4.7. Survival and conditioning for a finite killed transition. -/
+def conditioned {X : Type*} [Fintype X] (p : X → ℝ) (x : X) : ℝ := p x / mass p
+
+def QuasiStationary {X : Type*} [Fintype X] (Q : Matrix X X ℝ) (p : FiniteLaw X) : Prop :=
+  0 < mass (p.weight ᵥ* Q) ∧ conditioned (p.weight ᵥ* Q) = p.weight
+
+def totalVariation {X : Type*} [Fintype X] (p q : X → ℝ) : ℝ :=
+  (∑ x, |p x - q x|) / 2
+
+end
+
+end QBDMathlib.Ch04
+```
+
+#### `QBD.Ch04.FrozenTick` (`code/lean/QBD/Ch04/FrozenTick.lean`)
+
+```lean
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
+
+open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
+
+namespace QBD.Ch04
+
+variable {N : Nat}
+
+/-- The ordered support triple of an admitted return chord. -/
+abbrev AdditionSite (G : TimestampedGraph (Fin N)) :=
+  {p : Fin N × Fin N × Fin N // AdditionMode G p.1 p.2.1 p.2.2}
+
+/-- Each old directed triangle is listed once, starting at its least vertex. -/
+abbrev TriangleSite (G : TimestampedGraph (Fin N)) :=
+  {p : Fin N × Fin N × Fin N // DeletionMode G p.1 p.2.1 p.2.2 ∧ p.1 < p.2.1 ∧ p.1 < p.2.2}
+
+abbrev FrozenTickOutcome (G : TimestampedGraph (Fin N)) :=
+  (AdditionSite G → Bool) × (TriangleSite G → Option (Fin 3))
+
+def triangleCoordinate (p : Fin N × Fin N × Fin N) (j : Fin 3) : Edge (Fin N) :=
+  match j.val with
+  | 0 => (p.1, p.2.1)
+  | 1 => (p.2.1, p.2.2)
+  | _ => (p.2.2, p.1)
+
+def frozenAdditions (G : TimestampedGraph (Fin N)) (ξ : FrozenTickOutcome G)
+    (e : Edge (Fin N)) : Prop :=
+  ∃ a : AdditionSite G, ξ.1 a = true ∧ (a.val.2.2, a.val.1) = e
+
+def frozenDeletions (G : TimestampedGraph (Fin N)) (ξ : FrozenTickOutcome G)
+    (e : Edge (Fin N)) : Prop :=
+  ∃ (c : TriangleSite G) (j : Fin 3), ξ.2 c = some j ∧ triangleCoordinate c.val j = e
+
+noncomputable def realizeFrozenTick (G : TimestampedGraph (Fin N)) (ξ : FrozenTickOutcome G) :
+    TimestampedGraph (Fin N) :=
+  evolutionOperator G (frozenAdditions G ξ) (frozenDeletions G ξ)
+
+theorem frozen_additions_absent (G : TimestampedGraph (Fin N)) (ξ : FrozenTickOutcome G) :
+    IsLegalAdditionSet G.edges (frozenAdditions G ξ) := by
+  rintro e ⟨site, _, rfl⟩
+  exact site.property.2.2.1
+
+theorem triangle_coordinate_present (G : TimestampedGraph (Fin N)) (site : TriangleSite G) (j : Fin 3) :
+    G.edges (triangleCoordinate site.val j) := by
+  have edges := site.property.1.2
+  obtain ⟨j, hj⟩ := j
+  match j with
+  | 0 => exact edges.1.2.2.2.1
+  | 1 => exact edges.1.2.2.2.2
+  | 2 => exact edges.2
+  | n + 3 => omega
+
+theorem frozen_deletions_present (G : TimestampedGraph (Fin N)) (ξ : FrozenTickOutcome G) :
+    IsLegalDeletionSet G.edges (frozenDeletions G ξ) := by
+  rintro e ⟨site, j, _, rfl⟩
+  exact triangle_coordinate_present G site j
+
+end QBD.Ch04
+
+#print axioms QBD.Ch04.frozen_additions_absent
+#print axioms QBD.Ch04.triangle_coordinate_present
+#print axioms QBD.Ch04.frozen_deletions_present
+```
+
+#### `QBDMathlib.Ch04.FrozenTickKernel` (`code/lean-mathlib/QBDMathlib/Ch04/FrozenTickKernel.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch04.L4_5_6_AdditionProbability
+public import QBDMathlib.Ch04.L4_5_7_DeletionProbability
+public import QBDMathlib.Ch04.L4_6_3_EuclideanTransitionMeasure
+public import QBD.Ch04.FrozenTick
+public import QBD.Ch04.L4_6_6_ExactUnpumpedQuiescence
+public import QBD.Ch04.L4_6_8_CommonHeightShiftEquivariance
+
+@[expose] public section
+
+open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
+
+namespace QBDMathlib.Ch04
+
+noncomputable section
+
+variable {N : ℕ}
+
+instance additionSiteFintype (G : TimestampedGraph (Fin N)) : Fintype (AdditionSite G) :=
+  Fintype.ofFinite _
+
+instance triangleSiteFintype (G : TimestampedGraph (Fin N)) : Fintype (TriangleSite G) :=
+  Fintype.ofFinite _
+
+instance additionSiteDecidableEq (G : TimestampedGraph (Fin N)) : DecidableEq (AdditionSite G) :=
+  Classical.decEq _
+
+instance triangleSiteDecidableEq (G : TimestampedGraph (Fin N)) : DecidableEq (TriangleSite G) :=
+  Classical.decEq _
+
+def additionTrial (p : ℝ) (p₀ : 0 ≤ p) (p₁ : p ≤ 1) : FiniteLaw Bool :=
+  ⟨fun b => if b then p else 1 - p, fun b => by cases b <;> simp [p₀, p₁],
+    by rw [Fintype.sum_bool]; simp⟩
+
+def deletionTrial (q : ℝ) (q₀ : 0 ≤ q) (q₁ : q ≤ 1) : FiniteLaw (Option (Fin 3)) :=
+  ⟨triangleDeletionWeight q, (triangle_deletion_law q q₀ q₁).1, (triangle_deletion_law q q₀ q₁).2⟩
+
+/-- The return chord proposed by a frozen addition site. -/
+def additionSiteEdge {G : TimestampedGraph (Fin N)} (a : AdditionSite G) : Edge (Fin N) :=
+  (a.val.2.2, a.val.1)
+
+def frozenAdditionTrial (G : TimestampedGraph (Fin N)) (μ : ℝ) (mu : 0 ≤ μ)
+    (a : AdditionSite G) : FiniteLaw Bool :=
+    let p := weightedAddition G μ a.val.1 a.val.2.1 a.val.2.2
+    have bound : 0 < p ∧ p ≤ 1 := addition_probability_bounds mu (by positivity)
+    additionTrial p bound.1.le bound.2
+
+def frozenDeletionTrial (G : TimestampedGraph (Fin N)) (μ catalyst : ℝ) (cat : 0 ≤ catalyst)
+    (c : TriangleSite G) : FiniteLaw (Option (Fin 3)) :=
+    let q := weightedDeletion G μ catalyst c.val.1 c.val.2.1 c.val.2.2
+    have bound : 0 < q ∧ q ≤ 1 := deletion_probability_bounds cat (by positivity)
+    deletionTrial q bound.1.le bound.2
+
+def frozenAdditionLaw (G : TimestampedGraph (Fin N)) (μ : ℝ) (mu : 0 ≤ μ) :
+    FiniteLaw (AdditionSite G → Bool) :=
+  independentLaw (frozenAdditionTrial G μ mu)
+
+def frozenDeletionLaw (G : TimestampedGraph (Fin N)) (μ catalyst : ℝ) (cat : 0 ≤ catalyst) :
+    FiniteLaw (TriangleSite G → Option (Fin 3)) :=
+  independentLaw (frozenDeletionTrial G μ catalyst cat)
+
+theorem frozen_addition_trial_weight (G : TimestampedGraph (Fin N)) (μ : ℝ) (mu : 0 ≤ μ)
+    (a : AdditionSite G) (b : Bool) :
+    (frozenAdditionTrial G μ mu a).weight b =
+      if b then weightedAddition G μ a.val.1 a.val.2.1 a.val.2.2
+      else 1 - weightedAddition G μ a.val.1 a.val.2.1 a.val.2.2 := rfl
+
+theorem frozen_deletion_trial_weight (G : TimestampedGraph (Fin N)) (μ catalyst : ℝ) (cat : 0 ≤ catalyst)
+    (c : TriangleSite G) (j : Option (Fin 3)) :
+    (frozenDeletionTrial G μ catalyst cat c).weight j =
+      triangleDeletionWeight (weightedDeletion G μ catalyst c.val.1 c.val.2.1 c.val.2.2) j := rfl
+
+/-- Pre-tick proposals are sampled independently, including the one-edge choice of each triangle. -/
+def frozenTickLaw (G : TimestampedGraph (Fin N)) (μ catalyst : ℝ) (mu : 0 ≤ μ) (cat : 0 ≤ catalyst) :
+    FiniteLaw (FrozenTickOutcome G) := by
+  let a := frozenAdditionLaw G μ mu
+  let d := frozenDeletionLaw G μ catalyst cat
+  exact ⟨fun ξ => a.weight ξ.1 * d.weight ξ.2,
+    fun ξ => mul_nonneg (a.nonneg ξ.1) (d.nonneg ξ.2), by
+      rw [Fintype.sum_prod_type]
+      simp_rw [← Finset.mul_sum, d.total, mul_one]
+      exact a.total⟩
+
+abbrev FrozenSuccessor (G : TimestampedGraph (Fin N)) := Set.range (realizeFrozenTick G)
+
+instance frozenSuccessorFintype (G : TimestampedGraph (Fin N)) : Fintype (FrozenSuccessor G) :=
+  (Set.finite_range (realizeFrozenTick G)).fintype
+
+/-- The row kernel is the normalized pushforward on realized successors. -/
+def frozenTickKernel (G : TimestampedGraph (Fin N)) (μ catalyst : ℝ) (mu : 0 ≤ μ) (cat : 0 ≤ catalyst) :
+    FiniteLaw (FrozenSuccessor G) := by
+  classical
+  let f := fun ξ => (⟨realizeFrozenTick G ξ, ⟨ξ, rfl⟩⟩ : FrozenSuccessor G)
+  let law := frozenTickLaw G μ catalyst mu cat
+  exact ⟨pushWeight f law.weight, pushforward_nonnegative f law, pushforward_normalized f law⟩
+
+theorem frozen_tick_kernel_normalized (G : TimestampedGraph (Fin N)) (μ catalyst : ℝ)
+    (mu : 0 ≤ μ) (cat : 0 ≤ catalyst) : ∑ g, (frozenTickKernel G μ catalyst mu cat).weight g = 1 :=
+  (frozenTickKernel G μ catalyst mu cat).total
+
+theorem finite_kernel_quiescent {V Ω C : Type} [Fintype Ω]
+    (law : FiniteLaw Ω) (E eligible : Edge V → Prop) (selected deleted : Ω → Edge V → Prop)
+    (addLegal : ∀ ω, IsLegalAdditionSet E (selected ω))
+    (delLegal : ∀ ω, IsLegalDeletionSet E (deleted ω))
+    (trigger : C → ∃ ω e, 0 < law.weight ω ∧ deleted ω e)
+    (triangleFree : (C → False) → ∀ ω, 0 < law.weight ω →
+      (∀ e, selected ω e ↔ retainedAdditions eligible e) ∧ (∀ e, ¬ deleted ω e)) :
+    @pushWeight _ _ _ (Classical.decEq _) (fun ω => evolutionEdges E (selected ω) (deleted ω))
+      law.weight E = 1 ↔ ((C → False) ∧ ∀ e, eligible e → eligible (e.2, e.1)) := by
+  classical
+  have supported : ∃ ω, 0 < law.weight ω := by
+    by_contra! none
+    have allZero (ω : Ω) : law.weight ω = 0 := le_antisymm (none ω) (law.nonneg ω)
+    have total := law.total
+    simp [allZero] at total
+  rw [pushforward_eq_one_iff]
+  have equal (ω : Ω) :
+      evolutionEdges E (selected ω) (deleted ω) = E ↔
+        ∀ e, evolutionEdges E (selected ω) (deleted ω) e ↔ E e :=
+    ⟨fun eq e => Iff.of_eq (congrFun eq e), fun iff => funext fun e => propext (iff e)⟩
+  simp_rw [equal]
+  exact exact_unpumped_quiescence (fun ω => 0 < law.weight ω) selected deleted
+    addLegal delLegal supported trigger triangleFree
+
+theorem frozen_site_trial_weights_positive (G : TimestampedGraph (Fin N)) (μ catalyst : ℝ)
+    (mu : 0 ≤ μ) (cat : 0 ≤ catalyst) :
+    (∀ a : AdditionSite G, 0 < (frozenAdditionTrial G μ mu a).weight true) ∧
+    (∀ (c : TriangleSite G) (j : Fin 3), 0 < (frozenDeletionTrial G μ catalyst cat c).weight (some j)) := by
+  constructor
+  · intro a
+    rw [frozen_addition_trial_weight]
+    exact (addition_probability_bounds mu (by positivity)).1
+  · intro c j
+    rw [frozen_deletion_trial_weight]
+    exact div_pos (deletion_probability_bounds cat (by positivity)).1 (by norm_num)
+
+private theorem vertex_stress_eq_zero_of_no_triangle_sites (G : TimestampedGraph (Fin N))
+    (none : TriangleSite G → False) (v : Fin N) : vertexStress G v = 0 := by
+  have empty (w : Fin N) : canonicalTrianglesThrough G.E w = [] := by
+    apply List.eq_nil_iff_forall_not_mem.mpr
+    rintro ⟨a, b⟩ h
+    obtain ⟨aw, wb, ba, leastW, leastB, wbNe⟩ :=
+      ((canonical_triangles_spec G.E w).2 a b).mp h
+    exact none ⟨(a, w, b), ⟨⟨leastW.ne, leastB.ne, wbNe⟩,
+      ⟨⟨leastW.ne, wbNe, leastB.ne, aw, wb⟩, ba⟩⟩, leastW, leastB⟩
+  simp [vertexStress, empty, finSum]
+
+private theorem all_addition_sites_fire_of_no_triangle_sites (G : TimestampedGraph (Fin N))
+    (μ catalyst : ℝ) (mu : 0 ≤ μ) (cat : 0 ≤ catalyst) (none : TriangleSite G → False)
+    (ξ : FrozenTickOutcome G) (positive : 0 < (frozenTickLaw G μ catalyst mu cat).weight ξ)
+    (a : AdditionSite G) : ξ.1 a = true := by
+  cases bit : ξ.1 a
+  · have p : weightedAddition G μ a.val.1 a.val.2.1 a.val.2.2 = 1 := by
+      simp [weightedAddition, additionProbability, additionTension, additionStress,
+        vertex_stress_eq_zero_of_no_triangle_sites G none]
+    have zero : (frozenAdditionLaw G μ mu).weight ξ.1 = 0 := by
+      change (∏ a', (frozenAdditionTrial G μ mu a').weight (ξ.1 a')) = 0
+      exact Finset.prod_eq_zero (Finset.mem_univ a) (by simp [bit, frozen_addition_trial_weight, p])
+    change 0 < (frozenAdditionLaw G μ mu).weight ξ.1 *
+      (frozenDeletionLaw G μ catalyst cat).weight ξ.2 at positive
+    simp [zero] at positive
+  · rfl
+
+theorem frozen_tick_kernel_quiescent (G : TimestampedGraph (Fin N)) (_causal : CausalAdjacency G.E)
+    (μ catalyst : ℝ) (mu : 0 ≤ μ) (cat : 0 ≤ catalyst) :
+    (∀ ξ : FrozenTickOutcome G, 0 < (frozenTickLaw G μ catalyst mu cat).weight ξ →
+      (realizeFrozenTick G ξ).E = G.E) ↔
+      (IsEmpty (TriangleSite G) ∧
+        ∀ a : AdditionSite G, ∃ a' : AdditionSite G, additionSiteEdge a' = (additionSiteEdge a).swap) := by
+  classical
+  let eligible : Edge (Fin N) → Prop := fun e => ∃ a : AdditionSite G, additionSiteEdge a = e
+  let selected := fun ξ => retainedAdditions (frozenAdditions G ξ)
+  let deleted := frozenDeletions G
+  let law := frozenTickLaw G μ catalyst mu cat
+  have addLegal (ξ : FrozenTickOutcome G) : IsLegalAdditionSet G.edges (selected ξ) :=
+    fun e h => frozen_additions_absent G ξ e h.1
+  have trigger (c : TriangleSite G) : ∃ ξ e, 0 < law.weight ξ ∧ deleted ξ e := by
+    let ξ : FrozenTickOutcome G := (fun _ => true, fun _ => some 0)
+    refine ⟨ξ, triangleCoordinate c.val 0, ?_, ⟨c, 0, rfl, rfl⟩⟩
+    obtain ⟨addPos, delPos⟩ := frozen_site_trial_weights_positive G μ catalyst mu cat
+    change 0 < (∏ a, (frozenAdditionTrial G μ mu a).weight true) *
+      (∏ c, (frozenDeletionTrial G μ catalyst cat c).weight (some 0))
+    exact mul_pos (Finset.prod_pos (fun a _ => addPos a)) (Finset.prod_pos (fun c _ => delPos c 0))
+  have triangleFree (none : TriangleSite G → False) (ξ : FrozenTickOutcome G)
+      (positive : 0 < law.weight ξ) :
+      (∀ e, selected ξ e ↔ retainedAdditions eligible e) ∧ (∀ e, ¬ deleted ξ e) := by
+    have adds (e : Edge (Fin N)) : frozenAdditions G ξ e ↔ eligible e :=
+      ⟨fun ⟨a, _, eq⟩ => ⟨a, eq⟩, fun ⟨a, eq⟩ =>
+        ⟨a, all_addition_sites_fire_of_no_triangle_sites G μ catalyst mu cat none ξ positive a, eq⟩⟩
+    exact ⟨fun e => and_congr (adds e) (not_congr (adds e.swap)), fun _ ⟨c, _⟩ => none c⟩
+  let evolve := fun ξ => evolutionEdges G.edges (selected ξ) (deleted ξ)
+  have support := @pushforward_eq_one_iff _ _ _ (Classical.decEq _) evolve law G.edges
+  have fixed := support.symm.trans (finite_kernel_quiescent law G.edges eligible selected deleted addLegal
+    (frozen_deletions_present G) trigger triangleFree)
+  have same (ξ : FrozenTickOutcome G) :
+      (realizeFrozenTick G ξ).E = G.E ↔ evolve ξ = G.edges := by
+    have bit (e : Edge (Fin N)) : (realizeFrozenTick G ξ).edges e ↔ evolve ξ e := by
+      let P := evolve ξ e
+      change @decide P (Classical.propDecidable P) = true ↔ P
+      exact ⟨@of_decide_eq_true P (Classical.propDecidable P),
+        @decide_eq_true P (Classical.propDecidable P)⟩
+    constructor
+    · intro eq
+      funext e
+      apply propext
+      exact (bit e).symm.trans (Iff.of_eq (congrArg (· = true) (congrFun eq e)))
+    · intro eq
+      funext e
+      exact Bool.eq_iff_iff.mpr ((bit e).trans (Iff.of_eq (congrFun eq e)))
+  simp_rw [same]
+  refine fixed.trans ⟨?_, ?_⟩
+  · rintro ⟨noSites, reciprocal⟩
+    exact ⟨⟨noSites⟩, fun a => reciprocal (additionSiteEdge a) ⟨a, rfl⟩⟩
+  · rintro ⟨noSites, reciprocal⟩
+    refine ⟨noSites.false, ?_⟩
+    intro e he
+    obtain ⟨a, ha⟩ := he
+    change ∃ a' : AdditionSite G, additionSiteEdge a' = e.swap
+    rw [← ha]
+    exact reciprocal a
+
+theorem shift_class_kernel_eq {Ω X : Type*} [Fintype Ω] [DecidableEq X]
+    (law : FiniteLaw Ω) {G G' : TimestampedGraph (Fin N)} {c : Int}
+    (shift : CommonHeightShift G G' c) (selected deleted : Ω → Edge (Fin N) → Prop)
+    (incoming : ∀ ω e, retainedAdditions (selected ω) e → ∃ x, G.edges (x, e.1))
+    (classOf : TimestampedGraph (Fin N) → X)
+    (respects : ∀ G₁ G₂, CommonHeightShift G₁ G₂ c → classOf G₁ = classOf G₂) :
+    pushWeight (fun ω => classOf (evolutionOperator G (selected ω) (deleted ω))) law.weight =
+      pushWeight (fun ω => classOf (evolutionOperator G' (selected ω) (deleted ω))) law.weight := by
+  congr 1
+  funext ω
+  exact respects _ _ (evolution_height_shift shift _ _ (incoming ω))
+
+end
+
+end QBDMathlib.Ch04
+
+#print axioms QBDMathlib.Ch04.frozen_site_trial_weights_positive
+#print axioms QBDMathlib.Ch04.frozenTickKernel
+#print axioms QBDMathlib.Ch04.frozen_tick_kernel_normalized
+#print axioms QBDMathlib.Ch04.finite_kernel_quiescent
+#print axioms QBDMathlib.Ch04.frozen_tick_kernel_quiescent
+```
+
+#### `QBDMathlib.Ch04.FrozenTriangleMarginals` (`code/lean-mathlib/QBDMathlib/Ch04/FrozenTriangleMarginals.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch04.FrozenTickKernel
+
+@[expose] public section
+
+open QBD QBD.Ch02 QBD.Ch04
+open scoped Classical
+
+namespace QBDMathlib.Ch04
+
+noncomputable section
+
+variable {N : ℕ}
+
+theorem addition_site_edge_injective (G : TimestampedGraph (Fin N)) :
+    Function.Injective (additionSiteEdge (G := G)) := by
+  rintro ⟨⟨v, w, u⟩, ha⟩ ⟨⟨v', w', u'⟩, hb⟩ eq
+  have ueq : u = u' := congrArg Prod.fst eq
+  have veq : v = v' := congrArg Prod.snd eq
+  subst u'
+  subst v'
+  have middle : w' = w := ha.1.2.2 w' ⟨hb.1.1.2.2.2.1, hb.1.1.2.2.2.2⟩
+  subst w'
+  rfl
+
+def HasAdditionSite (G : TimestampedGraph (Fin N)) (e : Edge (Fin N)) : Prop :=
+  ∃ a : AdditionSite G, additionSiteEdge a = e
+
+/-- The effective Bernoulli parameter on a directed pair. Fresh pairs without a site have parameter zero. -/
+def frozenAdditionChance (G : TimestampedGraph (Fin N)) (μ : ℝ) (e : Edge (Fin N)) : ℝ := by
+  classical
+  exact if h : HasAdditionSite G e then
+    let a := h.choose
+    weightedAddition G μ a.val.1 a.val.2.1 a.val.2.2
+    else 0
+
+theorem frozen_addition_chance_at_site (G : TimestampedGraph (Fin N)) (μ : ℝ) (a : AdditionSite G) :
+    frozenAdditionChance G μ (additionSiteEdge a) =
+      weightedAddition G μ a.val.1 a.val.2.1 a.val.2.2 := by
+  classical
+  let present : HasAdditionSite G (additionSiteEdge a) := ⟨a, rfl⟩
+  have chosen : present.choose = a := addition_site_edge_injective G present.choose_spec
+  unfold frozenAdditionChance
+  rw [dite_eq_left present, chosen]
+
+theorem frozen_addition_chance_of_no_site (G : TimestampedGraph (Fin N)) (μ : ℝ) {e : Edge (Fin N)}
+    (absent : ¬ HasAdditionSite G e) : frozenAdditionChance G μ e = 0 := by
+  classical
+  simp [frozenAdditionChance, absent]
+
+def frozenDeletionChance (G : TimestampedGraph (Fin N)) (μ catalyst : ℝ)
+    (c : TriangleSite G) : ℝ :=
+  weightedDeletion G μ catalyst c.val.1 c.val.2.1 c.val.2.2
+
+def missingFrozenEdges (G : TimestampedGraph (Fin N)) (T : Finset (Edge (Fin N))) :
+    Finset (Edge (Fin N)) := T.filter fun e => !G.E e
+
+def frozenTriangleOverlap (G : TimestampedGraph (Fin N)) (T : Finset (Edge (Fin N)))
+    (c : TriangleSite G) : ℕ :=
+  (Finset.univ.filter fun j => triangleCoordinate c.val j ∈ T).card
+
+def birthTrialAllowed {G : TimestampedGraph (Fin N)} (M : Finset (Edge (Fin N)))
+    (a : AdditionSite G) (b : Bool) : Prop :=
+  (additionSiteEdge a ∈ M → b = true) ∧ ((additionSiteEdge a).swap ∈ M → b = false)
+
+def deletionTrialAllowed {G : TimestampedGraph (Fin N)} (T : Finset (Edge (Fin N)))
+    (c : TriangleSite G) : Option (Fin 3) → Prop
+  | none => True
+  | some j => triangleCoordinate c.val j ∉ T
+
+instance deletionTrialAllowedDecidable {G : TimestampedGraph (Fin N)}
+    (T : Finset (Edge (Fin N))) (c : TriangleSite G) : DecidablePred (deletionTrialAllowed T c)
+  | none => isTrue True.intro
+  | some j => inferInstanceAs (Decidable (triangleCoordinate c.val j ∉ T))
+
+theorem frozen_edge_present (G : TimestampedGraph (Fin N)) (ξ : FrozenTickOutcome G)
+    (e : Edge (Fin N)) :
+    (realizeFrozenTick G ξ).edges e ↔
+      (G.edges e ∨ (frozenAdditions G ξ e ∧ ¬ frozenAdditions G ξ e.swap)) ∧
+        ¬ frozenDeletions G ξ e := by
+  classical
+  let P := evolutionEdges G.edges (retainedAdditions (frozenAdditions G ξ)) (frozenDeletions G ξ) e
+  change @decide P (Classical.propDecidable P) = true ↔ P
+  exact ⟨@of_decide_eq_true P (Classical.propDecidable P),
+    @decide_eq_true P (Classical.propDecidable P)⟩
+
+/-- The four-stage realization preserves all required edges precisely when every
+required chord is retained and every old triangle's deletion decision avoids them. -/
+theorem frozen_all_edges_present_iff (G : TimestampedGraph (Fin N)) (ξ : FrozenTickOutcome G)
+    (T : Finset (Edge (Fin N)))
+    (eligible : ∀ e ∈ missingFrozenEdges G T, HasAdditionSite G e) :
+    (∀ e ∈ T, (realizeFrozenTick G ξ).edges e) ↔
+      (∀ a, birthTrialAllowed (missingFrozenEdges G T) a (ξ.1 a)) ∧
+      ∀ c, deletionTrialAllowed T c (ξ.2 c) := by
+  classical
+  have missing (e : Edge (Fin N)) : e ∈ missingFrozenEdges G T ↔ e ∈ T ∧ ¬ G.edges e := by
+    cases state : G.E e <;> simp [missingFrozenEdges, TimestampedGraph.edges, state]
+  constructor
+  · intro remains
+    have kept (e : Edge (Fin N)) (h : e ∈ missingFrozenEdges G T) :
+        frozenAdditions G ξ e ∧ ¬ frozenAdditions G ξ e.swap := by
+      have he := (missing e).mp h
+      exact ((frozen_edge_present G ξ e).mp (remains e he.1)).1.resolve_left he.2
+    refine ⟨fun a => ⟨?_, ?_⟩, ?_⟩
+    · intro m
+      obtain ⟨a', selected, same⟩ := (kept (additionSiteEdge a) m).1
+      exact (addition_site_edge_injective G same) ▸ selected
+    · intro m
+      cases bit : ξ.1 a with
+      | false => rfl
+      | true =>
+        exact False.elim ((kept (additionSiteEdge a).swap m).2
+          ⟨a, bit, by simp [additionSiteEdge, Prod.swap]⟩)
+    · intro site
+      cases h : ξ.2 site with
+      | none => trivial
+      | some j =>
+        intro present
+        exact ((frozen_edge_present G ξ _).mp (remains _ present)).2 ⟨site, j, h, rfl⟩
+  · rintro ⟨birth, deletion⟩ e he
+    apply (frozen_edge_present G ξ e).mpr
+    refine ⟨?_, ?_⟩
+    · by_cases old : G.edges e
+      · exact Or.inl old
+      · have em := (missing e).mpr ⟨he, old⟩
+        obtain ⟨a, rfl⟩ := eligible e em
+        refine Or.inr ⟨⟨a, (birth a).1 em, rfl⟩, ?_⟩
+        rintro ⟨a', selected, eq⟩
+        change additionSiteEdge a' = (additionSiteEdge a).swap at eq
+        have swapped : (additionSiteEdge a').swap = additionSiteEdge a := by rw [eq, Prod.swap_swap]
+        have rejected := (birth a').2 (swapped.symm ▸ em)
+        rw [selected] at rejected
+        contradiction
+    · rintro ⟨c, j, selected, rfl⟩
+      have avoids := deletion c
+      rw [selected] at avoids
+      exact avoids he
+
+private theorem prod_over_trial_image {A E : Type*} [Fintype A] [DecidableEq E]
+    (edge : A → E) (injective : Function.Injective edge) (M : Finset E) (factor : E → ℝ)
+    (unit : ∀ e ∈ M, (¬ ∃ a, edge a = e) → factor e = 1) :
+    (∏ a, if edge a ∈ M then factor (edge a) else 1) = ∏ e ∈ M, factor e := by
+  classical
+  let s : Finset A := Finset.univ.filter fun a => edge a ∈ M
+  have within : s.image edge ⊆ M := by
+    rintro e he
+    obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp he
+    exact (Finset.mem_filter.mp ha).2
+  calc
+    _ = ∏ a ∈ s, factor (edge a) := (Finset.prod_filter _ _).symm
+    _ = ∏ e ∈ s.image edge, factor e :=
+      (Finset.prod_image (fun _ _ _ _ h => injective h)).symm
+    _ = _ := Finset.prod_subset within fun e he outside => unit e he fun ⟨a, ha⟩ =>
+      outside (Finset.mem_image.mpr ⟨a, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ha.symm ▸ he⟩, ha⟩)
+
+theorem frozen_birth_marginal (G : TimestampedGraph (Fin N)) (μ : ℝ) (mu : 0 ≤ μ)
+    (M : Finset (Edge (Fin N))) (eligible : ∀ e ∈ M, HasAdditionSite G e)
+    (noReverse : ∀ e ∈ M, e.swap ∉ M) :
+    (∑ bits, if ∀ a, birthTrialAllowed M a (bits a) then (frozenAdditionLaw G μ mu).weight bits
+      else 0) =
+    ∏ e ∈ M, frozenAdditionChance G μ e * (1 - frozenAdditionChance G μ e.swap) := by
+  classical
+  unfold frozenAdditionLaw
+  rw [independent_event_mass (O := fun _ => Bool) (frozenAdditionTrial G μ mu) (birthTrialAllowed M)]
+  let p := frozenAdditionChance G μ
+  have coordinate (a : AdditionSite G) :
+      (∑ b : Bool, if birthTrialAllowed M a b then (frozenAdditionTrial G μ mu a).weight b else 0) =
+      (if additionSiteEdge a ∈ M then p (additionSiteEdge a) else 1) *
+      (if (additionSiteEdge a).swap ∈ M then 1 - p (additionSiteEdge a) else 1) := by
+    rw [Fintype.sum_bool]
+    simp only [frozen_addition_trial_weight, p, frozen_addition_chance_at_site]
+    by_cases first : additionSiteEdge a ∈ M
+    · simp [birthTrialAllowed, first, noReverse _ first]
+    · by_cases second : (additionSiteEdge a).swap ∈ M
+      · simp [birthTrialAllowed, first, second]
+      · simp [birthTrialAllowed, first, second]
+  simp_rw [coordinate]
+  rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib]
+  congr 1
+  · apply prod_over_trial_image additionSiteEdge (addition_site_edge_injective G)
+    intro e he no
+    exact False.elim (no (eligible e he))
+  · have swapped : Function.Injective (fun a : AdditionSite G => (additionSiteEdge a).swap) := by
+      intro a b h
+      apply addition_site_edge_injective G
+      simpa only [Prod.swap_swap] using congrArg Prod.swap h
+    simpa only [Prod.swap_swap] using
+      prod_over_trial_image (fun a : AdditionSite G => (additionSiteEdge a).swap) swapped M
+        (fun e => 1 - p e.swap) (fun e _ absent => by
+          have no : ¬ HasAdditionSite G e.swap := by
+            rintro ⟨a, h⟩
+            exact absent ⟨a, by simpa only [Prod.swap_swap] using congrArg Prod.swap h⟩
+          simp [p, frozen_addition_chance_of_no_site G μ no])
+
+theorem frozen_retention_marginal (G : TimestampedGraph (Fin N)) (μ catalyst : ℝ)
+    (cat : 0 ≤ catalyst) (T : Finset (Edge (Fin N))) :
+    (∑ choices, if ∀ c, deletionTrialAllowed T c (choices c)
+      then (frozenDeletionLaw G μ catalyst cat).weight choices else 0) =
+      ∏ c : TriangleSite G, (1 - frozenDeletionChance G μ catalyst c *
+        (frozenTriangleOverlap G T c : ℝ) / 3) := by
+  classical
+  unfold frozenDeletionLaw
+  rw [independent_event_mass (O := fun _ => Option (Fin 3)) (frozenDeletionTrial G μ catalyst cat)
+    (deletionTrialAllowed T)]
+  apply Finset.prod_congr rfl
+  intro c _
+  let q := frozenDeletionChance G μ catalyst c
+  rw [Fintype.sum_option]
+  simp only [frozen_deletion_trial_weight, triangleDeletionWeight]
+  change (1 - q) + (∑ j : Fin 3, if triangleCoordinate c.val j ∉ T then q / 3 else 0) = _
+  rw [← Finset.sum_filter]
+  let hit : Finset (Fin 3) := Finset.univ.filter fun j => triangleCoordinate c.val j ∈ T
+  let safe : Finset (Fin 3) := Finset.univ.filter fun j => triangleCoordinate c.val j ∉ T
+  have counts : hit.card + safe.card = 3 := by
+    dsimp only [hit, safe]
+    rw [Finset.card_filter_add_card_filter_not, Finset.card_univ, Fintype.card_fin]
+  have castCounts : (hit.card : ℝ) + safe.card = 3 := by exact_mod_cast counts
+  change (1 - q) + (∑ _ ∈ safe, q / 3) = 1 - q * (hit.card : ℝ) / 3
+  rw [Finset.sum_const, nsmul_eq_mul]
+  rw [show (safe.card : ℝ) = 3 - hit.card by linarith]
+  ring
+
+/-- The product sampler and the deterministic realization give the birth times
+retention marginal for any group of required edges with no missing reciprocal pair. -/
+theorem frozen_required_edges_marginal (G : TimestampedGraph (Fin N)) (μ catalyst : ℝ)
+    (mu : 0 ≤ μ) (cat : 0 ≤ catalyst) (T : Finset (Edge (Fin N)))
+    (eligible : ∀ e ∈ missingFrozenEdges G T, HasAdditionSite G e)
+    (noReverse : ∀ e ∈ missingFrozenEdges G T, e.swap ∉ missingFrozenEdges G T) :
+    (∑ ξ : FrozenTickOutcome G, if ∀ e ∈ T, (realizeFrozenTick G ξ).edges e
+      then (frozenTickLaw G μ catalyst mu cat).weight ξ else 0) =
+    (∏ e ∈ missingFrozenEdges G T,
+      frozenAdditionChance G μ e * (1 - frozenAdditionChance G μ e.swap)) *
+    ∏ c : TriangleSite G, (1 - frozenDeletionChance G μ catalyst c *
+      (frozenTriangleOverlap G T c : ℝ) / 3) := by
+  classical
+  let A := frozenAdditionLaw G μ mu
+  let D := frozenDeletionLaw G μ catalyst cat
+  let allowedA := fun bits : AdditionSite G → Bool => ∀ a, birthTrialAllowed (missingFrozenEdges G T) a (bits a)
+  let allowedD := fun choices : TriangleSite G → Option (Fin 3) => ∀ c, deletionTrialAllowed T c (choices c)
+  rw [← frozen_birth_marginal G μ mu _ eligible noReverse, ← frozen_retention_marginal G μ catalyst cat]
+  rw [Fintype.sum_prod_type, Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro bits _
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro choices _
+  have iff := frozen_all_edges_present_iff G (bits, choices) T eligible
+  change (∀ e ∈ T, (realizeFrozenTick G (bits, choices)).edges e) ↔
+    allowedA bits ∧ allowedD choices at iff
+  change (if ∀ e ∈ T, (realizeFrozenTick G (bits, choices)).edges e
+    then A.weight bits * D.weight choices else 0) =
+      (if allowedA bits then A.weight bits else 0) * (if allowedD choices then D.weight choices else 0)
+  by_cases first : allowedA bits
+  · by_cases second : allowedD choices
+    · rw [ite_eq_left (iff.mpr ⟨first, second⟩), ite_eq_left first, ite_eq_left second]
+    · rw [ite_eq_right (fun h => second (iff.mp h).2), ite_eq_right second, mul_zero]
+  · rw [ite_eq_right (fun h => first (iff.mp h).1), ite_eq_right first, zero_mul]
+
+end
+
+end QBDMathlib.Ch04
+
+#print axioms QBDMathlib.Ch04.addition_site_edge_injective
+#print axioms QBDMathlib.Ch04.frozen_all_edges_present_iff
+#print axioms QBDMathlib.Ch04.frozen_birth_marginal
+#print axioms QBDMathlib.Ch04.frozen_retention_marginal
+#print axioms QBDMathlib.Ch04.frozen_required_edges_marginal
+```
+
+#### `QBDMathlib.Ch04.PerronExistence` (`code/lean-mathlib/QBDMathlib/Ch04/PerronExistence.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch04.Defs
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Analysis.Normed.Group.Constructions
+
+@[expose] public section
+
+open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
+
+namespace QBDMathlib.Ch04
+
+open Matrix
+open scoped Matrix
+
+variable {X : Type*} [Fintype X] [Nonempty X] [DecidableEq X]
+
+omit [Nonempty X] [DecidableEq X] in
+private theorem nonnegative_row_product (Q : Matrix X X ℝ) (hQ : ∀ i j, 0 ≤ Q i j)
+    (p : X → ℝ) (hp : ∀ i, 0 ≤ p i) (j : X) : 0 ≤ (p ᵥ* Q) j :=
+  Finset.sum_nonneg (fun i _ => mul_nonneg (hp i) (hQ i j))
+
+omit [Nonempty X] [DecidableEq X] in
+private theorem positive_row_product (S : Matrix X X ℝ) (hS : ∀ i j, 0 < S i j)
+    (v : X → ℝ) (v₀ : ∀ i, 0 ≤ v i) {i : X} (vi : 0 < v i) (j : X) :
+    0 < (v ᵥ* S) j :=
+  (mul_pos vi (hS i j)).trans_le
+    (Finset.single_le_sum (fun k _ => mul_nonneg (v₀ k) (hS k j).le) (Finset.mem_univ i))
+
+omit [Nonempty X] [DecidableEq X] in
+private theorem law_has_positive_coordinate (p : FiniteLaw X) : ∃ i, 0 < p.weight i := by
+  by_contra! none
+  have zero (i : X) : p.weight i = 0 := le_antisymm (none i) (p.nonneg i)
+  have total := p.total
+  simp [zero] at total
+
+omit [Nonempty X] [DecidableEq X] in
+private theorem row_mass_bound (Q : Matrix X X ℝ) (hQ : ∀ i j, 0 ≤ Q i j) (p : FiniteLaw X) :
+    mass (p.weight ᵥ* Q) ≤ ∑ i, ∑ j, Q i j := by
+  let M := ∑ i, ∑ j, Q i j
+  unfold mass
+  simp only [Matrix.vecMul, dotProduct]
+  rw [Finset.sum_comm]
+  simp_rw [← Finset.mul_sum]
+  calc
+    _ ≤ ∑ i, p.weight i * M := by
+      apply Finset.sum_le_sum
+      intro i _
+      apply mul_le_mul_of_nonneg_left _ (p.nonneg i)
+      exact Finset.single_le_sum (fun k _ => Finset.sum_nonneg (fun j _ => hQ k j)) (Finset.mem_univ i)
+    _ = _ := by rw [← Finset.sum_mul, p.total, one_mul]
+
+set_option maxHeartbeats 800000 in
+omit [DecidableEq X] in
+/-- A positive matrix commuting with a nonnegative matrix makes every nonzero
+nonnegative residual strictly positive, which forces equality at the compact maximum. -/
+private theorem compact_left_eigen (Q S : Matrix X X ℝ) (hQ : ∀ i j, 0 ≤ Q i j)
+    (hS : ∀ i j, 0 < S i j) (commutes : S * Q = Q * S) :
+    ∃ (root : ℝ) (p : FiniteLaw X), 0 ≤ root ∧ (∀ i, 0 < p.weight i) ∧
+      p.weight ᵥ* Q = root • p.weight := by
+  let M := ∑ i, ∑ j, Q i j
+  have M₀ : 0 ≤ M := Finset.sum_nonneg (fun i _ => Finset.sum_nonneg (fun j _ => hQ i j))
+  let space : Set ((X → ℝ) × ℝ) :=
+    (Set.Icc 0 1 ×ˢ Set.Icc 0 M) ∩
+      {z | mass z.1 = 1 ∧ ∀ j, z.2 * z.1 j ≤ (z.1 ᵥ* Q) j}
+  have massContinuous : Continuous (fun z : ((X → ℝ) × ℝ) => mass z.1) := by
+    unfold mass
+    fun_prop
+  have constraintContinuous (j : X) :
+      Continuous (fun z : ((X → ℝ) × ℝ) => (z.1 ᵥ* Q) j) := by
+    simp only [Matrix.vecMul, dotProduct]
+    fun_prop
+  have closed : IsClosed {z : (X → ℝ) × ℝ | mass z.1 = 1 ∧
+      ∀ j, z.2 * z.1 j ≤ (z.1 ᵥ* Q) j} := by
+    let domain : Set ((X → ℝ) × ℝ) :=
+      {z | mass z.1 = 1} ∩ ⋂ j, {z | z.2 * z.1 j ≤ (z.1 ᵥ* Q) j}
+    have eq : {z : (X → ℝ) × ℝ | mass z.1 = 1 ∧
+        ∀ j, z.2 * z.1 j ≤ (z.1 ᵥ* Q) j} = domain := by
+      ext z
+      simp [domain]
+    rw [eq]
+    exact (isClosed_eq massContinuous continuous_const).inter
+      (isClosed_iInter (fun j => isClosed_le
+        (show Continuous (fun z : (X → ℝ) × ℝ => z.2 * z.1 j) by fun_prop)
+        (constraintContinuous j)))
+  have compact : IsCompact space := (isCompact_Icc.prod isCompact_Icc).inter_right closed
+  have feasible (p : FiniteLaw X) {a : ℝ} (a₀ : 0 ≤ a)
+      (bound : ∀ i, a * p.weight i ≤ (p.weight ᵥ* Q) i) : (p.weight, a) ∈ space := by
+    have single (i : X) : p.weight i ≤ 1 := by
+      rw [← p.total]
+      exact Finset.single_le_sum (fun k _ => p.nonneg k) (Finset.mem_univ i)
+    have aM : a ≤ M := by
+      have sums := Finset.sum_le_sum (s := (Finset.univ : Finset X)) (fun i _ => bound i)
+      rw [← Finset.mul_sum, p.total, mul_one] at sums
+      exact sums.trans (row_mass_bound Q hQ p)
+    exact ⟨⟨⟨p.nonneg, single⟩, ⟨a₀, aM⟩⟩, p.total, bound⟩
+  let uniform : FiniteLaw X :=
+    ⟨fun _ => (Fintype.card X : ℝ)⁻¹, fun _ => by positivity,
+      by simp [Fintype.card_ne_zero]⟩
+  have inhabited : space.Nonempty :=
+    ⟨(uniform.weight, 0), feasible uniform le_rfl (by
+      intro i
+      simpa only [zero_mul] using nonnegative_row_product Q hQ uniform.weight uniform.nonneg i)⟩
+  obtain ⟨⟨v, root⟩, member, maximizes⟩ :=
+    compact.exists_isMaxOn inhabited continuous_snd.continuousOn
+  have root₀ : 0 ≤ root := member.1.2.1
+  let p : FiniteLaw X := ⟨v, member.1.1.1, member.2.1⟩
+  let d := p.weight ᵥ* Q - root • p.weight
+  have d₀ (i : X) : 0 ≤ d i := sub_nonneg.mpr (member.2.2 i)
+  let w := p.weight ᵥ* S
+  obtain ⟨i, hi⟩ := law_has_positive_coordinate p
+  have wpos (j : X) : 0 < w j := positive_row_product S hS p.weight p.nonneg hi j
+  have normPos : 0 < mass w := Finset.sum_pos (fun j _ => wpos j) Finset.univ_nonempty
+  let next : FiniteLaw X :=
+    ⟨fun j => w j / mass w, fun j => (div_pos (wpos j) normPos).le, by
+      rw [← Finset.sum_div]
+      exact div_self normPos.ne'⟩
+  have asScale : next.weight = (mass w)⁻¹ • w := by
+    funext x
+    exact div_eq_inv_mul (w x) (mass w)
+  have step : w ᵥ* Q - root • w = d ᵥ* S := by
+    unfold w d
+    rw [Matrix.vecMul_vecMul, commutes, ← Matrix.vecMul_vecMul, Matrix.sub_vecMul, Matrix.smul_vecMul]
+  have eq : d = 0 := by
+    by_contra notZero
+    have some : ∃ j, 0 < d j := by
+      by_contra! none
+      exact notZero (funext fun j => le_antisymm (none j) (d₀ j))
+    obtain ⟨j, positive⟩ := some
+    have residual (k : X) : 0 < (w ᵥ* Q) k - root * w k := by
+      change 0 < (w ᵥ* Q - root • w) k
+      rw [step]
+      exact positive_row_product S hS d d₀ positive k
+    let ratio := fun k : X => ((w ᵥ* Q) k - root * w k) / w k
+    obtain ⟨k, _, minRatio⟩ := Finset.exists_min_image (Finset.univ : Finset X) ratio Finset.univ_nonempty
+    have delta : 0 < ratio k := div_pos (residual k) (wpos k)
+    have larger (j : X) : (root + ratio k) * next.weight j ≤ (next.weight ᵥ* Q) j := by
+      have leRatio := (le_div_iff₀ (wpos j)).mp (minRatio j (Finset.mem_univ j))
+      have before : (root + ratio k) * w j ≤ (w ᵥ* Q) j := by
+        rw [add_mul]
+        linarith
+      change (root + ratio k) * (w j / mass w) ≤ (next.weight ᵥ* Q) j
+      conv_rhs => rw [asScale, Matrix.smul_vecMul]
+      change (root + ratio k) * (w j / mass w) ≤ (mass w)⁻¹ * (w ᵥ* Q) j
+      rw [← mul_div_assoc, ← div_eq_inv_mul]
+      exact div_le_div_of_nonneg_right before normPos.le
+    have maxBound : root + ratio k ≤ root := maximizes (feasible next (add_nonneg root₀ delta.le) larger)
+    linarith
+  refine ⟨root, next, root₀, fun j => div_pos (wpos j) normPos, ?_⟩
+  have fixedW : w ᵥ* Q = root • w := by
+    apply sub_eq_zero.mp
+    rw [step, eq, Matrix.zero_vecMul]
+  rw [asScale, Matrix.smul_vecMul, fixedW, smul_smul, smul_smul, mul_comm ((mass w)⁻¹)]
+
+omit [Nonempty X] in
+theorem positive_commuting_matrix (Q : Matrix X X ℝ) (irr : Q.IsIrreducible) :
+    ∃ S : Matrix X X ℝ, (∀ i j, 0 < S i j) ∧ S * Q = Q * S := by
+  classical
+  choose k hk using (Matrix.isIrreducible_iff_exists_pow_pos irr.nonneg).mp irr
+  let N := ∑ i, ∑ j, k i j
+  let S := ∑ t ∈ Finset.range (N + 1), Q ^ t
+  refine ⟨S, ?_, ?_⟩
+  · intro i j
+    have bound : k i j ≤ N := calc
+      _ ≤ ∑ x, k i x := Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ j)
+      _ ≤ N := Finset.single_le_sum (f := fun y => ∑ x, k y x)
+        (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
+    unfold S
+    simp only [Matrix.sum_apply]
+    exact (hk i j).2.trans_le (Finset.single_le_sum
+      (fun t _ => Matrix.pow_apply_nonneg irr.nonneg t i j) (Finset.mem_range.mpr (Nat.lt_succ_of_le bound)))
+  · unfold S
+    simp_rw [Finset.sum_mul, Finset.mul_sum, ← pow_succ, ← pow_succ']
+
+theorem irreducible_left_eigen (Q : Matrix X X ℝ) (irr : Q.IsIrreducible) :
+    ∃ (root : ℝ) (p : FiniteLaw X), 0 < root ∧ (∀ i, 0 < p.weight i) ∧
+      p.weight ᵥ* Q = root • p.weight := by
+  obtain ⟨S, positive, commutes⟩ := positive_commuting_matrix Q irr
+  obtain ⟨root, p, root₀, ppos, eigen⟩ := compact_left_eigen Q S irr.nonneg positive commutes
+  refine ⟨root, p, lt_of_le_of_ne root₀ ?_, ppos, eigen⟩
+  intro zero
+  have vanishes : p.weight ᵥ* Q = 0 := by simp [eigen, ← zero]
+  have notZero : Q ≠ 0 := by
+    intro h
+    obtain ⟨k, positive, hk⟩ :=
+      (Matrix.isIrreducible_iff_exists_pow_pos irr.nonneg).mp irr (Classical.arbitrary X) (Classical.arbitrary X)
+    rw [h, zero_pow positive.ne'] at hk
+    exact (lt_irrefl 0) hk
+  apply notZero
+  ext i j
+  have bound : p.weight i * Q i j ≤ (p.weight ᵥ* Q) j :=
+    Finset.single_le_sum (fun k _ => mul_nonneg (p.nonneg k) (irr.nonneg k j)) (Finset.mem_univ i)
+  have eq := congrFun vanishes j
+  change (p.weight ᵥ* Q) j = 0 at eq
+  have nonpos : p.weight i * Q i j ≤ 0 := bound.trans (le_of_eq eq)
+  exact le_antisymm (nonpos_of_mul_nonpos_right nonpos (ppos i)) (irr.nonneg i j)
+
+omit [Nonempty X] in
+theorem left_eigen_power (Q : Matrix X X ℝ) (v : X → ℝ) (root : ℝ)
+    (eigen : v ᵥ* Q = root • v) (t : ℕ) : v ᵥ* Q ^ t = root ^ t • v := by
+  induction t with
+  | zero => simp
+  | succ t ih =>
+    rw [pow_succ, ← Matrix.vecMul_vecMul, ih, Matrix.smul_vecMul, eigen, smul_smul, pow_succ]
+
+/-- A signed eigenvector at the same root is proportional to the positive left vector. -/
+theorem irreducible_left_eigenvector_simple (Q : Matrix X X ℝ) (irr : Q.IsIrreducible)
+    (p : FiniteLaw X) (ppos : ∀ i, 0 < p.weight i) (v : X → ℝ) (root : ℝ)
+    (pEigen : p.weight ᵥ* Q = root • p.weight) (vEigen : v ᵥ* Q = root • v) :
+    v = mass v • p.weight := by
+  let ratio := fun j => v j / p.weight j
+  obtain ⟨i, _, minRatio⟩ :=
+    Finset.exists_min_image (Finset.univ : Finset X) ratio Finset.univ_nonempty
+  let d := v - ratio i • p.weight
+  have d₀ (j : X) : 0 ≤ d j := sub_nonneg.mpr
+    ((le_div_iff₀ (ppos j)).mp (minRatio j (Finset.mem_univ j)))
+  have di : d i = 0 := by
+    change v i - (v i / p.weight i) * p.weight i = 0
+    rw [div_mul_cancel₀ _ (ppos i).ne', sub_self]
+  have deigen : d ᵥ* Q = root • d := by
+    simp only [d, Matrix.sub_vecMul, Matrix.smul_vecMul, pEigen, vEigen,
+      smul_sub, smul_smul, mul_comm (ratio i) root]
+  have allZero (j : X) : d j = 0 := by
+    by_contra ne
+    have pos : 0 < d j := lt_of_le_of_ne (d₀ j) (Ne.symm ne)
+    obtain ⟨k, _, entry⟩ := (Matrix.isIrreducible_iff_exists_pow_pos irr.nonneg).mp irr j i
+    have value : (d ᵥ* Q ^ k) i = 0 := by
+      rw [left_eigen_power Q d root deigen, Pi.smul_apply, di, smul_zero]
+    have bound : d j * (Q ^ k) j i ≤ (d ᵥ* Q ^ k) i :=
+      Finset.single_le_sum (fun l _ => mul_nonneg (d₀ l) (Matrix.pow_apply_nonneg irr.nonneg k l i))
+        (Finset.mem_univ j)
+    rw [value] at bound
+    exact (not_lt_of_ge bound) (mul_pos pos entry)
+  have scalar : v = ratio i • p.weight := sub_eq_zero.mp (funext allZero)
+  have mr : mass v = ratio i := by
+    rw [scalar]
+    change (∑ j, ratio i * p.weight j) = _
+    rw [← Finset.mul_sum, p.total, mul_one]
+  rw [mr]
+  exact scalar
+
+end QBDMathlib.Ch04
+
+#print axioms QBDMathlib.Ch04.positive_commuting_matrix
+#print axioms QBDMathlib.Ch04.irreducible_left_eigen
+#print axioms QBDMathlib.Ch04.irreducible_left_eigenvector_simple
+```
+
+#### `QBDMathlib.Ch04.PrimitiveSpectralGap` (`code/lean-mathlib/QBDMathlib/Ch04/PrimitiveSpectralGap.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch04.L4_7_4_ConditionalSpectralConvergence
+
+@[expose] public section
+
+open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
+
+namespace QBDMathlib.Ch04
+
+open Matrix Filter
+open scoped Matrix Matrix.Norms.Operator NNReal Topology
+
+variable {X : Type*} [Fintype X] [DecidableEq X] [Nonempty X]
+
+omit [Nonempty X] in
+private theorem right_fixed_by_powers (A : Matrix X X ℝ) (r : X → ℝ) (fixed : A *ᵥ r = r)
+    (n : ℕ) : A ^ n *ᵥ r = r := by
+  induction n with
+  | zero => simp
+  | succ n ih => rw [pow_succ', ← Matrix.mulVec_mulVec, ih, fixed]
+
+omit [DecidableEq X] [Nonempty X] in
+private theorem weighted_entry_bound (A : Matrix X X ℝ) (r : X → ℝ)
+    (positive : ∀ j, 0 < r j) (nonneg : ∀ i j, 0 ≤ A i j) (fixed : A *ᵥ r = r) (i j : X) :
+    A i j ≤ r i / r j := by
+  apply (le_div_iff₀ (positive j)).mpr
+  have term : A i j * r j ≤ (A *ᵥ r) i :=
+    Finset.single_le_sum (fun k _ => mul_nonneg (nonneg i k) (positive k).le) (Finset.mem_univ j)
+  rwa [fixed] at term
+
+omit [Nonempty X] in
+private theorem operator_norm_le_entries (A : Matrix X X ℝ) (C : ℝ) (C₀ : 0 ≤ C)
+    (bound : ∀ i, (∑ j, |A i j|) ≤ C) : ‖A‖ ≤ C := by
+  let c : ℝ≥0 := ⟨C, C₀⟩
+  rw [Matrix.linfty_opNorm_def]
+  change ((Finset.univ.sup (fun i : X => ∑ j, ‖A i j‖₊) : ℝ≥0) : ℝ) ≤ (c : ℝ)
+  have row (i : X) : (∑ j, ‖A i j‖₊) ≤ c := by
+    change ((∑ j, ‖A i j‖₊ : ℝ≥0) : ℝ) ≤ (c : ℝ)
+    simp only [NNReal.coe_sum, coe_nnNorm, Real.norm_eq_abs]
+    change _ ≤ C
+    exact bound i
+  exact_mod_cast (Finset.sup_le (fun i _ => row i))
+
+theorem gelfand_radius_of_positive_right_eigenvector (Q : Matrix X X ℝ) (r : X → ℝ)
+    {root : ℝ} (root₀ : 0 < root) (hQ : ∀ i j, 0 ≤ Q i j) (hr : ∀ i, 0 < r i)
+    (eigen : Q *ᵥ r = root • r) : gelfandRadius Q = root := by
+  let A := root⁻¹ • Q
+  have hA (i j : X) : 0 ≤ A i j := mul_nonneg (inv_nonneg.mpr root₀.le) (hQ i j)
+  have fixed : A *ᵥ r = r := by
+    unfold A
+    rw [Matrix.smul_mulVec, eigen, smul_smul, inv_mul_cancel₀ root₀.ne', one_smul]
+  let C := ∑ i : X, ∑ j : X, r i / r j
+  have C₀ : 0 ≤ C := Finset.sum_nonneg (fun i _ => Finset.sum_nonneg
+    (fun j _ => div_nonneg (hr i).le (hr j).le))
+  have upper : gelfandRadius A ≤ 1 := by
+    apply gelfandRadius_le_of_bound (C := C) (by norm_num)
+    intro n
+    rw [one_pow, mul_one]
+    apply operator_norm_le_entries _ C C₀
+    intro i
+    calc
+      _ ≤ ∑ j, r i / r j := by
+        apply Finset.sum_le_sum
+        intro j _
+        rw [abs_of_nonneg (Matrix.pow_apply_nonneg hA n i j)]
+        exact weighted_entry_bound (A ^ n) r hr (Matrix.pow_apply_nonneg hA n)
+          (right_fixed_by_powers A r fixed n) i j
+      _ ≤ C := Finset.single_le_sum (f := fun i : X => ∑ j : X, r i / r j)
+        (fun i _ => Finset.sum_nonneg (fun j _ => div_nonneg (hr i).le (hr j).le))
+        (Finset.mem_univ i)
+  have nonzero : r ≠ 0 := by
+    intro eq
+    obtain ⟨i⟩ := ‹Nonempty X›
+    exact (hr i).ne' (congrFun eq i)
+  have normPos := norm_pos_iff.mpr nonzero
+  have normLower (n : ℕ) : 1 ≤ ‖A ^ n‖ := by
+    have vector := Matrix.linfty_opNorm_mulVec (A ^ n) r
+    rw [right_fixed_by_powers A r fixed] at vector
+    by_contra! lower
+    have less := mul_lt_mul_of_pos_right lower normPos
+    linarith
+  have lower : 1 ≤ gelfandRadius A :=
+    ge_of_tendsto (tendsto_gelfandRadius A)
+      (Eventually.of_forall (fun n => Real.one_le_rpow (normLower n) (by positivity)))
+  have one := le_antisymm upper lower
+  rw [show A = root⁻¹ • Q from rfl, gelfandRadius_smul, Real.norm_eq_abs,
+    abs_of_pos (inv_pos.mpr root₀)] at one
+  exact (inv_mul_eq_iff_eq_mul₀ root₀.ne').mp one |>.trans (mul_one root)
+
+omit [Nonempty X] in
+private theorem radius_of_difference_le_one (A P : Matrix X X ℝ) (r : X → ℝ)
+    (r₀ : ∀ j, 0 < r j) (a₀ : ∀ i j, 0 ≤ A i j) (p₀ : ∀ i j, 0 ≤ P i j)
+    (ar : A *ᵥ r = r) (pr : P *ᵥ r = r) (proj : P * P = P)
+    (left : P * (A - P) = 0) (right : (A - P) * P = 0) :
+    gelfandRadius (A - P) ≤ 1 := by
+  let B : ℝ := ∑ i : X, ∑ j : X, 2 * (r i / r j)
+  have B₀ : 0 ≤ B := Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ =>
+    mul_nonneg (by norm_num) (div_nonneg (r₀ i).le (r₀ j).le)
+  refine gelfandRadius_le_of_bound (C := max ‖(1 : Matrix X X ℝ)‖ B)
+    (by norm_num : (0 : ℝ) ≤ 1) ?_
+  intro t
+  cases t with
+  | zero => simpa only [pow_zero, mul_one] using le_max_left ‖(1 : Matrix X X ℝ)‖ B
+  | succ n =>
+    have decomposition := perron_projection_power P (A - P) proj left right n
+    have addCancel : P + (A - P) = A := by abel
+    rw [addCancel] at decomposition
+    have difference : (A - P) ^ (n + 1) = A ^ (n + 1) - P := by rw [decomposition]; abel
+    rw [difference, one_pow, mul_one]
+    apply le_trans _ (le_max_right _ _)
+    apply operator_norm_le_entries _ B B₀
+    intro i
+    calc
+      _ ≤ ∑ j, 2 * (r i / r j) := by
+        apply Finset.sum_le_sum
+        intro j _
+        have hA := Matrix.pow_apply_nonneg a₀ (n + 1) i j
+        have aBound := weighted_entry_bound (A ^ (n + 1)) r r₀
+          (Matrix.pow_apply_nonneg a₀ _) (right_fixed_by_powers A r ar _) i j
+        have pBound := weighted_entry_bound P r r₀ p₀ pr i j
+        change |(A ^ (n + 1)) i j - P i j| ≤ _
+        rw [abs_le]
+        constructor <;> linarith [p₀ i j]
+      _ ≤ B := Finset.single_le_sum (f := fun x : X => ∑ j : X, 2 * (r x / r j))
+        (fun x _ => Finset.sum_nonneg (fun j _ => by positivity [(r₀ x).le, (r₀ j).le]))
+        (Finset.mem_univ i)
+
+/-- A primitive matrix fixing a strictly positive vector has a strictly contracting
+Perron remainder when the projection fixes the same vector. -/
+theorem primitive_perron_remainder_lt_one (A P : Matrix X X ℝ) (primitive : A.IsPrimitive)
+    (r : X → ℝ) (r₀ : ∀ i, 0 < r i) (aFixed : A *ᵥ r = r)
+    (p₀ : ∀ i j, 0 ≤ P i j) (pFixed : P *ᵥ r = r)
+    (proj : P * P = P) (left : P * A = P) (right : A * P = P) :
+    gelfandRadius (A - P) < 1 := by
+  obtain ⟨k, k₀, positive⟩ := primitive.exists_pos_pow
+  let ratio := fun ij : X × X => (A ^ k) ij.1 ij.2 / (P ij.1 ij.2 + 1)
+  obtain ⟨ij, _, least⟩ :=
+    Finset.exists_min_image (Finset.univ : Finset (X × X)) ratio Finset.univ_nonempty
+  let δ := min (1 / 2 : ℝ) (ratio ij)
+  have δ₀ : 0 < δ := lt_min (by norm_num) (div_pos (positive ij.1 ij.2) (by linarith [p₀ ij.1 ij.2]))
+  have δ₁ : δ < 1 := (min_le_left _ _).trans_lt (by norm_num)
+  have takePart (i j : X) : δ * P i j ≤ (A ^ k) i j := by
+    have bound : δ ≤ ratio (i, j) := (min_le_right _ _).trans (least _ (Finset.mem_univ _))
+    have clear := (le_div_iff₀ (show 0 < P i j + 1 by linarith [p₀ i j])).mp bound
+    rw [mul_add, mul_one] at clear
+    linarith
+  let B := (1 - δ)⁻¹ • (A ^ k - δ • P)
+  have cpos : 0 < 1 - δ := sub_pos.mpr δ₁
+  have b₀ (i j : X) : 0 ≤ B i j := mul_nonneg (inv_nonneg.mpr cpos.le) (sub_nonneg.mpr (takePart i j))
+  have leftPow (n : ℕ) : P * A ^ n = P := by
+    induction n with
+    | zero => simp
+    | succ n ih => rw [pow_succ, ← Matrix.mul_assoc, ih, left]
+  have rightPow (n : ℕ) : A ^ n * P = P := by
+    induction n with
+    | zero => simp
+    | succ n ih => rw [pow_succ', Matrix.mul_assoc, ih, right]
+  have scalarPart (z : Matrix X X ℝ) : z - δ • z = (1 - δ) • z := by rw [sub_smul, one_smul]
+  have bLeft : P * B = P := by
+    unfold B
+    rw [mul_smul_comm, mul_sub, mul_smul_comm, leftPow, proj, scalarPart, smul_smul,
+      inv_mul_cancel₀ cpos.ne', one_smul]
+  have bRight : B * P = P := by
+    unfold B
+    rw [smul_mul_assoc, sub_mul, smul_mul_assoc, rightPow, proj, scalarPart, smul_smul,
+      inv_mul_cancel₀ cpos.ne', one_smul]
+  have bFixed : B *ᵥ r = r := by
+    have residual : r - δ • r = (1 - δ) • r := by rw [sub_smul, one_smul]
+    unfold B
+    rw [Matrix.smul_mulVec, Matrix.sub_mulVec, Matrix.smul_mulVec, right_fixed_by_powers A r aFixed,
+      pFixed, residual, smul_smul, inv_mul_cancel₀ cpos.ne', one_smul]
+  have rr : gelfandRadius (B - P) ≤ 1 :=
+    radius_of_difference_le_one B P r r₀ b₀ p₀ bFixed pFixed proj
+      (by rw [mul_sub, bLeft, proj, sub_self]) (by rw [sub_mul, bRight, proj, sub_self])
+  have difference : (A - P) ^ k = A ^ k - P := by
+    obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero k₀.ne'
+    have power := perron_projection_power P (A - P) proj
+      (by rw [mul_sub, left, proj, sub_self]) (by rw [sub_mul, right, proj, sub_self]) n
+    rw [show P + (A - P) = A by abel] at power
+    rw [power]
+    abel
+  have factor : A ^ k - P = (1 - δ) • (B - P) := by
+    unfold B
+    rw [smul_sub, smul_smul, mul_inv_cancel₀ cpos.ne', one_smul, sub_smul, one_smul]
+    abel
+  have below : gelfandRadius (A - P) ^ k < 1 := by
+    rw [← gelfandRadius_pow_of_ne_zero _ k₀.ne', difference, factor, gelfandRadius_smul,
+      Real.norm_eq_abs, abs_of_pos cpos]
+    exact (mul_le_mul_of_nonneg_left rr cpos.le).trans_lt (by linarith)
+  by_contra! atLeast
+  exact (not_lt_of_ge (one_le_pow₀ atLeast)) below
+
+end QBDMathlib.Ch04
+
+#print axioms QBDMathlib.Ch04.primitive_perron_remainder_lt_one
+#print axioms QBDMathlib.Ch04.gelfand_radius_of_positive_right_eigenvector
+```
+
+{/* LEAN-LIBRARY-DEPENDENCIES:END */}
+
 \newpage
 # References
 
-### 14. **Awodey, S. (2010).** {#A.14}
+### 15. **Awodey, S. (2010).** {#A.15}
 **"Category Theory (2nd ed.)"**
     * **Link:** [https://global.oup.com/academic/product/category-theory-9780199237180](https://global.oup.com/academic/product/category-theory-9780199237180)
 
@@ -8043,7 +12255,7 @@ Category theory is the formal language used to define the computational syntax o
 
 ---
 
-### 33. **Cover, T. M., & Thomas, J. A. (2006).** {#A.33}
+### 44. **Cover, T. M., & Thomas, J. A. (2006).** {#A.44}
 **"Elements of Information Theory (2nd ed.)"**
 - *Wiley-Interscience*
     * **Link:** [https://doi.org/10.1002/047174882X](https://doi.org/10.1002/047174882X)
@@ -8057,7 +12269,7 @@ Chapter 4 uses the Shannon entropy chain rule, the finite log-sum inequality, an
 
 ---
 
-### 34. **Darroch, J. N., & Seneta, E. (1965).** {#A.34}
+### 46. **Darroch, J. N., & Seneta, E. (1965).** {#A.46}
 **"On quasi-stationary distributions in absorbing discrete-time finite Markov chains"**
 - *Journal of Applied Probability, 2(1), 88–100*
     * **Link:** [https://doi.org/10.2307/3211876](https://doi.org/10.2307/3211876)
@@ -8071,7 +12283,7 @@ Chapter 4 formulates its finite-kernel quasi-stationarity theorems directly in t
 
 ---
 
-### 42. **Eilenberg, S., & Mac Lane, S. (1945).** {#A.42}
+### 54. **Eilenberg, S., & Mac Lane, S. (1945).** {#A.54}
 **"General theory of natural equivalences"**
 - *Transactions of the American Mathematical Society, 58(2), 231–294*
     * **Link:** [https://doi.org/10.1090/S0002-9947-1945-0013131-6](https://doi.org/10.1090/S0002-9947-1945-0013131-6)
@@ -8085,7 +12297,7 @@ Chapter 4 verifies the Eilenberg-Mac Lane category axioms for the internal causa
 
 ---
 
-### 54. **Gillespie, D. T. (1977).** {#A.54}
+### 67. **Gillespie, D. T. (1977).** {#A.67}
 **"Exact stochastic simulation of coupled chemical reactions"**
 - *The Journal of Physical Chemistry*, 81(25), 2340-2361
     * **Link:** [https://pubs.acs.org/doi/10.1021/j100540a008](https://pubs.acs.org/doi/10.1021/j100540a008)
@@ -8099,7 +12311,7 @@ The Gillespie algorithm is the numerical foundation for the stochastic update si
 
 ---
 
-### 64. **Hastings, W. K. (1970).** {#A.64}
+### 83. **Hastings, W. K. (1970).** {#A.83}
 **"Monte Carlo sampling methods using Markov chains and their applications"**
 - *Biometrika, 57(1), 97–109*
     * **Link:** [https://doi.org/10.1093/biomet/57.1.97](https://doi.org/10.1093/biomet/57.1.97)
@@ -8113,7 +12325,7 @@ Chapter 4 uses the clipped exponential acceptance form min(1, exp(-beta * Delta 
 
 ---
 
-### 71. **Jaynes, E. T. (1957).** {#A.71}
+### 95. **Jaynes, E. T. (1957).** {#A.95}
 **"Information Theory and Statistical Mechanics"**
 - *Physical Review*, 106(4), 620-630
     * **Link:** [https://doi.org/10.1103/PhysRev.106.620](https://doi.org/10.1103/PhysRev.106.620)
@@ -8127,7 +12339,7 @@ Jaynes's Maximum Entropy Principle provides the foundational justification for t
 
 ---
 
-### 76. **Kobakhidze, A. (2011).** {#A.76}
+### 102. **Kobakhidze, A. (2011).** {#A.102}
 **"Once More on the Entropic Origin of Gravity"**
 - *Physical Review D*, 84(4), 044031
     * **Link:** [https://doi.org/10.1103/PhysRevD.84.044031](https://doi.org/10.1103/PhysRevD.84.044031)
@@ -8141,7 +12353,7 @@ Kobakhidze's critique serves as an exacting stress-test for Quantum Braid Dynami
 
 ---
 
-### 89. **Mac Lane, S. (1971).** {#A.89}
+### 119. **Mac Lane, S. (1971).** {#A.119}
 **"Categories for the Working Mathematician"**
 - *Graduate Texts in Mathematics, Vol. 5, Springer-Verlag*
     * **Link:** [https://doi.org/10.1007/978-1-4612-9839-7](https://doi.org/10.1007/978-1-4612-9839-7)
@@ -8155,7 +12367,7 @@ Chapter 4 relies on Mac Lane's standard formulations of path categories, thin po
 
 ---
 
-### 93. **Metropolis, N., Rosenbluth, A. W., Rosenbluth, M. N., Teller, A. H., & Teller, E. (1953).** {#A.93}
+### 127. **Metropolis, N., Rosenbluth, A. W., Rosenbluth, M. N., Teller, A. H., & Teller, E. (1953).** {#A.127}
 **"Equation of State Calculations by Fast Computing Machines"**
 - *The Journal of Chemical Physics, 21(6), 1087–1092*
     * **Link:** [https://doi.org/10.1063/1.1699114](https://doi.org/10.1063/1.1699114)
@@ -8169,7 +12381,7 @@ Chapter 4 uses the Metropolis acceptance form to establish the purely entropic b
 
 ---
 
-### 95. **Meyn, S., & Tweedie, R. L. (2009).** {#A.95}
+### 129. **Meyn, S., & Tweedie, R. L. (2009).** {#A.129}
 **"Markov Chains and Stochastic Stability (2nd ed.)"**
 - *Cambridge University Press*
     * **Link:** [https://doi.org/10.1017/CBO9780511626630](https://doi.org/10.1017/CBO9780511626630)
@@ -8183,7 +12395,7 @@ Chapter 4 formulates exact one-tick conditional triangle drift bounds in the Fos
 
 ---
 
-### 132. **Uustalu, T., & Vene, V. (2008).** {#A.132}
+### 178. **Uustalu, T., & Vene, V. (2008).** {#A.178}
 **"Comonadic notions of computation"**
     * **Link:** [https://www.sciencedirect.com/science/article/pii/S1571066108003435](https://www.sciencedirect.com/science/article/pii/S1571066108003435)
 

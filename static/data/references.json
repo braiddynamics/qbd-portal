@@ -785,6 +785,14 @@
     "relevance": "Kobakhidze's critique serves as an exacting stress-test for Quantum Braid Dynamics in Chapter 13 and Chapter 14. QBD demonstrates complete immunity to this critique: the vacuum is an informational quantum ground state ($\\Delta U = 0$) rather than a thermal gas. Discreteness fluctuations are suppressed by the square of the Planck-to-wavepacket ratio $(\\ell_0 / z_1)^2 \\approx 1.39 \\times 10^{-60}$, yielding a quantum coherence lifetime $\\tau_{\\text{QBD}} > 10^{59}\\,\\text{s}$ and fully preserving unitary quantum mechanics."
   },
   "A.103": {
+    "author": "Kokkotas, K. D., & Ruoff, J. (2000).",
+    "title": "Radial oscillations of relativistic stars",
+    "publication": "arXiv preprint gr-qc/0011093",
+    "url": "https://arxiv.org/abs/gr-qc/0011093",
+    "overview": "The authors formulate the radial oscillation problem for static relativistic stars and compare numerical methods for computing its spectrum.",
+    "relevance": "Chapter 24 uses the free-surface condition and the self-adjoint pulsation equation in equations (13)–(17) to bound the fundamental radial frequency of a quadratic fluid."
+  },
+  "A.104": {
     "author": "Konopka, T., Markopoulou, F., & Smolin, L. (2006).",
     "title": "Quantum Graphity",
     "publication": "arXiv:hep-th/0611197",
@@ -792,7 +800,7 @@
     "overview": "The authors explore a dynamical graph model with a low-temperature phase in which locality emerges.",
     "relevance": "Quantum Graphity is a precedent for studying geometrogenesis in a network with dynamical connectivity."
   },
-  "A.104": {
+  "A.105": {
     "author": "Kuhn, T. S. (1977).",
     "title": "Objectivity, Value Judgment, and Theory Choice",
     "publication": "In",
@@ -800,7 +808,7 @@
     "overview": "Kuhn argues that shared scientific values (accuracy, consistency, scope, simplicity, fruitfulness) guide rational theory choice without fixing a unique algorithm.",
     "relevance": "Section 1.1.7 draws on Kuhn's account of shared values and weighted trade-offs to explain rational pluralism under shared criteria."
   },
-  "A.105": {
+  "A.106": {
     "author": "Laflamme, R., Miquel, C., Paz, J. P., & Zurek, W. H. (1996).",
     "title": "Perfect quantum error correcting code",
     "publication": "Physical Review Letters, 77(1), 198–201.",
@@ -808,7 +816,7 @@
     "overview": "The authors construct a five-qubit code that encodes one logical qubit and corrects arbitrary single-qubit errors.",
     "relevance": "Chapter 3 uses the five-qubit perfect code as a worked example of a Pauli error syndrome table."
   },
-  "A.106": {
+  "A.107": {
     "author": "Lakatos, I. (1976).",
     "title": "",
     "publication": "Cambridge University Press, Cambridge",
@@ -816,14 +824,14 @@
     "overview": "Lakatos shows historically that mathematical definitions, proofs, and standards of rigor evolve fallibly through interaction with counterexamples and practice.",
     "relevance": "Section 1.1.7 invokes Lakatos to support the fallible, second-order revisability of methodological norms."
   },
-  "A.107": {
+  "A.108": {
     "author": "Lamport, L. (1978).",
     "title": "Time, clocks, and the ordering of events in a distributed system",
     "url": "https://doi.org/10.1145/359545.359563",
     "overview": "Lamport introduces the seminal concept of logical clocks to establish a partial ordering of events in distributed systems without relying on synchronized physical clocks. By defining a relational happened-before relation based on message passing and event sequencing, he shows how independent nodes can construct a consistent global ordering of events. This paper laid the groundwork for modern distributed systems by demonstrating that logical ordering is more fundamental than physical time.",
     "relevance": "Lamport's logical clock formalism is the starting point for the dual-time architecture developed in Chapter 14. In QBD, the local update events are partially ordered on the causal graph, representing the discrete happened-before relations. We leverage Lamport's logical clocks to construct a globally consistent historical timeline from these distributed updates, showing that emergent physical time arises naturally from discrete relational ordering."
   },
-  "A.108": {
+  "A.109": {
     "author": "Landauer, R. (1961).",
     "title": "Irreversibility and heat generation in the computing process",
     "publication": "IBM Journal of Research and Development, 5(3), 183–191.",
@@ -831,14 +839,14 @@
     "overview": "Landauer analyzes how logically irreversible operations in a computing device relate to entropy and heat generation.",
     "relevance": "Chapter 2 uses the reset bound for unbiased bits in a conditional rollback-cost example with cyclic isothermal reset and absent retained side information."
   },
-  "A.109": {
+  "A.110": {
     "author": "Landauer, R. (1991).",
     "title": "Information is Physical",
     "url": "https://doi.org/10.1063/1.881299",
     "overview": "Landauer argues that information cannot exist independently of a physical representation, meaning that processing and storing information are governed by physical laws. He reviews Landauer's principle, which dictates that any logically irreversible operation, such as the erasure of a bit, must dissipate a minimum amount of heat into the environment. This work established a deep physical connection between information theory, computation, and thermodynamics.",
     "relevance": "This physical principle is foundational for the dynamical rewrite engine formulated in Chapter 4. In QBD, the deletion of edges during the update cycles constitutes a logically irreversible erasure of topological information. Landauer's principle establishes the physical necessity of localized heat dissipation during these deletions, confirming that the energetic cost of quantum gravity updates is fundamentally linked to information thermodynamics."
   },
-  "A.110": {
+  "A.111": {
     "author": "Laudan, L. (1984).",
     "title": "Science and Values: The Aims of Science and Their Role in Scientific Debate",
     "publication": "University of California Press, Berkeley",
@@ -846,7 +854,7 @@
     "overview": "Laudan proposes a reticulated model in which theories, methodological rules, and cognitive aims mutually constrain and justify one another.",
     "relevance": "Section 1.1.7 adapts Laudan's reticulated model to supply second-order justification for both evaluative criteria and methodological objectives."
   },
-  "A.111": {
+  "A.112": {
     "author": "Leibniz-Clarke Correspondence (1715-1716).",
     "title": "The Leibniz-Clarke Correspondence",
     "publication": "Ariew Edition",
@@ -854,7 +862,7 @@
     "overview": "The Leibniz-Clarke correspondence records a classic philosophical debate on the nature of space and time. Leibniz advocates for a relational view, arguing that space and time are systems of relations between coexisting objects. Clarke, defending Newton's view, argues that space and time are absolute, infinite containers within which physical objects are placed.",
     "relevance": "This historical debate provides the conceptual framing for the relational substrate defined in Chapter 1. QBD rejects Newtonian absolute space in favor of a relational structure where space and time emerge solely from the connectivity of the causal graph. This correspondence frames our alignment with Leibniz's relational view, demonstrating that our graph-theoretic model is a realization of his relational philosophy."
   },
-  "A.112": {
+  "A.113": {
     "author": "Liggett, T. M. (1996).",
     "title": "Multiple transition points for the contact process on the binary tree",
     "publication": "Annals of Probability, 24(4), 1675–1710",
@@ -862,7 +870,7 @@
     "overview": "Liggett proves that the contact process on the homogeneous binary tree exhibits strict separation between the weak-survival threshold lambda_c1 and the strong-survival threshold lambda_c2, completing the two-threshold phase diagram initiated by Pemantle.",
     "relevance": "Chapter 5 uses the Pemantle-Liggett two-threshold contact-process window on binary trees as a comparative benchmark for localized soliton survival on finite Bethe fragments."
   },
-  "A.113": {
+  "A.114": {
     "author": "Liggett, T. M. (1999).",
     "title": "Stochastic Interacting Systems: Contact, Voter and Exclusion Processes",
     "publication": "Springer-Verlag Berlin Heidelberg",
@@ -870,7 +878,7 @@
     "overview": "Liggett provides a comprehensive treatise on non-equilibrium particle systems, establishing rigorous theorems for contact processes, survival probabilities, and invariant measures on graphs and regular trees.",
     "relevance": "Liggett's rigorous results on survival regimes and quasi-stationary distributions on Bethe lattices justify the persistence of local cycle density clusters in Chapter 5, demonstrating why discrete graph contact dynamics depart fundamentally from homogeneous mean-field approximations."
   },
-  "A.114": {
+  "A.115": {
     "author": "Lindblad, G. (1976).",
     "title": "On the generators of quantum dynamical semigroups",
     "publication": "Communications in Mathematical Physics, 48, 119–130",
@@ -878,7 +886,7 @@
     "overview": "Characterizes bounded generators of completely positive quantum dynamical semigroups.",
     "relevance": "Chapter 10 uses this framework for its example of continuous open-system damping."
   },
-  "A.115": {
+  "A.116": {
     "author": "Linial, N. (1992).",
     "title": "Locality in distributed graph algorithms",
     "publication": "SIAM Journal on Computing, 21(1), 193–201.",
@@ -886,7 +894,7 @@
     "overview": "Linial studies distributed graph algorithms in which a processor's accessible information after a fixed number of rounds comes from a bounded-radius neighborhood.",
     "relevance": "This provides context for the fixed-radius observation model in Chapter 2. The open-perimeter and closed-perimeter pair is the chapter's own construction for mediated acyclicity."
   },
-  "A.116": {
+  "A.117": {
     "author": "Lott, J., & Villani, C. (2009).",
     "title": "Ricci curvature for metric-measure spaces via optimal transport",
     "publication": "Annals of Mathematics, 169(3), 903–991",
@@ -894,7 +902,7 @@
     "overview": "Lott and Villani formulate synthetic lower Ricci curvature bounds CD(K, N) on general metric measure spaces via displacement convexity of entropy functionals along Wasserstein geodesics and prove their stability under measured Gromov-Hausdorff convergence.",
     "relevance": "Chapter 5 contrasts the unrescaled one-hop discrete Ollivier-Ricci bound with synthetic continuum CD(K, N) bounds, noting that recovering a finite continuum lower Ricci bound requires O(a^2) curvature scaling under mesh refinement."
   },
-  "A.117": {
+  "A.118": {
     "author": "Luby, M. (1986).",
     "title": "A simple parallel algorithm for the maximal independent set problem",
     "publication": "SIAM Journal on Computing, 15(4), 1036–1053.",
@@ -902,7 +910,7 @@
     "overview": "Luby develops parallel algorithms for finding a maximal independent set using randomized local selection and repeated rounds.",
     "relevance": "Chapter 3 uses the related local priority comparison in its independent candidate selection rule."
   },
-  "A.118": {
+  "A.119": {
     "author": "Mac Lane, S. (1971).",
     "title": "Categories for the Working Mathematician",
     "publication": "Graduate Texts in Mathematics, Vol. 5, Springer-Verlag",
@@ -910,7 +918,7 @@
     "overview": "Mac Lane provides the canonical reference monograph on category theory, systematically developing categories, functors, natural transformations, adjunctions, monads, and dual comonads.",
     "relevance": "Chapter 4 relies on Mac Lane's standard formulations of path categories, thin poset categories, and comonad coherence laws (counit identities and coassociativity) for the causal, historical, and awareness constructions."
   },
-  "A.119": {
+  "A.120": {
     "author": "Maddy, P. (1988a).",
     "title": "Believing the Axioms. I",
     "publication": "The Journal of Symbolic Logic",
@@ -918,7 +926,7 @@
     "overview": "Maddy surveys the intrinsic and extrinsic reasons mathematicians offer for adopting the axioms of ZFC, including the Axiom of Choice.",
     "relevance": "Sections 1.1.5 and 1.1.6 draw on Maddy's distinction between intrinsic plausibility and extrinsic fertility."
   },
-  "A.120": {
+  "A.121": {
     "author": "Maddy, P. (1988b).",
     "title": "Believing the Axioms. II",
     "publication": "The Journal of Symbolic Logic",
@@ -926,7 +934,7 @@
     "overview": "Maddy examines extrinsic arguments for new set-theoretic axioms, including large cardinals and the Axiom of Determinacy.",
     "relevance": "Section 1.1.6 cites Maddy's analysis of $\\mathrm{ZF} + \\mathrm{AD}$ as a fertile rival incompatible with full $\\mathrm{AC}$."
   },
-  "A.121": {
+  "A.122": {
     "author": "Maddy, P. (1997).",
     "title": "Naturalism in Mathematics",
     "publication": "Oxford University Press, Oxford",
@@ -934,7 +942,7 @@
     "overview": "Maddy develops mathematical naturalism, evaluating axiom choices via internal methodological goals such as \"unify\" and \"maximize.\"",
     "relevance": "Section 1.1.6 situates CAP relative to Maddy's naturalism, extending it across mathematics and physics with an explicit second-order account."
   },
-  "A.122": {
+  "A.123": {
     "author": "Maddy, P. (2011).",
     "title": "Defending the Axioms: On the Philosophical Foundations of Set Theory",
     "publication": "Oxford University Press, Oxford",
@@ -942,21 +950,21 @@
     "overview": "Maddy refines her naturalistic defense of set-theoretic axioms alongside her thin realism and arealism options.",
     "relevance": "Section 1.1.6 distinguishes CAP's ontological neutrality from Maddy's specific naturalistic metaphysics."
   },
-  "A.123": {
+  "A.124": {
     "author": "Maldacena, J. M. (1998).",
     "title": "The Large N Limit of Superconformal Field Theories and Supergravity",
     "url": "https://arxiv.org/abs/hep-th/9711200",
     "overview": "Maldacena introduces the Anti-de Sitter / Conformal Field Theory (AdS/CFT) correspondence, proposing a duality between a gravity theory in the bulk of a spacetime and a gauge theory on its boundary. This holographic duality proves that continuous gravitational degrees of freedom can be completely mapped to lower-dimensional, non-gravitational quantum field theories.",
     "relevance": "This seminal duality provides the central conceptual paradigm for the holographic screens developed in Chapter 16. In QBD, the interior causal graph represents the gravitational bulk, which is mapped to a discrete boundary screen through code mappings. Maldacena's correspondence grounds the theoretical precedent for our discrete holographic mapping, demonstrating that our graph-theoretic bulk arises from a boundary code."
   },
-  "A.124": {
+  "A.125": {
     "author": "Marker, D. (2002).",
     "title": "Model Theory: An Introduction",
     "url": "https://link.springer.com/book/10.1007/b98860",
     "overview": "Marker presents a comprehensive introduction to model theory, focusing on the relationship between formal mathematical languages and their interpretations. He covers key topics such as compactness, completeness, quantifier elimination, and the properties of first-order theories, supplying the formal logic tools used to analyze structures.",
     "relevance": "This reference is necessary for the logical and model-theoretic analyses conducted in Chapter 1. To ensure that the axioms of QBD are formally sound, we evaluate their models on our discrete graph substrate. Marker's textbook provides the foundations for these evaluations, helping us verify that our relational update rules represent a consistent first-order theory."
   },
-  "A.125": {
+  "A.126": {
     "author": "Mertens, T. G., Verschelde, H., & Zakharov, V. I. (2014).",
     "title": "Near-Hagedorn Thermodynamics and Random Walks - Extensions and Examples",
     "publication": "Journal of High Energy Physics, 2014(11), 107.",
@@ -964,7 +972,7 @@
     "overview": "Discusses the momentum and winding of the thermal scalar in perturbative string backgrounds.",
     "relevance": "Section 18.2.5 uses the flat heterotic thermal sector to distinguish its winding threshold from spatial T-duality."
   },
-  "A.126": {
+  "A.127": {
     "author": "Metropolis, N., Rosenbluth, A. W., Rosenbluth, M. N., Teller, A. H., & Teller, E. (1953).",
     "title": "Equation of State Calculations by Fast Computing Machines",
     "publication": "The Journal of Chemical Physics, 21(6), 1087–1092",
@@ -972,7 +980,7 @@
     "overview": "Metropolis and collaborators introduce Markov-chain Monte Carlo importance sampling with the canonical acceptance probability min(1, exp(-Delta E / kT)) for evaluating statistical-mechanical ensembles.",
     "relevance": "Chapter 4 uses the Metropolis acceptance form to establish the purely entropic baseline acceptance probabilities P_0 = 1 and Q_0 = 1/2 and verify exact temperature cancellation at zero internal energy change."
   },
-  "A.127": {
+  "A.128": {
     "author": "Meyer, D. A. (1988).",
     "title": "The Dimension of Causal Sets",
     "publication": "Ph.D. Thesis, Massachusetts Institute of Technology",
@@ -980,7 +988,7 @@
     "overview": "Meyer derives the exact gamma-function relation between the expected fraction of causally related pairs in an Alexandrov interval of d-dimensional Minkowski space and the spacetime dimension d, establishing the Myrheim-Meyer dimension estimator for causal sets.",
     "relevance": "Chapter 5 numerically inverts the Myrheim-Meyer gamma calibration in Section 5.5.10.2 to illustrate causal-diamond dimension estimation alongside its iid binomial concentration proof."
   },
-  "A.128": {
+  "A.129": {
     "author": "Meyn, S., & Tweedie, R. L. (2009).",
     "title": "Markov Chains and Stochastic Stability (2nd ed.)",
     "publication": "Cambridge University Press",
@@ -988,14 +996,14 @@
     "overview": "Meyn and Tweedie develop the general stability theory of discrete-time Markov chains, including Foster-Lyapunov drift criteria, positive recurrence, ergodicity, and geometric convergence bounds.",
     "relevance": "Chapter 4 formulates exact one-tick conditional triangle drift bounds in the Foster-Lyapunov drift framework to quantify when local graph evolution exhibits negative or positive expected cycle drift."
   },
-  "A.129": {
+  "A.130": {
     "author": "Mousa, M., Jamadagni, A., et al. (2025).",
     "title": "Pauli Stabilizer Models for Gapped Boundaries of Twisted Quantum Doubles and Applications to Composite Dimensional Codes",
     "url": "https://arxiv.org/abs/2508.19245",
     "overview": "Mousa and his collaborators construct Pauli stabilizer models to describe the gapped boundaries of twisted quantum double models. They show how these boundary stabilizers can be utilized to construct composite dimensional error-correcting codes, providing robust protection against local noise in topologically ordered systems.",
     "relevance": "This recent stabilizer model is vital for the boundary protection theories developed in Chapter 10. In QBD, the tripartite braid configurations must remain stable near the boundaries of the causal graph. Mousa's algebraic machinery supports the construction of stable boundary stabilizers on the graph, confirming that our topological qubits remain protected even in the presence of edge boundaries."
   },
-  "A.130": {
+  "A.131": {
     "author": "Mowshowitz, A. (1968).",
     "title": "Entropy and the complexity of graphs: I. An index of the relative complexity of a graph",
     "publication": "Bulletin of Mathematical Biophysics, 30(1), 175–204, doi:10.1007/BF02476948",
@@ -1003,7 +1011,7 @@
     "overview": "Mowshowitz formalizes the topological information content of a finite graph as the Shannon entropy of its automorphism-group vertex-orbit partition, proving that it vanishes on vertex-transitive graphs and attains $\\log_2 N$ on asymmetric graphs.",
     "relevance": "Section 3.2.10 cites Mowshowitz (alongside Rashevsky 1955) to ground the orbit-partition entropy $H_S(G)$ as a measure of structural orbit diversity rather than vertex indistinguishability."
   },
-  "A.131": {
+  "A.132": {
     "author": "Murasugi, K. (1987).",
     "title": "Jones polynomials and classical conjectures in knot theory",
     "publication": "Topology, 26(2), 187–194, doi:10.1016/0040-9383(87)90058-9",
@@ -1011,7 +1019,7 @@
     "overview": "Relates the span of the Jones polynomial to crossing number and proves minimality results for alternating diagrams.",
     "relevance": "Chapter 6 uses the result to identify a sufficient condition for diagram minimality."
   },
-  "A.132": {
+  "A.133": {
     "author": "Myrheim, J. (1978).",
     "title": "Statistical Geometry",
     "publication": "CERN Preprint TH-2538",
@@ -1019,7 +1027,7 @@
     "overview": "Myrheim proposes modeling spacetime as a discrete partially ordered set and introduces a statistical dimension estimator based on the ordering fraction inside causal intervals.",
     "relevance": "Chapter 5 cites Myrheim's causal-interval dimension calibration in Section 5.5.10.2 to contextualize causal-diamond statistics and separate synthetic calibration checks from microscopic reconstruction."
   },
-  "A.133": {
+  "A.134": {
     "author": "Neurath, O. (1932).",
     "title": "Protokollsätze",
     "publication": "Erkenntnis",
@@ -1027,14 +1035,14 @@
     "overview": "Neurath introduces the celebrated metaphor of sailors who must rebuild their ship at sea without ever being able to dismantle it in dry dock.",
     "relevance": "Sections 1.1.6 and 1.1.7 use Neurath's ship to contrast holistic coherentism with hierarchical foundationalism."
   },
-  "A.134": {
+  "A.135": {
     "author": "Ollivier, Y. (2009).",
     "title": "Ricci curvature of Markov chains on metric spaces",
     "url": "https://arxiv.org/pdf/math/0701886",
     "overview": "Ollivier develops a robust approach to define Ricci curvature on arbitrary metric spaces using transport distances between probability measures. He shows that this definition, known as Ollivier-Ricci curvature, captures the geometric properties of continuous Riemannian manifolds while remaining fully applicable to discrete networks.",
     "relevance": "Ollivier's metric curvature is the direct tool used to formulate the discrete field equations in Chapter 13. By calculating the transport distance between localized random walks on our causal graph, we define the Ollivier-Ricci curvature along each edge. Ollivier's calculus provides the formal apparatus used to prove that this discrete curvature converges to classical Ricci curvature."
   },
-  "A.135": {
+  "A.136": {
     "author": "Ostilli, M. (2012).",
     "title": "Cayley trees and Bethe lattices, a concise analysis for mathematicians and physicists",
     "publication": "Physica A, 391, 3417–3423.",
@@ -1042,42 +1050,42 @@
     "overview": "Ostilli distinguishes finite Cayley trees, which have an extensive boundary, from the infinite Bethe lattice.",
     "relevance": "Chapter 3 derives the bulk and boundary counts for finite regular fragments used as initial graphs."
   },
-  "A.136": {
+  "A.137": {
     "author": "Otto, F., Mansuroglu, R., Schuch, N., Gühne, O., & Sahlmann, H. (2025).",
     "title": "Hyperinvariant Spin Network States: An AdS/CFT Model from First Principles",
     "url": "https://arxiv.org/abs/2510.06602",
     "overview": "Otto and his co-authors present a first-principles derivation of hyperinvariant spin network states in discrete gravity, establishing an AdS/CFT model that operates on hyperbolic geometries. They prove that these spin networks exhibit robust entanglement properties that match the holographic predictions of continuous gravity.",
     "relevance": "This work provides decisive validation for the spin-network formulations developed in Chapter 13. QBD models the causal graph as a network of spin-like connections where spatial geometry is reconstructed via edge entanglement. The algebraic connection between our discrete graph states and the holographic spin networks of loop quantum gravity is traced through this paper."
   },
-  "A.137": {
+  "A.138": {
     "author": "Padmanabhan, T. (2009).",
     "title": "Thermodynamical Aspects of Gravity: New Insights",
     "url": "https://arxiv.org/abs/0911.5004",
     "overview": "Padmanabhan reviews the thermodynamic description of gravity, presenting extensive evidence that gravity is not a fundamental interaction but rather an emergent thermodynamic phenomenon. He demonstrates that the field equations can be written as a local thermodynamic identity on causal horizons, linking geometry directly to entropy.",
     "relevance": "Padmanabhan's thermodynamic analysis is a central conceptual foundation for the emergent gravity proofs in Chapter 13. In QBD, spatial curvature emerges from the thermodynamic equilibrium of the vacuum graph. His review provides the physical motivation for treating general relativity as a macroscopic equation of state, linking discrete updates to thermodynamic entropy."
   },
-  "A.138": {
+  "A.139": {
     "author": "Page, D. N. (1993).",
     "title": "Information in Black Hole Radiation",
     "url": "https://arxiv.org/abs/hep-th/9306083",
     "overview": "Page analyzes the entanglement entropy of a quantum system undergoing unitary evaporation, deriving what is now known as the Page curve. He proves that if the evaporation process is unitary, the entanglement entropy of the radiation must first rise and then return to zero, establishing a key benchmark for resolving the information paradox.",
     "relevance": "The Page curve is a key physical benchmark used to verify the unitarity of the rewrite engine in Chapter 16. In QBD, the evaporation of topological graph defects is modeled as a unitary process on the causal network. Page's analysis provides the model used to confirm that our discrete update rules successfully preserve quantum information, preventing information loss."
   },
-  "A.139": {
+  "A.140": {
     "author": "Page, D. N., & Wootters, W. K. (1983).",
     "title": "Evolution without evolution: Dynamics described by stationary observables",
     "url": "https://journals.aps.org/prd/abstract/10.1103/PhysRevD.27.2885",
     "overview": "Page and Wootters formulate a relational interpretation of quantum mechanics where time arises from the entanglement between a subsystem acting as a clock and the rest of the universe. In this formulation, the global state of the universe is completely stationary, and dynamical evolution emerges relational when conditioning on the clock's state.",
     "relevance": "This relational time approach is the core architecture used to solve the problem of time in Chapter 14. In QBD, the global quantum state on the causal graph is stationary, and dynamical physical time emerges relationally from the entanglement between the clock and the substrate. Page and Wootters's construction grounds the relational validity of our dual-time mechanism."
   },
-  "A.140": {
+  "A.141": {
     "author": "Palmigiano, A., & Sadrzadeh, M. (Eds.). (2023).",
     "title": "Samson Abramsky on Logic and Structure in Computer Science and Beyond",
     "url": "https://link.springer.com/book/10.1007/978-3-031-24117-8",
     "overview": "Palmigiano and Sadrzadeh edit a comprehensive festschrift honoring Samson Abramsky, compiling chapters that explore the structural connections between logic, category theory, and quantum mechanics. The text highlights Abramsky's contributions to categorical quantum mechanics, game semantics, and structural models of contextuality.",
     "relevance": "This volume is the direct reference for the categorical quantum mechanics models used in Chapter 1. We leverage Abramsky's structural formulations of quantum processes to represent the update engine as a functor between categories. The category-theoretic foundations required to model relational quantum processes on our causal graph are drawn from this collection."
   },
-  "A.141": {
+  "A.142": {
     "author": "Parsons, C. (2008).",
     "title": "Mathematical Thought and Its Objects",
     "publication": "Cambridge University Press, Cambridge",
@@ -1085,14 +1093,14 @@
     "overview": "Parsons develops a nuanced account of mathematical intuition for elementary arithmetic and finitary objects within a broadly structuralist framework.",
     "relevance": "Section 1.1.7 compares methodological coherentism with modest foundationalism and mathematical intuitionism/rationalism."
   },
-  "A.142": {
+  "A.143": {
     "author": "Pastawski, F., Yoshida, B., Harlow, D., & Preskill, J. (2015).",
     "title": "Holographic quantum error-correcting codes: Toy models for the bulk/boundary correspondence",
     "url": "https://arxiv.org/abs/1503.06237",
     "overview": "Pastawski and his co-authors introduce the HaPPY code, a toy model for AdS/CFT bulk reconstruction constructed using pentagon tensor networks. They prove that the bulk geometry is robustly mapped to the boundary through a holographic quantum error-correcting code, providing a concrete realization of bulk protection from boundary errors.",
     "relevance": "The HaPPY code is the direct template for the holographic screen mechanisms developed in Chapter 16. In QBD, we model the interior of the causal graph as a logical bulk protected by boundary stabilizers. The HaPPY tensor-network structure maps bulk coordinates to boundary screens, showing that space is a holographic error-correcting code."
   },
-  "A.143": {
+  "A.144": {
     "author": "Pawula, R. F. (1967).",
     "title": "Approximation of the Linear Boltzmann Equation by the Fokker-Planck Equation",
     "publication": "Physical Review, 162(1), 186–188",
@@ -1100,7 +1108,7 @@
     "overview": "Pawula proves that any truncation of the Kramers-Moyal expansion at a finite order greater than two violates positivity of the transition probability density, so consistent finite truncations must stop at first or second order.",
     "relevance": "Chapter 5 references Pawula's theorem when auditing finite-volume jump cumulants in Section 5.2.7, distinguishing algebraic system-size scaling from a proved Fokker-Planck continuum limit."
   },
-  "A.144": {
+  "A.145": {
     "author": "Pemantle, R. (1992).",
     "title": "The contact process on trees",
     "publication": "Annals of Probability",
@@ -1108,14 +1116,14 @@
     "overview": "Pemantle proves that the contact process on infinite regular trees exhibits two distinct phase transitions $\\lambda_{c1} < \\lambda_{c2}$, where $\\lambda_{c1}$ marks the onset of local survival (non-zero probability of surviving near the origin indefinitely) and $\\lambda_{c2}$ marks the onset of global survival (survival with positive probability throughout the tree).",
     "relevance": "This two-threshold theorem provides the rigorous mathematical foundation for resolving the mean-field extinction paradox in Chapter 5. It proves that localized topological defects (solitons) can persist in a non-equilibrium quasi-stationary distribution on branching pre-geometric substrates without triggering an unphysical runaway percolation cascade."
   },
-  "A.145": {
+  "A.146": {
     "author": "Penington, G. (2019).",
     "title": "Entanglement Wedge Reconstruction and the Information Paradox",
     "url": "https://arxiv.org/abs/1905.08255",
     "overview": "Penington proves that the entanglement entropy of Hawking radiation follows the Page curve by incorporating quantum extremal surfaces into the calculation. He demonstrates that the holographic entanglement wedge of the black hole interior shifts dynamically, showing that bulk information is reconstructed from boundary radiation.",
     "relevance": "This holographic reconstruction is central to the black hole simulation audits conducted in Chapter 16. In QBD, the evaporation of localized graph singularities is analyzed using discrete quantum extremal surfaces. Penington's holographic apparatus shows that the interior bulk graph is unitarily reconstructed from boundary screen updates, preserving information."
   },
-  "A.146": {
+  "A.147": {
     "author": "Pienaar, J. (2021).",
     "title": "A Quintet of Quandaries: Five No-Go Theorems for Relational Quantum Mechanics",
     "publication": "Foundations of Physics",
@@ -1123,7 +1131,7 @@
     "overview": "Pienaar formulates five targeted no-go arguments exposing tensions between radical relationalism, objectivity, and intersubjective agreement in RQM.",
     "relevance": "Section 1.1.8 cites Pienaar's quandaries as part of the ongoing critical assessment of RQM under CAP."
   },
-  "A.147": {
+  "A.148": {
     "author": "Pinsker, M. S. (1964).",
     "title": "Information and Information Stability of Random Variables and Processes",
     "publication": "Holden-Day",
@@ -1131,7 +1139,7 @@
     "overview": "Pinsker develops the information-theoretic theory of random processes and establishes the fundamental inequality bounding total-variation distance between probability measures by the square root of half their Kullback-Leibler divergence.",
     "relevance": "Chapter 5 proves and machine-checks the finite Pinsker inequality in Section 5.1.2 to control the total-variation distance between a joint block distribution and the product of its marginals via total correlation."
   },
-  "A.148": {
+  "A.149": {
     "author": "Portegies, J. W. (2016).",
     "title": "Embeddings of Riemannian manifolds with heat kernels and eigenfunctions",
     "publication": "Communications on Pure and Applied Mathematics, 69, 478–518",
@@ -1139,7 +1147,7 @@
     "overview": "Establishes finite heat-kernel and eigenfunction embeddings for closed Riemannian manifolds with quantitative geometric bounds.",
     "relevance": "Chapter 12 cites the embedding result after a smooth manifold has been identified."
   },
-  "A.149": {
+  "A.150": {
     "author": "Quine, W. V. O. (1951).",
     "title": "Two Dogmas of Empiricism",
     "publication": "The Philosophical Review",
@@ -1147,7 +1155,7 @@
     "overview": "Quine argues for epistemic holism, holding that statements face experience as a connected corporate body rather than in isolation.",
     "relevance": "Section 1.1.6 locates methodological coherentism within the holistic tradition descending from Quine."
   },
-  "A.150": {
+  "A.151": {
     "author": "Rashevsky, N. (1955).",
     "title": "Life, information theory, and topology",
     "publication": "Bulletin of Mathematical Biophysics, 17(3), 229–235, doi:10.1007/BF02477860",
@@ -1155,7 +1163,7 @@
     "overview": "Rashevsky introduces topological information content for graphs by applying Shannon entropy to the equivalence-class partition of vertices under graph automorphisms.",
     "relevance": "Section 3.2.10 cites Rashevsky as the origin of the orbit-partition Shannon entropy $H_S(G)$ used in the Structural Optimality Metric."
   },
-  "A.151": {
+  "A.152": {
     "author": "Rawls, J. (1971).",
     "title": "A Theory of Justice",
     "publication": "Harvard University Press, Cambridge, MA",
@@ -1163,7 +1171,7 @@
     "overview": "Rawls develops and names *reflective equilibrium* as the process of mutually adjusting general principles and considered judgments.",
     "relevance": "Section 1.1.7 draws on Rawls (alongside Goodman and Daniels) to clarify non-vicious holistic adjustment."
   },
-  "A.152": {
+  "A.153": {
     "author": "Rey, S.-J., & Rosenhaus, V. (2014).",
     "title": "Scanning Tunneling Macroscopy, Black Holes, and AdS/CFT Bulk Locality",
     "publication": "arXiv:1403.3943.",
@@ -1171,7 +1179,7 @@
     "overview": "Analyzes the precision required by boundary reconstruction when evanescent modes occur.",
     "relevance": "Section 16.3.3 distinguishes an admitted finite sampling problem from an infinite-mode reconstruction."
   },
-  "A.153": {
+  "A.154": {
     "author": "Rideout, D. P., & Sorkin, R. D. (1999).",
     "title": "A Classical Sequential Growth Dynamics for Causal Sets",
     "publication": "Physical Review D",
@@ -1179,14 +1187,14 @@
     "overview": "Rideout and Sorkin construct a stochastic family of Classical Sequential Growth (CSG) dynamics in which a causal set grows element by element through discrete birth steps subject to internal temporality, Bell causality, and discrete general covariance (label invariance). The resulting dynamics realizes an objective process of discrete becoming while ensuring that physical probabilities depend only on the unlabeled causal poset rather than on the external birth-step ordering.",
     "relevance": "Chapter 1 compares QBD's Dual Time Architecture ($t_L$ vs. emergent $t_{phys}$) with CSG dynamics as a closely allied discrete-accretion ontology that distinguishes an unobservable sequential generation order from the internal causal partial order."
   },
-  "A.154": {
+  "A.155": {
     "author": "Rodrigues, F. L. S., & Lutz, E. (2025).",
     "title": "Far-from-equilibrium thermodynamics of non-Abelian thermal states",
     "url": "https://arxiv.org/abs/2510.04788",
     "overview": "Rodrigues and Lutz develop a thermodynamic treatment of non-Abelian thermal states in systems operating far from equilibrium. They derive key fluctuation relations and entropy production bounds that govern how non-Abelian gauge configurations thermalize and dissipate energy under non-equilibrium conditions.",
     "relevance": "This non-equilibrium thermodynamic analysis is indispensable for the non-Abelian gauge models developed in Chapter 8. In QBD, the tripartite braids operate as non-Abelian states that undergo far-from-equilibrium updates during the transition cycles. The thermodynamic bounds derived here are used to analyze the stability of these non-Abelian states against runaway vacuum dissipation."
   },
-  "A.155": {
+  "A.156": {
     "author": "Rosser, J. B. (1936).",
     "title": "Extensions of Some Theorems of Gödel and Church",
     "publication": "The Journal of Symbolic Logic",
@@ -1194,21 +1202,21 @@
     "overview": "Rosser strengthens Gödel's First Incompleteness Theorem by replacing the assumption of $\\omega$-consistency with simple consistency.",
     "relevance": "Section 1.1.3 cites Rosser's strengthening in the formal statement and proof sketch of the Gödel-Rosser Incompleteness Theorems."
   },
-  "A.156": {
+  "A.157": {
     "author": "Rovelli, C. (1996).",
     "title": "Relational Quantum Mechanics",
     "url": "https://arxiv.org/abs/quant-ph/9609002",
     "overview": "Rovelli introduces Relational Quantum Mechanics (RQM), postulating that quantum states do not represent absolute properties of physical systems but rather relational information between systems. He argues that physical systems are completely defined by the relations they establish with other systems, eliminating the need for an absolute observer.",
     "relevance": "RQM is the central epistemological foundation for the update dynamics formulated in Chapter 4. In QBD, the state of the causal graph is entirely relational, where vertices possess states only relative to neighboring connections. Rovelli's relational model provides the physical motivation for this approach, showing that quantum measurement is a fundamental relational update event on the graph."
   },
-  "A.157": {
+  "A.158": {
     "author": "Rovelli, C., & Smolin, L. (1990).",
     "title": "Loop space representation of quantum general relativity",
     "url": "https://doi.org/10.1016/0550-3213(90)90019-A",
     "overview": "Rovelli and Smolin construct the loop space representation of quantum general relativity, formulating gravity in terms of loops and connections. They prove that the spatial geometry is quantized in terms of discrete spin network states, establishing a non-perturbative structure for what would become Loop Quantum Gravity.",
     "relevance": "This loop space representation is the foremost conceptual template for the spatial coordinates formulated in Chapter 13. In QBD, spatial geometry is encoded in connection-like loops along the edges of the causal graph. This classic work traces the algebraic connection between our discrete, edge-based connections and the spin networks of loop quantum gravity."
   },
-  "A.158": {
+  "A.159": {
     "author": "Russell, B. (1907).",
     "title": "",
     "publication": "George Allen & Unwin, London",
@@ -1216,14 +1224,14 @@
     "overview": "Russell argues that logical and mathematical axioms are often justified regressively by the familiar, indispensable consequences they entail.",
     "relevance": "Section 1.1.6 includes Russell's regressive method in the philosophical lineage of extrinsic axiomatic justification."
   },
-  "A.159": {
+  "A.160": {
     "author": "Ryu, S., & Takayanagi, T. (2006).",
     "title": "Holographic Derivation of Entanglement Entropy from AdS/CFT",
     "url": "https://arxiv.org/abs/hep-th/0603001",
     "overview": "Ryu and Takayanagi propose a holographic formula to calculate the entanglement entropy of a boundary conformal field theory CFT using the area of a minimal surface in the dual AdS bulk spacetime. This formula, known as the Ryu-Takayanagi RT formula, establishes a direct geometric link between spatial area and quantum entanglement.",
     "relevance": "The Ryu-Takayanagi formula is the direct tool used to calculate bulk geometry from boundary entanglement in Chapter 16. In QBD, the spatial area of emergent regions is shown to match the boundary entanglement entropy calculated along minimal cuts of the graph. This reference validates the geometric entanglement area proofs."
   },
-  "A.160": {
+  "A.161": {
     "author": "Sachs, H. (1962).",
     "title": "Über selbstkomplementäre Graphen",
     "publication": "Publicationes Mathematicae Debrecen",
@@ -1231,7 +1239,7 @@
     "overview": "Sachs presents the foundational work on self-complementary graphs, which are graphs that are isomorphic to their own complement. He derives key algebraic properties and structural constraints that govern the distribution of edges in these graphs, establishing precise bounds on their cycle structure.",
     "relevance": "This reference is necessary for the tripartite braid audits conducted in Chapter 6. We model the stable particle braids using self-complementary topological configurations. Sachs's structural constraints confirm that these self-complementary configurations are protected from untying by local graph updates, supporting the stability of fermions."
   },
-  "A.161": {
+  "A.162": {
     "author": "Sakharov, A. D. (1967).",
     "title": "Vacuum Quantum Fluctuations in Curved Space and the Theory of Gravitation",
     "publication": "Soviet Physics Doklady",
@@ -1239,14 +1247,14 @@
     "overview": "Sakharov introduces the concept of \"induced gravity,\" proposing that the gravitational field and the Einstein-Hilbert action are not fundamental dynamical fields, but rather represent the macroscopic elastic response of spacetime metric geometry induced by the quantum fluctuations of microscopic matter and gauge fields. In this framework, Newton's constant $G$ measures the elasticity of the quantum vacuum.",
     "relevance": "Sakharov's induced metric elasticity directly underpins the derivation of Newton's constant in Chapter 14. In QBD, the metric tensor and its curvature action emerge from integrating out the microscopic combinatorial rewrite transitions on the causal network. Newton's constant is derived as $G = \\frac{c^3 \\ell_0^2}{4\\hbar \\rho_3^*}$, representing the induced elastic modulus of the vacuum resisting the deformation of its homeostatic 3-cycle equilibrium density $\\rho_3^* \\approx 0.037061$."
   },
-  "A.162": {
+  "A.163": {
     "author": "Sati, H., & Schreiber, U. (2025).",
     "title": "The quantum monadology",
     "url": "https://ncatlab.org/schreiber/files/QuantumMonadology-250718.pdf",
     "overview": "Sati and Schreiber formulate the quantum monadology, a categorical language that interprets quantum states and observers within a relational, category-theoretic context. Drawing inspiration from Leibnizian philosophy, they model the universe as a network of quantum monads that observe each other relationally. This categorical formalism establishes a precise language for describing how global quantum states can emerge from local, relational observations.",
     "relevance": "This categorical formulation is indispensable for the relational model defined in Chapter 1. We adopt Sati and Schreiber's quantum monadology to formalize the interactions between local graph vertices as relational observations. Sati and Schreiber's category-theoretic tools show that global spacetime arises naturally from these localized, relational updates on the causal graph."
   },
-  "A.163": {
+  "A.164": {
     "author": "Schwichtenberg, J. (2019).",
     "title": "Gauge coupling unification without supersymmetry",
     "publication": "European Physical Journal C, 79, 351",
@@ -1254,7 +1262,7 @@
     "overview": "Studies gauge-coupling running and threshold effects in nonsupersymmetric unification models.",
     "relevance": "Chapter 8 uses the one-loop Standard Model coefficients in Eq. (4) for an external comparison."
   },
-  "A.164": {
+  "A.165": {
     "author": "Serre, J.-P. (1973).",
     "title": "A Course in Arithmetic",
     "publication": "Springer, Graduate Texts in Mathematics, 7.",
@@ -1262,7 +1270,7 @@
     "overview": "Develops the arithmetic of quadratic lattices and the associated modular forms and theta series.",
     "relevance": "Sections 18.4.4–17.4.6 apply the low-rank theta-series and modular weight results to the stated lattice comparison."
   },
-  "A.165": {
+  "A.166": {
     "author": "Shapiro, S. (1997).",
     "title": "Philosophy of Mathematics: Structure and Ontology",
     "publication": "Oxford University Press, New York",
@@ -1270,7 +1278,7 @@
     "overview": "Shapiro develops *ante rem* structuralism, treating mathematical theories as describing abstract freestanding relational structures.",
     "relevance": "Section 1.1.6 distinguishes CAP's ontological neutrality from Shapiro's structuralist ontology."
   },
-  "A.166": {
+  "A.167": {
     "author": "Shapiro, S. (2014).",
     "title": "Varieties of Logic",
     "publication": "Oxford University Press, Oxford",
@@ -1278,7 +1286,7 @@
     "overview": "Shapiro defends a form of logical pluralism, arguing that multiple logical consequence relations can legitimately govern different mathematical structures.",
     "relevance": "Section 1.1.6 notes how comparative, fallibilist methodology extends beyond non-logical axioms to background logics."
   },
-  "A.167": {
+  "A.168": {
     "author": "Shum, M. C. (1994).",
     "title": "Tortile tensor categories",
     "publication": "Journal of Pure and Applied Algebra, 93, 57–110, doi:10.1016/0022-4049(92)00039-T",
@@ -1286,14 +1294,14 @@
     "overview": "Describes free tortile tensor categories using equivalence classes of labeled double tangles.",
     "relevance": "Chapter 10 uses framed-tangle isotopy as background for its ribbon-category construction."
   },
-  "A.168": {
+  "A.169": {
     "author": "Singer, A., & Wu, H.-T. (2013).",
     "title": "Vector diffusion maps and the connection graph Laplacian",
     "url": "https://arxiv.org/abs/1102.0075",
     "overview": "Singer and Wu introduce vector diffusion maps (VDM), a geometric approach that generalizes Laplacian eigenmaps to vector bundles on manifolds. They define the connection graph Laplacian, proving that its spectral properties recover both the underlying manifold's geometry and the gauge connection of the vector bundle, establishing a powerful tool for analyzing curved datasets.",
     "relevance": "This connection graph Laplacian is the direct tool used to analyze the emergent gauge fields in Chapter 12. To show that our discrete graph connectivity yields continuous gauge fields, we must construct a vector bundle over the graph. Singer and Wu's spectral convergence proofs show how the eigenvectors of the connection Laplacian recover both physical coordinates and gauge connections."
   },
-  "A.169": {
+  "A.170": {
     "author": "Smolin, L. (2013).",
     "title": "Temporal Naturalism",
     "publication": "arXiv:1310.8539",
@@ -1301,7 +1309,7 @@
     "overview": "Smolin argues for an account of cosmology in which temporal succession is real and laws can evolve.",
     "relevance": "The account supplies philosophical context for treating succession as fundamental in the comparison with the Global Sequencer."
   },
-  "A.170": {
+  "A.171": {
     "author": "Sorkin, R. D. (2005).",
     "title": "Causal sets: Discrete gravity",
     "publication": "In Lectures on Quantum Gravity (pp. 305-327). Springer",
@@ -1309,7 +1317,7 @@
     "overview": "Sorkin presents a comprehensive review of the causal set approach to quantum gravity, postulating that spacetime is fundamentally discrete and represented by a partially ordered set (poset) of events. He demonstrates that discrete causal relations are sufficient to recover the causal structure, topology, and volume of a continuous Lorentzian spacetime manifold.",
     "relevance": "Sorkin's causal set model is a core physical pillar for the discrete causal substrate defined in Chapter 1. We adopt his insight that causality is fundamental and volume is discrete. However, we expand his poset setting by adding relational graph connectivity, which is necessary to support quantum states. Sorkin's work underpins the physical basis for our discrete spacetime model."
   },
-  "A.171": {
+  "A.172": {
     "author": "Steane, A. M. (1996).",
     "title": "Error correcting codes in quantum theory",
     "publication": "Physical Review Letters, 77(5), 793–797.",
@@ -1317,7 +1325,7 @@
     "overview": "Steane uses classical linear codes to construct quantum codes that protect quantum information against errors.",
     "relevance": "Chapter 3 uses the seven-qubit Steane code as a worked example of a Pauli error syndrome table."
   },
-  "A.172": {
+  "A.173": {
     "author": "Steane, A. M. (1996).",
     "title": "Multiple-particle interference and quantum error correction",
     "publication": "Proceedings of the Royal Society A, 452, 2551–2577",
@@ -1325,14 +1333,14 @@
     "overview": "Develops quantum error correction from classical coding constructions, including the seven-qubit example.",
     "relevance": "Chapter 10 uses the seven-qubit code as the comparison for its explicit distance-three fixture."
   },
-  "A.173": {
+  "A.174": {
     "author": "Steinberg, M. et al. (2025).",
     "title": "Universal Fault-Tolerant Logic with Heterogeneous Holographic Codes",
     "url": "https://arxiv.org/abs/2504.10386",
     "overview": "Steinberg and his collaborators construct heterogeneous holographic codes, a class of tensor network error-correcting codes that support universal fault-tolerant logical gates. They prove that these codes provide robust bulk topological protection while maintaining universal logical operations, solving a major bottleneck in holographic quantum error correction.",
     "relevance": "This holographic code model is indispensable for the logical gate simulations conducted in Chapter 10. In QBD, the tripartite braid configurations behave as bulk topological qubits that must support fault-tolerant logical operations under local graph updates. Steinberg's construction provides the theoretical setting used to model these operations as holographic gates, demonstrating that our particles are universal qubits."
   },
-  "A.174": {
+  "A.175": {
     "author": "Sturm, K.-T. (2006).",
     "title": "On the geometry of metric measure spaces. I",
     "publication": "Acta Mathematica, 196(1), 65–131",
@@ -1340,7 +1348,7 @@
     "overview": "Sturm independently formulates the curvature-dimension condition CD(K, infinity) for metric measure spaces using optimal transport and L2-Wasserstein geometry, establishing stability under measured convergence.",
     "relevance": "Chapter 5 cites Sturm alongside Lott and Villani in Section 5.5.6.3 to distinguish unrescaled O(1) discrete graph curvature bounds from synthetic continuum Ricci curvature lower bounds."
   },
-  "A.175": {
+  "A.176": {
     "author": "Takenaka, A., et al. (2020).",
     "title": "Search for proton decay via p → e⁺π⁰ and p → μ⁺π⁰ with an enlarged fiducial volume in Super-Kamiokande I-IV",
     "publication": "Physical Review D, 102, 112011",
@@ -1348,7 +1356,7 @@
     "overview": "Reports lower limits on two proton-decay partial lifetimes at 90% confidence.",
     "relevance": "Chapter 9 uses the measured lower limit for the positron channel to benchmark its model."
   },
-  "A.176": {
+  "A.177": {
     "author": "'t Hooft, G. (2014).",
     "title": "The Cellular Automaton Interpretation of Quantum Mechanics",
     "publication": "arXiv:1405.1548",
@@ -1356,14 +1364,14 @@
     "overview": "The author develops an interpretation of quantum mechanics using deterministic cellular automata and a Hilbert-space description.",
     "relevance": "The update index in the automaton provides a comparison for the logical tick in a discrete evolution."
   },
-  "A.177": {
+  "A.178": {
     "author": "Uustalu, T., & Vene, V. (2008).",
     "title": "Comonadic notions of computation",
     "url": "https://www.sciencedirect.com/science/article/pii/S1571066108003435",
     "overview": "Uustalu and Vene formulate a comonadic approach to describe context-dependent computations in computer science. They demonstrate that while monads are effective at modeling computations that produce effects, comonads are the natural category-theoretic tool to model computations that rely on surrounding context or historical execution states.",
     "relevance": "This comonadic structure is the direct tool used to formalize the local update rules in Chapter 2. Because our rewrite rules rely on the surrounding context of neighboring vertices and edges, they are modeled comonadically. This construction provides the category-theoretic foundations required to define these context-dependent updates, ensuring algebraic consistency."
   },
-  "A.178": {
+  "A.179": {
     "author": "Vaccaro, J. A., & Barnett, S. M. (2011).",
     "title": "Information Erasure Without an Energy Cost",
     "publication": "Proceedings of the Royal Society A",
@@ -1371,7 +1379,7 @@
     "overview": "Vaccaro and Barnett analyze the physical limits of Landauer's principle, demonstrating that the erasure of information does not fundamentally require an energy dissipation cost ($k_B T \\ln 2$) if the system utilizes an alternative conserved resource, such as spin angular momentum or structural history. They establish that information retention and processing can occur losslessly without continuous thermal dissipation.",
     "relevance": "Vaccaro and Barnett's discovery provides the thermodynamic underpinning for the append-only Category of Histories ($\\mathbf{Hist}$) in Chapter 4. By retaining all past causal relations as an immutable structural ledger, the causal graph updates its topology with zero Landauer bit erasure ($\\Delta S_{\\text{erase}} = 0$). This guarantees that microscopic rewrite kinetics operate reversibly on the category level without heating the vacuum."
   },
-  "A.179": {
+  "A.180": {
     "author": "van der Hoorn, P., & Stegehuis, C. (2020).",
     "title": "Mean-field bounds for the k-core in random graphs",
     "publication": "Electronic Journal of Probability",
@@ -1379,7 +1387,7 @@
     "overview": "van der Hoorn and Stegehuis derive mean-field bounds for the size and structure of the k-core in random graphs, analyzing how these dense subgraphs emerge under random edge configurations. They prove that the k-core exhibits sharp threshold behavior, establishing precise bounds on graph connectivity and local dense clusters.",
     "relevance": "This probabilistic analysis is necessary for the vacuum stability audits conducted in Chapter 5. To prove that the vacuum graph does not collapse into densely connected local clusters, we must bound the density of its k-cores. Van der Hoorn's bounds show that the k-cores of our vacuum graph remain sparse, ensuring the stability of flat spacetime."
   },
-  "A.180": {
+  "A.181": {
     "author": "van Kampen, N. G. (1992).",
     "title": "Stochastic Processes in Physics and Chemistry (2nd ed.)",
     "publication": "North-Holland",
@@ -1387,28 +1395,28 @@
     "overview": "van Kampen presents a classic and thorough textbook on stochastic processes in physical and chemical systems. He covers the master equation, Fokker-Planck equations, expansion methods, and the properties of stochastic transitions in systems operating near or far from thermodynamic equilibrium.",
     "relevance": "This textbook is the direct reference for the stochastic master equations formulated in Chapter 4. In QBD, the local update rules are modeled as stochastic transitions whose probabilities are governed by a master equation. Van Kampen's analytical tools show that this master equation converges to a stable macroscopic vacuum, supporting our model."
   },
-  "A.181": {
+  "A.182": {
     "author": "van Luxburg, U., Belkin, M., & Bousquet, O. (2008).",
     "title": "Consistency of spectral clustering",
     "url": "http://misha.belkin-wang.org/papers/CLEM_08.pdf",
     "overview": "van Luxburg, Belkin, and Bousquet prove the consistency of spectral clustering, demonstrating that the eigenvectors of the graph Laplacian converge systematically to the eigenfunctions of the continuous Laplace-Beltrami operator as the graph size approaches infinity. They establish explicit convergence bounds for different graph normalization schemes.",
     "relevance": "This convergence proof is a main cornerstone for the dimensional reconstruction proofs in Chapter 12. To show that a discrete causal network converges to a continuous manifold, we rely on spectral clustering consistency. This paper provides the bounds needed to verify that the discrete eigenvectors recover continuous coordinates in the infinite-volume limit."
   },
-  "A.182": {
+  "A.183": {
     "author": "Verlinde, E. (2011).",
     "title": "On the Origin of Gravity and the Laws of Newton",
     "url": "https://arxiv.org/abs/1001.0785",
     "overview": "Verlinde proposes that gravity is not a fundamental interaction but rather an entropic force arising from information changes on holographic screens. By combining Bekenstein's horizon thermodynamics with holographic principles, he derives Newton's laws and the Einstein field equations as emergent thermodynamic equations of state.",
     "relevance": "Verlinde's entropic gravity is a central conceptual foundation for the discrete field equations formulated in Chapter 13. In QBD, the spatial curvature of the causal graph is shown to emerge from the entropic forces generated by local graph update fluxes. Verlinde's treatment supports our interpretation of gravity as an entropic force, showing that geometry is an emergent information phenomenon."
   },
-  "A.183": {
+  "A.184": {
     "author": "Wang, W. (2024).",
     "title": "Building holographic code from the boundary",
     "url": "https://arxiv.org/abs/2407.10271",
     "overview": "Wang constructs a holographic error-correcting code directly from boundary representations, analyzing how bulk geometric structures are encoded in boundary entanglement states. He proves that the bulk/boundary mapping is robust under boundary perturbations, establishing a systematic template for reconstruction in quantum gravity.",
     "relevance": "This boundary code construction provides vital validation for the holographic screen mechanisms developed in Chapter 16. In QBD, the bulk causal graph is mapped to a discrete boundary screen through code mappings. Wang's construction anchors the algebraic structure used to prove that bulk coordinates are unitarily reconstructed from boundary updates, confirming bulk stability."
   },
-  "A.184": {
+  "A.185": {
     "author": "Watanabe, S. (1960).",
     "title": "Information Theoretical Analysis of Multivariate Correlation",
     "publication": "IBM Journal of Research and Development, 4(1), 66–82",
@@ -1416,7 +1424,7 @@
     "overview": "Watanabe introduces total correlation as the multivariate generalization of mutual information, defined as the difference between the sum of marginal entropies and the joint entropy of a partitioned system.",
     "relevance": "Chapter 5 uses Watanabe's total correlation identity TC(P) = sum_i H(P_i) - H(P) in Section 5.1.2 and Theorem 5.1.1 to formulate the conditional interface for extensive graph entropy."
   },
-  "A.185": {
+  "A.186": {
     "author": "Wester, T., et al. (2024).",
     "title": "Atmospheric neutrino oscillation analysis with neutron tagging and an expanded fiducial volume in Super-Kamiokande I-V",
     "publication": "Physical Review D, 109, 072014",
@@ -1424,14 +1432,14 @@
     "overview": "Reports fits to atmospheric neutrino oscillation data collected by Super-Kamiokande.",
     "relevance": "Chapter 9 uses the atmospheric mass-squared splitting in Table V for its oscillation comparison."
   },
-  "A.186": {
+  "A.187": {
     "author": "Wheeler, J. A. (1990).",
     "title": "Information, physics, quantum: The search for links",
     "url": "https://philpapers.org/archive/WHEIPQ.pdf",
     "overview": "Wheeler introduces the classic concept of 'it from bit', postulating that every physical entity, such as space, time, or particles, derives its existence from binary information exchanges. He argues that the physical world is fundamentally informational, meaning that physical laws are the logical rules governing how observers acquire and process bits.",
     "relevance": "Wheeler's informational paradigm is the philosophical foundation for the entire QBD monograph. We adopt his 'it from bit' perspective by modeling the universe as a discrete network of relational information updates on a causal graph. This reference grounds our fundamental premise that physical space, time, and matter emerge solely from discrete, relational bits."
   },
-  "A.187": {
+  "A.188": {
     "author": "Wilczek, F., & Zee, A. (1984).",
     "title": "Appearance of Gauge Structure in Simple Dynamical Systems",
     "publication": "Physical Review Letters, 52, 2111–2114",
@@ -1439,7 +1447,7 @@
     "overview": "Shows how non-Abelian gauge structure arises in adiabatic quantum evolution.",
     "relevance": "Chapter 10 uses matrix-valued holonomy as context for its color-phase construction."
   },
-  "A.188": {
+  "A.189": {
     "author": "Wilson, K. G. (1974).",
     "title": "Confinement of quarks",
     "publication": "Physical Review D, 10(8), 2445–2459.",
@@ -1447,42 +1455,42 @@
     "overview": "Wilson formulates gauge theory on a lattice and uses observables formed from gauge transport around closed paths to study confinement.",
     "relevance": "Chapter 2 draws an analogy between a closed graph perimeter and the closed path underlying a Wilson loop. The gauge transport is additional structure."
   },
-  "A.189": {
+  "A.190": {
     "author": "Wilson, K. G. (1975).",
     "title": "The renormalization group: Critical phenomena and the Kondo problem",
     "url": "https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.47.773",
     "overview": "Wilson presents the definitive formulation of the renormalization group, describing how the effective physical parameters of a quantum field theory shift as the system is viewed at different length scales. This work provides the tools required to analyze critical phase transitions and calculate continuous limits in quantum field theories.",
     "relevance": "The renormalization group is the main tool used to calculate the continuum limit of the discrete field equations in Chapter 12. By grouping local graph updates into larger coarse-grained blocks, we show that the discrete Laplacian converges to a continuous operator. Wilson's scaling theory underpins this convergence."
   },
-  "A.190": {
+  "A.191": {
     "author": "Witten, E. (1989).",
     "title": "Quantum Field Theory and the Jones Polynomial",
     "url": "https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-121/issue-3/Quantum-field-theory-and-the-Jones-polynomial/cmp/1104178138.full",
     "overview": "Witten constructs topological quantum field theory (TQFT) by showing that the Jones polynomial of a knot can be calculated as the partition function of a Chern-Simons gauge theory. This work bridges the gap between low-dimensional topology and quantum field theory, proving that topological invariants correspond to observable physical amplitudes.",
     "relevance": "This seminal TQFT construction is the direct algebraic precursor to the particle braid formulations developed in Chapter 6. In QBD, the stable particle states are represented by braids whose physical amplitudes are governed by Chern-Simons topological invariants. Witten's results connect low-dimensional topology to our emergent quantum particles."
   },
-  "A.191": {
+  "A.192": {
     "author": "Woess, W. (2000).",
     "title": "Random Walks on Infinite Graphs and Groups",
     "url": "http://math.bme.hu/~gabor/oktatas/SztoM/Woess.RWonInfinGrGp.pdf",
     "overview": "Woess presents a comprehensive and exacting study of random walks on infinite graphs, focusing on how the graph's algebraic and geometric structure governs diffusion processes. He covers transient and recurrent walks, spectral radii, and boundary behavior, establishing the standard tools for discrete diffusion.",
     "relevance": "This reference is necessary for the discrete diffusion analyses conducted in Chapter 11. To prove that the causal graph converges to a continuous manifold, we analyze how localized random walks diffuse across the network. Woess's bounds confirm that this diffusion is stable and recovers the metric of continuous spacetime."
   },
-  "A.192": {
+  "A.193": {
     "author": "Wolfram, S. (2002).",
     "title": "A New Kind of Science",
     "url": "https://www.wolframscience.com/nks/",
     "overview": "Wolfram presents an extensive study of cellular automata and other simple computational systems, arguing that complex structures in nature can emerge from simple, deterministic update rules. He proposes that the universe itself operates as a discrete cellular automaton, suggesting that computational rules are more fundamental than continuous physical equations.",
     "relevance": "Wolfram's computational paradigm is a key conceptual precursor to the graph rewrite dynamics developed in Chapter 2. We adopt his core insight that discrete, localized update rules can generate complex, emergent physical structures. Citing this book frames our work within the history of discrete physical models, highlighting our use of network-based rewriting."
   },
-  "A.193": {
+  "A.194": {
     "author": "Wolfram, S. (2020).",
     "title": "A Project to Find the Fundamental Theory of Physics",
     "url": "https://writings.stephenwolfram.com/2020/04/finally-we-may-have-a-path-to-the-fundamental-theory-of-physics-and-its-beautiful/",
     "overview": "Wolfram introduces the Wolfram Physics Project, proposing a formal computational framework where spacetime is represented by a discrete, hypergraph-like network that evolves under simple rewrite rules. He shows how general relativity, quantum mechanics, and special relativity can emerge as mathematical consequences of these discrete updates.",
     "relevance": "This project is a direct conceptual and computational precursor to QBD. We build upon Wolfram's hypergraph framework by adding structured topological braids and quantum error correction to resolve the vacuum stability problem. Citing this proposal establishes the contemporary context of discrete network models, highlighting our integration of topological stability."
   },
-  "A.194": {
+  "A.195": {
     "author": "Wootters, W. K., & Zurek, W. H. (1982).",
     "title": "A single quantum cannot be cloned",
     "publication": "Nature, 299, 802–803.",
@@ -1490,7 +1498,7 @@
     "overview": "Wootters and Zurek show that linear quantum evolution precludes universal copying of arbitrary unknown quantum states.",
     "relevance": "Chapter 2 uses no-cloning as an analogy for the Principle of Unique Causality, which checks whether a proposed return chord has a unique supporting path in the frozen graph."
   },
-  "A.195": {
+  "A.196": {
     "author": "Zermelo, E. (1904).",
     "title": "Beweis, daß jede Menge wohlgeordnet werden kann",
     "publication": "Mathematische Annalen",
@@ -1498,14 +1506,14 @@
     "overview": "Zermelo explicitly formulates the Axiom of Choice and uses it to prove the Well-Ordering Theorem.",
     "relevance": "Section 1.1.5 cites Zermelo's formulation in examining the debate over non-constructive principles."
   },
-  "A.196": {
+  "A.197": {
     "author": "Zurek, W. H. (2003).",
     "title": "Decoherence, Einselection, and the Quantum Origins of the Classical",
     "url": "https://arxiv.org/abs/quant-ph/0105127",
     "overview": "Zurek reviews the quantum decoherence program, explaining how interactions between a quantum system and its environment select a preferred set of stable classical states, a process known as einselection. He proves that decoherence naturally explains how classical objectivity emerges from the underlying quantum superposition states.",
     "relevance": "Decoherence and einselection are the key physical mechanisms used to explain the emergence of classical causal history in Chapter 4. In QBD, the environment of the causal graph decoheres relational quantum states into stable, objective classical edges. Zurek's analysis provides the physical motivation for this emergence, bridging the quantum substrate and classical space."
   },
-  "A.197": {
+  "A.198": {
     "author": "Zwiebach, B. (2018).",
     "title": "Quantum Physics III lecture notes",
     "publication": "MIT OpenCourseWare, 8.06, Chapters 3–4",

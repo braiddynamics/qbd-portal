@@ -1,0 +1,5 @@
+§24.1.6.2 Quadratic Stellar Mass Benchmark
+rtol  rho_c/1e15    M/M_sun      R/km    sound/c
+1e-09 2.24971691 2.14366595 11.9469202 0.9170919
+1e-12 2.24971690 2.14366595 11.9469202 0.9170919
+status: pass

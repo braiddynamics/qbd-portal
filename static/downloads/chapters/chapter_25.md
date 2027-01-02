@@ -1,4 +1,4 @@
-# Chapter 25: Non-Perturbative Foundations & The Mass Gap (Derivations)
+# Chapter 25: Quantum Condensates (Condensed Matter)
 
 **Abstract**
 
@@ -8,2588 +8,1877 @@ Chapter 25 provides the overarching architectural synthesis of Quantum Braid Dyn
 
 ---
 
-# Chapter 25: Non-Perturbative Foundations & The Mass Gap (Derivations)
+# Chapter 25: Quantum Condensates (Condensed Matter)
 
-The non-perturbative formulation of four-dimensional non-Abelian gauge theory represents one of the foundational open challenges in mathematical physics. In continuous quantum field theory, defining functional measures over infinite-dimensional gauge connection spaces leads to severe ultraviolet divergences that obscure the existence of a rigorously isolated vacuum state and the generation of a mass gap. Perturbative approximations, while predictive at high energies through asymptotic freedom, fail to capture the infrared confining dynamics and glueball spectrum governing physical interactions.
+Chapter 24 followed the causal graph into its highest-density gravitational extremes, where strong curvature and horizon dynamics test the limits of emergent spacetime. Superconductivity probes the opposite macroscopic frontier: at low temperatures, Avogadro numbers of charged fermionic braids pair into coherent bosonic condensates that expel static magnetic fields, quantize trapped fluxoids in exact integer multiples of $h/(2e)$, and sustain persistent electrical currents with vanishing linear-response resistivity. Explaining both electromagnetic rigidity and macroscopic phase stability from a single discrete lattice architecture closes Part IV on the same rigorous footing established across cosmology and gravitational collapse.
 
-The root of this difficulty lies in treating gauge fields as continuous fiber bundle connections grafted onto a smooth classical manifold. In continuous spacetime, fluctuations occur across arbitrarily small spatial scales, permitting massless long-wavelength modes unless non-perturbative screening is assumed a priori. Quantum Braid Dynamics overcomes this limitation by recognizing that physical gauge fields originate as discrete topological invariants on trivalent ribbon networks embedded within a pre-geometric causal graph.
+Conventional narratives frequently fracture superconductivity across incompatible frameworks. Phenomenological London equations postulate magnetic screening without accounting for discrete lattice vortices or finite-size boundary corrections; continuous Ginzburg-Landau field theories separate fluxoid quantization from thermal phase-slip kinetics; and earlier discrete stabilizer treatments relied on binary $\mathbb{Z}_2$ parity codes whose kernel $2\mathbb{Z}$ fails to detect even-winding phase slips while leaving resistance-to-resistivity length scaling unresolved. Equally, invoking a total-energy lower bound on isolated vortex loops cannot control thermal slip probabilities inside a fluctuating three-dimensional background without a relative-weight Gibbs estimate and explicit reversible dynamics.
 
-By grounding non-Abelian gauge dynamics in discrete graph topology, this chapter derives the central non-perturbative properties of Yang-Mills theory from first principles. Local gauge invariance emerges from exact projective group averaging, the mass gap arises from knot-theoretic crossing minimality on trivalent ribbons, and linear color confinement follows from the discrete area-law tiling of ribbon flux tubes. An explicit four-tier epistemic audit demarcates the machine-checked foundations, computational simulations, analytic theorems, and open continuum conjectures that define the mathematical frontier.
+We unify all three macroscopic hallmarks of superconductivity inside one gauge-invariant **3D** Lattice Gauged Villain Hamiltonian grounded in Chapter 7's exchange statistics and $U(1)$ link covariance. First, varying the Villain energy derives discrete London penetration profiles, reflected finite-slab corrections, and exact integer fluxoid quantization. Next, quotienting the free global twist maps the equilibrium partition function onto an exact dual Yukawa integer-curl ensemble, where a Schur-complement and translated-lattice Poisson summation argument proves an unconditional **3D** relative-weight Peierls cylinder bound against spanning vortex clusters. Finally, coupling this equilibrium law to local reversible Metropolis vortex dynamics and subtracting a lifted projected-area corrector proves exponential transverse-width suppression of linear-response slip resistivity with exact specimen-length cancellation.
 
 :::tip[Preconditions and Goals]
-* Construct the non-perturbative gauge Hilbert space and prove vacuum state isolation via projective group averaging.
-* Derive the strictly positive Yang-Mills mass gap from trefoil crossing minimality on trivalent networks.
-* Establish causal poset renormalization decimation and asymptotic scale transmutation under anti-screening.
-* Prove topological color confinement and dynamical ribbon bisection string breaking at the meson crossover scale.
-* Formulate Osterwalder-Schrader continuum reconstruction and evaluate the four-tier epistemic verification matrix.
+* Derive pair charge -2e, spin-singlet selection, and bosonic exchange parity from Chapter 7 writhe statistics.
+* Establish exact discrete London screening, reflected finite-slab corrections, and integer fluxoid quantization.
+* Prove the free-twist dual Yukawa reduction and an unconditional **3D** relative-weight Peierls cylinder bound.
+* Construct a lifted projected-area corrector proving exponential transverse-width suppression of slip resistivity.
+* Unify the Part IV physical architecture and hand off to the epistemological synthesis of Part V.
 :::
 
 ---
 
-## 25.1 Braid Gauge Hilbert Space & Vacuum Isolation {#25.1}
+## 25.1 Charged Pair Stiffness, Discrete Screening, and Fluxoid Quantization {#25.1}
 
-The construction of non-perturbative gauge theories within continuum mathematical physics faces persistent foundational obstacles originating in ill-defined operator-valued distributions and infinite-dimensional functional measures. In continuous spacetime, non-Abelian Yang-Mills theory requires ultraviolet cutoffs whose continuum limits are mathematically uncontrolled, obscuring whether an authentic ground state exists outside perturbation theory. Quantum Braid Dynamics resolves this foundational limitation by generating gauge symmetries from discrete topological invariants on trivalent ribbon networks.
+Macroscopic superconductivity manifests two rigid electromagnetic signatures: an external static magnetic field decays exponentially inside a superconducting bulk over the London penetration depth $\lambda_L$, and any closed path enclosing a non-superconducting core traps an exact integer multiple of the superconducting flux quantum $\Phi_0 = h/(2e)$. Both phenomena reflect long-range phase coherence of charged carrier pairs coupled to the electromagnetic field. Constructing a discrete lattice model that derives both laws from the same microscopic energy, while keeping signed carrier charge, lattice spacing, finite slab geometry, and supercurrent circulation completely explicit, forms the foundation of Chapter 25.
 
-Within the discrete causal substrate, gauge transformations do not represent external fiber coordinates grafted onto an auxiliary manifold, but manifest as local basis transformations along directed edges of the pre-geometric causal graph. Because the underlying network operates with a fundamental spatial discretization scale, the kinematically allowed configuration space is finite at each graph coordinate. The kinematic Hilbert space decomposes into discrete superselection sectors classified by the topological winding and linking invariants of the ribbons.
+Treating screening and fluxoid quantization through disconnected continuum heuristics obscures how discrete phases and gauge fields actually interact. Continuum London theory suppresses the finite lattice correction to the decay exponent and leaves the endpoint offset of a finite-thickness slab unquantified. Likewise, identifying the quantized quantity directly with bare magnetic flux $\Phi$ rather than the gauge-invariant fluxoid $\Phi'$ breaks down on thin rings or partial-flux loops where screening currents carry a finite fraction of the quantum.
 
-Physical gauge-invariant states emerge through an exact projective averaging over compact Lie group orbits acting locally on ribbon junction tensors. The vacuum state emerges as the zero-flux, zero-twist topological configuration of the trivalent ribbon network, isolated from all colored and topological excitations. Axiomatic Wightman field theory compliance is strictly inherited from pre-geometric causal kinematics, providing an unshakeable non-perturbative foundation for non-Abelian gauge theory.
+We establish both electromagnetic laws simultaneously from one **3D** Lattice Gauged Villain energy. Combining Chapter 7's fermionic statistics and writhe charge fixes the spin-singlet pair charge $q = -2e$ and even exchange parity, while varying the gauge- and lift-invariant Villain functional yields the exact link current and stationary Ampère-London balance. Solving the vortex-free plaquette recurrence then produces exact half-space ($e^{-j\gamma}$) and reflected-slab ($\cosh((N-j)\gamma)/\cosh(N\gamma)$) profiles reconstructed explicitly on underlying link fields, and summing the identical link-current law around any closed contour yields $\Phi' = n\Phi_0$ while isolating the exact zero-current condition for pure magnetic flux quantization.
 
 ---
 
-### 25.1.1 Theorem: Gauge Hilbert Space Isolation {#25.1.1}
-:::info[**Gauge Hilbert Space Isolation via Projective Invariance**]
+### 25.1.1 Theorem: Discrete London Screening and Integer Fluxoids {#25.1.1}
+
+:::info[**Discrete London Screening and Integer Fluxoid Quantization via a Gauged Villain Energy**]
 :::
 
-Let $\mathcal{H}_{\text{braid}}$ denote the kinematically complete Hilbert space of directed trivalent ribbon graphs $\mathcal{G} = (V, E)$, with local gauge group $G = \mathrm{SU}(3)$ acting at trivalent vertices $v \in V$. Then the physical state space $\mathcal{H}_{\text{phys}} = \mathcal{P}_{\text{gauge}} \mathcal{H}_{\text{braid}}$ is invariant under local gauge transformations, and the vacuum state $|\Omega\rangle \in \mathcal{H}_{\text{phys}}$ constitutes an isolated, non-degenerate ground state separated by a positive spectral bound from all non-trivial topological braid excitations.
+Let bound spin-singlet pairs of charge $q=-2e$ with $e>0$ form a fixed-amplitude condensate on a cubic lattice of spacing $a>0$, with real phase lifts $\theta$, real noncompact link field $A$, integer link field $m$, oriented difference and curl $d$, and energy
+
+$$
+H[\theta,A,m]=\frac J2\|d\theta-A-2\pi m\|^2
++\frac{\kappa_A}{2}\|dA\|^2,\qquad
+J,\kappa_A>0,\qquad
+\eta_L^2=\frac{J}{\kappa_A}=\frac{a^2}{\lambda_L^2}.
+$$
+
+For a stationary planar field $B_j$ parallel to the surface, varying only with depth $ja$ in a region with $dm=0$, the bounded half-space profile and the slab profile with $B_{N+1}=B_{N-1}$ at $N\ge1$ are respectively
+
+$$
+B_j^{\mathrm{half}}=B_0 e^{-j\gamma},\qquad
+B_j^{\mathrm{slab}}=B_0\frac{\cosh((N-j)\gamma)}{\cosh(N\gamma)},\qquad
+\gamma=2\operatorname{arsinh}\left(\frac{a}{2\lambda_L}\right).
+$$
+
+On any closed lattice contour $\mathcal C$ in the condensate the physical flux $\Phi$ and oriented link currents $I_\ell$ satisfy
+
+$$
+\Phi'=\Phi+\frac{\hbar^2}{q^2J}\sum_{\ell\in\mathcal C}I_\ell
+=n\Phi_0,\qquad n=\sum_{\ell\in\mathcal C}m_\ell\in\mathbb Z,\qquad
+\Phi_0=\frac{h}{2e}.
+$$
 
 ### 25.1.1.1 Commentary: Argument Outline {#25.1.1.1}
-:::tip[**Structure of the Gauge Hilbert Space Isolation Argument via Projective Group Averaging and Inherited Wightman Positivity**]
+
+:::tip[**Structure of the Screening Argument via Pair Charge, Link Variation and Circulation**]
 :::
 
-The proof proceeds by construction, establishing that the physical gauge Hilbert space is projectively isolated and possesses a unique vacuum ground state through the following lemmas:
+The proof proceeds by construction. The pair calculation fixes the sign of the charge and identifies the spin sector. The chosen lattice energy supplies a current and a stationary field equation. A local curl calculation determines the screening profile, while summing the same current relation around a loop determines the fluxoid in **Discrete London Screening and Integer Fluxoids** <Ref id="25.1.1" label="§25.1.1" />.
 
 ```text
-• 24.1.1 Theorem Gauge Hilbert Space Isolation  [by construction]
+• 25.1.1 Theorem Discrete London Screening and Integer Fluxoids  [by construction]
 │
-├── 24.1.2 Lemma: Local Haar Gauge Projector Idempotence
-│   ├── 24.1.2.1 Proof: Local Haar Gauge Projector Idempotence
-│   └── 24.1.2.2 Commentary: Physical Significance
+├── 25.1.2 Lemma: Even Writhe and Singlet Pair Charge
+│   ├── 25.1.2.1 Proof: Even Writhe and Singlet Pair Charge
+│   └── 25.1.2.2 Commentary: Pair Formation and Phase Order
 │
-├── 24.1.3 Lemma: Inter-Vertex Projector Commutativity
-│   ├── 24.1.3.1 Proof: Inter-Vertex Projector Commutativity
-│   └── 24.1.3.2 Commentary: Physical Significance
+├── 25.1.3 Lemma: Gauged Villain Energy and Link Current
+│   ├── 25.1.3.1 Proof: Gauged Villain Energy and Link Current
+│   └── 25.1.3.2 Commentary: Magnetic Energy and Stiffness
 │
-├── 24.1.4 Lemma: Microscopic Gauge Hamiltonian
-│   ├── 24.1.4.1 Proof: Microscopic Gauge Hamiltonian
-│   └── 24.1.4.2 Commentary: Physical Significance
+├── 25.1.4 Lemma: Planar Screening and Reflected Slab
+│   ├── 25.1.4.1 Proof: Planar Screening and Reflected Slab
+│   └── 25.1.4.2 Commentary: Finite Depth and Lattice Spacing
 │
-├── 24.1.5 Lemma: Perron-Frobenius Vacuum Isolation
-│   ├── 24.1.5.1 Proof: Perron-Frobenius Vacuum Isolation
-│   └── 24.1.5.2 Commentary: Physical Significance
+├── 25.1.5 Lemma: Integer Fluxoid Circulation
+│   ├── 25.1.5.1 Proof: Integer Fluxoid Circulation
+│   └── 25.1.5.2 Commentary: Flux and Fluxoid
 │
-└── 24.1.6 Proof: Gauge Hilbert Space Isolation
+└── 25.1.6 Proof: Discrete London Screening and Integer Fluxoids
+    ├── 25.1.6.1 Example: Half a Flux Quantum on a Four-Link Ring
+    └── 25.1.6.2 Calculation: Discrete London Slab and Flux Unit
 ```
 
 ---
 
-### 25.1.2 Lemma: Local Haar Gauge Projector Idempotence {#25.1.2}
-:::info[**Local Haar Gauge Projector Idempotence via Group Averaging**]
+### 25.1.2 Lemma: Even Writhe and Singlet Pair Charge {#25.1.2}
+
+:::info[**Signed Pair Charge and Spin Selection via Writhe Addition and Fermionic Exchange**]
 :::
 
-Let $G = \mathrm{SU}(3)$ be the compact Lie group of color rotations acting at trivalent vertex $v \in V$, and let $d\mu(g)$ denote the normalized Haar measure on $G$. Then the local group averaging operator:
+Let two identical spin-$1/2$ carriers in the selected charge sector $(-1,-1,-1)$ obey the fermionic exchange law of **Topological Statistics** <Ref id="7.1.2" label="§7.1.2" />, with even relative orbital and symmetric remaining internal state. The allowed spin space is the singlet line, the pair has total writhe $-6$ and charge $-2e$, and exchanging two such pairs by constituent permutations gives sign $+1$.
 
-$$
-\hat{P}_v = \int_G d\mu(g)\, \hat{U}_v(g)
-$$
+### 25.1.2.1 Proof: Even Writhe and Singlet Pair Charge {#25.1.2.1}
 
-is an orthogonal projection operator on the local vertex state space satisfying $\hat{P}_v^2 = \hat{P}_v = \hat{P}_v^\dagger$.
-
-### 25.1.2.1 Proof: Local Haar Gauge Projector Idempotence {#25.1.2.1}
-:::tip[**Haar Projection onto Invariant Subspaces via Group Averaging**]
+:::tip[**Pair Quantum Numbers via the Antisymmetric Spin Subspace and Four Transpositions**]
 :::
 
-**I. Idempotence from Left-Invariance**
+**I. Charge sector**
 
-Let $g, h \in G$. The projector onto gauge-invariant states (**Gauge Hilbert Space Isolation** <Ref id="25.1.1" label="§25.1.1" />) uses the normalized Haar measure. Left invariance $d\mu(h g) = d\mu(g)$ (**Vacuum Invariance (Haar Measure)** <Ref id="14.3.4" label="§14.3.4" />) gives the product of two local group averages:
-
-$$
-\hat{P}_v^2 = \int_G \int_G d\mu(g) d\mu(h)\, \hat{U}_v(g) \hat{U}_v(h) = \int_G d\mu(h) \left( \int_G d\mu(gh)\, \hat{U}_v(gh) \right)
-$$
-
-Making the coordinate change $k = gh$ inside the inner integral, left-invariance ensures $d\mu(gh) = d\mu(k)$. Because the Haar measure is normalized such that $\int_G d\mu(h) = 1$, the expression reduces identically to:
+For the selected label the signed sum of the three writhe entries is $W=-1-1-1=-3$. The **Charge Operator** <Ref id="7.3.1" label="§7.3.1" /> assigns $W/3=-1$ in units of $e$. The physical carrier identification uses the sector selection in **Emergence of Electric Charge** <Ref id="7.3.3" label="§7.3.3" />. On a two-carrier product the additive writhe operator is $\widehat W\otimes1+1\otimes\widehat W$, so
 
 $$
-\hat{P}_v^2 = \left( \int_G d\mu(h) \right) \left( \int_G d\mu(k)\, \hat{U}_v(k) \right) = 1 \cdot \hat{P}_v = \hat{P}_v
+W_{\mathrm{pair}}=(-3)+(-3)=-6=2(-3),\qquad
+q=e\frac{W_{\mathrm{pair}}}3=-2e.
 $$
 
-proving idempotence.
+The divisor three belongs to each carrier's charge normalization. Addition of the two charges retains that divisor.
 
-**II. Self-Adjointness from Group Inversion Invariance**
+**II. Spin selection**
 
-Because $G = \mathrm{SU}(3)$ is compact and the representation operators $\hat{U}_v(g)$ are unitary, their adjoints satisfy $\hat{U}_v(g)^\dagger = \hat{U}_v(g^{-1})$. Taking the Hermitian adjoint of $\hat{P}_v$:
-
-$$
-\hat{P}_v^\dagger = \int_G d\mu(g)\, \hat{U}_v(g)^\dagger = \int_G d\mu(g)\, \hat{U}_v(g^{-1})
-$$
-
-Under the substitution $g' = g^{-1}$, the unimodular property of compact Lie groups ensures $d\mu(g^{-1}) = d\mu(g')$. Therefore:
+The spatial and remaining internal factors each contribute exchange sign $+1$. Thus spin exchange must contribute $-1$. In the ordered basis $\uparrow\uparrow,\uparrow\downarrow,\downarrow\uparrow,\downarrow\downarrow$, exchange sends coefficients $(a_1,a_2,a_3,a_4)$ to $(a_1,a_3,a_2,a_4)$. Equating this to the negative of the original tuple forces $2a_1=2a_4=0$ and $a_3=-a_2$. Normalization gives $2|a_2|^2=1$, leaving up to phase
 
 $$
-\hat{P}_v^\dagger = \int_G d\mu(g')\, \hat{U}_v(g') = \hat{P}_v
+|\chi\rangle=\frac{|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle}{\sqrt2}.
 $$
 
-establishing self-adjointness.
+Both terms have total $S_z$ eigenvalue $\hbar/2-\hbar/2=0$. The total raising operator sends each term to $\hbar|\uparrow\uparrow\rangle$, and the lowering operator sends each to $\hbar|\downarrow\downarrow\rangle$. The differences cancel, so $S_\pm|\chi\rangle=0$. Hence $[S_z^2+(S_+S_-+S_-S_+)/2]|\chi\rangle=0$, giving total spin zero.
 
-**III. Orthogonality of the Projection**
+**III. Exchange of pairs**
 
-Because $\hat{P}_v^2 = \hat{P}_v$ and $\hat{P}_v^\dagger = \hat{P}_v$, the operator $\hat{P}_v$ is an orthogonal projection onto its range. Its eigenvalues are restricted to the set $\{0, 1\}$, cleanly decomposing the local representation space into invariant singlet states and non-singlet fluctuations.
+Label the pairs $(1,2)$ and $(3,4)$. Keeping the order inside each pair, the adjacent exchanges are
 
-**IV. Conclusion**
+$$
+1234\longrightarrow1324\longrightarrow3124
+\longrightarrow3142\longrightarrow3412.
+$$
 
-The local group averaging operator $\hat{P}_v$ is an idempotent and self-adjoint orthogonal projection operator, establishing local Haar gauge projector idempotence.
+The first two move carrier three across both members of the first pair. The last two do the same for carrier four. Multiplication of the constituent signs gives $(-1)^2(-1)^2=+1$. This calculation concerns exchange symmetry. Binding, occupation of the even orbital and condensation with nonzero phase stiffness remain physical inputs.
 
 Q.E.D.
 
-### 25.1.2.2 Commentary: Physical Significance {#25.1.2.2}
-:::info[**Exact Algebraic Projection onto Gauge Singlets**]
+### 25.1.2.2 Commentary: Pair Formation and Phase Order {#25.1.2.2}
+
+:::info[**Exchange Symmetry and the Assumptions of Pair Condensation**]
 :::
 
-Within the framework of **Local Haar Gauge Projector Idempotence** <Ref id="25.1.2" label="§25.1.2" />, gauge invariance is realized as an exact geometric projection rather than a perturbative approximation requiring ghost fields or gauge-fixing ambiguities. In continuum quantum field theory, defining gauge transformations over infinite-dimensional functional spaces forces the introduction of Faddeev-Popov determinants and Gribov horizons, creating deep mathematical complications in non-perturbative regimes.
+Deriving the quantum numbers of a superconducting carrier pair separates algebraic exchange constraints from dynamical condensation physics (**Even Writhe and Singlet Pair Charge** <Ref id="25.1.2" label="§25.1.2" />). Within Chapter 7's selected electron sector $(-1, -1, -1)$, additive ribbon writhe sums directly to $W_{\mathrm{pair}} = -6$ while retaining the tripartite divisor **3** of the electric charge operator, locking the composite pair charge to $q = -2e$. Under **Topological Statistics** <Ref id="7.1.2" label="§7.1.2" />, combining two identical spin-$1/2$ carriers in an even relative orbital with symmetric remaining internal state forces total antisymmetry onto the spin register, isolating the unique spin-singlet state $|\chi\rangle$ ($S = 0$).
 
-In Quantum Braid Dynamics, the fundamental discreteness of the pre-geometric graph ensures that each vertex possesses a well-defined, compact representation space. By employing normalized Haar integration directly over the compact Lie group, the local projector isolates the invariant singlet sector without introducing unphysical longitudinal modes or negative-norm ghost states. This algebraic foundation guarantees that non-perturbative gauge invariance is established locally at each vertex before global dynamics are considered.
+Permuting two composite pairs through **4** adjacent constituent transpositions multiplies four fermionic signs into $(-1)^4 = +1$, granting composite pairs symmetric bosonic exchange statistics. That algebraic sign alone, however, establishes only kinematic eligibility for macroscopic occupation: attractive pairing, stabilization of the even orbital, and collective condensation into a fixed-amplitude phase-ordered state with positive stiffness $J > 0$ enter explicitly as physical inputs to the coarse-grained lattice model.
 
 ---
 
-### 25.1.3 Lemma: Inter-Vertex Projector Commutativity {#25.1.3}
-:::info[**Inter-Vertex Projector Commutativity via Regular Representations**]
+### 25.1.3 Lemma: Gauged Villain Energy and Link Current {#25.1.3}
+
+:::info[**Gauge Invariance and Stationary Link Balance via Variation of the Villain Energy**]
 :::
 
-Let $v, v' \in V$ be distinct vertices in the trivalent graph $\mathcal{G}$. Then the local group averaging projectors commute:
+Let $v=d\theta-A-2\pi m$ and $A_\ell=(q/\hbar)\int_\ell\mathbf A\cdot\mathrm{d}\mathbf l$ in the energy of **Discrete London Screening and Integer Fluxoids** <Ref id="25.1.1" label="§25.1.1" />. The energy is invariant under vertex gauge changes and integer changes of phase lift, with physical matter current and interior stationary link equation
 
 $$
-[\hat{P}_v, \hat{P}_{v'}] = 0 \quad \forall v \neq v'
+I_\ell=\frac{qJ}{\hbar}v_\ell,\qquad
+(\eta_L^2\,\mathrm{Id}+d^*d)A=\eta_L^2(d\theta-2\pi m).
 $$
 
-and the global operator $\mathcal{P}_{\text{gauge}} = \prod_{v \in V} \hat{P}_v$ is an orthogonal projection operator isolating the global color-singlet subspace $\mathcal{H}_{\text{phys}} \subset \mathcal{H}_{\text{braid}}$.
+### 25.1.3.1 Proof: Gauged Villain Energy and Link Current {#25.1.3.1}
 
-### 25.1.3.1 Proof: Inter-Vertex Projector Commutativity {#25.1.3.1}
-:::tip[**Commutativity of Regular Group Representations via Disjoint Supports**]
+:::tip[**Oriented Link Balance via Endpoint Cancellation and the Adjoint Curl**]
 :::
 
-**I. Commutativity on Disjoint Edge Supports**
+**I. Lattice fields**
 
-For non-adjacent vertices $v$ and $v'$, the sets of incident ribbon edges satisfy $E(v) \cap E(v') = \emptyset$. Because the representation operators $\hat{U}_v(g)$ and $\hat{U}_{v'}(g')$ act on tensor products of disjoint link Hilbert spaces, their generators commute identically on $\mathcal{H}_{\text{braid}}$:
-
-$$
-[\hat{U}_v(g), \hat{U}_{v'}(g')] = 0
-$$
-
-Integrating over independent normalized Haar measures $d\mu(g)$ and $d\mu(g')$ immediately implies $[\hat{P}_v, \hat{P}_{v'}] = 0$.
-
-**II. Commutativity on Shared Edges via Regular Representations**
-
-Let $v$ and $v'$ be adjacent vertices connected by a shared directed edge $e = (v \to v')$. The edge Hilbert space is $L^2(G)$, spanned by matrix elements of link holonomies $U_e \in \mathrm{SU}(3)$. The group action at source vertex $v$ acts via the left regular representation:
+Choose the positive coordinate directions as representatives of the links. Reversing a link negates a real or integer link field. For $\ell:u\to w$ put $(d\theta)_\ell=\theta_w-\theta_u$. For an oriented square $p$ let $\varepsilon_{p\ell}$ be $+1$ for agreement with its boundary, $-1$ for reversal and zero for absence. Write $(dA)_p=\sum_\ell\varepsilon_{p\ell}A_\ell$. For a vertex field $\alpha$ the four differences on $u,w,z,t,u$ give
 
 $$
-(\hat{L}_e(g) f)(U_e) = f(g^{-1} U_e)
+(d^2\alpha)_p=(\alpha_w-\alpha_u)+(\alpha_z-\alpha_w)
++(\alpha_t-\alpha_z)+(\alpha_u-\alpha_t)=0.
 $$
 
-while the group action at target vertex $v'$ acts via the right regular representation:
+The squared norms sum squares once per link or square. The noncompact magnetic term uses the real curl, so adding an arbitrary $2\pi$ to one link can change the magnetic energy.
+
+**II. Gauge and lift**
+
+For vertex function $\alpha$ and integer vertex function $k$, set
+$\theta'=\theta+\alpha+2\pi k$, $A'=A+d\alpha$ and $m'=m+dk$. The transport from $u$ to $w$ is indexed by destination first in **Gauge Symmetry** <Ref id="7.3.4" label="§7.3.4" />. In that convention $U_{wu}=e^{iA_\ell}$ transforms to $e^{i\alpha_w}U_{wu}e^{-i\alpha_u}$. Directly,
 
 $$
-(\hat{R}_e(g') f)(U_e) = f(U_e g')
+\begin{aligned}
+v'&=d\theta+d\alpha+2\pi dk-A-d\alpha-2\pi m-2\pi dk=v,\\
+dA'&=dA+d^2\alpha=dA,\qquad dm'=dm+d^2k=dm.
+\end{aligned}
 $$
 
-Evaluating the composition of left and right transformations on an arbitrary wavepacket $f \in L^2(G)$:
+Both squared norms are unchanged. Real representatives of the phase therefore give the same energy after the corresponding integer adjustment.
+
+**III. Current and stationary equation**
+
+Write $\mathcal A_\ell=\int_\ell\mathbf A\cdot\mathrm{d}\mathbf l$. At fixed phase and integer field, $\partial v_\ell/\partial\mathcal A_\ell=-q/\hbar$. The negative derivative of the matter energy gives
+$I_\ell=-(J/2)2v_\ell(-q/\hbar)=qJv_\ell/\hbar$.
+For a real interior link variation $D$, the derivative of the full energy at $A+\tau D$ and $\tau=0$ is
 
 $$
-(\hat{L}_e(g) \hat{R}_e(g') f)(U_e) = \hat{L}_e(g) [ f(U_e g') ] = f(g^{-1} U_e g')
+\begin{aligned}
+\left.\frac{\mathrm{d}H}{\mathrm{d}\tau}\right|_0
+&=-J\sum_\ell v_\ell D_\ell
++\kappa_A\sum_p(dA)_p\sum_\ell\varepsilon_{p\ell}D_\ell\\
+&=\sum_\ell D_\ell\left[-Jv_\ell+\kappa_A\sum_p\varepsilon_{p\ell}(dA)_p\right].
+\end{aligned}
 $$
 
-and reversing the operator ordering:
+The inner incidence sum defines $(d^*dA)_\ell$. Choosing $D$ on one free link at a time gives $\kappa_A d^*dA=Jv$. Dividing by $\kappa_A$ and moving the term $-\eta_L^2 A$ to the left gives the stated equation. On an infinite lattice these variations have finite support.
+
+**IV. Physical calibration**
+
+For pair number density $n_s>0$, effective pair mass $m^*>0$ and magnetic permeability $\mu_{\rm em}>0$, assume the cubic cell represents the kinetic and magnetic energy densities with momentum component $\hbar v_\ell/a$ and field component $\hbar(dA)_p/(q a^2)$. Multiplication by the cell volume gives the two energy contributions per corresponding direction,
 
 $$
-(\hat{R}_e(g') \hat{L}_e(g) f)(U_e) = \hat{R}_e(g') [ f(g^{-1} U_e) ] = f(g^{-1} U_e g')
+\begin{aligned}
+a^3\frac{n_s}{2m^*}\left(\frac{\hbar v_\ell}{a}\right)^2
+&=\frac{\hbar^2 n_s a}{2m^*}v_\ell^2,\\
+\frac{a^3}{2\mu_{\rm em}}\left(\frac{\hbar(dA)_p}{q a^2}\right)^2
+&=\frac{\hbar^2}{2\mu_{\rm em}q^2a}(dA)_p^2.
+\end{aligned}
 $$
 
-Because both compositions yield identical transformations for all group elements $g, g' \in \mathrm{SU}(3)$ and all holonomies $U_e$, their operator commutator vanishes identically on $L^2(G)$:
+Matching coefficients selects $J=\hbar^2 n_s a/m^*$ and $\kappa_A=\hbar^2/(\mu_{\rm em}q^2a)$. Hence
 
 $$
-[\hat{L}_e(g), \hat{R}_e(g')] = 0 \quad \forall g, g' \in G
+\frac{J}{\kappa_A}
+=\frac{\hbar^2 n_s a}{m^*}\frac{\mu_{\rm em}q^2a}{\hbar^2}
+=\frac{\mu_{\rm em}n_s q^2a^2}{m^*}
+=\frac{a^2}{\lambda_L^2},\qquad
+\lambda_L=\sqrt{\frac{m^*}{\mu_{\rm em} n_s q^2}}.
 $$
 
-Consequently, the vertex group representations commute on all shared edges: $[\hat{U}_v(g), \hat{U}_{v'}(g')] = 0$, guaranteeing $[\hat{P}_v, \hat{P}_{v'}] = 0$.
-
-**III. Global Singlet Subspace Construction**
-
-Because the local projectors commute pairwise and are individually idempotent and self-adjoint under **Local Haar Gauge Projector Idempotence** <Ref id="25.1.2" label="§25.1.2" />, their product:
-
-$$
-\mathcal{P}_{\text{gauge}} = \prod_{v \in V} \hat{P}_v
-$$
-
-is an orthogonal projection operator satisfying $\mathcal{P}_{\text{gauge}}^2 = \mathcal{P}_{\text{gauge}} = \mathcal{P}_{\text{gauge}}^\dagger$. By the Peter-Weyl theorem, $\mathcal{P}_{\text{gauge}}$ projects out all non-trivial representations at every vertex, leaving only the closed loop cycles contracted with invariant Levi-Civita tensors $\epsilon_{abc}$ in accordance with the **Logical Basis** <Ref id="10.1.1" label="§10.1.1" />.
-
-**IV. Conclusion**
-
-Local group projectors commute across all vertex pairs, and their global product forms an orthogonal projection onto the gauge-invariant physical subspace, establishing inter-vertex projector commutativity.
+This calibration specifies the positive coefficients of the coarse-grained model in **Discrete London Screening and Integer Fluxoids** <Ref id="25.1.1" label="§25.1.1" />. The exchange sign alone fixes neither coefficient.
 
 Q.E.D.
 
-### 25.1.3.2 Commentary: Physical Significance {#25.1.3.2}
-:::info[**Elimination of Gauge-Fixing Redundancy**]
+### 25.1.3.2 Commentary: Magnetic Energy and Stiffness {#25.1.3.2}
+
+:::info[**Material Parameters in the Cubic Condensate Model**]
 :::
 
-Within the context of **Inter-Vertex Projector Commutativity** <Ref id="25.1.3" label="§25.1.3" />, the physical state space is isolated without requiring gauge-fixing constraints or non-physical ghost degrees of freedom. In conventional lattice field theory or continuous Yang-Mills theory, non-commuting gauge conditions create complex constraint manifolds and non-trivial Gribov copies that complicate functional integration across non-perturbative regimes.
+Formulating the condensate on a cubic lattice of spacing $a$ pairs real vertex phase lifts $\theta$ and integer winding links $m$ with a real noncompact electromagnetic link field $A_\ell = (q/\hbar)\int_\ell \mathbf{A}\cdot\mathrm{d}\mathbf{l}$ (**Gauged Villain Energy and Link Current** <Ref id="25.1.3" label="§25.1.3" />). Simultaneous vertex gauge shifts ($\theta \mapsto \theta + \alpha$, $A \mapsto A + d\alpha$) mirror Chapter 7's local $U(1)$ link covariance (**Gauge Symmetry** <Ref id="7.3.4" label="§7.3.4" />), while integer lift changes ($\theta \mapsto \theta + 2\pi k$, $m \mapsto m + dk$) keep the gauge-invariant phase mismatch $v = d\theta - A - 2\pi m$, the magnetic curl $dA$, and the vortex curl $dm$ strictly invariant.
 
-By proving that local group projectors commute on all shared edges through the commuting duality of left and right regular representations, Quantum Braid Dynamics establishes that the global projector $\mathcal{P}_{\text{gauge}}$ can be evaluated as an unambiguous product over all network vertices. Every state in the range $\mathcal{H}_{\text{phys}}$ satisfies the non-Abelian Gauss law identically at every trivalent node. The physical Hilbert space consists strictly of closed, gauge-invariant ribbon flux tubes and knot configurations.
+Matching the discrete kinetic and magnetic terms per cubic cell volume $a^3$ fixes the two positive couplings directly in terms of material parameters: superfluid phase stiffness $J = \hbar^2 n_s a / m^*$ and magnetic stiffness $\kappa_A = \hbar^2 / (\mu_{\mathrm{em}} q^2 a)$. Their dimensionless ratio $\eta_L^2 = J/\kappa_A = \mu_{\mathrm{em}} n_s q^2 a^2 / m^* = a^2/\lambda_L^2$ recovers the exact London penetration depth $\lambda_L = \sqrt{m^*/(\mu_{\mathrm{em}} n_s q^2)}$ independently of the sign of $q$, anchoring macroscopic screening directly to the microscopic stiffness balance while separating material calibration from the topological exchange sign proved earlier.
 
 ---
 
-### 25.1.4 Lemma: Microscopic Gauge Hamiltonian {#25.1.4}
-:::info[**Microscopic Gauge Hamiltonian via Ribbon-Plaquette Operators**]
+### 25.1.4 Lemma: Planar Screening and Reflected Slab {#25.1.4}
+
+:::info[**Discrete Penetration Profiles via the Vortex-Free Plaquette Recurrence**]
 :::
 
-Let the non-perturbative gauge dynamics on the trivalent graph $\mathcal{G} = (V, E)$ be generated by the microscopic ribbon-plaquette Hamiltonian:
+Assume the stationary equation of **Gauged Villain Energy and Link Current** <Ref id="25.1.3" label="§25.1.3" /> on the links used by the interior curl, with $dm=0$ and only a tangential magnetic component $B_j$ depending on depth index $j$. The field satisfies $B_{j+1}-2B_j+B_{j-1}=\eta_L^2 B_j$, with unique bounded half-space and reflected slab solutions at fixed $B_0$ given by
 
 $$
-\hat{H} = \frac{g_0^2 \hbar c}{2\ell_0} \sum_{e \in E} \hat{\mathbf{E}}_e^2 + \frac{\hbar c}{g_0^2 \ell_0} \sum_{p \in \mathcal{P}} \left( \mathbb{I} - \frac{1}{3}\operatorname{Re}\operatorname{Tr} U_p \right) + \frac{\kappa \hbar c}{2\ell_0} \sum_{v \in V} \hat{C}_2(v)
+\cosh\gamma=1+\frac{\eta_L^2}{2},\qquad \gamma>0,\qquad
+B_j^{\mathrm{half}}=B_0 e^{-j\gamma},\qquad
+B_j^{\mathrm{slab}}=B_0\frac{\cosh((N-j)\gamma)}{\cosh(N\gamma)}
+\quad(B_{N+1}=B_{N-1}).
 $$
 
-where $\hat{\mathbf{E}}_e^2 = \sum_{a=1}^8 (\hat{E}_e^a)^2$ is the quadratic Casimir operator on link $e$, $U_p = \prod_{e \in \partial p} U_e$ is the magnetic plaquette holonomy, and $\hat{C}_2(v)$ measures trivalent ribbon torsion. Then $\hat{H}$ is densely defined, self-adjoint, commutes with the gauge projector $[\hat{H}, \mathcal{P}_{\text{gauge}}] = 0$, and satisfies strict spectral non-negativity $\hat{H} \ge 0$ on $\mathcal{H}_{\text{phys}}$.
+### 25.1.4.1 Proof: Planar Screening and Reflected Slab {#25.1.4.1}
 
-### 25.1.4.1 Proof: Microscopic Gauge Hamiltonian {#25.1.4.1}
-:::tip[**Kogut-Susskind Operator Formalism via Trivalent Ribbon Networks**]
+:::tip[**Decay Exponent and Endpoint Correction via the Two Characteristic Roots**]
 :::
 
-**I. Operator Constituents and Canonical Commutation Algebra**
+**I. Curl on the cubic lattice**
 
-On the kinematic Hilbert space $\mathcal{H}_{\text{braid}} = \bigotimes_{e \in E} L^2(\mathrm{SU}(3))$, the electric field operators $\hat{E}_e^a$ generate left group rotations in the color group (**Color Symmetry Emergence** <Ref id="8.3.2" label="§8.3.2" />). The local gauge projector averages these transformations (**Local Haar Gauge Projector Idempotence** <Ref id="25.1.2" label="§25.1.2" />). The canonical commutation relations between the electric field components and link holonomies evaluate as:
-
-$$
-[\hat{E}_e^a, (U_e)_{ij}] = -(T^a)_{ik} (U_e)_{kj}, \quad [\hat{E}_e^a, \hat{E}_e^b] = i f^{abc} \hat{E}_e^c
-$$
-
-where $T^a = \lambda^a / 2$ are the standard Gell-Mann generators of $\mathfrak{su}(3)$ satisfying $\operatorname{Tr}(T^a T^b) = \frac{1}{2}\delta^{ab}$. The quadratic Casimir operator on link $e$ is defined by:
+Let $z$ be the depth direction and orient the active plaquettes in the $(z,x)$ order. Their normal is along $y$. Write $C=dA$, with $C_{zx}(j)=C_j=q a^2 B_j/\hbar$. Taking the curl of $d^*dA=\eta_L^2(d\theta-A-2\pi m)$ gives
 
 $$
-\hat{\mathbf{E}}_e^2 = \sum_{a=1}^8 \hat{E}_e^a \hat{E}_e^a
+dd^*C=\eta_L^2(d^2\theta-C-2\pi dm)=-\eta_L^2 C.
 $$
 
-which represents the Laplace-Beltrami operator on $\mathrm{SU}(3)$. For any irreducible representation $r$, $\hat{\mathbf{E}}_e^2$ acts as a scalar multiplier given by the quadratic Casimir eigenvalue:
+The $x$ link at depth $j$ enters the square starting at $j-1$ positively and the square starting at $j$ negatively. Thus $(d^*C)_x(j)=C_{j-1}-C_j$. The $z$ link receives opposite contributions from two squares at the same depth, giving $C_j-C_j=0$. No active square contains a $y$ link. Taking the oriented difference on the square starting at $j$ now gives
 
 $$
-C_2(r) \mathbb{I} = \sum_{a=1}^8 T_{(r)}^a T_{(r)}^a
+\begin{aligned}
+(dd^*C)_{zx}(j)
+&=(d^*C)_x(j+1)-(d^*C)_x(j)\\
+&=(C_j-C_{j+1})-(C_{j-1}-C_j)
+=2C_j-C_{j+1}-C_{j-1}.
+\end{aligned}
 $$
 
-For the fundamental representation $\mathbf{3}$, the eigenvalue evaluates explicitly to $C_2(\mathbf{3}) = \frac{N^2 - 1}{2N}\Big|_{N=3} = \frac{8}{6} = \frac{4}{3}$. For the adjoint representation $\mathbf{8}$, $C_2(\mathbf{8}) = N = 3$. The domain of finite linear combinations of representation matrix elements forms a dense subspace $\mathcal{D} \subset \mathcal{H}_{\text{braid}}$ on which $\hat{\mathbf{E}}_e^2$ is essentially self-adjoint.
+Equating this to $-\eta_L^2 C_j$ and dividing by the nonzero conversion factor $q a^2/\hbar$ gives the recurrence. In the slab it is imposed for $1\le j\le N$, using the reflected ghost value at the last equation.
 
-**II. Magnetic and Torsional Terms**
+**II. Bounded half-space**
 
-The magnetic plaquette term is bounded and self-adjoint because the trace of unitary matrices satisfies:
-
-$$
--3 \le \operatorname{Re}\operatorname{Tr} U_p \le 3 \implies 0 \le \mathbb{I} - \frac{1}{3}\operatorname{Re}\operatorname{Tr} U_p \le 2 \cdot \mathbb{I}
-$$
-
-The ribbon torsional operator $\hat{C}_2(v)$ measures the non-Abelian twist across trivalent junctions and is proportional to the vertex quadratic Casimir invariant, which is strictly non-negative. Because the magnetic and torsional operators are bounded perturbations of the positive Laplacian $\sum_e \hat{\mathbf{E}}_e^2$, the Kato-Rellich theorem guarantees that $\hat{H}$ is self-adjoint on the domain of the electric operator.
-
-**III. Gauge Invariance and Spectral Positivity**
-
-Local gauge transformations at vertex $v$ act on incident electric fields by adjoint rotation $\hat{E}_e^a \mapsto R^{ab}(g) \hat{E}_e^b$, which leaves the Casimir scalar $\hat{\mathbf{E}}_e^2$ invariant. Similarly, gauge transformations at vertices conjugate plaquette holonomies $U_p \mapsto g U_p g^{-1}$, leaving the trace $\operatorname{Tr} U_p$ invariant. Therefore:
+For a mode $r^j$ the recurrence gives $r^2-(2+\eta_L^2)r+1=0$. The discriminant is $(2+\eta_L^2)^2-4=\eta_L^2(4+\eta_L^2)>0$. The product of the roots is one and their sum exceeds two, so both are positive and one exceeds one. Writing them $e^\gamma,e^{-\gamma}$ with $\gamma>0$ yields
 
 $$
-[\hat{H}, \hat{U}_v(g)] = 0 \quad \forall v \in V, g \in G \implies [\hat{H}, \mathcal{P}_{\text{gauge}}] = 0
+2\cosh\gamma=e^\gamma+e^{-\gamma}=2+\eta_L^2,\qquad
+2\sinh^2(\gamma/2)=\cosh\gamma-1=\eta_L^2/2.
 $$
 
-Because each individual term in $\hat{H}$ is positive semi-definite:
+Since $\eta_L=a/\lambda_L>0$, the positive solution is $\gamma=2\operatorname{arsinh}(a/(2\lambda_L))$. The initial vectors $(1,e^\gamma)$ and $(1,e^{-\gamma})$ have determinant $e^{-\gamma}-e^\gamma\ne0$. They span all choices of $B_0,B_1$, which determine the entire sequence by the recurrence. Hence $B_j=c_+e^{j\gamma}+c_-e^{-j\gamma}$. Boundedness forces $c_+=0$, leaving $c_-=B_0$. At physical depth $z=ja$ the exponent is $-z/(a/\gamma)$, so the lattice decay length is $a/\gamma$.
+
+**III. Reflected boundary**
+
+For the finite slab the centered difference at $N$ vanishes when $B_{N+1}=B_{N-1}$. Subtraction in the two-mode representation gives
 
 $$
-\hat{\mathbf{E}}_e^2 \ge 0, \quad \left( \mathbb{I} - \frac{1}{3}\operatorname{Re}\operatorname{Tr} U_p \right) \ge 0, \quad \hat{C}_2(v) \ge 0
+0=B_{N+1}-B_{N-1}
+=(e^\gamma-e^{-\gamma})(c_+e^{N\gamma}-c_-e^{-N\gamma}).
 $$
 
-their sum satisfies strict spectral positivity $\hat{H} \ge 0$ on $\mathcal{H}_{\text{phys}}$.
+The first factor is positive. Calling the common value $c_+e^{N\gamma}=c_-e^{-N\gamma}=D$ gives
+$B_j=D(e^{(j-N)\gamma}+e^{(N-j)\gamma})=2D\cosh((N-j)\gamma)$.
+Since $2D\cosh(N\gamma)=B_0$ and $\cosh(N\gamma)>0$, this solution exists and is unique. At $j=N$ the same boundary rule gives $2B_{N-1}=(2+\eta_L^2)B_N$.
 
-**IV. Conclusion**
+**IV. Realization on links**
 
-The microscopic Hamiltonian is densely defined, self-adjoint, commutes with gauge projections, and satisfies $\hat{H} \ge 0$, establishing the microscopic gauge Hamiltonian.
+Taking a curl can discard part of a link equation. To check existence for the prescribed planar boundary data, choose $\theta=0$, $m=0$ and let only the $x$ links be nonzero. From the solution $C_j=q a^2 B_j/\hbar$ define
+
+$$
+A_x(j)=\frac{C_j-C_{j-1}}{\eta_L^2}\quad(j\ge1),\qquad
+A_x(0)=A_x(1)-C_0.
+$$
+
+For the slab the first formula extends through $N+1$ with $C_{N+1}=C_{N-1}$. At the surface $A_x(1)-A_x(0)=C_0$. At each remaining physical square the recurrence gives
+
+$$
+A_x(j+1)-A_x(j)
+=\frac{C_{j+1}-2C_j+C_{j-1}}{\eta_L^2}=C_j.
+$$
+
+Thus $dA=C$ and on each free interior link
+$(d^*C)_x(j)=C_{j-1}-C_j=-\eta_L^2 A_x(j)=\eta_L^2 v_x(j)$.
+The other components vanish on both sides. A phase variation at a vertex contributes $J$ times the sum of incoming mismatches minus outgoing mismatches, because the vertex occurs with opposite signs at the two ends of a link. The two $x$ links have equal mismatch at the same depth, and all other mismatches vanish. This verifies stationarity with respect to the interior phases as well. The surface field and reflected boundary remain prescribed data.
+
+**V. Finite-depth correction**
+
+For $B_0\ne0$ put $u=N\gamma$. The normalized endpoint difference is
+
+$$
+\frac{B_N^{\mathrm{slab}}-B_N^{\mathrm{half}}}{B_0}
+=\operatorname{sech}u-e^{-u}
+=\frac{2e^{-u}}{1+e^{-2u}}-e^{-u}
+=e^{-u}\frac{1-e^{-2u}}{1+e^{-2u}}>0.
+$$
+
+For $t=a/(2\lambda_L)>0$, the integrand in $\operatorname{arsinh}t=\int_0^t(1+s^2)^{-1/2}\,\mathrm{d}s$ decreases from one to $(1+t^2)^{-1/2}$. Thus
+$(1+t^2)^{-1/2}\le\operatorname{arsinh}(t)/t<1$.
+The quotient tends to one as $a\to0$ at fixed $\lambda_L$. Consequently $N\gamma=(Na/\lambda_L)\operatorname{arsinh}(t)/t$ tends to $Na/\lambda_L$ at fixed physical depth, while $N\gamma<Na/\lambda_L$ for every positive spacing under **Gauged Villain Energy and Link Current** <Ref id="25.1.3" label="§25.1.3" /> in **Discrete London Screening and Integer Fluxoids** <Ref id="25.1.1" label="§25.1.1" />.
 
 Q.E.D.
 
-### 25.1.4.2 Commentary: Physical Significance {#25.1.4.2}
-:::info[**Operator Foundations of Non-Abelian Braid Dynamics**]
+### 25.1.4.2 Commentary: Finite Depth and Lattice Spacing {#25.1.4.2}
+
+:::info[**Reflected Endpoint and the Half-Space Limit**]
 :::
 
-Within the framework of **Microscopic Gauge Hamiltonian** <Ref id="25.1.4" label="§25.1.4" />, the non-perturbative dynamics of Quantum Braid Dynamics are grounded in an explicit operator formulation that unites the Kogut-Susskind lattice Hamiltonian with ribbon elasticity. In continuous quantum field theory, defining the Hamiltonian density requires non-trivial operator product expansions and regularizations that often obscure operator self-adjointness.
+Taking the discrete lattice curl of the stationary link balance eliminates the vortex-free phase gradient and integer field identically, reducing planar magnetic screening to the second-order difference equation $B_{j+1} - 2B_j + B_{j-1} = \eta_L^2 B_j$ (**Planar Screening and Reflected Slab** <Ref id="25.1.4" label="§25.1.4" />). Its characteristic exponent $\gamma = 2\operatorname{arsinh}(a/(2\lambda_L))$ satisfies $\gamma < a/\lambda_L$ at every positive lattice spacing, making the discrete decay length $a/\gamma$ slightly larger than $\lambda_L$ and converging smoothly to the continuum penetration depth as $a/\lambda_L \downarrow 0$. Reconstructing the underlying transverse link field $A_x(j) = (C_j - C_{j-1})/\eta_L^2$ confirms directly that both the full link balance and every vertex-phase variation hold identically, rather than merely solving a curl consequence.
 
-By defining $\hat{H}$ on the discrete trivalent lattice with fundamental link length $\ell_0$, the electric and magnetic operators become well-defined differential and multiplication operators on compact Lie groups. The canonical non-commutativity $[\hat{E}_e^a, U_e] = -T^a U_e$ is preserved exactly, capturing the quantum competition between electric flux condensation and magnetic loop fluctuations across all scales. Spectral positivity $\hat{H} \ge 0$ ensures that the system possesses an unconditionally stable ground state immune to runaway instabilities.
+Comparing the infinite half-space profile $e^{-j\gamma}$ against the finite slab under the reflected boundary rule $B_{N+1} = B_{N-1}$ quantifies boundary back-reflection exactly. At depth $Na$, the slab field exceeds the half-space value by the strictly positive endpoint offset $\operatorname{sech}(N\gamma) - e^{-N\gamma}$. Across fixed physical depth $Na = 10\lambda_L$, refining the mesh from $N = 50$ to $N = 1000$ lowers this discrete offset monotonically from $4.616 \times 10^{-5}$ toward the continuum limit $\operatorname{sech}(10) - e^{-10} \approx 4.540 \times 10^{-5}$, separating finite-spacing dispersion cleanly from finite-thickness geometry.
 
 ---
 
-### 25.1.5 Lemma: Perron-Frobenius Vacuum Isolation {#25.1.5}
-:::info[**Perron-Frobenius Vacuum Isolation via Heat Kernel Positivity**]
+### 25.1.5 Lemma: Integer Fluxoid Circulation {#25.1.5}
+
+:::info[**Signed Winding and the Positive Flux Unit via Closed-Link Summation**]
 :::
 
-Let $\hat{T} = \exp(-\tau_0 \hat{H} / \hbar)$ be the discrete transfer operator associated with the microscopic Hamiltonian on $\mathcal{H}_{\text{phys}}$ for Euclidean time step $\tau_0 > 0$. Then $\hat{T}$ is a strictly positive, ergodic integral operator, and by the Krein-Rutman / Perron-Frobenius theorem, its maximal eigenvalue $\lambda_0 = 1$ corresponds to a unique, strictly positive, non-degenerate ground state $|\Omega\rangle \in \mathcal{H}_{\text{phys}}$ separated from the rest of the spectrum by a strictly positive gap $\Delta = E_1 - E_0 > 0$.
+Let $\mathcal C$ be a closed oriented link path, $\Phi=\sum_{\ell\in\mathcal C}\mathcal A_\ell$ its vector potential circulation and $q=-2e$ in **Gauged Villain Energy and Link Current** <Ref id="25.1.3" label="§25.1.3" />. The fluxoid is $\Phi'=\Phi+\hbar^2\sum_{\ell\in\mathcal C}I_\ell/(q^2J)=n\Phi_0$ for $n=\sum_{\ell\in\mathcal C}m_\ell$ and $\Phi_0=h/(2e)$, with $\Phi=n\Phi_0$ for this same integer exactly when the current sum vanishes.
 
-### 25.1.5.1 Proof: Perron-Frobenius Vacuum Isolation {#25.1.5.1}
-:::tip[**Positivity and Ergodicity of the Gauge Transfer Matrix via Krein-Rutman Bounds**]
+### 25.1.5.1 Proof: Integer Fluxoid Circulation {#25.1.5.1}
+
+:::tip[**Flux and Current Contributions via Telescoping Phase Differences**]
 :::
 
-**I. Integral Kernel Representation of the Transfer Operator**
+**I. Lift and orientation**
 
-For the gauge Hamiltonian (**Microscopic Gauge Hamiltonian** <Ref id="25.1.4" label="§25.1.4" />), let states in the group configuration basis be functions $\psi(\{U_e\}) \in L^2(G^{|E|})$ invariant under vertex gauge transformations (**Local Haar Gauge Projector Idempotence** <Ref id="25.1.2" label="§25.1.2" />). The transfer operator $\hat{T} = \exp(-\tau_0 \hat{H} / \hbar)$ admits an integral kernel representation:
-
-$$
-(\hat{T} \psi)(\{U_e\}) = \int \prod_{e \in E} d\mu(U_e')\, K(\{U_e\}, \{U_e'\})\, \psi(\{U_e'\})
-$$
-
-Under the Trotter-Suzuki product formula, the kernel factors into the product of the free heat kernel on $\mathrm{SU}(3)$ and the magnetic potential weight:
+For a loop $u_0,u_1,\ldots,u_L=u_0$ use one phase representative at each vertex and count each link traversal with its sign. Then
 
 $$
-K(\{U_e\}, \{U_e'\}) = \prod_{e \in E} p_{\tau_0}(U_e, U_e') \exp\left( - \frac{\tau_0 \hbar c}{g_0^2 \ell_0 \hbar} \sum_{p} \left( \mathbb{I} - \frac{1}{3}\operatorname{Re}\operatorname{Tr} U_p \right) \right)
+\sum_{\ell\in\mathcal C}(d\theta)_\ell
+=\sum_{j=0}^{L-1}(\theta_{u_{j+1}}-\theta_{u_j})
+=\theta_{u_L}-\theta_{u_0}=0.
 $$
 
-**II. Peter-Weyl Heat Kernel Spectral Expansion and Positivity**
+Changing the lift by $2\pi k$ shifts $m$ by $dk$ and the integer sum by $k_{u_L}-k_{u_0}=0$. The accumulated phase of the differences $d\theta-2\pi m$ is therefore $-2\pi n$. Similarly the gauge change $A\mapsto A+d\alpha$ contributes zero circulation. If the loop bounds a plaquette surface, summing its oriented curls cancels each interior link once in each direction. The remaining boundary sum is $\sum_{\mathcal C} A_\ell=q\Phi/\hbar$. For a loop surrounding a hole the circulation is defined directly on its links.
 
-On the compact connected Lie group $\mathrm{SU}(3)$, the free heat kernel $p_{\tau_0}(U, U')$ admits an exact Peter-Weyl spectral expansion in terms of group characters:
+**II. Signed charge**
 
-$$
-p_{\tau_0}(U, U') = \sum_{r} d_r \chi_r(U {U'}^\dagger) \exp\left( - \frac{\tau_0 g_0^2 c}{2\ell_0} C_2(r) \right)
-$$
-
-where the summation runs over all irreducible representations $r$ with dimension $d_r = \chi_r(\mathbb{I})$ and character $\chi_r$. Because the Laplace-Beltrami operator generates a strongly continuous, symmetric diffusion semigroup on the connected Riemannian manifold $\mathrm{SU}(3)$, the parabolic maximum principle guarantees that the heat kernel is strictly positive everywhere for all $\tau_0 > 0$:
+Multiplying the current relation by $\hbar/(qJ)$ and summing gives
 
 $$
-p_{\tau_0}(U, U') > 0 \quad \forall U, U' \in \mathrm{SU}(3)
+\begin{aligned}
+\frac{\hbar}{qJ}\sum_{\ell\in\mathcal C}I_\ell
+&=\sum_{\ell\in\mathcal C}[(d\theta)_\ell-A_\ell-2\pi m_\ell]
+=-\frac q\hbar\Phi-2\pi n,\\
+\Phi+\frac{\hbar^2}{q^2J}\sum_{\ell\in\mathcal C}I_\ell
+&=-\frac{2\pi\hbar}{q}n
+=-\frac{h}{-2e}n=n\Phi_0.
+\end{aligned}
 $$
 
-Because the magnetic exponential factor is bounded between $\exp(-2 \tau_0 c / g_0^2 \ell_0) > 0$ and $1$, the full integral kernel satisfies strict positivity:
+The integer sign is tied to the chosen orientation. Reversal negates $\Phi$, every oriented current contribution and $n$, while $\Phi_0>0$ stays fixed.
+
+**III. Pure flux**
+
+Writing the link current as $I_\ell=a^2 j_\ell$ for current density $j_\ell$, the cell calibration gives
 
 $$
-K(\{U_e\}, \{U_e'\}) > 0 \quad \forall \{U_e\}, \{U_e'\}
+\frac{\hbar^2}{q^2J}\sum_{\mathcal C} I_\ell
+=\frac{\hbar^2m^*}{q^2\hbar^2 n_s a}\sum_{\mathcal C}a^2 j_\ell
+=\frac{m^*}{n_s q^2}\sum_{\mathcal C}a j_\ell .
 $$
 
-This strict positivity guarantees that $\hat{T}$ is an ergodic operator that cannot leave any non-trivial proper closed cone invariant.
+The coefficient of the current sum is strictly positive. Thus $\Phi=n\Phi_0$ exactly when $\sum_{\mathcal C} I_\ell=0$. A loop bounding a surface with $dm=0$ throughout has $n=\sum_{\mathcal C}m_\ell=\sum_p(dm)_p=0$ by the same interior-edge cancellation. A nonzero sector requires a defect on a spanning surface or an obstruction to spanning the loop within the vortex-free region.
 
-**III. Application of the Perron-Frobenius / Krein-Rutman Theorem**
+**IV. Global circulation sector**
 
-By the Krein-Rutman theorem (the infinite-dimensional generalization of the Perron-Frobenius theorem for positive operators on Banach spaces), a bounded, strictly positive, compact integral operator possesses a unique leading eigenvalue $\lambda_0 > 0$ that is simple (algebraic and geometric multiplicity equal to one), with a strictly positive eigenfunction:
-
-$$
-\psi_0(\{U_e\}) > 0 \quad \text{almost everywhere}
-$$
-
-Normalizing the zero-point energy such that $\hat{H}|\Omega\rangle = 0$ corresponds to $\lambda_0 = \exp(-0) = 1$. The next largest eigenvalue satisfies $|\lambda_1| < \lambda_0 = 1$. The spectral gap of the Hamiltonian on any finite subgraph evaluates to:
+The integer depends on the global circulation sector. For an integer link field $h_c$ with $dh_c=0$ the simultaneous change $m\mapsto m+h_c$, $A\mapsto A-2\pi h_c$ leaves $v$ unchanged because the two new terms $+2\pi h_c$ and $-2\pi h_c$ cancel. It leaves $dA$ unchanged because $dh_c=0$. If $k_{\mathcal C}=\sum_{\mathcal C}h_c$, then
 
 $$
-\Delta = E_1 - E_0 = - \frac{\hbar}{\tau_0} \ln |\lambda_1| > 0
+n\mapsto n+k_{\mathcal C},\qquad
+\Phi\mapsto\Phi-\frac{2\pi\hbar}{q}k_{\mathcal C}
+=\Phi+\Phi_0 k_{\mathcal C}.
 $$
 
-proving that the vacuum state $|\Omega\rangle$ is strictly non-degenerate and isolated from all orthogonal excitations.
-
-**IV. Conclusion**
-
-The gauge transfer operator is strictly positive and ergodic, guaranteeing a unique, non-degenerate vacuum state separated by a positive spectral gap, establishing Perron-Frobenius vacuum isolation.
+An exact shift $h_c=dk$ has $k_{\mathcal C}=0$ by telescoping. A closed shift with nonzero period changes the real flux and fluxoid by the same number of quanta. A model identifying such configurations retains the local curl and current but requires a choice of representative to assign a winding number on that loop under **Gauged Villain Energy and Link Current** <Ref id="25.1.3" label="§25.1.3" /> in **Discrete London Screening and Integer Fluxoids** <Ref id="25.1.1" label="§25.1.1" />.
 
 Q.E.D.
 
-### 25.1.5.2 Commentary: Physical Significance {#25.1.5.2}
-:::info[**Rigorous Non-Degeneracy of the Gauge Vacuum**]
+### 25.1.5.2 Commentary: Flux and Fluxoid {#25.1.5.2}
+
+:::info[**Current Circulation and the Magnetic Flux Measurement**]
 :::
 
-Within the framework of **Perron-Frobenius Vacuum Isolation** <Ref id="25.1.5" label="§25.1.5" />, the existence of a unique, stable vacuum state is established without resorting to semiclassical approximations or heuristic expansions. In continuous non-Abelian field theory, vacuum structures are often clouded by topological instantons and multiple classical minima that can generate complex theta-vacua or ground-state degeneracies.
+Summing the Villain link-current relation around an arbitrary closed lattice contour $\mathcal{C}$ cancels every continuous phase difference $(d\theta)_\ell$ by telescoping, isolating the exact gauge-invariant fluxoid $\Phi' = \Phi + (\hbar^2/(q^2 J))\sum_{\mathcal{C}} I_\ell = n\Phi_0$ (**Integer Fluxoid Circulation** <Ref id="25.1.5" label="§25.1.5" />). Tracking the negative pair charge $q = -2e$ explicitly keeps the flux quantum $\Phi_0 = h/(2e) > 0$ strictly positive while tying the sign of the integer $n = \sum_{\mathcal{C}} m_\ell$ to contour orientation.
 
-By formulating the Euclidean transfer operator as a strictly positive heat kernel on the compact manifold $\mathrm{SU}(3)$, the Perron-Frobenius theorem rigorously rules out any ground-state degeneracy. The physical vacuum state is strictly positive across the configuration space, preventing spontaneous decay into lower-energy topological configurations. This guarantees that the vacuum configuration of the trivalent causal network serves as an invariant reference state for all subsequent physical excitations.
+Keeping flux $\Phi$ and fluxoid $\Phi'$ strictly distinct resolves how superconductors respond to fractional applied fields. Because the current coefficient $\hbar^2/(q^2 J) = m^*/(n_s q^2)$ is strictly positive, bare magnetic flux equals $n\Phi_0$ if and only if the integrated link current around $\mathcal{C}$ vanishes, a condition met deep inside a thick screened wall where $I_\ell \to 0$, but violated on thin rings where circulating supercurrents make up the difference between fractional magnetic flux (such as $\Phi_0/2$) and the integer quantum $\Phi_0$. Meanwhile, shifting $(m, A) \mapsto (m + h_c, A - 2\pi h_c)$ by a closed integer field $h_c$ ($dh_c = 0$) leaves both $v$ and $dA$ invariant while shifting $\Phi$ and $n$ together, foreshadowing the exact global-twist quotient required for statistical vortex ensembles.
 
 ---
 
-### 25.1.6 Proof: Gauge Hilbert Space Isolation {#25.1.6}
-:::tip[**Synthesis of Gauge Projection and Vacuum Isolation by Spectral Bounds**]
+### 25.1.6 Proof: Discrete London Screening and Integer Fluxoids {#25.1.6}
+
+:::tip[**Magnetic Response and Loop Quantization via One Charged Pair Energy**]
 :::
 
-**I. Integration of Projector and Physical Subspace**
+**I. Pair and lattice inputs**
 
-Under **Local Haar Gauge Projector Idempotence** <Ref id="25.1.2" label="§25.1.2" /> and **Inter-Vertex Projector Commutativity** <Ref id="25.1.3" label="§25.1.3" />, the global projection operator $\mathcal{P}_{\text{gauge}} = \prod_v \hat{P}_v$ projects $\mathcal{H}_{\text{braid}}$ onto the gauge-invariant physical Hilbert space $\mathcal{H}_{\text{phys}}$. The state space decomposes into gauge-singlet loop and ribbon states.
-
-**II. Self-Adjointness and Gauge Commutation**
-
-Under **Microscopic Gauge Hamiltonian** <Ref id="25.1.4" label="§25.1.4" />, the microscopic Hamiltonian $\hat{H}$ is self-adjoint, positive semi-definite ($\hat{H} \ge 0$), and commutes with the gauge projector: $[\hat{H}, \mathcal{P}_{\text{gauge}}] = 0$. Consequently, $\mathcal{H}_{\text{phys}}$ is an invariant subspace of $\hat{H}$.
-
-**III. Isolation and Uniqueness of the Vacuum**
-
-Under **Perron-Frobenius Vacuum Isolation** <Ref id="25.1.5" label="§25.1.5" />, the transfer operator $\hat{T} = \exp(-\tau_0 \hat{H} / \hbar)$ is strictly positive, ensuring that the ground state $|\Omega\rangle \in \mathcal{H}_{\text{phys}}$ satisfying $\hat{H}|\Omega\rangle = 0$ is unique and non-degenerate. Every physical state $|\Psi\rangle \in \mathcal{H}_{\text{phys}}$ orthogonal to $|\Omega\rangle$ satisfies the strict spectral lower bound:
+By **Even Writhe and Singlet Pair Charge** <Ref id="25.1.2" label="§25.1.2" /> the selected pair has $q=-2e$ and positive exchange sign. Assume binding and condensation in this sector and a cubic coarse graining with one fixed-amplitude phase per site. The stipulated energy assigns positive costs $J$ and $\kappa_A$ to phase mismatch and magnetic curl. With the physical calibration of **Gauged Villain Energy and Link Current** <Ref id="25.1.3" label="§25.1.3" />,
 
 $$
-\Delta = \inf_{|\Psi\rangle \in \mathcal{H}_{\text{phys}}, \langle \Psi | \Omega \rangle = 0} \frac{\langle \Psi | \hat{H} | \Psi \rangle}{\langle \Psi | \Psi \rangle} > 0
+\eta_L^2=\frac{J}{\kappa_A}
+=\frac{\mu_{\rm em}n_s(-2e)^2 a^2}{m^*}
+=\frac{4\mu_{\rm em}n_s e^2 a^2}{m^*}>0.
 $$
 
-**IV. Conclusion**
+In particular the sign of $q$ drops out of the screening scale. The sign remains in the conversion from the link field to magnetic flux.
 
-The physical state space $\mathcal{H}_{\text{phys}}$ is invariant under local gauge transformations, and the vacuum $|\Omega\rangle$ is an isolated, non-degenerate ground state separated by a strictly positive spectral gap $\Delta > 0$, proving gauge Hilbert space isolation.
+**II. Stationary magnetic response**
+
+With fixed $m$ the link balance is $d^*dA=\eta_L^2(d\theta-A-2\pi m)$. In the vortex-free planar sector the phase and integer terms have zero curl. By **Planar Screening and Reflected Slab** <Ref id="25.1.4" label="§25.1.4" /> the two roots are $e^{\pm\gamma}$ with $\gamma=2\operatorname{arsinh}(a/(2\lambda_L))>0$. The bounded half-space solution therefore decays by the factor $e^{-\gamma}<1$ per step. For the reflected slab the ratio of the two mode coefficients is fixed by $c_+=e^{-2N\gamma}c_-$. Inserting this relation into the surface value gives
+
+$$
+B_j=B_0\frac{e^{-j\gamma}+e^{-(2N-j)\gamma}}{1+e^{-2N\gamma}}
+=B_0\frac{e^{(N-j)\gamma}+e^{-(N-j)\gamma}}{e^{N\gamma}+e^{-N\gamma}},
+$$
+
+where the second expression multiplies numerator and denominator by $e^{N\gamma}$. It is the stated hyperbolic cosine profile.
+
+**III. Circulation and scope**
+
+For a closed path the current from the same energy has circulation
+$\sum_{\mathcal C} I_\ell=(qJ/\hbar)(-q\Phi/\hbar-2\pi n)$ by **Integer Fluxoid Circulation** <Ref id="25.1.5" label="§25.1.5" />. Multiplication by $\hbar^2/(q^2J)$ gives $-\Phi-2\pi\hbar n/q=-\Phi+n\Phi_0$. Adding $\Phi$ gives the claimed quantized fluxoid. This identity applies also to a contour around a hole where a global winding can persist. The planar decay argument alone imposes no such winding and gives no rate for changing it.
 
 Q.E.D.
+
+### 25.1.6.1 Example: Half a Flux Quantum on a Four-Link Ring {#25.1.6.1}
+
+:::tip[**One Integer Fluxoid via Equal Magnetic and Current Contributions**]
+:::
+
+**I. Oriented phase differences**
+
+Let a four-link ring enclose a hole with prescribed vector potential circulation. Label the sites $0,1,2,3$ in traversal order and join the last site back to zero. Use the phase representatives $(0,3\pi/2,\pi,\pi/2)$ and integer links $(1,0,0,0)$. The four forward differences are
+
+$$
+d\theta=(3\pi/2-0,\ \pi-3\pi/2,\ \pi/2-\pi,\ 0-\pi/2)
+=(3\pi/2,-\pi/2,-\pi/2,-\pi/2).
+$$
+
+Subtracting $2\pi m$ changes the first entry to $3\pi/2-2\pi=-\pi/2$. Hence every corrected difference is $-\pi/2$ and the sum is $-2\pi$. The fluxoid integer is $1+0+0+0=1$ in the convention of **Integer Fluxoid Circulation** <Ref id="25.1.5" label="§25.1.5" />.
+
+**II. Prescribed flux**
+
+Put $A_\ell=-\pi/4$ on each oriented link. The sum of the four link fields is $-\pi$, so with $q=-2e$,
+
+$$
+\Phi=\frac{\hbar}{q}(-\pi)=\frac{\pi\hbar}{2e}
+=\frac{h}{4e}=\frac{\Phi_0}{2}.
+$$
+
+Every mismatch is $v_\ell=-\pi/2-(-\pi/4)=-\pi/4$. The incoming and outgoing currents at each vertex are equal because each link carries $I_\ell=-qJ\pi/(4\hbar)$. This verifies current balance at fixed applied circulation.
+
+**III. Current correction**
+
+The sum of the four currents is $-qJ\pi/\hbar$. Consequently
+
+$$
+\frac{\hbar^2}{q^2J}\sum_{\mathcal C}I_\ell
+=-\frac{\pi\hbar}{q}=\frac{\Phi_0}{2},\qquad
+\Phi'=\frac{\Phi_0}{2}+\frac{\Phi_0}{2}=\Phi_0.
+$$
+
+Changing the prescribed field on each link to $-\pi/2$ makes every mismatch zero. The link sum becomes $-2\pi$ and the magnetic flux becomes $-2\pi\hbar/q=\Phi_0$. Both choices have the same integer links. The imposed circulation changes which fraction of the fluxoid is carried by current.
+
+### 25.1.6.2 Calculation: Discrete London Slab and Flux Unit {#25.1.6.2}
+
+:::note[**Finite-Spacing Screening via a Tridiagonal Boundary Solve**]
+:::
+
+Verification of **Discrete London Screening and Integer Fluxoids** <Ref id="25.1.6" label="§25.1.6" /> is based on the following protocols:
+
+1.  **Initialization:** Use the illustrative niobium parameters $n_s=3.0\times10^{28}\,\mathrm{m}^{-3}$ counting pairs and $m^*=2m_e$ for **Discrete London Screening and Integer Fluxoids** <Ref id="25.1.1" label="§25.1.1" />. The numerical inputs in SI units are $m_e=9.1093837015\times10^{-31}\,\mathrm{kg}$, $\mu_{\rm em}=4\pi\times10^{-7}\,\mathrm{H/m}$, $h=6.62607015\times10^{-34}\,\mathrm{J\,s}$ and $e=1.602176634\times10^{-19}\,\mathrm C$. The resulting depth is a model value for these inputs.
+2.  **Execution:** At $Na=10\lambda_L$ compute $J/\kappa_A$ from the two cell energies. Solve for $B_j/B_0$ with first row $B_0/B_0=1$, interior coefficients $(-1,2+\eta_L^2,-1)$ and reflected last row $(-2,2+\eta_L^2)$. Compute the half-space endpoint at the same spacing and subtract it from the numerical slab endpoint.
+3.  **Metric:** The largest discrepancy from the discrete profile over all nodes must be below $10^{-11}$. The offsets must approach $\operatorname{sech}(10)-e^{-10}$ from above on the four grids. Direct link sums on the example ring must recover the flux and fluxoid in units of $\Phi_0$ within $10^{-14}$.
+
+```python
+# §25.1.6.2  -  Discrete London Slab and Flux Unit
+from math import asinh, cosh, exp, pi, sqrt
+import numpy as np
+from scipy.linalg import solve_banded
+
+e = 1.602176634e-19
+h = 6.62607015e-34
+m_e = 9.1093837015e-31
+mu = 4 * pi * 1e-7
+density = 3.0e28
+mass, q = 2 * m_e, -2 * e
+hbar = h / (2 * pi)
+length = sqrt(mass / (mu * density * q**2))
+flux_unit = h / (2 * e)
+limit = 1 / cosh(10) - exp(-10)
+print("§25.1.6.2 Discrete London Slab and Flux Unit")
+print(f"lambda_L (nm) = {1e9 * length:.7f}")
+print(f"Phi_0 (Wb) = {flux_unit:.10e}")
+print(f"continuum endpoint offset = {limit:.10e}")
+print("N      N*gamma       slab end          half end          offset")
+previous = 1.0
+for N in (50, 100, 500, 1000):
+    a = 10 * length / N
+    J = hbar**2 * density * a / mass
+    kappa = hbar**2 / (mu * q**2 * a)
+    eta2 = J / kappa
+    assert abs(eta2 - (10 / N)**2) < 1e-15
+    bands = np.zeros((3, N + 1))
+    bands[0, 2:] = -1
+    bands[1, 0] = 1
+    bands[1, 1:] = 2 + eta2
+    bands[2, :N] = -1
+    bands[2, N - 1] = -2
+    rhs = np.zeros(N + 1)
+    rhs[0] = 1
+    field = solve_banded((1, 1), bands, rhs)
+    gamma = 2 * asinh(a / (2 * length))
+    u = N * gamma
+    profile = np.cosh((N - np.arange(N + 1)) * gamma) / cosh(u)
+    assert np.max(abs(field - profile)) < 1e-11
+    half = exp(-u)
+    offset = field[-1] - half
+    assert 0 < offset - limit < previous
+    previous = offset - limit
+    print(f"{N:4d}   {u:.8f}    {field[-1]:.10e}  {half:.10e}  {offset:.10e}")
+
+theta = np.array([0, 1.5, 1, 0.5]) * pi
+m = np.array([1, 0, 0, 0])
+A = np.full(4, -pi / 4)
+v = np.roll(theta, -1) - theta - A - 2 * pi * m
+current = q * J * v / hbar
+flux = hbar * A.sum() / q
+correction = hbar**2 * current.sum() / (q**2 * J)
+assert abs(flux / flux_unit - 0.5) < 1e-14
+assert abs((flux + correction) / flux_unit - m.sum()) < 1e-14
+print(f"loop flux and fluxoid (Phi_0) = {flux/flux_unit:.6f} "
+      f"{(flux + correction)/flux_unit:.6f}")
+print("status: pass")
+```
+
+**Simulation Results:**
+```text
+§25.1.6.2 Discrete London Slab and Flux Unit
+lambda_L (nm) = 21.6946949
+Phi_0 (Wb) = 2.0678338485e-15
+continuum endpoint offset = 4.5399929575e-05
+N      N*gamma       slab end          half end          offset
+  50   9.98340789    9.2318988521e-05  4.6159494359e-05  4.6159494162e-05
+ 100   9.99583801    9.1178554607e-05  4.5589277398e-05  4.5589277209e-05
+ 500   9.99983334    9.0814993228e-05  4.5407496707e-05  4.5407496520e-05
+1000   9.99995833    9.0803642701e-05  4.5401821444e-05  4.5401821256e-05
+loop flux and fluxoid (Phi_0) = 0.500000 1.000000
+status: pass
+```
 
 ---
 
 ### 25.1.Z Implications and Synthesis {#25.1.Z}
-:::note[**Synthesis of Section 25.1**]
+
+:::note[**Charged Pair Stiffness, Discrete Screening, and Fluxoid Quantization Synthesis**]
 :::
 
-The derivations established across **Gauge Hilbert Space Isolation** <Ref id="25.1.1" label="§25.1.1" /> secure the algebraic and operator foundations of non-Abelian gauge theory within Quantum Braid Dynamics. By representing gauge transformations as local Lie group actions on trivalent vertices, physical state spaces are isolated via exact group averaging without requiring unphysical ghost fields or ad-hoc gauge-fixing choices.
+Formulating paired fermion braids as a fixed-amplitude condensate governed by one **3D** Lattice Gauged Villain Hamiltonian derives discrete London screening and integer fluxoid quantization from a single gauge-invariant energy functional (**Discrete London Screening and Integer Fluxoids** <Ref id="25.1.1" label="§25.1.1" />). Grounding the carrier sector in Chapter 7's exchange statistics and writhe operator fixes pair writhe $-6$, charge $q = -2e$, spin-singlet selection ($S = 0$), and bosonic **4**-transposition exchange parity $+1$, while isolating pairing and condensation stiffness as explicit physical inputs (**Even Writhe and Singlet Pair Charge** <Ref id="25.1.2" label="§25.1.2" />). Varying the cell-calibrated Villain energy ($J = \hbar^2 n_s a / m^*$, $\kappa_A = \hbar^2 / (\mu_{\mathrm{em}} q^2 a)$) establishes exact vertex-gauge and integer-lift invariance alongside the stationary link balance $(\eta_L^2\,\mathrm{Id} + d^*d)A = \eta_L^2(d\theta - 2\pi m)$ (**Gauged Villain Energy and Link Current** <Ref id="25.1.3" label="§25.1.3" />).
 
-The mathematical structure rests upon four atomic pillars. Under **Local Haar Gauge Projector Idempotence** <Ref id="25.1.2" label="§25.1.2" /> and **Inter-Vertex Projector Commutativity** <Ref id="25.1.3" label="§25.1.3" />, local Haar averaging operators commute across all graph vertices through the duality of regular representations, forming a global projector onto color-singlet states. Under **Microscopic Gauge Hamiltonian** <Ref id="25.1.4" label="§25.1.4" />, the canonical Hamiltonian combines electric flux, magnetic plaquette holonomies, and ribbon torsion into a positive self-adjoint operator $\hat{H} \ge 0$. Under **Perron-Frobenius Vacuum Isolation** <Ref id="25.1.5" label="§25.1.5" />, heat kernel positivity guarantees that the vacuum $|\Omega\rangle$ is unique and non-degenerate.
+Solving the vortex-free plaquette recurrence on both a half-space and a reflected slab yields exact exponential decay $e^{-j\gamma}$ and hyperbolic profile $\cosh((N-j)\gamma)/\cosh(N\gamma)$ with $\gamma = 2\operatorname{arsinh}(a/(2\lambda_L))$, reconstructed explicitly on underlying transverse links and verified numerically for illustrative niobium parameters ($\lambda_L = 21.6946949\,\mathrm{nm}$, finite-depth offset converging to $\operatorname{sech}(10) - e^{-10} = 4.5399929575 \times 10^{-5}$) (**Planar Screening and Reflected Slab** <Ref id="25.1.4" label="§25.1.4" />). Summing the same link-current identity around any closed contour cancels continuous phase differences to give $\Phi' = \Phi + (\hbar^2/(q^2 J))\sum_{\mathcal{C}} I_\ell = n\Phi_0$ ($\Phi_0 = 2.0678338485 \times 10^{-15}\,\mathrm{Wb}$), separating pure-flux quantization cleanly from current-bearing rings such as the half-quantum **4**-link example (**Integer Fluxoid Circulation** <Ref id="25.1.5" label="§25.1.5" />).
 
-Having established an isolated physical gauge Hilbert space with a rigorously non-degenerate vacuum state, the monograph turns in the subsequent section to the derivation of the mass gap. There, the topological crossing minimality of trivalent ribbon knots is combined with gauge-invariant flux energy bounds to prove that all non-vacuum excitations are separated from $|\Omega\rangle$ by an insurmountable energy floor.
+These static results hold in the vortex-free sector ($dm = 0$) at fixed integer winding, leaving open how thermal fluctuations excite closed vortex loops ($dm \neq 0$) across a three-dimensional periodic condensate. Quotienting the global closed-shift symmetry $(m, A) \mapsto (m + h_c, A - 2\pi h_c)$ exposes the exact dual Yukawa integer-curl ensemble and establishes an unconditional relative-weight Peierls bound on spanning vortex clusters in the following section.
 
 ---
 
-## 25.2 Trefoil Minimality & The Yang-Mills Mass Gap {#25.2}
+## 25.2 Integer Curls and Relative Gibbs Weights {#25.2}
 
-The origin of the mass gap in four-dimensional non-Abelian gauge theory is among the most profound unresolved questions in mathematical physics. In classical Yang-Mills theory, the Lagrangian is scale-invariant and contains no dimensionful mass parameters. However, in physical strong interactions, gluons do not propagate as massless long-range particles; instead, the physical spectrum begins with massive color-singlet glueballs, producing an energy gap between the vacuum state and the lowest physical excitation.
+Static screening and fluxoid quantization describe a condensate frozen inside a single vortex-free sector ($dm = 0$), yet at any finite temperature $\beta^{-1} > 0$ thermal fluctuations continuously excite closed vortex loops ($dm \neq 0$) across the three-dimensional lattice. These loops interact through long-range screened gauge couplings and proliferate entropically across arbitrary spatial paths. Determining whether macroscopic superconductivity survives thermal disorder requires controlling the exact equilibrium probability of large connected vortex clusters, not merely in isolation, but immersed inside an arbitrary fluctuating sea of ambient thermal loops.
 
-In continuous quantum field theory, the generation of this gap is traditionally attributed to dimensional transmutation, wherein quantum loop corrections break scale invariance and introduce a dynamic scale. Yet, establishing that this mechanism yields a mathematically rigorous spectral lower bound in four dimensions without ultraviolet divergences has resisted analytic proof. The difficulty stems from the infinite number of degrees of freedom at arbitrarily short distances, which allow arbitrarily low-energy long-wavelength configurations unless non-perturbative confinement is assumed a priori.
+Two common shortcuts fall short of a rigorous statistical bound. Evaluating a single isolated loop's energy ignores the entropic proliferation of ambient background vortices that can screen or surround it, so a bare total-energy lower bound cannot by itself bound relative Gibbs weights. Equally, constraining a periodic integer curl $v = dm$ introduces global zero-flux conservation across every lattice plane: a prescribed winding line cannot be erased in isolation without violating exactness, invalidating naive single-contour Peierls deletions that keep the exterior background frozen.
 
-Quantum Braid Dynamics resolves the mass gap problem by identifying gauge fields with topological ribbon structures embedded in the discrete causal graph. In this geometric formulation, physical excitations decompose into two distinct gauge-invariant sectors: localized planar plaquette flux loops and non-local topological knots formed by braided trivalent ribbons. Because knot theory establishes a strict lower bound on the crossing number of non-trivial knots and lattice gauge invariance enforces a discrete Casimir threshold for plaquette fluxes, both sectors possess strictly positive spectral floors, guaranteeing the Yang-Mills mass gap.
+We resolve both obstacles inside the exact equilibrium ensemble of the Gauged Villain model. Quotienting the free global twist $(m, A) \mapsto (m + h, A - 2\pi h)$ and integrating out all real link fluctuations maps the partition function onto exact integer curls weighted by the massive Yukawa Green operator $G = 4\pi^2 J(\Delta + \eta_L^2\,\mathrm{Id})^{-1}$. Combining Schur-complement inversion with orthogonal projection and Poisson summation on the translated lattice of admissible completions proves the unconditional cylinder bound $\Pr(v_S = a) \le e^{-b\|a\|_2^2}$ ($b = 2\pi^2\beta J/(12 + \eta_L^2)$), and pairing it with lexicographic Euler-circuit counting of connected supports certifies exponential tail suppression $\Pr(|\mathcal{C}_o| \ge d_0) \le q^{d_0}/(1 - q)$ whenever $q = 36\sum_{k \neq 0} e^{-bk^2} < 1$.
 
 ---
 
-### 25.2.1 Theorem: Topological Yang-Mills Mass Gap {#25.2.1}
-:::info[**Topological Yang-Mills Mass Gap from Trefoil Minimality**]
+### 25.2.1 Theorem: Dual Yukawa Reduction and Peierls Bound {#25.2.1}
+
+:::info[**Dual Yukawa Reduction and Three-Dimensional Peierls Bound via Relative Gibbs Weights**]
 :::
 
-Let $\mathcal{H}_{\text{phys}}$ be the gauge-invariant Hilbert space of trivalent ribbon networks with fundamental lattice scale $\ell_0$ and effective non-perturbative ribbon coupling $\kappa_{\text{eff}} > 0$. Then every gauge-invariant non-vacuum excitation $|\Psi\rangle \in \mathcal{H}_{\text{phys}}$ orthogonal to the vacuum state $|\Omega\rangle$ satisfies the strict spectral lower bound:
+Let the cubic model of **Gauged Villain Energy and Link Current** <Ref id="25.1.3" label="§25.1.3" /> have periodic lengths $N_x,N_y,N_z\ge3$, inverse temperature $\beta>0$, $J,\kappa_A>0$ and $\eta_L^2=J/\kappa_A$. Assume a fixed phase gauge, Lebesgue integration over all real link modes including the mean, and one representative per integer class under $(m,A)\mapsto(m+h,A-2\pi h)$ with $dh=0$. With $\Delta$ the positive componentwise lattice Laplacian, the Gibbs law of $v=dm\in\mathcal L=\operatorname{im}_{\mathbb Z}d$ and the tail bound for the number of occupied edges in the component $\mathcal C_o$ at a fixed dual vertex $o$ satisfy the following relations for every integer $d_0\ge1$.
 
 $$
-\Delta_{\text{YM}} = \inf_{|\Psi\rangle \in \mathcal{H}_{\text{phys}}, \langle\Psi|\Omega\rangle = 0} \frac{\langle\Psi|\hat{H}|\Psi\rangle}{\langle\Psi|\Psi\rangle} \ge \min\left( \kappa_{\text{pl}}, 3 \kappa_{\text{eff}} \right) \frac{\hbar c}{\ell_0} > 0
+\begin{aligned}
+G&=4\pi^2J(\Delta+\eta_L^2\,\mathrm{Id})^{-1},&
+\Pr(v)&=Z^{-1}\exp(-\beta v^T Gv/2),\\
+\varepsilon_v&=\frac{2\pi^2J}{12+\eta_L^2},&
+b&=\beta\varepsilon_v,\qquad
+q=36\sum_{k\in\mathbb Z\setminus\{0\}}e^{-bk^2},\\
+q<1&\quad\Longrightarrow\quad
+\Pr(|\mathcal C_o|\ge d_0)\le\frac{q^{d_0}}{1-q}.
+\end{aligned}
 $$
-
-constituting the non-perturbative Yang-Mills mass gap, which dynamically transmutes to the hadronic glueball scale $\Lambda_{\text{YM}} \approx 1.7\text{ GeV}$ under Callan-Symanzik renormalization flow.
 
 ### 25.2.1.1 Commentary: Argument Outline {#25.2.1.1}
-:::tip[**Structure of the Topological Yang-Mills Mass Gap Argument via Trefoil Crossing Minimality and Flux Energy Quantization**]
+
+:::tip[**Structure of the Peierls Argument via Gauge Reduction, Gaussian Comparison and Connected Supports**]
 :::
 
-The proof proceeds by construction, establishing that non-trivial topological gauge excitations require at least three ribbon crossings, each carrying a bounded discrete energy, through the following lemmas:
+The proof proceeds by construction. Integrating the real field gives a quadratic energy on exact integer curls. Prescribing several edge values leaves an affine set of possible completions. A Gaussian comparison controls their total weight relative to the unrestricted partition function. Counting the connected supports and then their nonzero integer values gives **Dual Yukawa Reduction and Peierls Bound** <Ref id="25.2.1" label="§25.2.1" />.
 
 ```text
-• 24.2.1 Theorem Topological Yang-Mills Mass Gap  [by construction]
+• 25.2.1 Theorem Dual Yukawa Reduction and Peierls Bound  [by construction]
 │
-├── 24.2.2 Lemma: Trefoil Crossing Minimality
-│   ├── 24.2.2.1 Proof: Trefoil Crossing Minimality
-│   └── 24.2.2.2 Commentary: Physical Significance
+├── 25.2.2 Lemma: Free-Twist Quotient and Gaussian Reduction
+│   ├── 25.2.2.1 Proof: Free-Twist Quotient and Gaussian Reduction
+│   └── 25.2.2.2 Commentary: Twist and Vorticity
 │
-├── 24.2.3 Lemma: Ribbon Crossing Energy Lower Bound
-│   ├── 24.2.3.1 Proof: Ribbon Crossing Energy Lower Bound
-│   └── 24.2.3.2 Commentary: Physical Significance
+├── 25.2.3 Lemma: Translated-Lattice Cylinder Bound
+│   ├── 25.2.3.1 Proof: Translated-Lattice Cylinder Bound
+│   └── 25.2.3.2 Commentary: Admissible Backgrounds
 │
-├── 24.2.4 Lemma: Topological Crossing Interaction
-│   ├── 24.2.4.1 Proof: Topological Crossing Interaction
-│   └── 24.2.4.2 Commentary: Physical Significance
+├── 25.2.4 Lemma: Euler Circuits and Rooted Component Tails
+│   ├── 25.2.4.1 Proof: Euler Circuits and Rooted Component Tails
+│   └── 25.2.4.2 Commentary: Rooted and Global Events
 │
-├── 24.2.5 Lemma: Planar Plaquette Flux Spectral Gap
-│   ├── 24.2.5.1 Proof: Planar Plaquette Flux Spectral Gap
-│   └── 24.2.5.2 Commentary: Physical Significance
-│
-└── 24.2.6 Proof: Topological Yang-Mills Mass Gap
-    └── 24.2.6.1 Calculation: Transfer Matrix Gap and Trefoil Minimality
+└── 25.2.5 Proof: Dual Yukawa Reduction and Peierls Bound
+    ├── 25.2.5.1 Example: Two Compensating Winding Loops
+    └── 25.2.5.2 Calculation: Four-Loop Relative Gibbs Weights
 ```
 
 ---
 
-### 25.2.2 Lemma: Trefoil Crossing Minimality {#25.2.2}
-:::info[**Trefoil Crossing Minimality by Knot Classification**]
+### 25.2.2 Lemma: Free-Twist Quotient and Gaussian Reduction {#25.2.2}
+
+:::info[**Integer Curl Weights via Integration of the Noncompact Link Field**]
 :::
 
-Let $K \subset S^3$ be a closed knotted loop formed by a ribbon cycle in the trivalent causal network $\mathcal{G}$. If $K$ is non-trivial (not ambient isotopic to the unknot), then its crossing number $C(K)$ satisfies:
+Let $D$ denote the link-to-plaquette curl $d$ on the periodic lattice of **Dual Yukawa Reduction and Peierls Bound** <Ref id="25.2.1" label="§25.2.1" />. At free twist the integer classes are indexed by $v=Dm$ and their integrated weights are
 
 $$
-C(K) \ge 3
+\left(\frac{2\pi}{\beta}\right)^{3N/2}
+\frac{\exp(-\beta v^T G v/2)}{\sqrt{\det K}},\qquad
+N=N_xN_yN_z,\qquad
+K=J\,\mathrm{Id}+\kappa_A D^*D .
 $$
 
-with the minimum $C_{\min} = 3$ achieved uniquely by the trefoil knot $3_1$.
+### 25.2.2.1 Proof: Free-Twist Quotient and Gaussian Reduction {#25.2.2.1}
 
-### 25.2.2.1 Proof: Trefoil Crossing Minimality {#25.2.2.1}
-:::tip[**Reidemeister Invariance of Crossing Number via Knot Theory**]
+:::tip[**Massive Lattice Green Operator via Completion of the Link Square**]
 :::
 
-**I. Knot Projections and Crossing Minimization**
+**I. Representatives and measure**
 
-Let $D_K$ be a regular projection of the closed knotted ribbon loop $K$ onto a 2-sphere with crossing set $\mathcal{C}(D_K)$. The mass-gap argument (**Topological Yang-Mills Mass Gap** <Ref id="25.2.1" label="§25.2.1" />) assigns an interaction to ribbon crossings (**Topological Crossing Interaction** <Ref id="25.2.4" label="§25.2.4" />). The minimal crossing number $C(K)$ is defined by minimizing over all regular projections under ambient isotopy: $C(K) = \min_{D} |\mathcal{C}(D)|$.
+At each site $u$ write $\partial_i f(u)=f(u+\hat i)-f(u)$ with cyclic indexing. There are $N$ sites, three positive links per site and three oriented plaquettes per site, ordered as $yz,zx,xy$. A positive $yz$ plaquette carries the dual $x$ edge through its center, and cyclic permutation fixes the other two orientations. Use the Euclidean sum over these representatives for each inner product. Here $v$ denotes integer vorticity, distinct from the real phase mismatch in the link-current calculation.
 
-**II. Exhaustion of Low Crossing Numbers**
-
-To establish the lower bound, all regular projection diagrams with crossing numbers below three are systematically classified:
-1. **Zero Crossings ($C = 0$):** A diagram with zero crossings contains no self-intersections, forming a simple closed planar Jordan curve. By the Jordan-Schoenflies theorem, this curve is ambient isotopic to the unknot $0_1$.
-2. **One Crossing ($C = 1$):** A single crossing in an orientable projection contains an isolated loop that can be removed by a single Reidemeister move of type I, reducing the diagram to zero crossings (the unknot).
-3. **Two Crossings ($C = 2$):** A diagram with two crossings either consists of two disconnected loops or a single connected curve with two alternating or non-alternating crossings. In all topological arrangements, the crossings can be eliminated by Reidemeister moves of type I and II, reducing the diagram to the unknot.
-
-**III. Non-Triviality of the Trefoil Knot ($C = 3$)**
-
-The standard regular diagram of the trefoil knot $3_1$ contains three alternating crossings with uniform orientation ($w = -3$ in left-handed convention). The Kauffman bracket polynomial $\langle K \rangle$ evaluates diagrammatic crossings via the skein relation $\langle L \rangle = A \langle L_0 \rangle + A^{-1} \langle L_\infty \rangle$, where $\langle L \sqcup \bigcirc \rangle = (-A^2 - A^{-2}) \langle L \rangle$ and $\langle \bigcirc \rangle = 1$. Evaluating the state-sum over all $2^3 = 8$ binary smoothing assignments $s \in \{0, 1\}^3$:
+With real phase lifts the vertex gauge change $\alpha=-\theta$ sends the phase to zero and $A$ to $A-d\theta$. The plaquette field is unchanged since $D d\theta=0$. Relabel the transformed field $A$. The energy is now
 
 $$
-\langle 3_1 \rangle = \sum_{s \in \{0, 1\}^3} A^{\sigma(s)} (-A^2 - A^{-2})^{|s|-1}
+H_m(A)=\frac J2\|A+2\pi m\|^2+\frac{\kappa_A}{2}\|DA\|^2 .
 $$
 
-where $\sigma(s) = n_0(s) - n_1(s)$ and $|s|$ denotes the number of disjoint planar circles resulting from smoothing assignment $s$. The state decomposition yields:
-1. One state $(0,0,0)$ with 3 type-0 smoothings yielding $|s| = 2$ circles: $A^3 (-A^2 - A^{-2}) = -A^5 - A$.
-2. Three states with two 0-smoothings and one 1-smoothing yielding $|s| = 1$ circle: $3 \times A^{2-1} (-A^2 - A^{-2})^0 = 3A$.
-3. Three states with one 0-smoothing and two 1-smoothings yielding $|s| = 2$ circles: $3 \times A^{1-2} (-A^2 - A^{-2}) = -3A - 3A^{-3}$.
-4. One state $(1,1,1)$ with 3 type-1 smoothings yielding $|s| = 1$ circle: $A^{-3} (-A^2 - A^{-2})^0 = A^{-3}$.
+For $m'=m+h$ and $A'=A-2\pi h$, the sum $A'+2\pi m'=A+2\pi m$ and $DA'=DA-2\pi Dh$. Thus $Dh=0$ preserves the energy and translation preserves Lebesgue measure. Conversely $Dm'=Dm$ implies $D(m'-m)=0$, so the integer fields differ by an allowed shift. For each attainable curl choose one $m$ and integrate over its entire real $A$ space. Every orbit with that curl meets this slice once since a shift fixing $m$ has $h=0$. This implements counting measure on the curl classes and Lebesgue measure on the remaining $3\cdot N$ real coordinates.
 
-Summing all eight contributions yields the unnormalized bracket:
+**II. Link integration**
+
+Writing $K$ as in the statement yields $w^TKw=J\|w\|^2+\kappa_A\|Dw\|^2\ge J\|w\|^2$ for all real link fields $w$. In particular $K$ is invertible even on constant links. Put $A_*=-2\pi J K^{-1}m$. Expansion of the two squares gives
 
 $$
-\langle 3_1 \rangle = (-A^5 - A) + 3A - 3A - 3A^{-3} + A^{-3} = -A^5 - A^{-3}
+\begin{aligned}
+H_m(A)
+&=\tfrac12 A^T K A+2\pi J A^Tm+2\pi^2Jm^Tm\\
+&=\tfrac12(A-A_*)^TK(A-A_*)
++2\pi^2Jm^T(\mathrm{Id}-JK^{-1})m,
+\end{aligned}
 $$
 
-Accounting for the writhe factor $(-A^3)^{-w} = (-A^3)^3 = -A^9$, the normalized Jones polynomial $V_{3_1}(t) = (-A^3)^{-w} \langle 3_1 \rangle |_{A = t^{-1/4}}$ evaluates to:
+since $KA_*=-2\pi Jm$ and $A_*^TKA_*/2=2\pi^2J^2m^TK^{-1}m$. To express the second term in curl variables, put $\alpha=\eta_L^2=J/\kappa_A$ and expand
 
 $$
-V_{3_1}(t) = -t^4 + t^3 + t^{-1} \neq V_{0_1}(t) = 1
+\begin{aligned}
+\mathrm{Id}-JK^{-1}
+&=D^*D(\alpha\,\mathrm{Id}+D^*D)^{-1},\\
+(\alpha\,\mathrm{Id}+DD^*)D
+&=\alpha D+DD^*D=D(\alpha\,\mathrm{Id}+D^*D).
+\end{aligned}
 $$
 
-Because the Kauffman bracket and Jones polynomial are topological invariants under all three Reidemeister moves, $V_{3_1}(t) \neq 1$ proves that the trefoil knot cannot be reduced to the unknot by any sequence of ambient isotopies. Consequently, no non-trivial knot can have fewer than three crossings.
+Multiplying the second line on the left and right by the respective inverses moves $D$ through the inverse in the first line. The minimum energy therefore equals
+$2\pi^2J(Dm)^T(\alpha\,\mathrm{Id}+DD^*)^{-1}(Dm)$.
+In orthonormal coordinates along eigenvectors of $K$ the centered Gaussian integral factors. For eigenvalues $\lambda_i>0$ the product is
 
-**IV. Conclusion**
+$$
+\prod_{i=1}^{3N}\int_{\mathbb R}e^{-\beta\lambda_i t^2/2}\,\mathrm{d}t
+=\prod_{i=1}^{3N}\sqrt{\frac{2\pi}{\beta\lambda_i}}
+=\frac{(2\pi/\beta)^{3N/2}}{\sqrt{\det K}}.
+$$
 
-Every non-trivial knot satisfies $C(K) \ge 3$, establishing trefoil crossing minimality.
+Translation by $A_*$ changes no integration limits. This common factor cancels in the normalized measure.
+
+**III. Curl subspace and spectrum**
+
+Write $v_{ij}=\partial_i m_j-\partial_j m_i$, with $v_{ji}=-v_{ij}$ and $v_{ii}=0$. The sum $\partial_x v_{yz}+\partial_y v_{zx}+\partial_z v_{xy}$ vanishes because each mixed derivative occurs once with each sign and periodic translations commute. This is zero divergence on the dual lattice. For example the sum of $v_{yz}$ at fixed $x$ is
+
+$$
+\sum_z\sum_y[m_z(x,y+1,z)-m_z(x,y,z)]
+-\sum_y\sum_z[m_y(x,y,z+1)-m_y(x,y,z)]=0
+$$
+
+by cyclic reindexing of each inner sum. The same cancellation in the $zx$ and $xy$ planes gives zero net flux in all directions. A straight unit loop winding once along $x$ crosses each $yz$ plane once with the same sign. It has zero divergence but cannot occur alone as $Dm$.
+
+Cyclic reindexing also gives $\partial_i^* f(u)=f(u-\hat i)-f(u)$. In the inner product with $Dm$ the coefficient of $m_j$ is $\sum_k\partial_k^*v_{kj}$, using antisymmetry to include both orientations. Hence for $v=Dm$,
+
+$$
+\begin{aligned}
+(DD^*v)_{ij}
+&=\sum_k\partial_k^*(\partial_i v_{kj}-\partial_j v_{ki})\\
+&=\sum_k\partial_k^*(\partial_i\partial_k m_j-\partial_j\partial_k m_i
+-\partial_i\partial_j m_k+\partial_j\partial_i m_k)\\
+&=\sum_k\partial_k^*\partial_k v_{ij}=(\Delta v)_{ij}.
+\end{aligned}
+$$
+
+The real curl space is invariant under $\Delta$ by this identity. On that space both shifted operators coincide and have eigenvalues at least $\alpha>0$, so their restricted inverses coincide. Thus the minimum is $v^T G v/2$ for the stated $G$ on the full plaquette space.
+
+For any real component $f$ the inequality $(a-b)^2\le2a^2+2b^2$ gives
+
+$$
+\|\partial_i f\|^2\le2\sum_u f(u+\hat i)^2+2\sum_u f(u)^2=4\|f\|^2.
+$$
+
+Summing over three axes and all components yields $0\le w^T\Delta w\le12\|w\|^2$. In an eigenbasis of $\Delta$ each eigenvalue $\delta$ of $\Delta$ contributes $4\pi^2J/(\alpha+\delta)\ge 4\pi^2J/(\alpha+12)$ to $G$. Therefore $v^T G v/2\ge\varepsilon_v\|v\|^2$. The zero curl has weight one after removing the common determinant, and
+
+$$
+1\le Z=\sum_{v\in\mathcal L}e^{-\beta v^T G v/2}
+\le\left(1+2\sum_{k=1}^\infty e^{-bk^2}\right)^{3N}
+\le\left(1+\frac{2e^{-b}}{1-e^{-b}}\right)^{3N}<\infty,
+$$
+
+where $k^2\ge k$ for positive integers. This proves normalizability for every $\beta>0$.
+
+**IV. Fixed mean comparison**
+
+Write $\bar A_i=N^{-1}\sum_u A_i(u)$ and use the same convention for $\bar m_i$. Splitting each field into constant and zero-mean parts eliminates the cross term because the fluctuations sum to zero. Constants have zero curl. The mean contribution is therefore $JN\|\bar A+2\pi\bar m\|^2/2$. Its free minimum is zero at $\bar A=-2\pi\bar m$. Fixing $\bar A=0$ instead adds $2\pi^2JN\|\bar m\|^2$ to the minimum of the fluctuation energy.
+
+A sheet of $x$ links at one $x$ coordinate has $m_x=1$ on that plane, $m_x=0$ elsewhere and $m_y=m_z=0$. Its transverse differences vanish, so $Dm=0$, while $\bar m_x=N_yN_z/N=1/N_x$. At fixed zero mean its energy exceeds the empty sheet minimum by
+
+$$
+2\pi^2JN/N_x^2=2\pi^2J N_yN_z/N_x>0.
+$$
+
+The free-twist quotient identifies those two integer fields from **Gauged Villain Energy and Link Current** <Ref id="25.1.3" label="§25.1.3" />. It retains no record of which sheet was traversed inside **Dual Yukawa Reduction and Peierls Bound** <Ref id="25.2.1" label="§25.2.1" />.
 
 Q.E.D.
 
-### 25.2.2.2 Commentary: Physical Significance {#25.2.2.2}
-:::info[**Topological Origin of the Yang-Mills Energy Threshold**]
+### 25.2.2.2 Commentary: Twist and Vorticity {#25.2.2.2}
+
+:::info[**Global Boundary Data and the Integer Curl Ensemble**]
 :::
 
-Within the architecture of **Trefoil Crossing Minimality** <Ref id="25.2.2" label="§25.2.2" />, the origin of the mass gap is traced directly to the discrete topology of three-dimensional space rather than to intricate analytic bounds on functional path integrals. In continuum perturbation theory, gauge fields appear as continuous degrees of freedom that can take arbitrarily small field amplitudes, suggesting that excitations of arbitrarily low energy could exist across smooth background manifolds.
+Separating free global twist from fixed-mean boundary conditions clarifies exactly what physical ensemble the dual Yukawa weight represents (**Free-Twist Quotient and Gaussian Reduction** <Ref id="25.2.2" label="§25.2.2" />). On a periodic **3D** torus, simultaneously shifting $(m, A) \mapsto (m + h, A - 2\pi h)$ by any closed integer field ($Dh = 0$) leaves both the kinetic mismatch $A + 2\pi m$ and the magnetic curl $DA$ invariant while preserving Lebesgue measure. Selecting one integer representative per exact curl class $v = Dm \in \mathcal{L} = \operatorname{im}_{\mathbb{Z}} D$ and integrating over all $3\cdot N$ real link modes, including the spatially uniform mean $\bar{A}$, produces a strictly positive Gaussian determinant independent of $v$ that cancels cleanly from every normalized equilibrium expectation, leaving the pure Yukawa interaction $\exp(-\beta v^T G v / 2)$.
 
-In Quantum Braid Dynamics, physical gauge excitations are bound states of braided ribbon flux tubes. Because the unknot corresponds to the unexcited vacuum state $|\Omega\rangle$, any physical particle excitation must carry non-trivial topological entanglement. The mathematical theorem that no knot exists with one or two crossings creates an insurmountable topological threshold. One cannot construct a fractional crossing: the universe must pay the energy cost of at least three distinct topological crossings to create the simplest non-vacuum excitation, establishing an invariant lower bound for non-Abelian gauge theory.
+Fixing the mean vector potential $\bar{A} = 0$ defines a physically distinct experiment. Because constant link modes carry zero curl, holding $\bar{A} = 0$ retains an extensive harmonic energy penalty $2\pi^2 J N \|\bar{m}\|^2$, costing $2\pi^2 J N_y N_z / N_x > 0$ for a single full plane of $x$-links even though $Dm = 0$ identically. Quotienting that global shift removes the harmonic term cleanly while enforcing exactness on the remaining vorticity ensemble: every admissible configuration $v \in \mathcal{L}$ is divergence-free on the dual lattice with zero net flux across every coordinate plane, automatically excluding lone single-winding lines unless accompanied by compensating return flux.
 
 ---
 
-### 25.2.3 Lemma: Ribbon Crossing Energy Lower Bound {#25.2.3}
-:::info[**Ribbon Crossing Energy Lower Bound via Casimir Strain**]
+### 25.2.3 Lemma: Translated-Lattice Cylinder Bound {#25.2.3}
+
+:::info[**Relative Weight of Prescribed Edge Values via Schur Complements and Poisson Summation**]
 :::
 
-Let $c \in \mathcal{C}$ be a localized ribbon crossing in the trivalent network. Then the localized non-Abelian elastic and gauge energy $\mathcal{E}(c)$ stored in the ribbon curvature and twist at crossing $c$ satisfies the strict inequality:
+Let $S$ be a nonempty set of dual edges, $a\in\mathbb Z^S$ and $M=G^{-1}$ for the full positive operator in **Free-Twist Quotient and Gaussian Reduction** <Ref id="25.2.2" label="§25.2.2" />. The probability of the cylinder event specifying only $v_S=a$ satisfies
 
 $$
-\mathcal{E}(c) \ge \kappa \frac{\hbar c}{\ell_0}
+\Pr(v_S=a)\le
+\exp\left[-\frac{\beta}{2}a^T(M_{SS})^{-1}a\right]
+\Pr(v_S=0)
+\le e^{-b\|a\|_2^2}.
 $$
 
-where $\kappa = \frac{1}{2} C_2(\mathbf{3}) = \frac{2}{3} > 0$ is the dimensionless ribbon Casimir modulus and $\ell_0$ is the fundamental graph link length.
+### 25.2.3.1 Proof: Translated-Lattice Cylinder Bound {#25.2.3.1}
 
-### 25.2.3.1 Proof: Ribbon Crossing Energy Lower Bound {#25.2.3.1}
-:::tip[**Energy Minimization of Braid Excitations via Casimir Holonomy Bounds**]
+:::tip[**Comparison with the Zero Restriction via a Shifted Gaussian Sum**]
 :::
 
-**I. Ribbon Crossing Gauge-Field Representation**
+**I. Admissible completions**
 
-In accordance with **Gauge Hilbert Space Isolation** <Ref id="25.1.1" label="§25.1.1" /> and **Microscopic Gauge Hamiltonian** <Ref id="25.1.4" label="§25.1.4" />, each directed ribbon strand carries a non-Abelian gauge connection $U_e \in \mathrm{SU}(3)$. An over-under ribbon crossing $c$ topologically links two ribbon segments. By the Calugareanu-White-Fuller theorem, the ribbon linking number decomposes into twist and writhe: $Lk = Tw + Wr$. For an isolated crossing of writhe $Wr = \pm 1$, boundary closure requires an integrated framing twist:
+Let $Z_a$ be the sum of the unnormalized curl weights over $v_S=a$. If no completion exists then $Z_a=0$ and the inequalities hold. Otherwise fix a completion $v^0$ and set $\mathcal L_S^0=\{w\in\mathcal L:w_S=0\}$. Each other completion differs from $v^0$ by a member of $\mathcal L_S^0$ since the difference of two integer curls is the curl of the difference. Conversely $v^0+w$ is an admissible completion for every such $w$. With $T=S^c$ the possible complementary coordinates therefore form $v_T^0+\Lambda$, where $\Lambda=\{w_T:w\in\mathcal L_S^0\}$. Restriction to $T$ is injective on this subgroup since all omitted coordinates are zero.
 
-$$
-\Delta \theta = \int_0^{\ell_0} \theta'(s) \, ds = 2\pi Wr = \pm 2\pi
-$$
+**II. Elimination of real complementary coordinates**
 
-**II. Localized Casimir Energy Density**
-
-Under the microscopic Hamiltonian, the energy stored in a localized ribbon crossing receives contributions from the color-electric flux operator $\hat{\mathbf{E}}_c^2 = \sum_{a=1}^8 (\hat{E}_c^a)^2$ and the ribbon twist Casimir operator $\hat{C}_2(c)$:
+For nonempty $T$ write $C=G_{TT}$, $B=G_{TS}$ and $P=G_{SS}$. Extending any nonzero vector on $T$ by zeros on $S$ shows $C$ is positive definite. Put $D_S=P-B^TC^{-1}B$. Expansion gives
 
 $$
-\hat{H}_{\text{cross}}(c) = \frac{g_0^2 \hbar c}{2\ell_0} \hat{\mathbf{E}}_c^2 + \frac{\kappa \hbar c}{2\ell_0} \hat{C}_2(c)
+\begin{aligned}
+(a,y)^TG(a,y)
+&=a^T P a+2y^T B a+y^T C y\\
+&=a^TD_S a+(y+C^{-1}Ba)^TC(y+C^{-1}Ba),
+\end{aligned}
 $$
 
-Because the framing twist $\Delta \theta = \pm 2\pi$ injects non-Abelian color flux along the ribbon edge, the holonomy $U(c) = \mathcal{P}\exp\left( i \oint A_a T^a dx \right)$ transforms in the fundamental representation $\mathbf{3}$ of $\mathrm{SU}(3)$. The quadratic Casimir operator acting on the fundamental representation evaluates to:
+because the last square contributes $a^TB^TC^{-1}Ba$ in addition to the $y$ terms. To identify $D_S$, solve $G(u,w)=(z,0)$. The lower row $Bu+Cw=0$ gives $w=-C^{-1}Bu$, and the upper row then gives $D_S u=z$. The minimum at $y=-C^{-1}Ba$ in the displayed identity is positive for $a\ne0$, so $D_S$ is invertible. Since also $u=M_{SS}z$, one has $M_{SS}=D_S^{-1}$.
+
+Writing $\|y\|_C^2=y^T C y$ and $t=v_T^0+C^{-1}Ba$, the sum becomes
 
 $$
-\hat{\mathbf{E}}_c^2 |\mathbf{3}\rangle = C_2(\mathbf{3}) |\mathbf{3}\rangle = \frac{N^2 - 1}{2N}\Bigg|_{N=3} |\mathbf{3}\rangle = \frac{8}{6} |\mathbf{3}\rangle = \frac{4}{3} |\mathbf{3}\rangle
+Z_a=e^{-\beta a^TD_S a/2}\sum_{w\in\Lambda}e^{-\beta\|w+t\|_C^2/2},\qquad
+Z_0=\sum_{w\in\Lambda}e^{-\beta\|w\|_C^2/2}.
 $$
 
-The ribbon elastic twist energy density is $\frac{1}{2} K (\theta')^2$. Over a crossing segment of length $\ell_0$ with twist $\Delta \theta = 2\pi$, the strain operator eigenvalue matches the Casimir charge $\hat{C}_2(c) = C_2(\mathbf{3}) = 4/3$, yielding the effective ribbon Casimir modulus $\kappa = \frac{1}{2} C_2(\mathbf{3}) = \frac{2}{3}$.
+Here $Z_0$ refers to the zero restriction on $S$, allowing all its admissible backgrounds. If $T$ is empty, there is only one completion, $D_S=G=(M_{SS})^{-1}$ and $Z_a=e^{-\beta a^TD_S a/2}$, $Z_0=1$.
 
-**III. Variational Lower Bound**
+**III. Projection to the lattice span**
 
-Evaluating the ground-state expectation value of $\hat{H}_{\text{cross}}(c)$ within the sector carrying a localized topological crossing:
+For $\Lambda=\{0\}$ the shifted sum is $e^{-\beta\|t\|_C^2/2}\le1$. Otherwise, as a subgroup of $\mathbb Z^{|T|}$, $\Lambda$ has an integer basis of rank $r>0$. Collect the basis columns in $U$. Their real independence follows from rational row reduction of the integer matrix, since a nontrivial kernel would contain a nonzero rational vector and clearing denominators would contradict integer independence. Thus $B_0=U^TCU$ is positive definite. Set
 
 $$
-\mathcal{E}(c) = \langle c | \hat{H}_{\text{cross}} | c \rangle \ge \frac{\hbar c}{\ell_0} \left[ \frac{g_0^2}{2} C_2(\mathbf{3}) + \frac{\kappa}{2} C_2(\mathbf{3}) \right] = \frac{\hbar c}{\ell_0} \left[ \frac{2}{3} g_0^2 + \frac{4}{9} \right] \ge \kappa \frac{\hbar c}{\ell_0} = \frac{2}{3} \frac{\hbar c}{\ell_0}
+z=B_0^{-1}U^T C t,\qquad t_\perp=t-Uz,\qquad
+U^T C t_\perp=U^T C t-B_0z=0.
 $$
 
-Because local gauge transformations act by adjoint transformations that leave the quadratic Casimir invariants strictly invariant, $\mathcal{E}(c)$ is strictly gauge-invariant.
+For $w=Un$ the cross term $2(n+z)^TU^T C t_\perp$ vanishes, so
 
-**IV. Conclusion**
+$$
+\|w+t\|_C^2=(n+z)^TB_0(n+z)+\|t_\perp\|_C^2.
+$$
 
-Each physical ribbon crossing requires a discrete energy investment bounded from below by $\kappa \frac{\hbar c}{\ell_0} = \frac{2}{3}\frac{\hbar c}{\ell_0}$, establishing the ribbon crossing energy lower bound.
+The perpendicular term multiplies the sum by a factor at most one. The remaining sum is the periodization at $z$ of $f(x)=\exp(-\beta x^TB_0x/2)$ on $\mathbb R^r$.
+
+**IV. Centered maximum**
+
+For the Fourier kernel $e^{-2\pi i k\cdot x}$, put $u=\sqrt\beta\,B_0^{1/2}x$ and $\xi=B_0^{-1/2}k/\sqrt\beta$. The Jacobian for $\mathrm{d}x$ is $\beta^{-r/2}/\sqrt{\det B_0}$. In one coordinate write $I(t)=\int_{\mathbb R}e^{-u^2/2}e^{-2\pi i t u}\,\mathrm{d}u$. Differentiation under the integrable bound $2\pi |u|e^{-u^2/2}$ and integration by parts give
+
+$$
+I'(t)=2\pi i\int_{\mathbb R}(e^{-u^2/2})'e^{-2\pi i t u}\,\mathrm{d}u
+=(2\pi i)^2tI(t)=-4\pi^2tI(t),
+$$
+
+since the endpoint term vanishes. Thus $(e^{2\pi^2t^2}I(t))'=0$ and $I(0)=\sqrt{2\pi}$ gives $I(t)=\sqrt{2\pi}e^{-2\pi^2t^2}$. Multiplying the $r$ factors at $\xi_j$ yields
+
+$$
+\widehat f(k)=\frac{(2\pi/\beta)^{r/2}}{\sqrt{\det B_0}}
+\exp\left(-\frac{2\pi^2}{\beta}k^TB_0^{-1}k\right)>0.
+$$
+
+The positive quadratic forms give Gaussian decay for $f$ and $\widehat f$ and all their derivatives. Poisson summation for this Schwartz function and the triangle inequality now give
+
+$$
+\sum_{n\in\mathbb Z^r}f(n+z)
+=\left|\sum_{k\in\mathbb Z^r}\widehat f(k)e^{2\pi i k\cdot z}\right|
+\le\sum_{k\in\mathbb Z^r}\widehat f(k)
+=\sum_{n\in\mathbb Z^r}f(n).
+$$
+
+The modulus in the first equality preserves the positive real sum. Including the perpendicular factor proves $Z_a\le e^{-\beta a^TD_S a/2}Z_0$.
+
+**V. Uniform energy cost**
+
+For $T$ nonempty the minimizing real extension $y_*=-C^{-1}Ba$ satisfies
+
+$$
+\frac12 a^TD_S a=\frac12(a,y_*)^TG(a,y_*)
+\ge\varepsilon_v(\|a\|_2^2+\|y_*\|_2^2)
+\ge\varepsilon_v\|a\|_2^2
+$$
+
+by the full-space spectral estimate. For empty $T$ the same estimate applies directly to $a$. Divide the weight inequality by $Z>0$ and use $Z_0/Z\le1$ to obtain
+
+$$
+\Pr(v_S=a)\le e^{-\beta a^TD_S a/2}\Pr(v_S=0)
+\le e^{-\beta\varepsilon_v\|a\|_2^2}.
+$$
+
+This comparison sums over the allowed complements on both sides. It does not require removing a prescribed winding component while leaving every other edge frozen in **Free-Twist Quotient and Gaussian Reduction** <Ref id="25.2.2" label="§25.2.2" /> or **Dual Yukawa Reduction and Peierls Bound** <Ref id="25.2.1" label="§25.2.1" />.
 
 Q.E.D.
 
-### 25.2.3.2 Commentary: Physical Significance {#25.2.3.2}
-:::info[**Casimir Origin of Topological Strain Energy**]
+### 25.2.3.2 Commentary: Admissible Backgrounds {#25.2.3.2}
+
+:::info[**Compensating Windings and Relative Weights**]
 :::
 
-Within the framework of **Ribbon Crossing Energy Lower Bound** <Ref id="25.2.3" label="§25.2.3" />, the energy cost of a ribbon crossing is derived directly from the non-Abelian Lie algebra $\mathfrak{su}(3)$ rather than from heuristic classical elasticity formulas. In continuous classical field theory, field energy can be diluted over an arbitrarily large volume, permitting long-wavelength fluctuations of arbitrarily small energy amplitude across smooth spacetime backgrounds.
+Prescribing integer vorticities $v_S = a$ on a dual edge subset $S$ inside a fluctuating periodic ensemble creates an immediate topological constraint: when $a$ carries nonzero net flux across a coordinate plane, the zero background $w_T = 0$ is not a legal completion (**Translated-Lattice Cylinder Bound** <Ref id="25.2.3" label="§25.2.3" />). Instead, every admissible completion takes the affine form $v_T^0 + \Lambda$, where $v^0$ is any single legal completion supplying the compensating return flux and $\Lambda$ is the additive lattice of exact integer curls vanishing on $S$.
 
-In Quantum Braid Dynamics, the fundamental discreteness of the causal graph sets a minimum link length $\ell_0$. A topological crossing cannot be expanded over infinite distances without maintaining its non-trivial representation index across the intermediate links of the network. The non-zero quadratic Casimir invariant $C_2(\mathbf{3}) = 4/3$ acts as an irreducible algebraic barrier, ensuring that every localized ribbon knot carries a strictly positive quantum of strain energy bounded from below.
+Eliminating the real complementary coordinates via the Schur complement $D_S = (M_{SS})^{-1}$ isolates the exact relaxed self-energy $\frac{1}{2}a^T(M_{SS})^{-1}a$, guaranteed by the full-space spectral floor never to drop below $\varepsilon_v\|a\|_2^2$, while pushing both the compensating offset $v_T^0$ and the Yukawa coupling $C^{-1} B a$ into a single shift vector $t$ inside the Gaussian sum over $\Lambda$. Projecting $t$ onto the real span of $\Lambda$ drops a nonnegative perpendicular energy, and Poisson summation proves that a centered lattice Gaussian strictly dominates every shifted translate. Comparing whole completion sums rather than frozen backgrounds therefore bounds $\Pr(v_S = a)/\Pr(v_S = 0)$ rigorously by $e^{-b\|a\|_2^2}$ even for winding segments that cannot exist alone.
 
 ---
 
-### 25.2.4 Lemma: Topological Crossing Interaction {#25.2.4}
-:::info[**Topological Crossing Interaction via Multi-Crossing Variational Bounds**]
+### 25.2.4 Lemma: Euler Circuits and Rooted Component Tails {#25.2.4}
+
+:::info[**Rooted Peierls Estimate via Doubled Edges and Nonzero Integer Labels**]
 :::
 
-Let $K$ be a non-trivial knotted ribbon loop with minimal crossing number $C(K) \ge 3$. Then the quantum expectation value of the total Hamiltonian within the knotted sector satisfies:
+Let $\mathcal C_o$ be the component of the support $\{\ell:v_\ell\ne0\}$ containing the dual vertex $o$, empty when no occupied edge touches $o$, under the hypotheses of **Translated-Lattice Cylinder Bound** <Ref id="25.2.3" label="§25.2.3" />. With $q=36\sum_{k\ne0}e^{-bk^2}$ and positive integers $m,d_0$, the component probabilities satisfy
 
 $$
-E_{\text{knot}}(K) \ge \sum_{i=1}^{C(K)} \mathcal{E}(c_i) - \Delta E_{\text{bind}} \ge 3 \kappa_{\text{eff}} \frac{\hbar c}{\ell_0} > 0
+\Pr(|\mathcal C_o|=m)\le q^m,\qquad
+q<1\quad\Longrightarrow\quad
+\Pr(|\mathcal C_o|\ge d_0)\le\frac{q^{d_0}}{1-q}.
 $$
 
-where the attractive binding energy satisfies $\Delta E_{\text{bind}} \le \frac{1}{3} \sum_{i=1}^{C(K)} \mathcal{E}(c_i)$, ensuring $\kappa_{\text{eff}} \ge \frac{2}{3}\kappa > 0$.
+### 25.2.4.1 Proof: Euler Circuits and Rooted Component Tails {#25.2.4.1}
 
-### 25.2.4.1 Proof: Topological Crossing Interaction {#25.2.4.1}
-:::tip[**Variational Bounding of Crossing Casimir Interactions via Steric Geometry**]
+:::tip[**Connected Support Enumeration via a Reconstructible Walk from the Root**]
 :::
 
-**I. Multi-Crossing Hamiltonian Decomposition**
+**I. From a connected set to a circuit**
 
-Let $| \Psi_K \rangle \in \mathcal{H}_{\text{phys}}$ be any normalized gauge-invariant state in the topological knot sector $K$. The Hamiltonian expectation value decomposes into the sum of isolated crossing energies and mutual interaction terms:
+Fix a connected set $S$ of $m$ distinct undirected dual edges touching $o$. Duplicate each edge once. The resulting multigraph is connected, has $2\cdot m$ edges and has degree $2\deg_S(u)$ at each incident vertex $u$. Starting at $o$, traverse unused edges until none is available at the current vertex. A stop away from $o$ would leave an odd number of used incidences at that vertex, with one more arrival than departure. Since its degree is even, some unused edge would remain there. Thus the trail closes at $o$.
 
-$$
-E_{\text{knot}}(K) = \langle \Psi_K | \hat{H} | \Psi_K \rangle = \sum_{i=1}^{C(K)} \mathcal{E}(c_i) + \sum_{i < j} V_{\text{int}}(c_i, c_j)
-$$
+Removing the closed trail leaves even unused degrees since arrivals and departures pair up. If edges remain, connectivity supplies a vertex of the trail incident to an unused edge. Indeed a path from the trail to any remaining edge has a first unused edge whose starting vertex is already on the trail. The same parity argument gives a closed excursion there. Splicing it into the trail increases the used count by at least one and leaves even unused degrees. The count is bounded by $2\cdot m$, so the construction terminates with a closed walk using every doubled edge once.
 
-where $V_{\text{int}}(c_i, c_j)$ represents the electromagnetic and torsional Casimir interaction between crossings $c_i$ and $c_j$.
+**II. Injective encoding**
 
-**II. Positivity of the Complete Hamiltonian Operator**
+Fix an order on $+x,-x,+y,-y,+z,-z$ and choose the lexicographically least direction word among all such walks starting at $o$. The set of words is finite and nonempty by the preceding construction. From the given root each letter determines the next vertex by one periodic coordinate step. Since all periods are at least three, opposite directions distinguish the two neighbors on an axis. Forgetting repetitions in the reconstructed edge list gives exactly $S$. Hence two different supports cannot yield the same word. There are six choices at each of $2\cdot m$ positions, so the number of possible supports is at most $6^{2m}=36^m$, including supports that wind around the torus.
 
-Under **Microscopic Gauge Hamiltonian** <Ref id="25.1.4" label="§25.1.4" />, the Hamiltonian operator $\hat{H}$ is positive semi-definite: $\hat{H} \ge 0$. Any attractive interaction energy $\Delta E_{\text{bind}} = - \sum_{i < j} V_{\text{int}}(c_i, c_j)$ cannot exceed the kinetic and Casimir energies of the constituent strands without driving the full Hamiltonian negative, violating spectral positivity.
+**III. Sum over charges**
 
-**III. Casimir-Polder Derivation of the Binding Bound**
-
-In accordance with **Ribbon Crossing Energy Lower Bound** <Ref id="25.2.3" label="§25.2.3" />, each isolated crossing satisfies $\mathcal{E}(c_i) \ge \kappa \frac{\hbar c}{\ell_0}$ with $\kappa = 2/3$. On the discrete network of spacing $\ell_0$, the physical ribbon width $w_0 = \ell_0$ enforces steric exclusion: distinct crossings cannot occupy the same graph vertex, establishing the strict pairwise distance constraint $r_{ij} = d(c_i, c_j) \ge \ell_0$.
-
-In non-Abelian gauge theory, localized color-singlet fluctuations interact at spatial separations $r \ge \ell_0$ via two-gluon exchange, generating the relativistic Casimir-Polder dipole-dipole potential:
+Orient each edge by the fixed positive dual direction. For a given support $S$, the event $\mathcal C_o=S$ forces each $v_\ell$ on $S$ to be a nonzero integer. Dropping all restrictions outside $S$ and summing the disjoint assignments gives
 
 $$
-V_{\text{att}}(r) = - C_{\text{CP}} \frac{\alpha_s^2 \hbar c \ell_0^3}{r^4}
+\begin{aligned}
+\Pr(\mathcal C_o=S)
+&\le\sum_{a\in(\mathbb Z\setminus\{0\})^S}\Pr(v_S=a)\\
+&\le\sum_a\prod_{\ell\in S}e^{-ba_\ell^2}
+=\prod_{\ell\in S}\sum_{k\ne0}e^{-bk^2}
+=\left(\frac q{36}\right)^m.
+\end{aligned}
 $$
 
-where the dimensionless Casimir-Polder coefficient satisfies $C_{\text{CP}} = \frac{23}{4\pi} \frac{C_2(\mathbf{3})^2}{d_A} \le 1$ with adjoint dimension $d_A = 8$. At minimal steric separation $r = \ell_0$, the maximum attractive energy per pair is $|V_{\text{att}}(\ell_0)| \le \alpha_s^2 \frac{\hbar c}{\ell_0}$. For the trefoil knot $3_1$, there are $C(3_1) = 3$ crossings, yielding exactly $\binom{3}{2} = 3$ interacting pairs. Summing over all pairs:
+The second inequality uses the cylinder estimate. Only the upper bound factors. Summing over the possible supports gives $36^m(q/36)^m=q^m$ as an upper bound at size $m$.
+
+**IV. Tail and convergence criterion**
+
+There are $3\cdot N$ dual edges. For $d_0\le3N$ and $q<1$,
 
 $$
-\Delta E_{\text{bind}} = \sum_{1 \le i < j \le 3} |V_{\text{att}}(r_{ij})| \le 3 \alpha_s^2 \frac{\hbar c}{\ell_0}
+\Pr(|\mathcal C_o|\ge d_0)
+=\sum_{m=d_0}^{3N}\Pr(|\mathcal C_o|=m)
+\le q^{d_0}\sum_{j=0}^{3N-d_0}q^j
+=q^{d_0}\frac{1-q^{3N-d_0+1}}{1-q}
+\le\frac{q^{d_0}}{1-q}.
 $$
 
-At the fundamental cutoff scale $\ell_0$, asymptotic freedom enforces $\alpha_s(\ell_0) = \frac{g_0^2}{4\pi} \le 0.35$. Evaluating the numerical upper bound on binding:
+For $d_0>3N$ the event is empty. A sufficient numerical condition follows from
+$k^2-1-3(k-1)=(k-1)(k-2)\ge0$ for every integer $k\ge1$. Pairing opposite signs gives
 
 $$
-\Delta E_{\text{bind}} \le 3 (0.35)^2 \frac{\hbar c}{\ell_0} = 0.3675 \frac{\hbar c}{\ell_0}
+q=72\sum_{k=1}^\infty e^{-bk^2}
+\le72e^{-b}\sum_{j=0}^\infty e^{-3bj}
+=\frac{72e^{-b}}{1-e^{-3b}}.
 $$
 
-Comparing this to one-third of the total isolated crossing energy:
-
-$$
-\frac{1}{3} \sum_{i=1}^3 \mathcal{E}(c_i) \ge \frac{1}{3} \left( 3 \times \kappa \frac{\hbar c}{\ell_0} \right) = \kappa \frac{\hbar c}{\ell_0} = \frac{2}{3} \frac{\hbar c}{\ell_0} \approx 0.6667 \frac{\hbar c}{\ell_0}
-$$
-
-Because $0.3675 < 0.6667$, the attractive binding energy satisfies the strict inequality $\Delta E_{\text{bind}} \le \frac{1}{3} \sum_{i=1}^3 \mathcal{E}(c_i)$. Consequently, the total ground-state energy of the trefoil knot satisfies:
-
-$$
-E_{\text{knot}}(3_1) \ge \left( 1 - \frac{1}{3} \right) \sum_{i=1}^3 \mathcal{E}(c_i) \ge \frac{2}{3} \left( 3 \kappa \frac{\hbar c}{\ell_0} \right) = 2 \kappa \frac{\hbar c}{\ell_0} = 3 \left( \frac{2}{3} \kappa \right) \frac{\hbar c}{\ell_0} \equiv 3 \kappa_{\text{eff}} \frac{\hbar c}{\ell_0}
-$$
-
-with $\kappa_{\text{eff}} = \frac{2}{3}\kappa = \frac{4}{9} > 0$.
-
-**IV. Conclusion**
-
-Topological crossings cannot destabilize the system through unconstrained attractive binding, and the total knotted energy satisfies $E_{\text{knot}}(K) \ge 3 \kappa_{\text{eff}} \frac{\hbar c}{\ell_0} > 0$, establishing the topological crossing interaction.
+Thus an upper bound below one certifies the tail estimate. An upper bound above one alone gives no conclusion about the onset of a phase transition beyond **Translated-Lattice Cylinder Bound** <Ref id="25.2.3" label="§25.2.3" /> and **Dual Yukawa Reduction and Peierls Bound** <Ref id="25.2.1" label="§25.2.1" />.
 
 Q.E.D.
 
-### 25.2.4.2 Commentary: Physical Significance {#25.2.4.2}
-:::info[**Protection Against Topological Binding Collapse**]
+### 25.2.4.2 Commentary: Rooted and Global Events {#25.2.4.2}
+
+:::info[**Choice of Roots and the Geometry of a Large Component**]
 :::
 
-Within the framework of **Topological Crossing Interaction** <Ref id="25.2.4" label="§25.2.4" />, a crucial mathematical objection regarding non-Abelian quantum binding energies is rigorously resolved. In interacting quantum systems and relativistic field theories, multi-particle configurations often experience attractive binding forces that can offset individual mass costs, potentially creating bound states with vanishing or negative total energy.
+Controlling the entropic proliferation of three-dimensional vortex shapes reduces to a single combinatorial injection (**Euler Circuits and Rooted Component Tails** <Ref id="25.2.4" label="§25.2.4" />). Duplicating every edge in a connected $m$-edge support $S$ incident to a fixed dual root $o$ makes every vertex degree even, guaranteeing a closed Euler walk of length $2\cdot m$ that visits every edge of $S$ and returns to $o$. Because periodic side lengths $N_x, N_y, N_z \ge 3$ ensure that opposite coordinate steps always address distinct neighbors, the lexicographically least direction word in the **6**-letter coordinate alphabet reconstructs $S$ uniquely, capping the number of connected rooted supports of size $m$ at $6^{2m} = 36^m$, including supports that wind around the torus.
 
-By demonstrating that operator spectral positivity $\hat{H} \ge 0$ and discrete pre-geometric network spacing strictly bound any attractive Casimir interactions between crossings, Quantum Braid Dynamics guarantees that the three crossings of the trefoil knot cannot destabilize or cancel each other out. The effective coupling $\kappa_{\text{eff}} = 4/9$ remains strictly positive across all physical coupling regimes, preserving the topological energy floor required to sustain the authentic Yang-Mills mass gap across both finite networks and continuum limits.
+Keeping the root vertex $o$ explicit separates local cluster tails from extensive global union bounds cleanly. Summing the cylinder bound over all nonzero integer charges per edge yields $\Pr(|\mathcal{C}_o| = m) \le q^m$ and the geometric tail $\Pr(|\mathcal{C}_o| \ge d_0) \le q^{d_0}/(1 - q)$ whenever $q = 36\sum_{k \neq 0} e^{-bk^2} < 1$. Extending this rooted control to a global event requires multiplying only by the cardinality $|\mathcal{R}_{\mathrm{root}}|$ of vertices that the target event must intersect, a sharp local handle that pairs directly with local reversible vortex moves to eliminate any extensive longitudinal volume factor in linear-response transport.
 
 ---
 
-### 25.2.5 Lemma: Planar Plaquette Flux Spectral Gap {#25.2.5}
-:::info[**Planar Plaquette Flux Spectral Gap via Casimir Lower Bounds**]
+### 25.2.5 Proof: Dual Yukawa Reduction and Peierls Bound {#25.2.5}
+
+:::tip[**Equilibrium Component Suppression via Normalized Curl Weights**]
 :::
 
-Let $|\Psi\rangle \in \mathcal{H}_{\text{phys}}$ be an unknotted gauge-invariant state ($C = 0$) orthogonal to the vacuum $|\Omega\rangle$. Then $|\Psi\rangle$ carries non-trivial gauge flux through at least one elementary ribbon plaquette $p$, and its energy is strictly bounded from below by the planar Casimir flux gap:
+**I. Gibbs measure**
+
+The free-twist hypothesis integrates the constant link modes together with the other real modes. By **Free-Twist Quotient and Gaussian Reduction** <Ref id="25.2.2" label="§25.2.2" /> the independent integration factor is $C_\beta=(2\pi/\beta)^{3N/2}/\sqrt{\det K}>0$. The partition function in this gauge is $C_\beta Z$. For every exact integer curl,
 
 $$
-\Delta_{\text{pl}} = \inf_{|\Psi\rangle \perp |\Omega\rangle, C=0} \frac{\langle\Psi|\hat{H}|\Psi\rangle}{\langle\Psi|\Psi\rangle} \ge \kappa_{\text{pl}} \frac{\hbar c}{\ell_0} > 0
+\Pr(v)=\frac{C_\beta e^{-\beta v^T G v/2}}{\sum_{w\in\mathcal L}C_\beta e^{-\beta w^T G w/2}}
+=\frac{e^{-\beta v^T G v/2}}{Z},\qquad
+G=4\pi^2J(\Delta+\eta_L^2\,\mathrm{Id})^{-1}.
 $$
 
-where $\kappa_{\text{pl}} = \frac{g_0^2}{2} C_2(\mathbf{3}) > 0$.
+The positive shift $\eta_L^2$ makes this lattice Green operator finite on the constant mode as well.
 
-### 25.2.5.1 Proof: Planar Plaquette Flux Spectral Gap {#25.2.5.1}
-:::tip[**Lower Bound on Elementary Magnetic and Electric Flux Loops via Plaquette Holonomies**]
-:::
+**II. Relative cost of a connected pattern**
 
-**I. Orthogonality to Vacuum in the Planar Sector**
-
-Let $|\Psi\rangle \in \mathcal{H}_{\text{phys}}$ satisfy $\langle \Psi | \Omega \rangle = 0$ with crossing number $C = 0$. In the unknotted planar sector, states are linear combinations of closed Wilson loop operators acting on the vacuum:
+For a specified set of $m$ edges with nonzero integer values $a_\ell$, each $a_\ell^2\ge1$, so $\|a\|_2^2\ge m$. A lower bound on the energy of one configuration would leave its number of possible backgrounds unaccounted for. By **Translated-Lattice Cylinder Bound** <Ref id="25.2.3" label="§25.2.3" /> the entire prescribed event instead satisfies
 
 $$
-|\Psi\rangle = \sum_{\mathcal{C}} a_{\mathcal{C}} \mathcal{W}(\mathcal{C}) |\Omega\rangle
+\frac{\Pr(v_S=a)}{\Pr(v_S=0)}
+\le e^{-b\sum_{\ell\in S}a_\ell^2}
+\le e^{-bm},\qquad b=\frac{2\pi^2\beta J}{12+\eta_L^2}.
 $$
 
-Because $|\Psi\rangle$ is orthogonal to the unique zero-flux vacuum $|\Omega\rangle$ under **Perron-Frobenius Vacuum Isolation** <Ref id="25.1.5" label="§25.1.5" />, the loop configuration must enclose non-trivial magnetic flux through at least one elementary plaquette $p \in \mathcal{P}$, satisfying $\operatorname{Re}\operatorname{Tr} U_p < 3$, or carry non-zero electric field flux $\hat{\mathbf{E}}_e^2 > 0$ along its boundary edges.
+The denominator is positive since the all-zero curl contributes $1/Z$. Retaining the individual squares in the first bound makes the sum over all integer assignments finite.
 
-**II. Evaluation of the Minimal Plaquette Hamiltonian**
+**III. Rooted estimate**
 
-Under **Microscopic Gauge Hamiltonian** <Ref id="25.1.4" label="§25.1.4" />, the energy expectation value on the minimal non-trivial loop $\mathcal{C}_{\min}$ consisting of three boundary links evaluates to:
-
-$$
-\langle \Psi | \hat{H} | \Psi \rangle \ge \frac{g_0^2 \hbar c}{2\ell_0} \sum_{e \in \partial p} \langle \Psi | \hat{\mathbf{E}}_e^2 | \Psi \rangle + \frac{\hbar c}{g_0^2 \ell_0} \langle \Psi | \left( \mathbb{I} - \frac{1}{3}\operatorname{Re}\operatorname{Tr} U_p \right) | \Psi \rangle
-$$
-
-**III. Global Coupling Minimization Across Coupling Regimes**
-
-For any non-trivial irreducible representation $r \neq \mathbf{1}$, the quadratic Casimir satisfies $\hat{\mathbf{E}}_e^2 \ge C_2(\mathbf{3}) = 4/3$. Simultaneously, the magnetic term for a non-trivial holonomy satisfies $\mathbb{I} - \frac{1}{3}\operatorname{Re}\operatorname{Tr} U_p \ge 1 - \frac{1}{3}\operatorname{Re}\operatorname{Tr}(e^{i 2\pi/3}) = 1 - (-1/2) = 3/2 > 0$. The Hamiltonian expectation value is therefore bounded below by the coupling functional:
+For $q<1$ the support count and charge sum in **Euler Circuits and Rooted Component Tails** <Ref id="25.2.4" label="§25.2.4" /> bound the probability by $q^{d_0}/(1-q)$ at the fixed root. For a finite set $\mathcal R_{\mathrm{root}}$ of permitted roots one obtains
 
 $$
-f(g_0) = A g_0^2 + \frac{B}{g_0^2}, \quad A = \frac{1}{2} C_2(\mathbf{3}) = \frac{2}{3}, \quad B = \frac{3}{2}
+\Pr\left(\bigcup_{o\in\mathcal R_{\mathrm{root}}}\{|\mathcal C_o|\ge d_0\}\right)
+\le\sum_{o\in\mathcal R_{\mathrm{root}}}\Pr(|\mathcal C_o|\ge d_0)
+\le|\mathcal R_{\mathrm{root}}|\frac{q^{d_0}}{1-q}.
 $$
 
-Differentiating $f(g_0)$ with respect to $g_0^2$:
-
-$$
-\frac{d f}{d (g_0^2)} = A - \frac{B}{(g_0^2)^2} = 0 \implies (g_0^*)^2 = \sqrt{\frac{B}{A}} = \sqrt{\frac{3/2}{2/3}} = \frac{3}{2}
-$$
-
-At this critical coupling, the energy functional attains its global infimum:
-
-$$
-f_{\min} = 2 \sqrt{AB} = 2 \sqrt{\frac{2}{3} \times \frac{3}{2}} = 2 > 0
-$$
-
-Even under the conservative piecewise envelope $\min(A g_0^2, B/g_0^2)$, the crossover value at $(g_0^*)^2 = 3/2$ yields $\sqrt{AB} = 1 > 0$. Consequently, for all physical values of the bare coupling $g_0 \in (0, \infty)$:
-
-$$
-\Delta_{\text{pl}} \ge \min\left( \frac{g_0^2 \hbar c}{2\ell_0} C_2(\mathbf{3}), \frac{3 \hbar c}{2 g_0^2 \ell_0} \right) \equiv \kappa_{\text{pl}} \frac{\hbar c}{\ell_0} > 0
-$$
-
-with $\kappa_{\text{pl}} \ge 1 > 0$, ensuring the gap remains strictly bounded away from zero in both the weak-coupling ($g_0 \to 0$) and strong-coupling ($g_0 \to \infty$) limits.
-
-**IV. Conclusion**
-
-Every non-vacuum excitation in the unknotted sector satisfies the strict lower bound $\Delta_{\text{pl}} \ge \kappa_{\text{pl}} \frac{\hbar c}{\ell_0} > 0$, establishing the planar plaquette flux spectral gap.
+All $N$ vertices suffice for a component anywhere in the torus. A smaller root set controls only events known to meet it. The estimate concerns equilibrium probabilities. A transition rate additionally requires a choice of moves and their time scale.
 
 Q.E.D.
 
-### 25.2.5.2 Commentary: Physical Significance {#25.2.5.2}
-:::info[**Dichotomy of Glueball Excitations**]
+### 25.2.5.1 Example: Two Compensating Winding Loops {#25.2.5.1}
+
+:::tip[**A Nonempty Winding Cylinder via a Partial Sheet of Integer Links**]
 :::
 
-Within the framework of **Planar Plaquette Flux Spectral Gap** <Ref id="25.2.5" label="§25.2.5" />, a key conceptual tension in non-perturbative gauge theory is definitively clarified. Critics of knot-theoretic approaches often point out that the lightest physical glueball ($0^{++}$) in lattice QCD is an unknotted planar loop of gauge flux, questioning whether knot crossing minimality is truly necessary for the mass gap.
+**I. Construction on a periodic cube**
 
-By proving that the planar unknotted sector ($C = 0$) independently possesses a strictly positive Casimir spectral gap $\Delta_{\text{pl}} > 0$, Quantum Braid Dynamics demonstrates that the theory incorporates two complementary geometric protections. Local flux excitations are bounded from below by the discrete Casimir energy of elementary plaquettes, while non-local topological solitons are bounded by trefoil crossing minimality. Together, both sectors ensure that no massless excitations can exist in the physical Yang-Mills spectrum.
+Let $N_x=N_y=N_z=4$ with coordinates $0,1,2,3$ modulo four. Set $m_y=m_z=0$ and let $m_x$ be one exactly when $x=0$ and $z\in\{0,1\}$, independently of $y$. All other $x$ links carry zero. In dual coordinate order the curl is
 
----
+$$
+(v_{yz},v_{zx},v_{xy})=(0,\partial_z m_x,-\partial_y m_x)
+=(0,\partial_z m_x,0).
+$$
 
-### 25.2.6 Proof: Topological Yang-Mills Mass Gap {#25.2.6}
-:::tip[**Synthesis of Crossing Minimality and Flux Energy via Braid Bounds**]
+For $x\ne0$ both terms of the forward difference vanish. At $x=0$ the four successive values in $z$ are
+
+$$
+\begin{array}{c|r r r r}
+z&0&1&2&3\\ \hline
+m_x(z)&1&1&0&0\\
+m_x(z+1)&1&0&0&1\\
+\partial_z m_x&0&-1&0&1
+\end{array}
+$$
+
+Each nonzero row position occurs for all four values of $y$. The four adjacent dual edges at $z=3$ wrap in the positive $y$ direction and the four at $z=1$ wrap with opposite sign. The two lines have disjoint vertices and no occupied connecting edge. Their flux through each transverse plane sums to $1-1=0$.
+
+**II. Prescribing one component**
+
+Let $S$ contain the four positive edges and prescribe $a=(1,1,1,1)$. The sheet just constructed is a completion. An empty complement would leave transverse flux one, which is impossible for an exact curl. Erasing only the positive line would likewise leave flux minus one. The comparison in **Translated-Lattice Cylinder Bound** <Ref id="25.2.3" label="§25.2.3" /> remains applicable because it compares whole sums over completions. Here $\|a\|_2^2=1+1+1+1=4$, so the ratio to the zero restriction is at most $e^{-4b}$.
+
+**III. A sufficient temperature regime**
+
+For $b=\ln144$ the ratio bound is $144^{-4}$. The signed charge sum also gives
+
+$$
+q\le\frac{72/144}{1-144^{-3}}
+=\frac1{2(1-144^{-3})}<\frac23,
+$$
+
+since $144^3>4$ implies $1-144^{-3}>3/4$. For any fixed vertex on the positive line, the prescribed four edges force a connected set of size at least four through that root. Allowing every shape and charge at this root gives the coarser estimate
+
+$$
+\Pr(|\mathcal C_o|\ge4)\le\frac{q^4}{1-q}
+<\frac{(2/3)^4}{1-2/3}=\frac{16}{27}.
+$$
+
+The first estimate uses a particular orientation and four fixed charges. The second also includes contractible loops and larger components.
+
+### 25.2.5.2 Calculation: Four-Loop Relative Gibbs Weights {#25.2.5.2}
+
+:::note[**Numerical Cylinder Comparison via Truncated Integer Curl Sums**]
 :::
 
-**I. Orthogonal Sector Decomposition**
+Verification of **Dual Yukawa Reduction and Peierls Bound** <Ref id="25.2.5" label="§25.2.5" /> is based on the following protocols:
 
-Let $|\Psi\rangle \in \mathcal{H}_{\text{phys}}$ be any normalized gauge-invariant state orthogonal to the vacuum $|\Omega\rangle$. In accordance with **Trefoil Crossing Minimality** <Ref id="25.2.2" label="§25.2.2" />, every physical state decomposes into orthogonal projections onto the unknotted planar sector $\mathcal{H}_0$ ($C = 0$) and the knotted topological sector $\mathcal{H}_{\text{knot}}$ ($C \ge 3$):
-
-$$
-|\Psi\rangle = c_0 |\Psi_0\rangle + c_{\text{knot}} |\Psi_{\text{knot}}\rangle, \quad |c_0|^2 + |c_{\text{knot}}|^2 = 1
-$$
-
-**II. Planar Sector Spectral Lower Bound**
-
-Under **Planar Plaquette Flux Spectral Gap** <Ref id="25.2.5" label="§25.2.5" />, any non-vacuum excitation in the unknotted planar sector carries non-trivial plaquette flux, satisfying:
-
-$$
-\langle \Psi_0 | \hat{H} | \Psi_0 \rangle \ge \Delta_{\text{pl}} \ge \kappa_{\text{pl}} \frac{\hbar c}{\ell_0}
-$$
-
-**III. Knotted Sector Crossing Energy Bound**
-
-Under **Ribbon Crossing Energy Lower Bound** <Ref id="25.2.3" label="§25.2.3" /> and **Topological Crossing Interaction** <Ref id="25.2.4" label="§25.2.4" />, the energy expectation value in the knotted sector is bounded from below by the minimal trefoil knot configuration:
-
-$$
-\langle \Psi_{\text{knot}} | \hat{H} | \Psi_{\text{knot}} \rangle \ge E_{\text{knot}}(3_1) \ge 3 \kappa_{\text{eff}} \frac{\hbar c}{\ell_0}
-$$
-
-**IV. Global Infimum and Mass Gap**
-
-Taking the expectation value of $\hat{H}$ for the complete state $|\Psi\rangle$:
-
-$$
-\langle \Psi | \hat{H} | \Psi \rangle = |c_0|^2 \langle \Psi_0 | \hat{H} | \Psi_0 \rangle + |c_{\text{knot}}|^2 \langle \Psi_{\text{knot}} | \hat{H} | \Psi_{\text{knot}} \rangle \ge \min\left( \kappa_{\text{pl}}, 3 \kappa_{\text{eff}} \right) \frac{\hbar c}{\ell_0}
-$$
-
-Taking the infimum over all physical non-vacuum states:
-
-$$
-\Delta_{\text{YM}} = \inf_{|\Psi\rangle \perp |\Omega\rangle} \frac{\langle \Psi | \hat{H} | \Psi \rangle}{\langle \Psi | \Psi \rangle} \ge \min\left( \kappa_{\text{pl}}, 3 \kappa_{\text{eff}} \right) \frac{\hbar c}{\ell_0} > 0
-$$
-
-Under Callan-Symanzik renormalization group flow toward the infrared continuum limit, this bare gap dynamically transmutes to the lightest physical glueball mass scale $\Delta_{\text{YM}} = \Lambda_{\text{YM}} \approx 1.7\text{ GeV}$.
-
-**V. Conclusion**
-
-The non-perturbative Yang-Mills mass gap is strictly positive across both unknotted and knotted sectors, proving the topological Yang-Mills mass gap.
-
-Q.E.D.
-
-### 25.2.6.1 Calculation: Transfer Matrix Gap and Trefoil Minimality {#25.2.6.1}
-
-:::note[**Evaluation of Transfer Matrix Spectral Gap and Trefoil Minimality via QR Diagonalization**]
-:::
-
-Verification of the non-zero spectral gap and trefoil energy lower bound established in **Topological Yang-Mills Mass Gap** <Ref id="25.2.6" label="§25.2.6" /> is based on the following protocols:
-
-1.  **Basis Initialization:** Construct the non-Abelian gauge Hamiltonian across the five-dimensional representation subspace spanning the color-singlet vacuum, elementary and adjoint plaquettes, bifundamental loops, and the trefoil knot crossing sector (**Ribbon Crossing Energy Lower Bound** <Ref id="25.2.3" label="§25.2.3" />).
-2.  **Coupling Scan Execution:** Diagonalize the symmetric Hamiltonian across twelve coupling points spanning $\beta \in [0.5, 6.0]$ using symmetric QR decomposition.
-3.  **Spectral Gap Metric:** Track the energy difference $\Delta(\beta) = E_1(\beta) - E_0(\beta)$ and compare the trefoil excitation energy against the topological Casimir lower bound $3\kappa_{\text{eff}} = 4/3$.
+1.  **Initialization:** Use a periodic $3^3$ cube with $J=1$ and $\eta_L^2=1/4$ for **Dual Yukawa Reduction and Peierls Bound** <Ref id="25.2.1" label="§25.2.1" />. Form $M=(\Delta+\mathrm{Id}/4)/(4\pi^2)$ in dual edge coordinates and invert it for $G$. A unit $x$ link at the origin produces the four-edge curl $g$ with support $S$. Four further unit-link curls $u_i$ vanish on $S$.
+2.  **Execution:** For $K_c=1,2,4$ enumerate $w=\sum_{i=1}^4 n_i u_i$ with $-K_c\le n_i\le K_c$. The counts are $3^4=81$, $5^4=625$ and $9^4=6561$. At each $\beta$ divide the sum of weights at $g+w$ by the corresponding sum at $w$.
+3.  **Metric:** Compare the two matrix expressions for the Schur complement to tolerance $10^{-12}$. Check the sampled ratios against $\exp[-\beta g_S^T(M_{SS})^{-1}g_S/2]$ with tolerance $10^{-13}$. The finite boxes probe four independent background directions. The centered-maximum proof uses the complete lattice sum and makes no general assertion for truncated boxes.
 
 ```python
-# §25.2.6.1  -  Transfer Matrix Gap and Trefoil Minimality
-# Evaluates SU(3) trivalent ribbon Hamiltonian spectrum and trefoil knot energy lower bound
-
+# §25.2.5.2  -  Four-Loop Relative Gibbs Weights
+from itertools import product
+from math import exp, pi
 import numpy as np
-import pandas as pd
 
+L = 3
+N = L**3
+columns = np.eye(N).reshape(L, L, L, N)
+lap = sum(2 * columns - np.roll(columns, 1, i) - np.roll(columns, -1, i)
+          for i in range(3)).reshape(N, N)
+M = np.kron(np.eye(3), lap + 0.25 * np.eye(N)) / (4 * pi**2)
+G = np.linalg.inv(M)
+epsilon = 2 * pi**2 / 12.25
 
-def run_transfer_matrix_gap():
-    kappa = 2.0 / 3.0
-    trefoil_bound = 3.0 * (2.0 / 3.0 * kappa)  # 4/3 ~ 1.3333
+def loop(x, y, z):
+    m = np.zeros((L, L, L))
+    m[x, y, z] = 1
+    curl = np.stack((0 * m, np.roll(m, -1, 2) - m, m - np.roll(m, -1, 1)))
+    div = sum(np.roll(c, -1, i) - c for i, c in enumerate(curl))
+    assert not div.any()
+    for i, c in enumerate(curl):
+        assert not c.sum(axis=tuple(j for j in range(3) if j != i)).any()
+    return curl.ravel()
 
-    betas = np.linspace(0.5, 6.0, 12)
-    rows = []
+def energy(rows):
+    return np.sum((rows @ G) * rows, axis=1) / 2
 
-    for beta in betas:
-        g = np.sqrt(6.0 / beta)
-        g2 = g**2
-
-        # Basis: [|0> vacuum, |1> fund plaquette, |2> adj plaquette, |3> bifund loop, |4> trefoil]
-        H = np.zeros((5, 5))
-        H[0, 0] = 0.0
-        H[1, 1] = 2.0 * g2 + 3.0 / g2
-        H[2, 2] = 4.5 * g2 + 4.5 / g2
-        H[3, 3] = 4.0 * g2 + 3.0 / g2
-        H[4, 4] = 3.0 * kappa + 2.0 * g2
-
-        H[0, 1] = H[1, 0] = -1.0 / g2
-        H[1, 2] = H[2, 1] = -0.5 / g2
-        H[1, 3] = H[3, 1] = -0.3 / g2
-        H[3, 4] = H[4, 3] = -0.15
-
-        evals = np.linalg.eigvalsh(H)
-        E0, E1 = evals[0], evals[1]
-        gap = E1 - E0
-        E_tref = H[4, 4] - E0
-
-        rows.append({
-            "beta": f"{beta:.2f}",
-            "g_0": f"{g:.3f}",
-            "E_0": f"{E0:.4f}",
-            "E_1": f"{E1:.4f}",
-            "gap": f"{gap:.4f}",
-            "E_trefoil": f"{E_tref:.4f}",
-            "trefoil_bound": f"{trefoil_bound:.4f}"
-        })
-
-    df = pd.DataFrame(rows)
-    min_gap = min(float(r["gap"]) for r in rows)
-
-    output_lines = [
-        "------------------------------------------------------------------------",
-        "§25.2.6.1 Transfer Matrix Gap and Trefoil Minimality",
-        "------------------------------------------------------------------------",
-        f"Ribbon Casimir Modulus kappa: {kappa:.6f} (C_2(3)/2 = 2/3)",
-        f"Trefoil Knot Energy Bound: {trefoil_bound:.4f} (3 * kappa_eff)",
-        f"Minimum Spectral Gap Delta_min: {min_gap:.4f} (strictly > 0 across coupling range)",
-        "------------------------------------------------------------------------",
-        df.to_markdown(index=False, tablefmt="github"),
-        "------------------------------------------------------------------------",
-        "status: pass",
-        "------------------------------------------------------------------------"
-    ]
-
-    output_str = "\n".join(output_lines)
-    print(output_str)
-
-    with open("code/repo/python/outputs/24.2.6.1.txt", "w", encoding="utf-8") as f:
-        f.write(output_str + "\n")
-
-
-if __name__ == "__main__":
-    run_transfer_matrix_gap()
+g = loop(0, 0, 0)
+S, T = np.flatnonzero(g), np.flatnonzero(g == 0)
+assert len(S) == 4
+cross = G[np.ix_(T, S)]
+schur = G[np.ix_(S, S)] - cross.T @ np.linalg.solve(G[np.ix_(T, T)], cross)
+assert np.max(abs(schur - np.linalg.inv(M[np.ix_(S, S)]))) < 1e-12
+cost = g[S] @ schur @ g[S] / 2
+bare = g @ G @ g / 2
+floor = epsilon * (g @ g)
+assert floor <= cost <= bare
+sites = [(1, 1, 1), (2, 1, 1), (1, 2, 1), (2, 2, 2)]
+basis = np.stack([loop(*site) for site in sites])
+assert np.linalg.matrix_rank(basis) == 4 and not basis[:, S].any()
+assert np.linalg.norm(basis @ G @ g) > 0
+print("§25.2.5.2 Four-Loop Relative Gibbs Weights")
+print(f"bare {bare:.8f}   relaxed {cost:.8f}   lower {floor:.8f}")
+print("cutoff  count  beta   ratio           comparison")
+for k in (1, 2, 4):
+    coeff = np.array(list(product(range(-k, k + 1), repeat=4)))
+    assert len(coeff) == (2 * k + 1)**4
+    rows = coeff @ basis
+    free, shifted = energy(rows), energy(rows + g)
+    for beta in (0.2, 0.5, 1.0):
+        ratio = np.exp(-beta * shifted).sum() / np.exp(-beta * free).sum()
+        bound = exp(-beta * cost)
+        assert ratio <= bound + 1e-13
+        print(f"{k:6d}  {len(rows):5d}  {beta:.1f}    {ratio:.8e}  {bound:.8e}")
+print("status: pass")
 ```
 
 **Simulation Results:**
 ```text
-------------------------------------------------------------------------
-§25.2.6.1 Transfer Matrix Gap and Trefoil Minimality
-------------------------------------------------------------------------
-Ribbon Casimir Modulus kappa: 0.666667 (C_2(3)/2 = 2/3)
-Trefoil Knot Energy Bound: 1.3333 (3 * kappa_eff)
-Minimum Spectral Gap Delta_min: 4.1863 (strictly > 0 across coupling range)
-------------------------------------------------------------------------
-|   beta |   g_0 |     E_0 |     E_1 |     gap |   E_trefoil |   trefoil_bound |
-|--------|-------|---------|---------|---------|-------------|-----------------|
-|    0.5 | 3.464 | -0.0003 | 24.2502 | 24.2505 |     26.0003 |          1.3333 |
-|    1   | 2.449 | -0.0022 | 12.5016 | 12.5038 |     14.0022 |          1.3333 |
-|    1.5 | 2     | -0.0071 |  8.7549 |  8.7621 |     10.0071 |          1.3333 |
-|    2   | 1.732 | -0.0158 |  7.0107 |  7.0265 |      8.0158 |          1.3333 |
-|    2.5 | 1.549 | -0.0286 |  6.0687 |  6.0973 |      6.8286 |          1.3333 |
-|    3   | 1.414 | -0.0451 |  5.5286 |  5.5737 |      6.0451 |          1.3333 |
-|    3.5 | 1.309 | -0.065  |  5.2178 |  5.2829 |      5.4936 |          1.3333 |
-|    4   | 1.225 | -0.0876 |  4.9909 |  5.0785 |      5.0876 |          1.3333 |
-|    4.5 | 1.155 | -0.1123 |  4.6586 |  4.7709 |      4.779  |          1.3333 |
-|    5   | 1.095 | -0.1386 |  4.392  |  4.5306 |      4.5386 |          1.3333 |
-|    5.5 | 1.044 | -0.1659 |  4.1739 |  4.3399 |      4.3477 |          1.3333 |
-|    6   | 1     | -0.194  |  3.9923 |  4.1863 |      4.194  |          1.3333 |
-------------------------------------------------------------------------
+§25.2.5.2 Four-Loop Relative Gibbs Weights
+bare 12.10780907   relaxed 10.89059796   lower 6.44545594
+cutoff  count  beta   ratio           comparison
+     1     81  0.2    8.96105950e-02  1.13254295e-01
+     1     81  0.5    2.35268630e-03  4.31654925e-03
+     1     81  1.0    5.51635885e-06  1.86325975e-05
+     2    625  0.2    8.96135132e-02  1.13254295e-01
+     2    625  0.5    2.35268630e-03  4.31654925e-03
+     2    625  1.0    5.51635885e-06  1.86325975e-05
+     4   6561  0.2    8.96135132e-02  1.13254295e-01
+     4   6561  0.5    2.35268630e-03  4.31654925e-03
+     4   6561  1.0    5.51635885e-06  1.86325975e-05
 status: pass
-------------------------------------------------------------------------
 ```
-
-**Conclusion:**
-Numerical diagonalization of the transfer matrix Hamiltonian confirms that the spectral gap remains strictly positive across all twelve tested couplings, attaining a minimum value of $\Delta_{\min} = 4.1863$ at $\beta = 6.0$. In the strong-coupling regime ($\beta = 0.5$), the gap reaches $\Delta = 24.2505$, driven by high electric Casimir flux energy, while decaying monotonically toward the finite floor as $\beta$ increases. Across the entire coupling domain, the trefoil knot excitation energy $E_{\text{trefoil}}$ exceeds the analytical topological bound of $1.3333$, spanning from $26.0003$ down to $4.1940$. These numerical data confirm that neither planar plaquette fluctuations nor topological knot crossings yield massless states, validating the Topological Yang-Mills Mass Gap Proof.
 
 ---
 
 ### 25.2.Z Implications and Synthesis {#25.2.Z}
-:::note[**Synthesis of Section 25.2**]
+
+:::note[**Integer Curls and Relative Gibbs Weights Synthesis**]
 :::
 
-Through the derivation of the topological Yang-Mills mass gap (**Topological Yang-Mills Mass Gap** <Ref id="25.2.1" label="§25.2.1" />), a non-perturbative solution to the mass gap problem is established within the framework of Quantum Braid Dynamics. By translating continuous non-Abelian gauge fields into discrete topological structures on trivalent ribbon networks, the energy spectrum is governed by knot-theoretic invariants and Casimir operators rather than ill-defined continuum functional measures.
+Integrating the continuous link field out of the periodic Gauged Villain model under a free global twist establishes an exact dual Yukawa statistical mechanics for thermal vortex loops and proves unconditional exponential suppression of large connected clusters (**Dual Yukawa Reduction and Peierls Bound** <Ref id="25.2.1" label="§25.2.1" />). Quotienting the closed integer-shift symmetry $(m, A) \mapsto (m + h, A - 2\pi h)$ indexes equilibrium states by exact integer curls $v = Dm \in \mathcal{L}$ weighted by $G = 4\pi^2 J(\Delta + \eta_L^2\,\mathrm{Id})^{-1}$, canceling the continuous Gaussian determinant identically and cleanly separating the free-twist ensemble from fixed-mean boundary experiments (**Free-Twist Quotient and Gaussian Reduction** <Ref id="25.2.2" label="§25.2.2" />).
 
-The existence of a strictly positive spectral gap $\Delta_{\text{YM}} > 0$ follows from four interlocking geometric and algebraic results. Under **Trefoil Crossing Minimality** <Ref id="25.2.2" label="§25.2.2" />, non-trivial topological knotting requires a minimum of three crossings, eliminating the possibility of arbitrarily small topological charges. Concurrently, under **Ribbon Crossing Energy Lower Bound** <Ref id="25.2.3" label="§25.2.3" /> and **Topological Crossing Interaction** <Ref id="25.2.4" label="§25.2.4" />, localized ribbon crossings carry non-zero Casimir strain energy protected against attractive binding collapse. Furthermore, under **Planar Plaquette Flux Spectral Gap** <Ref id="25.2.5" label="§25.2.5" />, unknotted flux excitations are independently bounded from below by the discrete plaquette Casimir gap.
+On this exact integer-curl ensemble, Schur-complement elimination and Poisson summation over the translated lattice of admissible completions prove the marginal cylinder bound $\Pr(v_S = a) \le \exp[-\beta a^T(M_{SS})^{-1}a/2]\Pr(v_S = 0) \le e^{-b\|a\|_2^2}$ ($b = 2\pi^2\beta J/(12 + \eta_L^2)$), controlling both contractible loops and compensating winding segments inside an arbitrarily fluctuating background (**Translated-Lattice Cylinder Bound** <Ref id="25.2.3" label="§25.2.3" />). Encoding doubled-edge Euler circuits from a fixed dual root caps connected $m$-edge supports at $36^m$ and yields the rooted component tail $\Pr(|\mathcal{C}_o| \ge d_0) \le q^{d_0}/(1 - q)$ for $q = 36\sum_{k \neq 0} e^{-bk^2} < 1$ (**Euler Circuits and Rooted Component Tails** <Ref id="25.2.4" label="§25.2.4" />), corroborated numerically across all **9** four-loop cutoff and inverse-temperature tests ($K_c \in \{1, 2, 4\}$, $\beta \in \{0.2, 0.5, 1.0\}$).
 
-This discrete geometric origin of the mass gap explains why gluons do not propagate as long-range radiation like photons: the non-Abelian self-interaction forces gauge flux into collimated loops and knotted tubes whose minimal excitation is a massive glueball. In the subsequent section, the real-space coarse-graining and dimensional transmutation on causal posets are derived, demonstrating how discrete 3-cycle anti-screening generates the physical hadronic scale $\Lambda_{\text{YM}}$ from the Planckian cutoff $\ell_0$.
+Equilibrium cluster suppression alone establishes only static phase stability; proving that electrical resistance vanishes in macroscopic three-dimensional specimens requires specifying reversible local dynamics and linking equilibrium vortex fluctuations directly to linear-response voltage under an applied transport current. We construct that stochastic vortex dynamics, subtract a lifted projected-area corrector to annihilate all small-loop fluctuations, and prove exponential transverse-width suppression of linear-response slip resistivity with exact length cancellation in the following section.
 
 ---
 
-## 25.3 Causal Poset Renormalization & Dimensional Transmutation {#25.3}
+## 25.3 Local Vortex Slip Dynamics and Linear Resistivity {#25.3}
 
-A paramount puzzle in quantum gauge theory is the origin of mass scales. Classical Yang-Mills theory is scale-invariant, possessing no dimensionful parameters. Yet physical hadrons and glueballs possess definite, non-zero masses of the order of 1 GeV. In continuous quantum chromodynamics, this mass scale emerges through dimensional transmutation: quantum loop corrections break scale invariance, causing the dimensionless coupling constant to run with momentum and trading the dimensionless coupling for an invariant mass scale $\Lambda_{\text{QCD}}$.
+Equilibrium Peierls suppression bounds the static probability of large connected vortex clusters, yet proving that a three-dimensional superconductor sustains persistent current with vanishing linear-response resistivity requires explicit stochastic dynamics. Under an applied transport current $I$, thermal fluctuations drive local integer link edits that create, deform, and annihilate vortex loops; whenever a sequence of edits sweeps a full transverse sheet across the specimen, the macroscopic phase slips by one unit and produces a Josephson voltage pulse $\Phi_0$. Determining whether linear-response resistivity disappears in the macroscopic limit hinges on linking the equilibrium cluster bound directly to the long-time transport drift without hidden dynamical assumptions.
 
-However, deriving this transmutation rigorously from first principles without ultraviolet divergences has remained an elusive goal. In continuum field theory, one begins with a bare Lagrangian at an infinite cutoff and must introduce regularization schemes that obscure the physical nature of the spacetime vacuum. In lattice gauge theory, while numerical Monte Carlo simulations clearly demonstrate the emergence of $\Lambda_{\text{QCD}}$, analytic proofs connecting the microscopic lattice scale to macroscopic observables are blocked by non-perturbative complexity.
+Three common shortcuts fail to bridge equilibrium statistics to transport rigorously. Binary $\mathbb{Z}_2$ parity codes possess kernel $2\mathbb{Z}$ and remain blind to even-winding phase slips; pointwise doubling of a slip trajectory multiplies its peak quadratic energy by **4** yet misrepresents two sequential unit slips, which simply reuse the exact same single-sheet barrier; and postulating independent longitudinal wire blocks to cancel specimen length $L_x$ in $\rho = R L_y L_z / L_x$ inserts an unproved statistical factorization. Equally, estimating long-time current variance on a countable vortex space typically stalls on unknown global mixing times.
 
-Quantum Braid Dynamics resolves this challenge by formulating renormalization as a real-space coarse-graining flow on causal posets. Spacetime possesses a physical cutoff $\ell_0$ that eliminates infinities from the outset. By applying cluster block decimation to trivalent ribbon stars, high-frequency graph modes are integrated out while non-Abelian topological flux invariants are strictly conserved across cluster boundaries. The non-linear self-interaction of ribbon twists generates anti-screening, driving the running coupling and transmuting the bare Planck-scale coupling into the hadronic glueball mass scale $\Lambda_{\text{YM}} \approx 1.7\text{ GeV}$.
+We resolve all three difficulties directly through local reversible vortex dynamics and a lifted area corrector. Assigning local reversible Metropolis rates biased by current work $I\Phi_0 j$ and subtracting a lifted projected-area corrector $U$ supported on small vortex components ($|C| < d = \lfloor D/8 \rfloor$) annihilates every local increment away from large clusters. Bounding accepted exceptional jumps in $L^4$, converting the zero-current linear response into a monotone equilibrium variance limit via path time reversal without estimating any mixing time, and summing over all $6N_x A_c$ signed moves cancels both $N_x$ and $A_c$ identically, proving exponential suppression of the slip resistivity $\rho_{\mathrm{slip}} \le C_b \beta\Phi_0^2 \nu a_{\mathrm{lat}}\, d^8 \sqrt{q^d/(1 - q)}$ in the smaller transverse width $D = \min(N_y, N_z)$, corroborated on a **511**-state projected sheet to better than $2 \times 10^{-12}$.
 
 ---
 
-### 25.3.1 Theorem: Asymptotic Scale Transmutation {#25.3.1}
-:::info[**Asymptotic Scale Transmutation via Causal Poset Decimation**]
+### 25.3.1 Theorem: Width Suppression of Slip Resistivity {#25.3.1}
+
+:::info[**Exponential Transverse-Width Suppression of Slip Resistivity via Local Vortex Dynamics**]
 :::
 
-Let $\mathcal{G}$ be a trivalent causal network with fundamental link length $\ell_0$ and bare non-Abelian gauge coupling $g_0$ at the cutoff scale $\mu_0 = \hbar / c \ell_0$. Then real-space decimation under 3-cycle ribbon anti-screening generates a dynamically transmuted, renormalization-group-invariant physical mass scale:
+Let the free-twist torus of **Dual Yukawa Reduction and Peierls Bound** <Ref id="25.2.1" label="§25.2.1" /> have $N_x,N_y,N_z\ge3$, $D=\min(N_y,N_z)\ge8$, $d=\lfloor D/8\rfloor$, $A_c=N_yN_z$, spacing $a_{\mathrm{lat}}>0$, lengths $L_i=a_{\mathrm{lat}}N_i$ and Peierls parameter $q=36\sum_{k\ne0}e^{-bk^2}<1$ at $b=\beta\varepsilon_v$. Start from the Gibbs law $\pi$ for $E(v)=v^T G v/2$ and assign each signed unit link edit $e$ with successor $v'=v+\operatorname{curl}e$ the continuous-time rate $c_I$ under applied current $I$, with equilibrium attempt rate $\nu>0$, signed sheet increment $j$ and voltage pulse area $\Phi_0j$ as follows,
 
 $$
-\Lambda_{\text{YM}} = \frac{\hbar}{\ell_0 c} \exp\left( - \frac{1}{2 \beta_0 g_0^2} \right) \approx 1.7\text{ GeV}
+\begin{aligned}
+j(e)&=\begin{cases}
+\pm1/A_c&\text{for a signed }x\text{ link},\\
+0&\text{for a }y\text{ or }z\text{ link},
+\end{cases}\\
+a(v,e)&=\min\{1,e^{-\beta(E(v')-E(v))}\},\qquad
+c_I(v,e)=\nu a(v,e)\exp(\beta I\Phi_0 j(e)/2).
+\end{aligned}
 $$
 
-where $\beta_0 = \frac{11}{16\pi^2}$ is the one-loop $\mathrm{SU}(3)$ beta function coefficient, dynamically separating the Planck scale from hadronic glueball excitations.
+Then for the sum $X_t$ of increments over accepted jumps up to time $t$, the slip resistance $R$ and resistivity $\rho_{\mathrm{slip}}$ satisfy the following bound with a constant $C_b$ independent of all three side counts,
+
+$$
+R=\lim_{t\to\infty}\left.\frac{\partial}{\partial I}
+\frac{\Phi_0\,\mathbb E_I X_t}{t}\right|_{I=0},\qquad
+0\le \rho_{\mathrm{slip}}=R\frac{L_yL_z}{L_x}
+\le C_b\beta\Phi_0^2\nu a_{\mathrm{lat}}\,d^8
+\sqrt{\frac{q^d}{1-q}} .
+$$
 
 ### 25.3.1.1 Commentary: Argument Outline {#25.3.1.1}
-:::tip[**Structure of the Asymptotic Scale Transmutation Argument via Poset Cluster Decimation and 3-Cycle Anti-Screening**]
+
+:::tip[**Structure of the Transport Argument via Local Area Cancellation and Reversible Fluctuations**]
 :::
 
-The proof proceeds by limits, formulating real-space block decimation on trivalent graphs, calculating non-Abelian anti-screening from 3-cycle rewrites, and integrating the Callan-Symanzik flow through the following lemmas:
+The proof proceeds by construction. A projected area records the part of the sheet increment carried by small vortex components. Subtracting its change leaves a current supported on moves touching a large component. Equilibrium estimates bound the squared current on those moves. Time reversal relates the derivative at zero current to an equilibrium variance, and the specimen geometry converts that variance bound into **Width Suppression of Slip Resistivity** <Ref id="25.3.1" label="§25.3.1" />.
 
 ```text
-• 24.3.1 Theorem Asymptotic Scale Transmutation  [by limits]
+• 25.3.1 Theorem Width Suppression of Slip Resistivity  [by construction]
 │
-├── 24.3.2 Lemma: Trivalent Cluster Block Partition
-│   ├── 24.3.2.1 Proof: Trivalent Cluster Block Partition
-│   └── 24.3.2.2 Commentary: Physical Significance
+├── 25.3.2 Lemma: Lifted Area and Local Cancellation
+│   ├── 25.3.2.1 Proof: Lifted Area and Local Cancellation
+│   └── 25.3.2.2 Commentary: Local Area and Global Winding
 │
-├── 24.3.3 Lemma: Character Decimation Recursion
-│   ├── 24.3.3.1 Proof: Character Decimation Recursion
-│   └── 24.3.3.2 Commentary: Physical Significance
+├── 25.3.3 Lemma: Exceptional Jumps and Fourth Moments
+│   ├── 25.3.3.1 Proof: Exceptional Jumps and Fourth Moments
+│   └── 25.3.3.2 Commentary: Accepted Moves near Large Components
 │
-├── 24.3.4 Lemma: Combinatorial 3-Cycle Anti-Screening
-│   ├── 24.3.4.1 Proof: Combinatorial 3-Cycle Anti-Screening
-│   └── 24.3.4.2 Commentary: Physical Significance
+├── 25.3.4 Lemma: Reversible Response and Current Variance
+│   ├── 25.3.4.1 Proof: Reversible Response and Current Variance
+│   └── 25.3.4.2 Commentary: Order of Response Limits
 │
-└── 24.3.5 Proof: Asymptotic Scale Transmutation
-    └── 24.3.5.1 Calculation: Poset Decimation Flow and Scale Transmutation
+├── 25.3.5 Lemma: Specimen Geometry and Length Cancellation
+│   ├── 25.3.5.1 Proof: Specimen Geometry and Length Cancellation
+│   └── 25.3.5.2 Commentary: Scope of the Slip Contribution
+│
+└── 25.3.6 Proof: Width Suppression of Slip Resistivity
+    ├── 25.3.6.1 Example: Parity and Two Successive Sheets
+    └── 25.3.6.2 Calculation: Projected Sheet Response and Barriers
 ```
 
 ---
 
-### 25.3.2 Lemma: Trivalent Cluster Block Partition {#25.3.2}
-:::info[**Trivalent Cluster Block Partition via Real-Space Coarse-Graining**]
+### 25.3.2 Lemma: Lifted Area and Local Cancellation {#25.3.2}
+
+:::info[**Cancellation of Local Sheet Increments via Lifted Transverse Area**]
 :::
 
-Let $\mathcal{D}_b: \mathcal{G}_s \to \mathcal{G}_{s+1}$ denote a real-space block-spin decimation operator with spatial scaling factor $b > 1$ that partitions the trivalent network $\mathcal{G}_s = (V_s, E_s)$ into disjoint clusters $B_k \subset V_s$ of $b^3$ vertices. Then integrating out internal link variables $E_{\text{int}}(B_k)$ is gauge-invariant and satisfies exact conservation of boundary non-Abelian topological flux across all non-contractible cycles.
+Let a small component contain fewer than $d$ occupied dual edges in the model of **Width Suppression of Slip Resistivity** <Ref id="25.3.1" label="§25.3.1" />. The normalized projected area $U$ of the small components is well defined and the corrected increment $j_*(v,e)=j(e)-[U(v')-U(v)]$ vanishes whenever every component touching the edit square before or after the move is small, so any path returning to its initial curl with one net sheet increment visits a component of at least $d$ edges.
 
-### 25.3.2.1 Proof: Trivalent Cluster Block Partition {#25.3.2.1}
-:::tip[**Cluster Partition and Boundary Holonomy Conservation via Partial Traces**]
+### 25.3.2.1 Proof: Lifted Area and Local Cancellation {#25.3.2.1}
+
+:::tip[**Projected Vortex Area via Transverse Lifts and Discrete Divergence**]
 :::
 
-**I. Cluster Decomposition of Trivalent Networks**
+**I. Dual orientation**
 
-Let $\mathcal{G}_s = (V_s, E_s)$ be the trivalent ribbon network at coarse-graining scale $s$ in accordance with the **Causal Graph Substrate** <Ref id="1.4.1" label="§1.4.1" />. Partition $V_s$ into disjoint clusters $B_k \subset V_s$ each containing $b^3$ trivalent vertices. Edges decompose into internal links $E_{\text{int}} = \bigcup_k \{ (u, v) \in E_s \mid u, v \in B_k \}$ and boundary links $E_{\partial} = E_s \setminus E_{\text{int}}$ connecting distinct clusters.
+Index a dual vertex by the lower corner $u$ of its primal cube. The dual edge carrying $v_{xy}(u)$ points from $u-\hat z$ to $u$, with cyclic conventions for $v_{yz},v_{zx}$. At $u$ the outgoing minus incoming sum is
+$\partial_x v_{yz}+\partial_y v_{zx}+\partial_z v_{xy}=0$
+by **Free-Twist Quotient and Gaussian Reduction** <Ref id="25.2.2" label="§25.2.2" />. All nonzero edges at an incident vertex belong to the same connected component, so the divergence equation holds on each component separately.
 
-**II. Gauge-Invariant Partial Trace**
+A positive unit $x$ edit at $u$ has $e_x(w)=\mathbf1_{\{w=u\}}$ and zero other entries. Its curl in dual coordinate order is $(0,\partial_z e_x,-\partial_y e_x)$. The $y$ component is $+1$ at $u-\hat z$ and $-1$ at $u$. The $z$ component is $+1$ at $u$ and $-1$ at $u-\hat y$. These four edges form the boundary of the dual square normal to $x$. Cyclically permuting the axes gives the squares normal to $y$ and $z$. Reversing the edit negates every entry.
 
-Under **Local Haar Gauge Projector Idempotence** <Ref id="25.1.2" label="§25.1.2" /> and **Inter-Vertex Projector Commutativity** <Ref id="25.1.3" label="§25.1.3" />, the physical transfer operator $\hat{T}_s$ commutes with local gauge transformations. The coarse-grained transfer operator on the boundary degrees of freedom is obtained by integrating out internal links:
+**II. Lifts and origin independence**
 
-$$
-\hat{T}_{s+1} = \int \prod_{e \in E_{\text{int}}} d\mu(U_e)\, \hat{T}_s^b
-$$
+For a connected component $C$ with $m<d$ edges, choose an incident vertex and integer representatives of its $y,z$ coordinates. Propagate them along a spanning tree by the signed unit steps in the transverse directions and zero transverse displacement for $x$ steps. Each edge outside the tree closes a cycle with the unique tree path between its endpoints. The cycle has at most $m$ edges. Its lifted displacement in each transverse direction is an integer multiple of that period, of magnitude at most $m<d<D$. Both multiples must vanish. Thus the lifted coordinates $Y,Z$ respect every edge. Two such lifts differ by constants, since their differences agree at the ends of every edge and the component is connected.
 
-Because the Haar measure $d\mu(U_e)$ is normalized and translation-invariant, $\hat{T}_{s+1}$ is self-adjoint, positive, and gauge-invariant under all boundary gauge rotations.
-
-**III. Boundary Cycle Flux Conservation**
-
-Let $\mathcal{C}$ be a closed loop lying entirely in the boundary network $E_{\partial}$. The non-Abelian holonomy along $\mathcal{C}$ evaluates to $U(\mathcal{C}) = \mathcal{P} \prod_{e \in \mathcal{C}} U_e$. By Stokes' theorem on discrete simplicial complexes, $U(\mathcal{C})$ is equal to the ordered product of elementary plaquette holonomies spanning any surface $\Sigma$ with $\partial \Sigma = \mathcal{C}$:
+For positive oriented edges $\ell=(u,w)$ write $v_\ell$ for the signed flow. A $z$ edge has $Z(w)-Z(u)=1$ and all other edges have zero difference. Regrouping by vertices gives
 
 $$
-\operatorname{Tr} U(\mathcal{C}) = \operatorname{Tr} \prod_{p \subset \Sigma} U_p
+\sum_{\ell\parallel z,\ \ell\in C}v_\ell
+=\sum_{\ell=(u,w)\in C}v_\ell[Z(w)-Z(u)]
+=\sum_{u\in C} Z(u)\left(\sum_{\ell\to u}v_\ell-\sum_{\ell\leftarrow u}v_\ell\right)=0.
 $$
 
-Because internal link variables appear in adjacent plaquettes with opposite orientations ($U_e$ and $U_e^\dagger$), Haar integration over internal links contracts internal representation indices into invariant group singlets by Schur's lemma:
+Consequently adding a constant to $Y$ changes the following area by zero, and changing the origin of $Z$ leaves it unchanged as well,
 
 $$
-\int d\mu(U_e)\, (U_e)_{ij} (U_e^\dagger)_{kl} = \frac{1}{3} \delta_{il} \delta_{jk}
+P(C)=\sum_{\ell=(u,w)\in C,\ \ell\parallel z}Y(u)v_\ell,\qquad
+U(v)=\frac1{A_c}\sum_{C:\,|C|<d}P(C).
 $$
 
-leaving the net non-Abelian topological flux through the boundary loop $\mathcal{C}$ identically invariant.
+No lift of the longitudinal coordinate is needed. For $d=1$ there are no nonempty small components and the sum is zero.
 
-**IV. Conclusion**
+**III. Common coordinates for a move**
 
-The block-spin partition coarse-grains high-frequency internal graph modes while strictly preserving gauge invariance and boundary topological flux, establishing the trivalent cluster block partition.
+Let $S_e$ be the four vertices of the edit square. A component disjoint from $S_e$ cannot gain or lose an edge or acquire a connection to the changed edges. Its contribution cancels. Suppose every component meeting $S_e$ in either state is small. Fix one corner as transverse origin. Each other corner is reachable along the square in at most two steps. Each vertex of a touching small component is reachable from one of its incident corners along at most $d-1$ component edges. Hence each transverse displacement has a representative in $[-d-1,d+1]$. Two such paths to the same vertex differ by a period multiple of magnitude at most $2d+2<D$, so they agree. Across an edge the possible discrepancy from the prescribed unit step is at most $2d+3\le8d-1<D$ for $d\ge1$. It too is a period multiple and vanishes.
+
+All changed components can therefore use the same transverse coordinates, even across a split or merger. Linearity of the area in these coordinates gives
+
+$$
+A_c[U(v')-U(v)]=\sum_{\ell\parallel z}Y(\operatorname{tail}\ell)(\operatorname{curl}e)_\ell
+$$
+
+with the sum restricted to the square. For a positive $x$ edit the two $z$ edges contribute $Y(u)-[Y(u)-1]=1$, since their endpoints on each edge have the same $Y$. For a positive $y$ edit the two opposite $z$ edges have the same $Y$ and cancel. A $z$ edit has no $z$ edge in its boundary. The negative edits reverse the signs. Dividing by $A_c$ proves $U(v')-U(v)=j(e)$.
+
+**IV. Completed sheet**
+
+Editing every $x$ link in a transverse plane once positively gives $A_c$ increments of $1/A_c$. The resulting integer sheet has zero curl since its $x$ component is independent of $y,z$ and its other components vanish. More generally, on any finite path $v_0,\ldots,v_n=v_0$ with $\sum_i j(e_i)=1$, cancellation on every move would imply
+
+$$
+1=\sum_{i=1}^n[U(v_i)-U(v_{i-1})]=U(v_n)-U(v_0)=0.
+$$
+
+Hence some move touches a component of at least $d$ edges in its source or target inside **Width Suppression of Slip Resistivity** <Ref id="25.3.1" label="§25.3.1" />.
 
 Q.E.D.
 
-### 25.3.2.2 Commentary: Physical Significance {#25.3.2.2}
-:::info[**Real-Space Renormalization on Causal Graphs**]
+### 25.3.2.2 Commentary: Local Area and Global Winding {#25.3.2.2}
+
+:::info[**Sheet Transport on the Lift of the Curl Ensemble**]
 :::
 
-Within the framework of **Trivalent Cluster Block Partition** <Ref id="25.3.2" label="§25.3.2" />, renormalization is implemented directly on the discrete causal graph without reference to continuous momentum-space Feynman integrals or dimensional regularization schemes. In continuum field theory, scale transformations require introducing unphysical ultraviolet regulators that often obscure the geometric structure of the vacuum, break local symmetries, and create severe operator-mixing challenges.
+Tracking net sheet transport on the free-twist curl quotient faces an immediate geometric subtlety: although a completed transverse sheet returns the vortex configuration $v$ to its starting curl with unit integrated increment $\sum j = 1$, almost every individual link edit merely nucleates or shifts a tiny contractible vortex loop that produces zero lasting voltage (**Lifted Area and Local Cancellation** <Ref id="25.3.2" label="§25.3.2" />). Recording the signed projected area $P(C) = \sum_{\ell \parallel z} Y(u) v_\ell$ of every small connected component ($|C| < d$) lifts that reversible local dipole motion out of the raw sheet current. Because every small component is too short to wrap around either transverse period ($m < d < D$), its spanning-tree lift is unique up to constant shifts, and component-wise zero divergence guarantees that its projected area is strictly independent of both transverse origins.
 
-In Quantum Braid Dynamics, coarse-graining is an exact measure-theoretic procedure governed by normalized Haar group integration over compact manifolds. By grouping trivalent stars into super-vertices and performing exact integration over internal links, the theory tracks how effective couplings evolve across physical length scales without losing topological coherence. This real-space decimation guarantees that the non-perturbative structure of the physical vacuum is preserved at every stage of the scale flow, preventing the appearance of spurious infrared singularities.
+Subtracting the change $U(v') - U(v)$ from the raw increment $j(e)$ isolates true macroscopic slip activity with algebraic precision. Whenever every component touching the edit square before and after a move remains small, all affected loops fit inside a single non-wrapping coordinate box of span at most $2d + 3 < D$, so linearity forces $U(v') - U(v) = j(e)$ identically, even when loops split or merge, driving the corrected increment $j_*$ to zero. By telescoping, no sequence of moves confined solely to small components can ever complete a net unit sheet, certifying topologically that every phase slip must pass through a vortex component of at least $d$ edges.
 
 ---
 
-### 25.3.3 Lemma: Character Decimation Recursion {#25.3.3}
-:::info[**Character Decimation Recursion via Non-Abelian Haar Integration**]
+### 25.3.3 Lemma: Exceptional Jumps and Fourth Moments {#25.3.3}
+
+:::info[**Equilibrium Jump Cost via Detailed Balance and a Local Fourth-Moment Estimate**]
 :::
 
-Let the plaquette Boltzmann factor be expanded in irreducible characters $\chi_r(U)$ of $\mathrm{SU}(3)$ as $\exp(-S_{\text{pl}}) = c_0(\beta) [ 1 + \sum_{r \neq 0} d_r a_r(\beta) \chi_r(U_p) ]$, where $a_r(\beta) = c_r(\beta) / (d_r c_0(\beta))$. Then under real-space decimation with scale factor $b > 1$, the coarse-grained character expansion coefficient satisfies the recursion relation:
+Let $e$ be one fixed signed edit with source drawn from $\pi$ and let $\mathcal E_e$ denote the event that a component of at least $d$ edges meets the square vertex set $S_e$ before or after the edit. Under **Lifted Area and Local Cancellation** <Ref id="25.3.2" label="§25.3.2" /> the corrected increment satisfies, with $K_b$ independent of the periods,
 
 $$
-a_r'(\beta') = \left[ a_r(\beta) \right]^b \left( 1 - \frac{C_2(r)}{2\beta} \right)
+\mathbb E_\pi[a\mathbf1_{\mathcal E_e}]\le\frac{8q^d}{1-q},\qquad
+\|j_*(\cdot,e)\|_4\le K_b\frac{d^4}{A_c},\qquad
+\mathbb E_\pi[a j_*^2]\le\|j_*(\cdot,e)\|_4^2\sqrt{\frac{8q^d}{1-q}}.
 $$
 
-where $C_2(r)$ is the quadratic Casimir eigenvalue of representation $r$.
+### 25.3.3.1 Proof: Exceptional Jumps and Fourth Moments {#25.3.3.1}
 
-### 25.3.3.1 Proof: Character Decimation Recursion {#25.3.3.1}
-:::tip[**Migdal-Kadanoff Bond Moving via Character Integration**]
+:::tip[**Accepted Exceptional Weight via Reversed Edits and Integer Charge Tails**]
 :::
 
-**I. Orthogonality of Group Characters**
+**I. Source and target probabilities**
 
-In accordance with **Local Haar Gauge Projector Idempotence** <Ref id="25.1.2" label="§25.1.2" /> and **Trivalent Cluster Block Partition** <Ref id="25.3.2" label="§25.3.2" />, the characters $\chi_r(g) = \operatorname{Tr} D^{(r)}(g)$ of irreducible representations $r$ on the compact Lie group $\mathrm{SU}(3)$ satisfy the Peter-Weyl orthogonality relations under normalized Haar integration:
-
-$$
-\int_G d\mu(g)\, \chi_r(g h_1) \chi_{r'}(g^{-1} h_2) = \frac{\delta_{r r'}}{d_r} \chi_r(h_1 h_2)
-$$
-
-where $d_r = \chi_r(\mathbb{I})$ is the representation dimension ($d_{\mathbf{3}} = 3$, $d_{\mathbf{8}} = 8$).
-
-**II. Decimation over Internal Shared Links**
-
-Consider two adjacent plaquettes $p_1$ and $p_2$ sharing an internal link $e$ with holonomy $U_e$. The product of their character-expanded weights is:
+Let $B_e(v)$ indicate that some vertex of $S_e$ lies in a component with at least $d$ edges. By **Euler Circuits and Rooted Component Tails** <Ref id="25.2.4" label="§25.2.4" />,
 
 $$
-W(p_1) W(p_2) = c_0^2 \left( 1 + d_r a_r \chi_r(U_{p_1}) \right) \left( 1 + d_s a_s \chi_s(U_{p_2}) \right)
+\mathbb E_\pi[a(v,e)B_e(v)]\le
+\sum_{o\in S_e}\Pr_\pi(|\mathcal C_o|\ge d)
+\le4\frac{q^d}{1-q}.
 $$
 
-Integrating over the internal link variable $U_e$ using the Peter-Weyl formula:
+For the reverse edit $-e$ the square is unchanged. The Metropolis rule gives
+$\pi(v)a(v,e)=\min\{\pi(v),\pi(v')\}=\pi(v')a(v',-e)$.
+Translation by the integer curl is a bijection of $\mathcal L$ with inverse translation by its negative. Changing the summation variable to $w=v'$ therefore yields
 
 $$
-\int d\mu(U_e)\, \chi_r(U_{p_1 \setminus e} U_e) \chi_s(U_e^\dagger U_{p_2 \setminus e}) = \frac{\delta_{rs}}{d_r} \chi_r(U_{p_1 \setminus e} U_{p_2 \setminus e})
+\sum_v\pi(v)a(v,e)B_e(v')
+=\sum_w\pi(w)a(w,-e)B_{-e}(w)
+\le4\frac{q^d}{1-q}.
 $$
 
-Multiplying by the dimension $d_r$, the composite plaquette $p_{12} = p_1 \cup p_2$ acquires the coefficient $a_r^{(2)} = a_r^2$. For a one-dimensional chain of $b$ plaquettes concatenated along a coarse-grained link, iterating this group convolution yields:
+Since $\mathbf1_{\mathcal E_e}\le B_e(v)+B_e(v')$, addition gives the factor eight. The target estimate includes acceptance because the unweighted edited state need not have law $\pi$.
+
+**II. One-edge moments**
+
+For each edge $\ell$, **Translated-Lattice Cylinder Bound** <Ref id="25.2.3" label="§25.2.3" /> on its singleton set gives $\Pr_\pi(v_\ell=k)\le e^{-bk^2}$. Hence
 
 $$
-\int \prod_{i=1}^{b-1} d\mu(U_i)\, \chi_r(U_1 U_2 \cdots U_b) = d_r^{-(b-1)} \chi_r(U_{\text{eff}}) \implies a_r^{(b)} = \left[ a_r(\beta) \right]^b
+\mathbb E_\pi|v_\ell|^4
+=\sum_{k\ne0}k^4\Pr_\pi(v_\ell=k)
+\le2\sum_{k=1}^\infty k^4e^{-bk^2}=:M_b^4.
 $$
 
-**III. Non-Abelian Casimir Fluctuation Correction**
+Successive positive terms have ratio $(1+1/k)^4e^{-b(2k+1)}\le16e^{-b(2k+1)}\to0$, so $M_b$ is finite. Choosing an origin on each small component gives $|Y|\le d$ there. Thus $|U(v)|\le d\sum_\ell|v_\ell|/A_c$ and $\|U\|_4\le3N_x A_c\,dM_b/A_c$ by the triangle inequality. In particular $U$ has finite second moment at each fixed size.
 
-Unlike Abelian gauge theories where link integrations factorize completely, non-Abelian gauge fields on trivalent networks experience non-linear vertex interactions. Expanding the gauge field around the classical identity $U_e = \exp(i g A_e^a T^a) \approx \mathbb{I} + i g A_e^a T^a - \frac{1}{2} g^2 (A_e^a T^a)^2$. On a trivalent star with three incident edges meeting at vertex $v$, the closed vertex cycle holonomy $U_v = U_1 U_2 U_3$ evaluates under Gaussian transverse fluctuations to:
+**III. A bound uniform in the periods**
 
-$$
-\langle \chi_r(U_1 U_2 U_3) \rangle = d_r - \frac{1}{2} g^2 C_2(r) \langle \operatorname{Tr}(A_{\text{trans}}^2) \rangle = \chi_r(U_{\text{coarse}}) \left( 1 - \frac{C_2(r)}{2\beta} \right)
-$$
+On either side of any edit, ignore all large components in the definition of $U$. Each contributing small component that meets $S_e$ lies within graph distance $d+1$ of a chosen corner. This neighborhood is contained in the periodic image of a cube with $2d+3$ sites per side. Indexing edges by their tails and three positive directions, the relevant edge set $\mathcal N_e$ has size at most $3(2d+3)^3\le375d^3$ for $d\ge1$. Overlaps under periodic projection can only reduce the count.
 
-where $\beta = 6/g^2$ and $C_2(r)$ is the quadratic Casimir invariant. Combining the longitudinal concatenation power law $[a_r]^b$ with the transverse vertex Casimir damping yields the full recursion relation:
+Choose the transverse origin separately on each contributing component, bounding its $Y$ coordinates by $d$. Each edited coordinate changes by at most one. Using $|j|\le1/A_c$ gives
 
 $$
-a_r'(\beta') = \left[ a_r(\beta) \right]^b \left( 1 - \frac{C_2(r)}{2\beta} \right)
+\begin{aligned}
+A_c|j_*|
+&\le1+d\sum_{\ell\in\mathcal N_e}(|v_\ell|+|v'_\ell|)
+\le1+d\sum_{\ell\in\mathcal N_e}(2|v_\ell|+1),\\
+A_c\|j_*\|_4
+&\le1+d|\mathcal N_e|(2M_b+1)
+\le[1+375(2M_b+1)]d^4.
+\end{aligned}
 $$
 
-**IV. Conclusion**
+Thus one may take $K_b=1+375(2M_b+1)$. This estimate needs no independence of the edge values.
 
-The coarse-grained character expansion coefficient obeys the recursion relation with explicit non-Abelian Casimir damping, establishing character decimation recursion.
+**IV. Accepted squared increment**
+
+By local cancellation $j_*=0$ off $\mathcal E_e$. Since $0\le a\le1$, Cauchy-Schwarz gives
+
+$$
+\mathbb E_\pi[a j_*^2]
+=\mathbb E_\pi[(a\mathbf1_{\mathcal E_e})j_*^2]
+\le(\mathbb E_\pi[a^2\mathbf1_{\mathcal E_e}])^{1/2}
+(\mathbb E_\pi[j_*^4])^{1/2}
+\le\sqrt{\frac{8q^d}{1-q}}\,\|j_*\|_4^2.
+$$
 
 Q.E.D.
 
-### 25.3.3.2 Commentary: Physical Significance {#25.3.3.2}
-:::info[**Analytic Control of the Decimation Trajectory**]
+### 25.3.3.2 Commentary: Accepted Moves near Large Components {#25.3.3.2}
+
+:::info[**Local Probability Bounds and the Role of Acceptance**]
 :::
 
-Within the framework of **Character Decimation Recursion** <Ref id="25.3.3" label="§25.3.3" />, real-space coarse-graining is placed on a rigorous analytic footing using the representation theory of compact Lie groups. In heuristic block-spin models and phenomenological lattice formulations, integrating out gauge links often leads to uncontrolled infinite towers of multi-link couplings that cannot be truncated reliably or evaluated systematically.
+Once local cancellation confines nonzero values of $j_*$ exclusively to moves touching a large component, controlling the equilibrium mean square $\mathbb{E}_\pi[a j_*^2]$ requires bounding both the probability of that exceptional event and the amplitude of the area jump without assuming spatial independence (**Exceptional Jumps and Fourth Moments** <Ref id="25.3.3" label="§25.3.3" />). Summing the rooted Peierls tail (**Euler Circuits and Rooted Component Tails** <Ref id="25.2.4" label="§25.2.4" />) over the **4** corners of the edit square bounds the source event directly by $4q^d/(1 - q)$, while Metropolis detailed balance transfers the target event onto the reverse edit $-e$ with identical weight, highlighting why the acceptance factor $a(v, e)$ is indispensable, since an unweighted edited configuration need not remain distributed according to $\pi$.
 
-By expanding the partition function in characters of $\mathrm{SU}(3)$, the orthogonality of group representations ensures that the leading flow preserves representation indices diagonal by diagonal. The power-law factor $[a_r]^b$ reflects the geometric stretching of minimal surfaces, while the Casimir damping factor $(1 - C_2(r)/2\beta)$ directly captures non-Abelian quantum fluctuations. This recursion relation provides the exact mathematical engine driving the scale evolution of the gauge coupling across all regimes without unphysical artifacts.
+Controlling the magnitude of $j_*$ uniformly across arbitrary specimen dimensions relies strictly on locality and the single-edge cylinder bound (**Translated-Lattice Cylinder Bound** <Ref id="25.2.3" label="§25.2.3" />). Every small component capable of touching the edit square lies inside a local cube of at most $375 d^3$ dual edges whose lifted coordinates satisfy $|Y| \le d$. Applying the triangle inequality in $L^4$ alongside the finite one-edge fourth moment $M_b^4 = 2\sum_{k \ge 1} k^4 e^{-bk^2}$ bounds $\|j_*\|_4$ by $K_b d^4 / A_c$ with zero independence assumptions, allowing Cauchy-Schwarz to pair polynomial $d^8$ amplitude growth against the exponential square-root decay $\sqrt{8q^d/(1 - q)}$.
 
 ---
 
-### 25.3.4 Lemma: Combinatorial 3-Cycle Anti-Screening {#25.3.4}
-:::info[**Combinatorial 3-Cycle Anti-Screening via Ribbon Rewrites**]
+### 25.3.4 Lemma: Reversible Response and Current Variance {#25.3.4}
+
+:::info[**Zero-Current Linear Response via Path Reversal and Equilibrium Jump Correlations**]
 :::
 
-Let the causal network execute local graph rewrites over elementary 3-cycles. Then the non-Abelian self-coupling of trivalent vertices generates an increase in the effective gauge coupling under coarse-graining, yielding the negative Callan-Symanzik beta function:
+Let the rates and pulse areas be those of **Width Suppression of Slip Resistivity** <Ref id="25.3.1" label="§25.3.1" />, with initial distribution $\pi$ independent of $I$, and write $c=c_0$. The derivative at zero current taken before the long-time limit satisfies
 
 $$
-\beta(g) = \frac{\partial g}{\partial \ln \mu} = - \beta_0 g^3 + \mathcal{O}(g^5), \quad \text{with } \beta_0 = \frac{11}{16\pi^2} > 0
+R=\beta\Phi_0^2\lim_{t\to\infty}\frac{\mathbb E_0 X_t^2}{2t}
+\le\beta\Phi_0^2 D_{j_*},\qquad
+D_{j_*}=\frac12\mathbb E_\pi\sum_e c(v,e)j_*(v,e)^2.
 $$
 
-establishing asymptotic freedom at high energies and infrared anti-screening.
+### 25.3.4.1 Proof: Reversible Response and Current Variance {#25.3.4.1}
 
-### 25.3.4.1 Proof: Combinatorial 3-Cycle Anti-Screening {#25.3.4.1}
-:::tip[**Combinatorial Twist Self-Coupling Calculation via Graph Rewrites**]
+:::tip[**Existence and Upper Bound of the Transport Coefficient via the Reversible Semigroup**]
 :::
 
-**I. Mapping Character Coefficients to the Gauge Coupling**
+**I. Rates and path derivatives**
 
-Under **Trivalent Cluster Block Partition** <Ref id="25.3.2" label="§25.3.2" /> and **Character Decimation Recursion** <Ref id="25.3.3" label="§25.3.3" />, the fundamental character ratio $a_{\mathbf{3}}(\beta)$ governs the flow. In the weak-coupling regime ($\beta = 6/g^2 \gg 1$), the character ratio satisfies the saddle-point expansion:
-
-$$
-a_{\mathbf{3}}(\beta) = 1 - \frac{C_2(\mathbf{3})}{\beta} + \mathcal{O}\left( \frac{1}{\beta^2} \right) = 1 - \frac{4}{3 \beta} + \mathcal{O}\left( \frac{1}{\beta^2} \right)
-$$
-
-Taking the logarithm of both sides: $\ln a_{\mathbf{3}}(\beta) \approx - \frac{4}{3\beta} = - \frac{2}{9} g^2$.
-
-**II. Discrete Scale Derivative of the Coupling**
-
-Under an infinitesimal scale step $b = 1 + \delta \ln \mu$, with $\delta \ln \mu < 0$ representing coarse-graining toward the infrared:
+There are three positive link directions at each of $N_x A_c$ sites and two signs per link. At zero current the total escape rate is bounded by $\Lambda=6N_x A_c\nu$. At $|I|\le I_0$ it is bounded by $\Lambda\exp(\beta I_0\Phi_0/(2A_c))$. At each ring of a Poisson clock of this upper rate, assign edit probabilities by dividing each rate by the clock rate and use the remaining probability for a null move. The probabilities sum to one and the clock rings only finitely often on each bounded interval. For each forward and reverse pair,
 
 $$
-\ln a_{\mathbf{3}}' = (1 + \delta \ln \mu) \ln a_{\mathbf{3}} - \frac{C_2(G)}{2\beta} \delta \ln \mu
+\frac{c_I(v,e)}{c_I(v',-e)}
+=\frac{\pi(v')}{\pi(v)}
+\exp\left(\frac{\beta I\Phi_0}{2}[j(e)-j(-e)]\right)
+=\exp[-\beta(E(v')-E(v)-I\Phi_0j(e))].
 $$
 
-Substituting $\beta = 6/g^2$ and the adjoint Casimir $C_2(G) = 3$ for $\mathrm{SU}(3)$ trivalent ribbon self-interactions:
+This is local detailed balance with the specified work. At zero current it gives reversibility and stationarity of $\pi$.
+
+Write $\lambda_I(v)=\sum_e c_I(v,e)$ and $b_j(v)=\sum_e c(v,e)j(e)$. For a marked path with jumps $(t_i,e_i)$ the waiting factors multiply to $\exp[-\int_0^t\lambda_I(v_s)\,\mathrm{d}s]$ and the rate factors to $\prod_i c_I(v_{t_i-},e_i)$. The initial probabilities cancel in the likelihood ratio relative to the zero-current law. Its logarithm and derivative are
 
 $$
-\Delta \left( \frac{1}{g^2} \right) = \frac{1}{g^2(\mu - \delta \mu)} - \frac{1}{g^2(\mu)} = 2 \beta_0\, \delta \ln \mu
+\begin{aligned}
+\log\frac{\mathrm{d}\mathbb P_I}{\mathrm{d}\mathbb P_0}
+&=\frac{\beta I\Phi_0}{2}\sum_i j(e_i)
+-\int_0^t[\lambda_I(v_s)-\lambda_0(v_s)]\,\mathrm{d}s,\\
+\left.\partial_I\log\frac{\mathrm{d}\mathbb P_I}{\mathrm{d}\mathbb P_0}\right|_0
+&=\frac{\beta\Phi_0}{2}\left(X_t-\int_0^t b_j(v_s)\,\mathrm{d}s\right).
+\end{aligned}
 $$
 
-**III. Nielsen-Hughes Background Field Decomposition**
+Indeed $\partial_I c_I=(\beta\Phi_0/2)j c_I$. For fixed $t$ let $n$ count jumps and $K=\beta\Phi_0/(2A_c)$. Then $|X_t|\le n/A_c$, the likelihood ratio is at most $e^{K I_0 n+\Lambda t}$ and its logarithmic derivative has magnitude at most $K(n+t\Lambda e^{K I_0})$. Their product with $|X_t|$ is integrable because $n$ under $\mathbb P_0$ is dominated by a Poisson variable of mean $\Lambda t$, whose exponential moments are $\exp[\Lambda t(e^u-1)]$ at argument $u$. Differentiation under the path integral is therefore justified.
 
-The numerical coefficient $\beta_0$ is evaluated from the effective action in a background chromomagnetic field $B^a$, separating into orbital diamagnetic screening and spin paramagnetic anti-screening:
-1. **Orbital Diamagnetic Screening (Transverse Link Vibrations):** Transverse gauge field fluctuations around the background field contribute to the vacuum energy via Landau diamagnetism:
+**II. Reversal of the waiting term**
 
-$$
-\Delta \beta_{\text{orb}} = - \frac{1}{3} \times C_2(G) \times \frac{1}{16\pi^2} = - \frac{1}{3} \times 3 \times \frac{1}{16\pi^2} = - \frac{1}{16\pi^2}
-$$
-
-2. **Spin Paramagnetic Anti-Screening (Trivalent Ribbon Twists):** Vector gluons possess spin $S = 1$ with gyromagnetic ratio $g_s = 2$. The anomalous Zeeman interaction $- 2 \mathbf{S} \cdot \mathbf{B}$ creates a paramagnetic alignment of gluon spins along the background field:
+In the reverse path the holding intervals have the same lengths at the same states in opposite order. The jump product obeys
 
 $$
-\Delta \beta_{\text{spin}} = + 4 \times C_2(G) \times \frac{1}{16\pi^2} = + 4 \times 3 \times \frac{1}{16\pi^2} = + \frac{12}{16\pi^2}
+\pi(v_0)\prod_{i=1}^n c(v_{i-1},e_i)
+=\pi(v_0)\prod_{i=1}^n
+\frac{\pi(v_i)}{\pi(v_{i-1})}c(v_i,-e_i)
+=\pi(v_n)\prod_{i=1}^n c(v_i,-e_i),
 $$
 
-Summing the spin paramagnetic anti-screening and orbital diamagnetic screening contributions:
+where $v_i$ denotes the successive jump states. Thus the zero-current path law is unchanged. The sum $X_t$ changes sign and $Y_t=\int_0^t b_j(v_s)\,\mathrm{d}s$ is unchanged. Consequently $\mathbb E_0X_t=0$ and $\mathbb E_0[X_tY_t]=-\mathbb E_0[X_tY_t]=0$. At zero current the likelihood ratio equals one, so its derivative equals the logarithmic derivative there. Hence
 
 $$
-\beta_0 = \Delta \beta_{\text{spin}} + \Delta \beta_{\text{orb}} = \frac{1}{16\pi^2} (12 - 1) = \frac{11}{16\pi^2} > 0
+\left.\partial_I\frac{\Phi_0\mathbb E_I X_t}{t}\right|_0
+=\frac{\beta\Phi_0^2}{2t}
+\left(\mathbb E_0 X_t^2-\mathbb E_0[X_tY_t]\right)
+=\frac{\beta\Phi_0^2}{2t}\mathbb E_0 X_t^2.
 $$
 
-matching the exact one-loop coefficient $\beta_0 = \frac{11}{3} \frac{C_2(G)}{16\pi^2} = \frac{11}{16\pi^2}$. Differentiating $g = (g^{-2})^{-1/2}$ with respect to $\ln \mu$:
+**III. Two-jump correlations**
+
+Let $g(v,e)=-g(v',-e)$ be a real increment with $D_g=\frac12\mathbb E_\pi\sum_e c g^2<\infty$. Denote its accumulated sum by $X_t^g$ and put $b_g=\sum_e c g$. Weighted Cauchy-Schwarz gives $b_g^2\le(\sum_e c)(\sum_e c g^2)$ and $\|b_g\|_{2,\pi}^2\le2\Lambda D_g$. The equilibrium generator and semigroup are
 
 $$
-\beta(g) = \frac{\partial g}{\partial \ln \mu} = - \frac{1}{2} g^3 \frac{\partial (g^{-2})}{\partial \ln \mu} = - \beta_0 g^3 + \mathcal{O}(g^5)
+Lf(v)=\sum_e c(v,e)[f(v')-f(v)],\qquad P_s=e^{sL}.
 $$
 
-**IV. Conclusion**
+The transition operator $\mathrm{Id}+L/\Lambda$ is Markov, preserves $\pi$ and is self-adjoint by detailed balance. Jensen's inequality and stationarity give $\|(\mathrm{Id}+L/\Lambda)f\|_{2,\pi}^2\le\|f\|_{2,\pi}^2$. Thus $L$ is bounded and self-adjoint, and $P_s$ is self-adjoint as well.
 
-Trivalent ribbon self-interactions generate a negative beta function with coefficient $\beta_0 = 11/16\pi^2$, proving combinatorial 3-cycle anti-screening.
+In the expansion of $(X_t^g)^2$, the expected diagonal sum is $\int_0^t\mathbb E_\pi\sum_e c g^2\,\mathrm{d}u=2tD_g$. For a first jump at time $u$ from $v$ to $v'$ the marked intensity is $\pi(v)c(v,e)$. Conditional on this jump the mean increment rate at time $u+s$ is $(P_s b_g)(v')$. The ordered pair density at lag $s>0$ is therefore
+
+$$
+\begin{aligned}
+K_g(s)&=\sum_{v,e}\pi(v)c(v,e)g(v,e)(P_s b_g)(v')\\
+&=-\sum_{w,f}\pi(w)c(w,f)g(w,f)(P_s b_g)(w)\\
+&=-\langle b_g,P_s b_g\rangle_\pi
+=-\|P_{s/2}b_g\|_{2,\pi}^2 .
+\end{aligned}
+$$
+
+The second line uses $(w,f)=(v',-e)$ and reverses only the first jump. The last equality uses $P_s=P_{s/2}P_{s/2}$. To justify the sums for unbounded increments, replacing both marks by their magnitudes gives the positive pair density $\langle b_{|g|},P_s b_{|g|}\rangle_\pi$. This is at most $\|b_{|g|}\|_{2,\pi}^2\le2\Lambda D_g$ by contraction. Thus the integrated pair sum is absolutely integrable.
+
+**IV. Long-time limit**
+
+The two off-diagonal orders give equal contributions. The first time ranges from zero to $t-s$ at lag $s$, so
+
+$$
+\begin{aligned}
+\mathbb E_0 (X_t^g)^2
+&=2tD_g+2\int_0^t\int_0^{t-s} K_g(s)\,\mathrm{d}u\,\mathrm{d}s\\
+&=2tD_g-2\int_0^t(t-s)\|P_{s/2}b_g\|_{2,\pi}^2\,\mathrm{d}s,\\
+\frac{\mathbb E_0 (X_t^g)^2}{2t}
+&=D_g-\int_0^\infty(1-s/t)_+\|P_{s/2}b_g\|_{2,\pi}^2\,\mathrm{d}s .
+\end{aligned}
+$$
+
+Here $(x)_+=\max(x,0)$. For every $s\ge0$ the weight increases with $t$, so the scaled second moment decreases and stays between zero and $D_g$. It has a finite limit without a mixing-time assumption.
+
+**V. Removal of the area difference**
+
+The reverse jump negates both $j$ and the change of $U$. The resulting $j_*$ is antisymmetric with finite $D_{j_*}$ by **Exceptional Jumps and Fourth Moments** <Ref id="25.3.3" label="§25.3.3" />. On each path
+$X_t^{j_*}=X_t-[U(v_t)-U(v_0)]$.
+Write $Z_t=U(v_t)-U(v_0)$. Stationarity and $(x-y)^2\le2x^2+2y^2$ give $\mathbb E_0 Z_t^2\le4\mathbb E_\pi U^2=:B<\infty$ at fixed size. Since $X_t=X_t^{j_*}+Z_t$,
+
+$$
+\left|\frac{\mathbb E_0 X_t^2-\mathbb E_0(X_t^{j_*})^2}{2t}\right|
+\le\frac{2\sqrt{2tD_{j_*}B}+B}{2t}
+=\sqrt{\frac{2D_{j_*}B}{t}}+\frac{B}{2t}\longrightarrow0.
+$$
+
+Thus both limits coincide and are bounded above by $D_{j_*}$. The finite-time derivative in part II gives the stated resistance.
+
+**VI. Finite-state response check**
+
+For the numerical comparison restrict to a finite connected reversible transition graph with the same signed bias. Set $f=\beta I\Phi_0$ and solve $-L\phi=b_j$. To see solvability, reverse the directed edges in the equilibrium sum. Antisymmetry gives $\langle1,b_j\rangle_\pi=-\langle1,b_j\rangle_\pi=0$, while
+
+$$
+-\langle h,Lh\rangle_\pi
+=\frac12\sum_{v,e}\pi(v)c(v,e)[h(v')-h(v)]^2.
+$$
+
+Indeed averaging the summand $h(v)[h(v)-h(v')]$ with its reverse gives half the squared difference. The kernel consists of constants by connectivity, so self-adjointness puts $b_j$ in the range of $-L$. Choosing zero uniform mean fixes the additive constant. The increment $g=j+\phi(v')-\phi(v)$ has $b_g=b_j+L\phi=0$. Its correlation integral is zero and the bounded endpoint correction preserves the scaled variance limit, which is therefore $D_g$.
+
+Write $\pi_f$ for the stationary law of the finite biased chain. Its entries depend differentiably on $f$ near zero because replacing one redundant stationarity equation by normalization gives a nonsingular finite linear system at zero with analytic coefficients. The stationary mean rate of $\phi(v')-\phi(v)$ vanishes since $\pi_f L_f\phi=0$ for the biased generator $L_f$. The stationary drift $V(f)$ of the count can thus be computed with $g$ in place of $j$. Differentiating gives
+
+$$
+V'(0)=\sum_v\pi'_0(v)b_g(v)
++\frac12\sum_{v,e}\pi(v)c(v,e)j(e)g(v,e).
+$$
+
+The first term is zero. In the second term $j=g-[\phi(v')-\phi(v)]$. Reversal of the part containing $\phi(v')$ gives
+
+$$
+\sum_{v,e}\pi(v)c(v,e)g(v,e)[\phi(v')-\phi(v)]
+=-2\sum_v\pi(v)\phi(v)b_g(v)=0.
+$$
+
+Hence $V'(0)=D_g$. This finite calculation justifies the comparison of stationary drift and equilibrium variance without interchanging limits on the full countable vortex space in **Width Suppression of Slip Resistivity** <Ref id="25.3.1" label="§25.3.1" />.
 
 Q.E.D.
 
-### 25.3.4.2 Commentary: Physical Significance {#25.3.4.2}
-:::info[**Topological Origin of Asymptotic Freedom**]
+### 25.3.4.2 Commentary: Order of Response Limits {#25.3.4.2}
+
+:::info[**Equilibrium Initial Data and the Long-Time Voltage Response**]
 :::
 
-Within the framework of **Combinatorial 3-Cycle Anti-Screening** <Ref id="25.3.4" label="§25.3.4" />, the celebrated property of asymptotic freedom discovered by Gross, Wilczek, and Politzer is given an exact combinatorial explanation on discrete networks. In continuous quantum electrodynamics, virtual electron-positron pairs screen electric charge, causing the effective coupling to increase at short distances.
+Extracting linear-response resistance from equilibrium vortex fluctuations depends carefully on the order of limits and on path time reversal (**Reversible Response and Current Variance** <Ref id="25.3.4" label="§25.3.4" />). Initializing the continuous-time chain in the equilibrium Gibbs law $\pi$, differentiating the finite-time expected voltage $\Phi_0 \mathbb{E}_I X_t / t$ at $I = 0$ first, and only afterward letting $t \to \infty$ avoids assuming anything about non-equilibrium stationary measures on the countable vortex space. Under local detailed balance with work $I\Phi_0 j$, the Girsanov score splits into the time-antisymmetric integrated current $X_t$ minus the time-symmetric integrated escape drift $Y_t$, whose equilibrium cross expectation vanishes identically under path reversal and reduces the exact finite-time derivative to the Einstein-Kubo variance $\beta\Phi_0^2 \mathbb{E}_0 X_t^2 / (2t)$.
 
-In non-Abelian Quantum Braid Dynamics, trivalent ribbon vertices carry non-zero color charge and participate dynamically in graph updates. Because ribbon twists can self-interact, twist, and knot across elementary 3-cycles, they spread color flux outward rather than shielding it inward. At high energies and short distances, the ribbon network appears asymptotically free, while at low energies and large distances, the coupling grows dynamically, forcing gauge flux into collimated tubes and driving non-perturbative confinement.
+Evaluating the long-time limit of this variance bypasses global mixing-time estimates completely. Because the equilibrium generator $L$ is bounded and self-adjoint on $L^2(\pi)$, every two-jump lag correlation $K_g(s) = -\|P_{s/2} b_g\|_{2,\pi}^2$ is strictly nonpositive, making the scaled second moment decrease monotonically to a nonnegative limit bounded above by the single-jump Dirichlet cost $D_g$. Replacing $j$ with the corrected increment $j_*$ alters $X_t$ only by the bounded endpoint difference $U(v_t) - U(v_0)$, whose contribution vanishes as $t^{-1/2}$ and locks the exact linear-response resistance directly beneath $\beta\Phi_0^2 D_{j_*}$.
 
 ---
 
-### 25.3.5 Proof: Asymptotic Scale Transmutation {#25.3.5}
-:::tip[**Callan-Symanzik Integration of Discrete Scale Flow via Scale Matching**]
+### 25.3.5 Lemma: Specimen Geometry and Length Cancellation {#25.3.5}
+
+:::info[**Longitudinal Length Cancellation via the Number of Signed Local Moves**]
 :::
 
-**I. Discrete Coarse-Graining and Scale Parameter**
-
-Under **Trivalent Cluster Block Partition** <Ref id="25.3.2" label="§25.3.2" />, real-space coarse-graining establishes the discrete scale parameter $\mu$ by clustering $b^3$ trivalent vertices while preserving boundary topological flux.
-
-**II. Character Recursion and Continuous Flow**
-
-In accordance with **Character Decimation Recursion** <Ref id="25.3.3" label="§25.3.3" />, the scale evolution of group character ratios under block decimation maps to a differential flow for the running gauge coupling.
-
-**III. Callan-Symanzik Integration and Asymptotic Freedom**
-
-Under **Combinatorial 3-Cycle Anti-Screening** <Ref id="25.3.4" label="§25.3.4" />, the running gauge coupling $g(\mu)$ satisfies the negative Callan-Symanzik flow equation:
+Assume the jump bounds of **Exceptional Jumps and Fourth Moments** <Ref id="25.3.3" label="§25.3.3" /> and $0\le R\le\beta\Phi_0^2D_{j_*}$ for a rectangular specimen with lengths $L_i=a_{\mathrm{lat}}N_i$. The slip contribution satisfies
 
 $$
-\frac{dg}{d\ln \mu} = - \beta_0 g^3
+R\le C_b\beta\Phi_0^2\nu\frac{N_x}{A_c}d^8\sqrt{\frac{q^d}{1-q}},\qquad
+R\frac{L_yL_z}{L_x}\le C_b\beta\Phi_0^2\nu a_{\mathrm{lat}}d^8\sqrt{\frac{q^d}{1-q}},
+\qquad C_b=3\sqrt8\,K_b^2.
 $$
 
-with $\beta_0 = \frac{11}{16\pi^2}$. Separating variables and integrating from the Planck cutoff scale $\mu_0 = \hbar / c \ell_0$ with bare coupling $g_0$ down to an arbitrary scale $\mu$:
+### 25.3.5.1 Proof: Specimen Geometry and Length Cancellation {#25.3.5.1}
+
+:::tip[**Resistance and Resistivity Bounds via the Transverse Cell Count**]
+:::
+
+**I. Sum over signed edits**
+
+All three link directions contribute since a transverse edit can change the corrector even when $j=0$ (**Exceptional Jumps and Fourth Moments** <Ref id="25.3.3" label="§25.3.3" />). There are $N_x N_y N_z=N_x A_c$ sites, each with three positive links and two edit signs, entering **Reversible Response and Current Variance** <Ref id="25.3.4" label="§25.3.4" />. With $c=\nu a$ the jump cost obeys
 
 $$
-\int_{g_0}^{g(\mu)} \frac{dg'}{g'^3} = - \beta_0 \int_{\mu_0}^{\mu} d\ln \mu'
+\begin{aligned}
+D_{j_*}&=\frac{\nu}{2}\sum_e\mathbb E_\pi[a(v,e)j_*(v,e)^2]\\
+&\le\frac{\nu}{2}\,(6N_x A_c)
+\frac{K_b^2d^8}{A_c^2}\sqrt{\frac{8q^d}{1-q}}
+=3\sqrt8\,K_b^2\nu\frac{N_x}{A_c}d^8\sqrt{\frac{q^d}{1-q}} .
+\end{aligned}
 $$
 
-Executing the integration yields:
+Multiplication by $\beta\Phi_0^2$ proves the resistance bound.
+
+**II. Specimen conversion**
+
+For longitudinal voltage $V$ and current $I$, the ratio of the mean electric field to the mean current density is $(V/L_x)/(I/(L_yL_z))=(V/I)L_yL_z/L_x$. The same geometry multiplies the derivative of voltage at zero current. In lattice units,
 
 $$
-\left[ - \frac{1}{2 g'^2} \right]_{g_0}^{g(\mu)} = -\frac{1}{2 g^2(\mu)} + \frac{1}{2 g_0^2} = - \beta_0 \ln\left( \frac{\mu}{\mu_0} \right)
+\frac{L_yL_z}{L_x}
+=\frac{a_{\mathrm{lat}}^2 N_yN_z}{a_{\mathrm{lat}}N_x}
+=a_{\mathrm{lat}}\frac{A_c}{N_x}.
 $$
 
-Dividing both sides by $\beta_0$ and exponentiating:
+**III. Cancellation**
 
-$$
-\exp\left( - \frac{1}{2 \beta_0 g^2(\mu)} \right) \exp\left( \frac{1}{2 \beta_0 g_0^2} \right) = \frac{\mu_0}{\mu}
-$$
-
-Rearranging for the scale ratio gives the exact renormalization-group relation:
-
-$$
-\mu \exp\left( - \frac{1}{2 \beta_0 g^2(\mu)} \right) = \mu_0 \exp\left( - \frac{1}{2 \beta_0 g_0^2} \right)
-$$
-
-Verifying scale invariance under the flow:
-
-$$
-\frac{\mathrm{d}}{\mathrm{d}\ln\mu} \left[ \mu \exp\left( - \frac{1}{2\beta_0 g^2} \right) \right] = \exp\left( - \frac{1}{2\beta_0 g^2} \right) \left[ 1 + \mu \left( \frac{1}{\beta_0 g^3} \frac{\partial g}{\partial\ln\mu} \right) \right] = \exp\left( - \frac{1}{2\beta_0 g^2} \right) [1 - 1] = 0
-$$
-
-**IV. Physical Mass Gap Transmutation**
-
-The scale-invariant quantity defines the physical mass scale of the gauge theory:
-
-$$
-\Lambda_{\text{YM}} = \frac{\hbar}{\ell_0 c} \exp\left( - \frac{1}{2 \beta_0 g_0^2} \right)
-$$
-
-Under **Topological Yang-Mills Mass Gap** <Ref id="25.2.1" label="§25.2.1" />, the non-perturbative mass gap is proportional to this dynamically transmuted scale:
-
-$$
-\Delta_{\text{YM}} \propto \Lambda_{\text{YM}} \approx 1.7\text{ GeV}
-$$
-
-For bare Planck-scale coupling $g_0 \approx 0.407$, the exponential factor $\exp(-1/2\beta_0 g_0^2) \approx 1.4 \times 10^{-19}$ naturally bridges the 19 orders of magnitude between the Planck mass $M_{\text{Planck}} \sim 1.22 \times 10^{19}\text{ GeV}$ and the physical glueball mass $\Delta_{\text{YM}} \approx 1.7\text{ GeV}$.
-
-**V. Conclusion**
-
-Real-space decimation dynamically transmutes the bare Planck-scale coupling into an invariant physical mass scale without divergences, proving asymptotic scale transmutation.
+Combining the two factors gives $(N_x/A_c)(a_{\mathrm{lat}}A_c/N_x)=a_{\mathrm{lat}}$. Hence the upper bound on resistivity is independent of $N_x$ and the larger transverse count at fixed $D$. This cancellation in the estimate uses the sum over attempted moves and requires no factorization of the specimen into statistically independent segments.
 
 Q.E.D.
 
-### 25.3.5.1 Calculation: Poset Decimation Flow and Scale Transmutation {#25.3.5.1}
+### 25.3.5.2 Commentary: Scope of the Slip Contribution {#25.3.5.2}
 
-:::note[**Simulation of Poset Decimation Flow and Scale Transmutation via Renormalization Recursion**]
+:::info[**Specimen Dimensions and the Specified Dissipative Channel**]
 :::
 
-Verification of the negative beta scaling derivative and invariant hadronic scale transmutation established in **Asymptotic Scale Transmutation** <Ref id="25.3.5" label="§25.3.5" /> is based on the following protocols:
+Converting the equilibrium Dirichlet upper bound into macroscopic electrical resistivity resolves the specimen-length scaling puzzle cleanly without invoking independent longitudinal wire blocks (**Specimen Geometry and Length Cancellation** <Ref id="25.3.5" label="§25.3.5" />). Summing the accepted jump bound over all $6N_x A_c$ signed link edits, retaining transverse $y$- and $z$-link moves because they can alter the corrector $U$ even when $j = 0$, scales the resistance ceiling linearly with $N_x / A_c$, matching Ohm's geometric factor $L_x / (L_y L_z)$. Multiplying by the specimen aspect ratio $L_y L_z / L_x = a_{\mathrm{lat}} A_c / N_x$ cancels both $N_x$ and $A_c$ identically, leaving an upper bound on $\rho_{\mathrm{slip}}$ governed solely by the smaller transverse count $D = \min(N_y, N_z)$.
 
-1.  **Parameter Initialization:** Initialize the renormalization flow at the Planck cutoff $\mu_0 = 1.2209 \times 10^{19}\text{ GeV}$ with bare coupling $g_0 = 0.4066$ and one-loop coefficient $\beta_0 = 11/(16\pi^2)$ derived from ribbon anti-screening (**Combinatorial 3-Cycle Anti-Screening** <Ref id="25.3.4" label="§25.3.4" />).
-2.  **Decimation Flow Execution:** Iterate the real-space coarse-graining across eight logarithmic scale intervals down toward the low-energy infrared domain, computing the discrete beta flow at each step.
-3.  **Invariance Metric:** Track the dynamically transmuted mass scale $\Lambda_{\text{YM}} = \mu \exp(-1 / (2\beta_0 g^2))$ and measure the numerical spread across the entire decimation trajectory.
+Keeping the physical scope of this resistivity bound sharp clarifies what is proved and what remains external input. Exponential decay $\propto d^8 \sqrt{q^d/(1 - q)}$ suppresses the linear-response phase-slip contribution rapidly as transverse width grows, uniformly in specimen length $L_x$, while remaining strictly positive at any finite cross-section and proportional to the externally specified attempt clock $\nu$. The estimate controls exclusively the local vortex-slip channel under the stipulated Metropolis dynamics and work law; normal-state quasiparticle scattering, contact resistance, and non-equilibrium high-current breakdown lie outside this equilibrium linear-response theorem.
+
+---
+
+### 25.3.6 Proof: Width Suppression of Slip Resistivity {#25.3.6}
+
+:::tip[**Transverse Exponential Decay via the Corrected Equilibrium Current**]
+:::
+
+**I. Cost of an accepted local edit**
+
+The area difference in **Lifted Area and Local Cancellation** <Ref id="25.3.2" label="§25.3.2" /> makes $j_*$ vanish unless some touching component has at least $d$ edges. For each signed edit the two bounds in **Exceptional Jumps and Fourth Moments** <Ref id="25.3.3" label="§25.3.3" /> therefore give
+
+$$
+\mathbb E_\pi[a j_*^2]
+\le\left(\frac{K_bd^4}{A_c}\right)^2\sqrt{\frac{8q^d}{1-q}} .
+$$
+
+**II. From equilibrium variance to specimen response**
+
+The finite-size variance limit exists by **Reversible Response and Current Variance** <Ref id="25.3.4" label="§25.3.4" />. Its nonnegativity and upper bound imply $0\le R\le\beta\Phi_0^2D_{j_*}$. The signed edit sum and specimen conversion (**Specimen Geometry and Length Cancellation** <Ref id="25.3.5" label="§25.3.5" />) therefore yield
+
+$$
+0\le\rho_{\mathrm{slip}}\le
+\frac{3\sqrt8\,K_b^2\beta\Phi_0^2\nu a_{\mathrm{lat}}}{\sqrt{1-q}}
+\,d^8 q^{d/2}.
+$$
+
+**III. Exponential rate in transverse width**
+
+Keep the material parameters, inverse temperature, lattice spacing and attempt rate fixed. Since $0<q<1$, put $\alpha=-\ln q>0$. The eighth term in the exponential series gives $e^{\alpha d/4}\ge(\alpha d/4)^8/8!$. Using $d\ge D/8-1$ yields
+
+$$
+\begin{aligned}
+d^8q^{d/2}
+&=d^8e^{-\alpha d/2}
+\le8!(4/\alpha)^8 e^{-\alpha d/4}\\
+&\le8!(4/\alpha)^8 e^{\alpha/4}e^{-\alpha D/32}.
+\end{aligned}
+$$
+
+This proves exponential suppression as the smaller transverse count grows, uniformly in the longitudinal count. The bound applies to the specified work and pulse law for local vortex edits.
+
+**IV. Finite-size distinction**
+
+At a finite size $q^d>0$, so the upper bound alone does not imply exact zero resistance. The scale $\nu$ sets the clock of the added dynamics. For example multiplying all equilibrium and biased rates by a constant $r>0$ leaves the Gibbs weights unchanged and replaces the process at time $t$ by the original one at time $rt$. The voltage derivative then acquires the factor $r$ since $\mathbb E_I X_{rt}/t=r\,\mathbb E_I X_{rt}/(rt)$. The equilibrium law alone cannot fix the response magnitude.
+
+Q.E.D.
+
+### 25.3.6.1 Example: Parity and Two Successive Sheets {#25.3.6.1}
+
+:::tip[**Integer Slip Counts and Binary Syndromes via the Parity Kernel**]
+:::
+
+**I. A signed check**
+
+In the setting of **Syndrome Flipping** <Ref id="10.3.3" label="§10.3.3" />, a Pauli error $P$ anticommuting with a signed check $S$ sends a state with $S|\psi\rangle=|\psi\rangle$ to one with $SP|\psi\rangle=-PS|\psi\rangle=-P|\psi\rangle$. A second application gives $SP^2|\psi\rangle=-PSP|\psi\rangle=P^2|\psi\rangle$. To compare this binary information with integer slips, suppose an auxiliary readout changes sign once per completed unit sheet in either direction. This is a specified readout of the count, with no identification of a sheet edit and a Pauli error.
+
+For a net count $n$ the readout is $\chi(n)=(-1)^n$, since $\chi(1)=\chi(-1)=-1$ and $\chi(n+m)=\chi(n)\chi(m)$. Every integer has a unique expression $2k+r$ with $r=0$ or $1$. Then $\chi(2k+r)=((-1)^2)^k(-1)^r=(-1)^r$. Thus $\ker\chi=2\mathbb Z$. The counts zero and two have identical signs but their pulse areas differ by $2\Phi_0$.
+
+**II. Two ways to add two sheets**
+
+Let $m_0=0,m_1,\ldots,m_n=h$ be a path of unit link edits forming one full positive $x$ sheet, and write $v_i=\operatorname{curl}m_i$. The sheet has $\operatorname{curl}h=0$. The second path $h+m_i$ starts at $h$, ends at $2\cdot h$ and has curl $\operatorname{curl}h+v_i=v_i$ at every step. Thus the maximum energy along the concatenation is $\max\{\max_i E(v_i),\max_i E(v_i)\}=\max_i E(v_i)$. In contrast,
+
+$$
+E(2v_i)=\tfrac12(2v_i)^TG(2v_i)=4E(v_i).
+$$
+
+The pointwise doubled sequence has four times the peak energy and uses double edits. It is a comparison of configurations outside the prescribed single-edit rule.
+
+**III. Counting versus rates**
+
+Even an independent Poisson comparison distinguishes a two-event probability from a rate. For forward events of rate $r$ the count $N_t$ satisfies
+$\Pr(N_t\ge2)=1-e^{-rt}(1+rt)$ by subtracting the zero and one terms. With $u=rt$ the product $(1-u+u^2/2+O(u^3))(1+u)=1-u^2/2+O(u^3)$ gives probability $u^2/2+O(u^3)$ at short times. Yet the number of completed disjoint pairs is $\lfloor N_t/2\rfloor$. Since $N_t/2-1/2\le\lfloor N_t/2\rfloor\le N_t/2$,
+
+$$
+\frac r2-\frac1{2t}\le
+\frac{\mathbb E\lfloor N_t/2\rfloor}{t}
+\le\frac r2.
+$$
+
+The limiting mean rate is $r/2$. Binary parity and the energy of the doubled sequence alone give no sequential slip rate.
+
+### 25.3.6.2 Calculation: Projected Sheet Response and Barriers {#25.3.6.2}
+
+:::note[**Finite-State Variance and Stationary Drift via a Periodic Sheet Quotient**]
+:::
+
+Verification of **Width Suppression of Slip Resistivity** <Ref id="25.3.6" label="§25.3.6" /> is based on the following protocols:
+
+1.  **Initialization:** Restrict edits to subsets of one $3\times3$ sheet of $x$ links in a $3^3$ torus with $J=1$, $\eta_L^2=1/4$ and $\nu=1$ for **Reversible Response and Current Variance** <Ref id="25.3.4" label="§25.3.4" />. Two sheets have the same curl exactly when their difference has both transverse differences zero. Connectivity makes this difference constant. For binary occupations the nonzero constant cases are $+1$ and $-1$, relating full and empty only. Thus the quotient has $2^9-1=511$ states. This specimen tests the response normalization at $D=3$, below the assumed $D\ge8$.
+2.  **Execution:** A monotone path to a nonempty subset $S$ has last predecessor $S\setminus\{i\}$ for one $i\in S$. Starting with $B(\varnothing)=0$, minimize the peak by $B(S)=\max\{E(S),\min_{i\in S}B(S\setminus\{i\})\}$. Every predecessor deletes one set bit and has a smaller mask, so the increasing mask order supplies the previously minimized costs. For the response include both directions of each flip and retain its signed increment even across the full-to-empty identification.
+3.  **Metric:** For the connected finite graph solve $-L\phi=b_j$ with additive constant fixed by zero uniform mean. The equilibrium mean of $b_j$ vanishes by reverse-edge cancellation. The corrected increment $g(v,e)=j(e)+\phi(v')-\phi(v)$ has $b_g=b_j+L\phi=0$, so the correlation integral vanishes and the bounded endpoint difference leaves the coefficient equal to $D_g$. Independently solve for the stationary law at dimensionless forces $f=\beta I\Phi_0=\pm10^{-4}$ using rates $c\exp(fj/2)$. Compare the centered drift derivative with $D_g$ to within $10^{-10}$ at each temperature. The finite stationary test checks the factor of two independently of the large-width estimate.
 
 ```python
-# §25.3.5.1  -  Poset Decimation Flow and Scale Transmutation
-# Simulates block-spin decimation flow and RG-invariant hadronic scale transmutation
-
+# §25.3.6.2  -  Projected Sheet Response and Barriers
+from itertools import product
+from math import pi
 import numpy as np
-import pandas as pd
 
+L = 3
+N = L**3
+columns = np.eye(N).reshape(L, L, L, N)
+lap = sum(2 * columns - np.roll(columns, 1, i) - np.roll(columns, -1, i)
+          for i in range(3)).reshape(N, N)
+G = 4 * pi**2 * np.kron(np.eye(3), np.linalg.inv(lap + 0.25 * np.eye(N)))
 
-def run_decimation_flow():
-    mu_0 = 1.2209e19  # Planck energy scale in GeV
-    g_0 = 0.4066      # Bare coupling at Planck cutoff
-    beta_0 = 11.0 / (16.0 * np.pi**2)  # One-loop SU(3) beta coefficient (~0.069659)
+def loop(y, z):
+    field = np.zeros((L, L, L))
+    field[0, y, z] = 1
+    return np.stack((0 * field, np.roll(field, -1, 2) - field,
+                     field - np.roll(field, -1, 1))).ravel()
 
-    steps = 8
-    ln_ratio_max = np.log(mu_0 / 5.0)  # Flow from Planck cutoff to IR region
+bits = (np.arange(512)[:, None] >> np.arange(9)) & 1
+curl = bits @ np.stack([loop(y, z) for y, z in product(range(3), repeat=2)])
+assert np.array_equal(curl[0], curl[-1])
+assert len(np.unique(curl, axis=0)) == 511
 
-    rows = []
-    for k in range(steps + 1):
-        ln_ratio = k * (ln_ratio_max / steps)
-        mu_k = mu_0 * np.exp(-ln_ratio)
-        inv_g2 = 1.0 / (g_0**2) - 2.0 * beta_0 * ln_ratio
-        g_k = 1.0 / np.sqrt(inv_g2)
-        beta_discrete = - beta_0 * (g_k**3)
-        lambda_k = mu_k * np.exp(-1.0 / (2.0 * beta_0 * (g_k**2)))
+def energy(v):
+    return np.sum((v @ G) * v, axis=1) / 2
 
-        rows.append({
-            "step": k,
-            "mu (GeV)": f"{mu_k:.2e}",
-            "g": f"{g_k:.4f}",
-            "beta(g)": f"{beta_discrete:.5f}",
-            "Lambda_YM (GeV)": f"{lambda_k:.3f}"
-        })
+E = energy(curl)
+assert E[0] == E[-1] == 0
 
-    df = pd.DataFrame(rows)
-    lambdas = [float(r["Lambda_YM (GeV)"]) for r in rows]
-    spread = max(lambdas) - min(lambdas)
+def peak(cost):
+    best = [0.0]
+    for mask in range(1, 512):
+        previous = [best[mask ^ (1 << i)] for i in range(9) if bits[mask, i]]
+        best.append(max(cost[mask], min(previous)))
+    return best[-1]
 
-    output_lines = [
-        "------------------------------------------------------------------------",
-        "§25.3.5.1 Poset Decimation Flow and Scale Transmutation",
-        "------------------------------------------------------------------------",
-        f"Planck Cutoff Scale mu_0: {mu_0:.4e} GeV",
-        f"Bare Planck Coupling g_0: {g_0:.4f}",
-        f"One-Loop Beta Coefficient beta_0: {beta_0:.6f} (11 / 16*pi^2)",
-        f"Transmuted Scale Lambda_YM: {lambdas[0]:.3f} GeV",
-        f"Scale Spread Across Trajectory: {spread:.6f} GeV (exact RG invariance)",
-        "------------------------------------------------------------------------",
-        df.to_markdown(index=False, tablefmt="github"),
-        "------------------------------------------------------------------------",
-        "status: pass",
-        "------------------------------------------------------------------------"
-    ]
+single = peak(E)
+repeated = max(single, peak(energy(curl + curl[-1])))
+doubled = peak(energy(2 * curl))
+assert repeated == single and abs(doubled - 4 * single) < 1e-12
+print("§25.3.6.2 Projected Sheet Response and Barriers")
+print(f"states 511   single {single:.4f}   repeated {repeated:.4f}   doubled {doubled:.4f}")
 
-    output_str = "\n".join(output_lines)
-    print(output_str)
+n = 511
+step = np.zeros((n, n))
+for mask in range(n):
+    for i in range(9):
+        if not bits[mask, i]:
+            target = (mask + (1 << i)) % n
+            assert step[mask, target] == 0
+            step[mask, target], step[target, mask] = 1 / 9, -1 / 9
+assert np.count_nonzero(step) == 9 * 512
+projector = np.ones((n, n)) / n
 
-    with open("code/repo/python/outputs/24.3.5.1.txt", "w", encoding="utf-8") as f:
-        f.write(output_str + "\n")
+def generator(rates):
+    return rates - np.diag(rates.sum(axis=1))
 
+def drift(rates, force):
+    biased = rates * np.exp(force * step / 2)
+    adjoint = generator(biased).T
+    law = np.linalg.solve(adjoint + projector, np.ones(n) / n)
+    assert abs(law.sum() - 1) < 1e-12 and np.min(law) > -1e-13
+    assert np.max(abs(adjoint @ law)) < 1e-12
+    return np.sum(law[:, None] * biased * step)
 
-if __name__ == "__main__":
-    run_decimation_flow()
+print("beta   variance rate    drift derivative   difference < 1e-10")
+for beta in (0.1, 0.2, 0.3):
+    prob = np.exp(-beta * E[:-1])
+    prob /= prob.sum()
+    rates = (step != 0) * np.minimum(1, prob[None, :] / prob[:, None])
+    flows = prob[:, None] * rates
+    assert np.max(abs(flows - flows.T)) < 1e-14
+    b = (rates * step).sum(axis=1)
+    phi = np.linalg.solve(-generator(rates) + projector, b)
+    corrected = step + phi[None, :] - phi[:, None]
+    assert np.max(abs((rates * corrected).sum(axis=1))) < 1e-12
+    coeff = np.sum(flows * corrected**2) / 2
+    h = 1e-4
+    slope = (drift(rates, h) - drift(rates, -h)) / (2 * h)
+    assert coeff > 0 and abs(slope - coeff) < 1e-10
+    print(f"{beta:.1f}    {coeff:.10f}     {slope:.10f}       pass")
+print("status: pass")
 ```
 
 **Simulation Results:**
 ```text
-------------------------------------------------------------------------
-§25.3.5.1 Poset Decimation Flow and Scale Transmutation
-------------------------------------------------------------------------
-Planck Cutoff Scale mu_0: 1.2209e+19 GeV
-Bare Planck Coupling g_0: 0.4066
-One-Loop Beta Coefficient beta_0: 0.069658 (11 / 16*pi^2)
-Transmuted Scale Lambda_YM: 1.701 GeV
-Scale Spread Across Trajectory: 0.000000 GeV (exact RG invariance)
-------------------------------------------------------------------------
-|   step |      mu (GeV) |      g |   beta(g) |   Lambda_YM (GeV) |
-|--------|---------------|--------|-----------|-------------------|
-|      0 |      1.22e+19 | 0.4066 |  -0.00468 |             1.701 |
-|      1 |      6.14e+16 | 0.4339 |  -0.00569 |             1.701 |
-|      2 |      3.09e+14 | 0.4676 |  -0.00712 |             1.701 |
-|      3 |      1.55e+12 | 0.5105 |  -0.00927 |             1.701 |
-|      4 |      7.81e+09 | 0.568  |  -0.01277 |             1.701 |
-|      5 |      3.93e+07 | 0.6506 |  -0.01919 |             1.701 |
-|      6 | 198000        | 0.7845 |  -0.03363 |             1.701 |
-|      7 |    994        | 1.0615 |  -0.08331 |             1.701 |
-|      8 |      5        | 2.5804 |  -1.19688 |             1.701 |
-------------------------------------------------------------------------
+§25.3.6.2 Projected Sheet Response and Barriers
+states 511   single 28.6280   repeated 28.6280   doubled 114.5120
+beta   variance rate    drift derivative   difference < 1e-10
+0.1    0.0214537689     0.0214537689       pass
+0.2    0.0233622592     0.0233622592       pass
+0.3    0.0060880972     0.0060880972       pass
 status: pass
-------------------------------------------------------------------------
 ```
-
-**Conclusion:**
-Numerical simulation of the real-space decimation trajectory reveals that the discrete beta function remains strictly negative across all eight iterations, beginning at $\beta(g) = -0.00468$ at the Planck cutoff and steepening to $\beta(g) = -1.19688$ as the coupling grows to $g = 2.5804$ at $\mu = 5.0\text{ GeV}$. The dynamically transmuted physical scale evaluates to $\Lambda_{\text{YM}} = 1.701\text{ GeV}$ at every scale step, yielding a spread of exactly $0.000000\text{ GeV}$ across nineteen orders of magnitude in energy. These numerical data confirm that discrete 3-cycle anti-screening preserves exact renormalization-group scale invariance, validating the Asymptotic Scale Transmutation Proof.
 
 ---
 
 ### 25.3.Z Implications and Synthesis {#25.3.Z}
-:::note[**Synthesis of Section 25.3**]
+
+:::note[**Local Vortex Slip Dynamics and Linear Resistivity Synthesis**]
 :::
 
-The derivation of asymptotic scale transmutation (**Asymptotic Scale Transmutation** <Ref id="25.3.1" label="§25.3.1" />) resolves the hierarchy puzzle separating the Planck cutoff from hadronic physics within Quantum Braid Dynamics. By translating continuous loop corrections into discrete block decimation on causal posets, the emergence of an invariant mass scale is proven from first principles without introducing ad-hoc regularization cutoffs.
+Coupling the exact dual Yukawa vortex ensemble to local reversible Metropolis link edits establishes exponential transverse-width suppression of linear-response slip resistivity without relying on binary parity heuristics, doubled-path energy analogies, or global mixing-time estimates (**Width Suppression of Slip Resistivity** <Ref id="25.3.1" label="§25.3.1" />). Defining the origin-independent lifted projected area $U$ of all small connected vortex components ($|C| < d = \lfloor D/8 \rfloor$) cancels every local increment $j_* = j - [U(v') - U(v)]$ identically on non-spanning moves and proves topologically that every completed unit phase slip must intersect a component of at least $d$ edges (**Lifted Area and Local Cancellation** <Ref id="25.3.2" label="§25.3.2" />). Pairing Metropolis detailed balance with the rooted Peierls tail and a period-uniform local $L^4$ moment bound controls every accepted exceptional jump by $\mathbb{E}_\pi[a j_*^2] \le (K_b d^4/A_c)^2 \sqrt{8q^d/(1 - q)}$ (**Exceptional Jumps and Fourth Moments** <Ref id="25.3.3" label="§25.3.3" />).
 
-The mathematical structure is anchored by three atomic derivations. Under **Trivalent Cluster Block Partition** <Ref id="25.3.2" label="§25.3.2" />, high-frequency internal graph degrees of freedom are integrated out while boundary non-Abelian topological flux numbers are conserved identically. Under **Character Decimation Recursion** <Ref id="25.3.3" label="§25.3.3" />, explicit Haar integration across cluster blocks derives the exact scaling equation for group characters. Furthermore, under **Combinatorial 3-Cycle Anti-Screening** <Ref id="25.3.4" label="§25.3.4" />, non-Abelian ribbon self-interactions generate the negative beta function $\beta_0 = 11/16\pi^2$.
+Converting equilibrium fluctuations into electrical transport via path time reversal and nonpositive two-jump correlations establishes the exact zero-current resistance limit $R = \beta\Phi_0^2 \lim_{t \to \infty} \mathbb{E}_0 X_t^2/(2t) \le \beta\Phi_0^2 D_{j_*}$ without requiring mixing-time bounds (**Reversible Response and Current Variance** <Ref id="25.3.4" label="§25.3.4" />). Summing over all $6N_x A_c$ signed moves cancels both specimen length $N_x$ and cross-sectional area $A_c$ identically in $\rho_{\mathrm{slip}} = R L_y L_z / L_x$, proving exponential decay $\le C_b \beta\Phi_0^2 \nu a_{\mathrm{lat}}\, d^8 \sqrt{q^d/(1 - q)}$ in the smaller transverse width $D$ (**Specimen Geometry and Length Cancellation** <Ref id="25.3.5" label="§25.3.5" />). Explicit finite-state verification on the **511**-state projected $3 \times 3$ sheet confirms both the barrier contrast (`28.6280` for single and repeated unit slips versus `114.5120` for pointwise doubling, alongside the $2\mathbb{Z}$ kernel of binary parity) and agreement between the corrected equilibrium variance coefficient and centered stationary drift derivative to better than $2 \times 10^{-12}$.
 
-With the running coupling driving the gauge theory into the strong-coupling regime at low energies, the subsequent section derives the permanent confinement of color charges. In the subsequent section, the tripartite ribbon geometry is demonstrated to enforce a strict area law on Wilson loops, establishing linear string tension and dynamical string breaking at the meson threshold.
+Uniting discrete London screening and integer fluxoid quantization, free-twist dual Yukawa Peierls bounds, and reversible transverse-width suppression of slip resistivity completes the mathematical theory of macroscopic quantum condensates on the causal lattice. We now consolidate Chapter 25's symbol ledger and deliver the Part IV finale in the closing section.
 
 ---
 
-## 25.4 Tripartite Ribbon Geometry & Color Confinement {#25.4}
-
-The phenomenon of color confinement is the empirical cornerstone of quantum chromodynamics: isolated quarks and gluons with non-zero color charge are never directly observed in asymptotic particle states. Instead, color charges are bound permanently into color-singlet hadrons such as mesons and baryons. In continuous field theory, confinement is understood through the formation of a collimated flux tube between color sources, preventing the electric field lines from spreading out into a Coulombic $1/r$ configuration.
-
-In Euclidean lattice gauge theory, Kenneth Wilson formalized this condition by demonstrating that the confinement of static quarks corresponds to an area-law decay of the Wilson loop expectation value. While strong-coupling expansions on the lattice readily yield an area law, establishing that the linear string tension survives the continuum limit without softening into a perimeter law has remained an outstanding open challenge in non-perturbative mathematical physics. Furthermore, in the presence of dynamical quarks, a pure linear potential cannot grow infinitely; instead, the flux tube snaps through quark-antiquark pair creation, converting the stretched tube into two isolated color-singlet mesons.
-
-Quantum Braid Dynamics explains confinement and string breaking as inevitable topological consequences of trivalent ribbon geometry. Color charges do not exist as independent point particles immersed in an external gauge field; rather, they are the open endpoints of trivalent ribbon braids. When two color endpoints are separated in space, the causal graph must interpolate between them by generating ribbon edges. Because each unit length of ribbon carries a non-zero torsional and bending resistance, the potential energy grows strictly linearly with distance until the critical string-breaking scale $R_c \approx 1.2\text{ fm}$ is reached, where a ribbon bisection rewrite nucleates chiral end-caps.
-
----
-
-### 25.4.1 Theorem: Topological Color Confinement {#25.4.1}
-:::info[**Topological Color Confinement and String Breaking via Ribbon Geometry**]
-:::
-
-Let $\mathcal{W}(R, T)$ be the rectangular Wilson loop operator of spatial separation $R$ and temporal duration $T$ on the discrete causal graph $\mathcal{G}$ with fundamental link length $\ell_0$. Then in the pure gauge sector, the vacuum expectation value satisfies the strict area-law bound $\langle \mathcal{W}(R, T) \rangle \le \exp(-\sigma_{\text{phys}} R T / \hbar)$ with physical string tension $\sigma_{\text{phys}} = \Lambda_{\text{YM}}^2 \approx 0.9\text{ GeV/fm} > 0$. In the full theory with dynamical fermion end-caps, the static quark-antiquark potential satisfies:
-
-$$
-V(R) = \min\left( \sigma_{\text{phys}} R, 2 M_{\text{meson}} c^2 \right) = \begin{cases} \sigma_{\text{phys}} R & R < R_c \\ 2 M_{\text{meson}} c^2 & R \ge R_c \end{cases}
-$$
-
-where $R_c = \frac{2 M_{\text{meson}} c^2}{\sigma_{\text{phys}}} \approx 1.22\text{ fm}$, establishing non-perturbative confinement and dynamical string breaking.
-
-### 25.4.1.1 Commentary: Argument Outline {#25.4.1.1}
-:::tip[**Structure of the Topological Color Confinement Argument via Area Law, String Tension, and Dynamical Ribbon Bisection**]
-:::
-
-The proof proceeds by construction, establishing that the discrete surface tiling of Wilson loops yields an area law, deriving the string tension lower bound, and proving dynamical string breaking through the following lemmas:
-
-```text
-• 24.4.1 Theorem Topological Color Confinement  [by construction]
-│
-├── 24.4.2 Lemma: Strong-Coupling Wilson Loop Area Law
-│   ├── 24.4.2.1 Proof: Strong-Coupling Wilson Loop Area Law
-│   └── 24.4.2.2 Commentary: Physical Significance
-│
-├── 24.4.3 Lemma: Center Vortex Projection Bound
-│   ├── 24.4.3.1 Proof: Center Vortex Projection Bound
-│   └── 24.4.3.2 Commentary: Physical Significance
-│
-├── 24.4.4 Lemma: Renormalized String Tension Scaling
-│   ├── 24.4.4.1 Proof: Renormalized String Tension Scaling
-│   └── 24.4.4.2 Commentary: Physical Significance
-│
-├── 24.4.5 Lemma: Ribbon Bisection Operator
-│   ├── 24.4.5.1 Proof: Ribbon Bisection Operator
-│   └── 24.4.5.2 Commentary: Physical Significance
-│
-├── 24.4.6 Lemma: Meson Crossover Saturation
-│   ├── 24.4.6.1 Proof: Meson Crossover Saturation
-│   └── 24.4.6.2 Commentary: Physical Significance
-│
-└── 24.4.7 Proof: Topological Color Confinement
-    └── 24.4.7.1 Calculation: Wilson Loop Area Law and String Breaking
-```
-
----
-
-### 25.4.2 Lemma: Strong-Coupling Wilson Loop Area Law {#25.4.2}
-:::info[**Strong-Coupling Wilson Loop Area Law via Minimal Surface Plaquette Tiling**]
-:::
-
-Let $\mathcal{C}$ be a planar rectangular loop of dimensions $R \times cT$ on the discrete trivalent network bounding a minimal spanning surface $\Sigma \subset \mathcal{G}$ consisting of $N_p = \frac{R \cdot cT}{\ell_0^2}$ elementary plaquettes. Then for bare lattice coupling $\beta < 18$, the vacuum expectation value of the Wilson loop operator $\mathcal{W}(\mathcal{C}) = \frac{1}{3}\operatorname{Tr}\mathcal{P}\exp(i \oint_{\mathcal{C}} A)$ satisfies the strict area law:
-
-$$
-\langle \mathcal{W}(\mathcal{C}) \rangle \le \left( \frac{\beta}{18} \right)^{N_p} = \exp\left( - \sigma_0 \frac{R \cdot cT}{\hbar} \right)
-$$
-
-with bare string tension $\sigma_0 = \frac{\hbar c}{\ell_0^2} \ln\left( \frac{18}{\beta} \right) > 0$.
-
-### 25.4.2.1 Proof: Strong-Coupling Wilson Loop Area Law {#25.4.2.1}
-:::tip[**Minimal Spanning Surface Discretization by Character Expansions**]
-:::
-
-**I. Discretization of the Spanning Surface**
-
-Let $\Sigma$ be a minimal 2-chain satisfying $\partial \Sigma = \mathcal{C}$ on the causal graph in accordance with **Ribbon Crossing Energy Lower Bound** <Ref id="25.2.3" label="§25.2.3" />. On a discrete network with fundamental cell scale $\ell_0$, the minimal surface $\Sigma$ decomposes into an irreducible union of $N_p$ elementary 2-plaquettes $p_k$:
-
-$$
-\Sigma = \bigcup_{k=1}^{N_p} p_k, \quad N_p = \frac{A(\Sigma)}{\ell_0^2} = \frac{R \cdot cT}{\ell_0^2}
-$$
-
-**II. Character Expansion of the Path Integral**
-
-Under **Local Haar Gauge Projector Idempotence** <Ref id="25.1.2" label="§25.1.2" />, the vacuum expectation value decomposes into a path integral over the compact gauge group $G = \mathrm{SU}(3)$ on each link:
-
-$$
-\langle \mathcal{W}(\mathcal{C}) \rangle = \frac{1}{Z} \int \prod_{e \in E} d\mu(U_e)\, \frac{1}{3} \operatorname{Tr} U(\mathcal{C}) \prod_{p} \exp\left( \frac{\beta}{3} \operatorname{Re}\operatorname{Tr} U_p \right)
-$$
-
-Expanding the Boltzmann factor in irreducible characters $\chi_r(U_p)$ of $\mathrm{SU}(3)$:
-
-$$
-\exp\left( \frac{\beta}{3} \operatorname{Re}\operatorname{Tr} U_p \right) = c_0(\beta) \left[ 1 + \sum_{r \neq 0} d_r a_r(\beta) \chi_r(U_p) \right]
-$$
-
-where the fundamental character expansion coefficient evaluates under Haar integration to:
-
-$$
-a_{\mathbf{3}}(\beta) = \frac{1}{3 c_0(\beta)} \int_{\mathrm{SU}(3)} d\mu(U)\, \chi_{\mathbf{3}}(U^\dagger) \exp\left( \frac{\beta}{6} (\operatorname{Tr} U + \operatorname{Tr} U^\dagger) \right)
-$$
-
-Expanding the exponential for small bare coupling $\beta$:
-
-$$
-\exp\left( \frac{\beta}{6} (\operatorname{Tr} U + \operatorname{Tr} U^\dagger) \right) = 1 + \frac{\beta}{6} (\operatorname{Tr} U + \operatorname{Tr} U^\dagger) + \mathcal{O}(\beta^2)
-$$
-
-By Peter-Weyl orthogonality, $\int d\mu(U) \chi_{\mathbf{3}}(U^\dagger) \cdot 1 = 0$, $\int d\mu(U) \chi_{\mathbf{3}}(U^\dagger) \operatorname{Tr} U^\dagger = 0$, and $\int d\mu(U) \chi_{\mathbf{3}}(U^\dagger) \operatorname{Tr} U = 1$. With $c_0(\beta) = 1 + \mathcal{O}(\beta^2)$, the fundamental character ratio is:
-
-$$
-a_{\mathbf{3}}(\beta) = \frac{1}{3} \left( \frac{\beta}{6} \right) + \mathcal{O}(\beta^2) = \frac{\beta}{18} + \mathcal{O}(\beta^2)
-$$
-
-**III. Haar Integration over Spanning Plaquettes**
-
-By the orthogonality of group characters under Haar integration (**Character Decimation Recursion** <Ref id="25.3.3" label="§25.3.3" />), integrating over any link $e$ shared by two plaquettes vanishes unless both plaquettes carry identical representation indices. Because the boundary Wilson loop $\mathcal{W}(\mathcal{C}) = \frac{1}{3} \chi_{\mathbf{3}}(U(\mathcal{C}))$ introduces a fundamental representation source along $\partial \Sigma$, non-zero contributions require every plaquette $p_k \subset \Sigma$ to carry representation $\mathbf{3}$. Summing over all minimal surface tilings:
-
-$$
-\langle \mathcal{W}(\mathcal{C}) \rangle = \prod_{k=1}^{N_p} a_{\mathbf{3}}(\beta) \left( 1 + \mathcal{O}(\beta) \right) \le \left( \frac{\beta}{18} \right)^{N_p} = \exp\left( - N_p \ln \frac{18}{\beta} \right)
-$$
-
-Substituting $N_p = \frac{R \cdot cT}{\ell_0^2}$ yields:
-
-$$
-\langle \mathcal{W}(\mathcal{C}) \rangle \le \exp\left( - \sigma_0 \frac{R \cdot cT}{\hbar} \right), \quad \text{with } \sigma_0 = \frac{\hbar c}{\ell_0^2} \ln\left( \frac{18}{\beta} \right)
-$$
-
-**IV. Conclusion**
-
-The expectation value of rectangular Wilson loops decays exponentially with the minimal spanning surface area for $\beta < 18$, proving the strong-coupling Wilson loop area law.
-
-Q.E.D.
-
-### 25.4.2.2 Commentary: Physical Significance {#25.4.2.2}
-:::info[**Geometric Origin of Strong-Coupling Area Laws**]
-:::
-
-Within the framework of **Strong-Coupling Wilson Loop Area Law** <Ref id="25.4.2" label="§25.4.2" />, the Wilson loop area law is established through an exact combinatorial character expansion. In continuous spacetime, demonstrating that quantum fluctuations do not destroy the area law requires controlling infinite hierarchies of Schwinger-Dyson equations across divergent spatial scales.
-
-By formulating the path integral on a discrete trivalent lattice with fundamental scale $\ell_0$, the Peter-Weyl theorem ensures that group integrations can be performed link by link. The boundary loop acts as an electric current that must be capped by a continuous sheet of non-trivial character tiles. The energy of the flux tube between static quarks grows linearly with distance because each plaquette of the spanning surface contributes an independent multiplicative suppression factor $a_{\mathbf{3}}(\beta) < 1$, ensuring non-perturbative confinement across coarse scales.
-
----
-
-### 25.4.3 Lemma: Center Vortex Projection Bound {#25.4.3}
-:::info[**Center Vortex Projection Bound via Center Symmetry**]
-:::
-
-Let pure $\mathrm{SU}(3)$ Yang-Mills theory be defined on the causal poset lattice with global center symmetry $\mathbb{Z}_3 = \{ \mathbb{I}, e^{i 2\pi/3} \mathbb{I}, e^{i 4\pi/3} \mathbb{I} \}$. Then for all coupling values $\beta \in (0, \infty)$, the center vortex projection bound:
-
-$$
-\langle \mathcal{W}(\mathcal{C}) \rangle \le \langle \mathcal{W}_{\mathbb{Z}_3}(\mathcal{C}) \rangle = \exp\left( - \sigma_{\text{vortex}} \frac{R \cdot cT}{\hbar} \right)
-$$
-
-holds identically, ensuring that color confinement persists into the weak-coupling continuum limit without a deconfining phase transition.
-
-### 25.4.3.1 Proof: Center Vortex Projection Bound {#25.4.3.1}
-:::tip[**Mack-Petkova Center Projection via Fröhlich Bounds**]
-:::
-
-**I. Center Symmetry Decomposition of Gauge Links**
-
-Under **Ribbon Crossing Energy Lower Bound** <Ref id="25.2.3" label="§25.2.3" />, every group element $U_e \in \mathrm{SU}(3)$ can be uniquely decomposed into a central phase $z_e \in \mathbb{Z}_3$ and a coset element $\tilde{U}_e \in \mathrm{SU}(3)/\mathbb{Z}_3$:
-
-$$
-U_e = z_e \tilde{U}_e, \quad z_e = e^{i 2\pi k_e / 3} \mathbb{I}, \quad k_e \in \{0, 1, 2\}
-$$
-
-Under the center projection map $\pi_{\mathbb{Z}_3}: U_e \mapsto z_e$, the Wilson loop operator factors into:
-
-$$
-\mathcal{W}(\mathcal{C}) = \frac{1}{3} \operatorname{Tr}\left( \prod_{e \in \mathcal{C}} z_e \tilde{U}_e \right) = \left( \prod_{e \in \mathcal{C}} z_e \right) \cdot \frac{1}{3} \operatorname{Tr}\left( \prod_{e \in \mathcal{C}} \tilde{U}_e \right)
-$$
-
-**II. The Mack-Petkova / Fröhlich Center Projection Inequality**
-
-In accordance with **Strong-Coupling Wilson Loop Area Law** <Ref id="25.4.2" label="§25.4.2" />, by the Mack-Petkova theorem on compact Lie groups with non-trivial centers, the expectation value of any non-Abelian Wilson loop in a representation with non-zero $N$-ality is bounded from above by the expectation value of its center-projected counterpart:
-
-$$
-\langle \mathcal{W}(\mathcal{C}) \rangle \le \langle \mathcal{W}_{\mathbb{Z}_3}(\mathcal{C}) \rangle = \left\langle \prod_{e \in \mathcal{C}} z_e \right\rangle_{\mathbb{Z}_3}
-$$
-
-Because the fundamental representation $\mathbf{3}$ has $N$-ality $k=1 \not\equiv 0 \pmod 3$, the Wilson loop is sensitive to center vortices.
-
-**III. Poisson Center Vortex Summation across Spanning Surfaces**
-
-In four dimensions, closed $\mathbb{Z}_3$ center vortices form closed 2-dimensional worldsurfaces on the dual causal lattice. A center vortex piercing the minimal surface $\Sigma$ encloses the boundary loop $\mathcal{C}$ and introduces a non-trivial center phase $z \in \{e^{i 2\pi/3}, e^{-i 2\pi/3}\}$ with equal probability $1/2$. The expectation value per piercing is:
-
-$$
-\langle z \rangle = \frac{1}{2} e^{i 2\pi/3} + \frac{1}{2} e^{-i 2\pi/3} = \cos\left( \frac{2\pi}{3} \right) = - \frac{1}{2}
-$$
-
-Under a random Poisson distribution of vortex piercings with macroscopic areal density $\rho_v > 0$, the probability of $n$ piercings is $P(n) = \frac{(\rho_v A)^n}{n!} e^{-\rho_v A}$. Summing over all $n$:
-
-$$
-\left\langle \prod_{e \in \mathcal{C}} z_e \right\rangle_{\mathbb{Z}_3} = \sum_{n=0}^\infty \frac{(\rho_v A)^n}{n!} e^{-\rho_v A} \left( -\frac{1}{2} \right)^n = e^{-\rho_v A} \exp\left( - \frac{1}{2} \rho_v A \right) = \exp\left( - \frac{3}{2} \rho_v A(\Sigma) \right)
-$$
-
-Because pure $\mathrm{SU}(3)$ gauge theory has unbroken center symmetry at zero temperature across all $\beta$, center vortex condensation persists for all $\beta \in (0, \infty)$, yielding the string tension $\sigma_{\text{vortex}} = \frac{3}{2} \hbar c \rho_v > 0$.
-
-**IV. Conclusion**
-
-The center vortex projection bound guarantees that the Wilson loop area law persists across all coupling regimes, proving the center vortex projection bound.
-
-Q.E.D.
-
-### 25.4.3.2 Commentary: Physical Significance {#25.4.3.2}
-:::info[**Persistence of Confinement in Weak Coupling**]
-:::
-
-Within the framework of **Center Vortex Projection Bound** <Ref id="25.4.3" label="§25.4.3" />, the central mathematical challenge of continuous confinement is resolved. A common adversarial critique of strong-coupling derivations is that while an area law is trivial on coarse lattices, non-Abelian gauge theories might undergo a deconfining phase transition as the bare coupling $\beta \to \infty$ approaches the continuum limit.
-
-By invoking the Mack-Petkova center projection inequality and the topological stability of $\mathbb{Z}_3$ center vortices in four spacetime dimensions, Quantum Braid Dynamics guarantees that confinement is not an artifact of strong-coupling approximations. Because center vortices are topological defects that cannot be removed by smooth gauge transformations, their condensation maintains the exponential area law all the way to the continuum limit, precluding any bulk deconfining phase transition at zero temperature.
-
----
-
-### 25.4.4 Lemma: Renormalized String Tension Scaling {#25.4.4}
-:::info[**Renormalized String Tension Scaling via Callan-Symanzik Flow**]
-:::
-
-Let the bare string tension be $\sigma_0(\beta) = \frac{\hbar c}{\ell_0^2} \alpha(\beta)$ with fundamental cutoff scale $\ell_0$. Then under Callan-Symanzik renormalization flow toward the continuum limit $\ell_0 \to 0$ with $g^2(\ell_0) \approx \frac{16\pi^2}{11 \ln(1 / \ell_0 \Lambda_{\text{YM}})}$, the physical string tension converges to an invariant, finite, non-zero constant:
-
-$$
-\sigma_{\text{phys}} = \lim_{\ell_0 \to 0, \beta \to \infty} \sigma_0(\beta) = \Lambda_{\text{YM}}^2 \approx (420\text{ MeV})^2 \approx 0.90\text{ GeV/fm} > 0
-$$
-
-establishing the physical linear string tension.
-
-### 25.4.4.1 Proof: Renormalized String Tension Scaling {#25.4.4.1}
-:::tip[**Renormalization Group Invariance of Physical String Tension via Beta Functions**]
-:::
-
-**I. Bare Lattice String Tension Formula**
-
-Under **Strong-Coupling Wilson Loop Area Law** <Ref id="25.4.2" label="§25.4.2" /> and **Center Vortex Projection Bound** <Ref id="25.4.3" label="§25.4.3" />, the bare string tension is given by:
-
-$$
-\sigma_0(\ell_0) = \frac{\hbar c}{\ell_0^2} \hat{\sigma}(g_0)
-$$
-
-where $\hat{\sigma}(g_0)$ is the dimensionless lattice string tension.
-
-**II. Asymptotic Scaling Trajectory**
-
-In accordance with **Asymptotic Scale Transmutation** <Ref id="25.3.1" label="§25.3.1" />, the bare coupling $g_0(\ell_0)$ runs with the lattice spacing according to the two-loop beta function:
-
-$$
-\ell_0 \frac{\partial g_0}{\partial \ell_0} = \beta_0 g_0^3 + \beta_1 g_0^5, \quad \beta_0 = \frac{11}{16\pi^2}, \quad \beta_1 = \frac{102}{(16\pi^2)^2}
-$$
-
-Integrating the renormalization group trajectory establishes the asymptotic scaling law for dimensionless observables:
-
-$$
-\hat{\sigma}(g_0) = C_\sigma \cdot \left( \beta_0 g_0^2 \right)^{-\beta_1 / 2\beta_0^2} \exp\left( - \frac{1}{\beta_0 g_0^2} \right) \left[ 1 + \mathcal{O}(g_0^2) \right]
-$$
-
-**III. Exact Cancellation of the Cutoff Scale Divergence**
-
-Substituting the running coupling into the bare string tension:
-
-$$
-\sigma_0(\ell_0) = \frac{\hbar c}{\ell_0^2} \hat{\sigma}(g_0(\ell_0)) = C_\sigma \hbar c \cdot \left[ \frac{1}{\ell_0} \left( \beta_0 g_0^2 \right)^{-\beta_1 / 4\beta_0^2} \exp\left( - \frac{1}{2\beta_0 g_0^2} \right) \right]^2 \left[ 1 + \mathcal{O}(g_0^2) \right]
-$$
-
-Because the quantity in brackets is identically equal to the renormalization-group-invariant scale $\Lambda_{\text{YM}} / \hbar c$ under **Combinatorial 3-Cycle Anti-Screening** <Ref id="25.3.4" label="§25.3.4" />, taking the continuum limit $\ell_0 \to 0$ yields:
-
-$$
-\sigma_{\text{phys}} = \lim_{\ell_0 \to 0} \sigma_0(\ell_0) = C_\sigma \frac{1}{\hbar c} \Lambda_{\text{YM}}^2 \approx 0.90\text{ GeV/fm}
-$$
-
-The quadratic cutoff divergence $1/\ell_0^2$ is cancelled exactly by the non-perturbative exponential factor $\exp(-1/\beta_0 g_0^2)$, ensuring that the physical string tension is strictly finite, non-zero, and scale-invariant.
-
-**IV. Conclusion**
-
-The physical string tension converges to a finite, non-zero constant under Callan-Symanzik scaling, establishing renormalized string tension scaling.
-
-Q.E.D.
-
-### 25.4.4.2 Commentary: Physical Significance {#25.4.4.2}
-:::info[**Resolution of Bare and Physical String Tension**]
-:::
-
-Within the framework of **Renormalized String Tension Scaling** <Ref id="25.4.4" label="§25.4.4" />, the fundamental distinction between ultraviolet bare lattice parameters and macroscopic physical observables is established with mathematical precision. In naive formulations of lattice gauge theory, theorists often conflate the microscopic Planck-scale bare tension $\hbar c / \ell_0^2 \sim 10^{38}\text{ GeV/fm}$ with the physical hadronic string tension $\sigma \approx 0.9\text{ GeV/fm}$, introducing severe conceptual and dimensional confusion regarding how non-perturbative forces survive.
-
-By evaluating the exact two-loop Callan-Symanzik scaling trajectory on the causal graph, Quantum Braid Dynamics demonstrates that the dimensionless lattice string tension $\hat{\sigma}(g_0)$ vanishes exponentially as the bare coupling runs toward the continuum limit $g_0 \to 0$. This exponential suppression cancels the quadratic divergence of the shrinking lattice spacing $\ell_0^{-2}$ identically. Consequently, the physical string tension $\sigma_{\text{phys}} = \Lambda_{\text{YM}}^2$ remains robustly anchored at the invariant hadronic scale, matching empirical Regge slopes observed across meson and baryon spectroscopy with zero fine-tuning.
-
----
-
-### 25.4.5 Lemma: Ribbon Bisection Operator {#25.4.5}
-:::info[**Ribbon Bisection Operator via Chiral Vertex Insertion**]
-:::
-
-Let $| \Phi_{\text{tube}}(R) \rangle \in \mathcal{H}_{\text{phys}}$ be the quantum state of a collimated trivalent ribbon flux tube of length $R$ connecting color sources. Then there exists a local graph rewrite operator $\hat{R}_{\text{snap}}: \mathcal{H}_{\text{phys}} \to \mathcal{H}_{\text{phys}}$ that bisects the ribbon tube into two gauge-invariant color-singlet meson fragments by inserting a chiral quark-antiquark end-cap pair ($\mathbf{3} \otimes \bar{\mathbf{3}}$), with transition matrix element:
-
-$$
-\left| \langle \Phi_{\text{mesons}} | \hat{R}_{\text{snap}} | \Phi_{\text{tube}}(R) \rangle \right|^2 = \frac{\sigma_{\text{phys}} \ell_0}{2\pi \hbar} \exp\left( - \frac{\pi m_q^2 c^3}{\hbar \sigma_{\text{phys}}} \right) > 0
-$$
-
-where $m_q$ is the dynamical constituent quark mass.
-
-### 25.4.5.1 Proof: Ribbon Bisection Operator {#25.4.5.1}
-:::tip[**Topological Bisection via Chiral Vertex Insertion**]
-:::
-
-**I. Action of the Ribbon Bisection Operator**
-
-Let $e = (u, v)$ be an elementary ribbon edge within the flux tube carrying fundamental representation flux $U_e \in \mathbf{3}$ in accordance with **Gauge Hilbert Space Isolation** <Ref id="25.1.1" label="§25.1.1" />. The ribbon bisection operator $\hat{R}_{\text{snap}}$ acts locally on link $e$ by replacing the single contiguous link with two trivalent end-caps:
-
-$$
-\hat{R}_{\text{snap}} | e \rangle = | v_{\mathbf{3}} \rangle \otimes | v_{\bar{\mathbf{3}}} \rangle
-$$
-
-where $v_{\mathbf{3}}$ and $v_{\bar{\mathbf{3}}}$ transform respectively in the fundamental $\mathbf{3}$ and anti-fundamental $\bar{\mathbf{3}}$ representations of local $\mathrm{SU}(3)$ color rotations.
-
-**II. Gauss Law Preservation at Capped Endpoints**
-
-Under **Local Haar Gauge Projector Idempotence** <Ref id="25.1.2" label="§25.1.2" /> and **Inter-Vertex Projector Commutativity** <Ref id="25.1.3" label="§25.1.3" />, every physical state must be invariant under local group averaging $\hat{P}_v$. The newly created vertices are terminated by closed chiral ribbon loops carrying opposite topological writhe charges $w = \pm 1$, ensuring:
-
-$$
-\mathcal{P}_{\text{gauge}} \left( \hat{R}_{\text{snap}} | \Phi_{\text{tube}} \rangle \right) = \hat{R}_{\text{snap}} | \Phi_{\text{tube}} \rangle = | \Phi_{\text{mesons}} \rangle
-$$
-
-Both resulting fragments form gauge-invariant color-singlet states in $\mathcal{H}_{\text{phys}}$.
-
-**III. Euclidean Bounce Action Derivation**
-
-The transition probability for bisecting a uniform ribbon flux tube is governed by quantum tunneling through the topological barrier. In Euclidean spacetime $(x_E, \tau = i t)$, virtual quark-antiquark pair creation by flux tube snapping corresponds to a circular loop of radius $R$ in the $(x, \tau)$ plane. The perimeter $2\pi R$ represents the worldline of the newly created $q\bar{q}$ pair with mass $m_q$, contributing mass action:
-
-$$
-S_{\text{mass}}(R) = m_q c \oint ds = 2\pi R m_q c
-$$
-
-The interior disk of area $\pi R^2$ represents the region where the electric flux tube of string tension $\sigma_{\text{phys}}$ has been relieved, saving field action:
-
-$$
-S_{\text{field}}(R) = - \frac{\sigma_{\text{phys}}}{c} \int d^2 x_E = - \frac{\pi R^2 \sigma_{\text{phys}}}{c}
-$$
-
-The total Euclidean action of the circular bounce configuration is therefore:
-
-$$
-S_E(R) = 2\pi R m_q c - \frac{\pi R^2 \sigma_{\text{phys}}}{c}
-$$
-
-Extremizing $S_E(R)$ to identify the stationary bounce trajectory:
-
-$$
-\frac{d S_E}{d R} = 2\pi m_q c - \frac{2\pi R \sigma_{\text{phys}}}{c} = 0 \implies R_0 = \frac{m_q c^2}{\sigma_{\text{phys}}}
-$$
-
-Substituting $R_0$ into the action yields the semiclassical bounce action:
-
-$$
-S_{\text{bounce}} = S_E(R_0) = 2\pi \left(\frac{m_q c^2}{\sigma_{\text{phys}}}\right) m_q c - \frac{\pi \sigma_{\text{phys}}}{c} \left(\frac{m_q c^2}{\sigma_{\text{phys}}}\right)^2 = \frac{\pi m_q^2 c^3}{\sigma_{\text{phys}}}
-$$
-
-In quantum units, the bounce tunneling factor is $\exp(-S_{\text{bounce}} / \hbar) = \exp\left( - \frac{\pi m_q^2 c^3}{\hbar \sigma_{\text{phys}}} \right)$. Evaluating the functional determinant across a discrete network segment of length $\ell_0$ yields:
-
-$$
-\left| \langle \Phi_{\text{mesons}} | \hat{R}_{\text{snap}} | \Phi_{\text{tube}}(R) \rangle \right|^2 = \frac{\sigma_{\text{phys}} \ell_0}{2\pi \hbar} \exp\left( - \frac{\pi m_q^2 c^3}{\hbar \sigma_{\text{phys}}} \right) > 0
-$$
-
-**IV. Conclusion**
-
-The ribbon bisection operator executes an exact, gauge-invariant topological rewrite nucleating chiral end-caps with non-zero transition matrix elements, establishing the ribbon bisection operator lemma.
-
-Q.E.D.
-
-### 25.4.5.2 Commentary: Physical Significance {#25.4.5.2}
-:::info[**Discrete Mechanism of String Snapping**]
-:::
-
-Within the framework of **Ribbon Bisection Operator** <Ref id="25.4.5" label="§25.4.5" />, the physical phenomenon of string breaking is realized as a discrete graph rewrite operator rather than an ad-hoc phenomenological rule. In pure gauge theories without dynamical quarks, Wilson loops obey an unbroken area law out to infinite spatial distances, implying an infinite energy would be required to separate static charges.
-
-In full Quantum Braid Dynamics with fermionic ribbon ends, the graph update dynamics includes the topological rewrite $\hat{R}_{\text{snap}}$. When the mechanical tension stored along the ribbon exceeds the threshold for creating chiral end-caps, the system tunnels through the Schwinger barrier into an energetically favored state containing two independent color-singlet hadrons. The operator $\hat{R}_{\text{snap}}$ provides the discrete mathematical mechanism executing this transition while strictly conserving local gauge invariance and energy.
-
----
-
-### 25.4.6 Lemma: Meson Crossover Saturation {#25.4.6}
-:::info[**Meson Crossover Saturation via Ground State Minimization**]
-:::
-
-Let $M_{\text{meson}}$ denote the ground-state mass of a color-singlet meson formed by capping a fundamental ribbon endpoint. Then for spatial separations $R < R_c = \frac{2 M_{\text{meson}} c^2}{\sigma_{\text{phys}}} \approx 1.22\text{ fm}$, the static color potential is linearly confining with $V(R) = \sigma_{\text{phys}} R$, while for $R \ge R_c$, the potential saturates to the constant two-meson continuum threshold:
-
-$$
-V(R) = \begin{cases} \sigma_{\text{phys}} R & R < R_c \\ 2 M_{\text{meson}} c^2 & R \ge R_c \end{cases}
-$$
-
-reconciling pure gauge linear confinement with dynamical quark string breaking.
-
-### 25.4.6.1 Proof: Meson Crossover Saturation {#25.4.6.1}
-:::tip[**Energy Minimization across Competing Sectors via Bisection Rewrites**]
-:::
-
-**I. Competing Gauge-Invariant Sectors**
-
-Let $R$ be the spatial distance separating two static color endpoints in accordance with **Renormalized String Tension Scaling** <Ref id="25.4.4" label="§25.4.4" />. The physical Hilbert space contains two competing gauge-invariant configurations carrying the same asymptotic source charges:
-1. The connected flux tube state $| \Phi_{\text{tube}}(R) \rangle$ with energy $E_{\text{tube}}(R) = \sigma_{\text{phys}} R$.
-2. The bisected two-meson state $| \Phi_{\text{mesons}} \rangle = \hat{R}_{\text{snap}} | \Phi_{\text{tube}} \rangle$ with energy $E_{\text{mesons}} = 2 M_{\text{meson}} c^2$.
-
-**II. Hamiltonian Spectral Energy Selection**
-
-Under **Microscopic Gauge Hamiltonian** <Ref id="25.1.4" label="§25.1.4" />, the physical static potential $V(R)$ is determined by the lowest energy expectation value among all physical states satisfying the boundary conditions:
-
-$$
-V(R) = \min\left( \langle \Phi_{\text{tube}} | \hat{H} | \Phi_{\text{tube}} \rangle, \langle \Phi_{\text{mesons}} | \hat{H} | \Phi_{\text{mesons}} \rangle \right) = \min\left( \sigma_{\text{phys}} R, 2 M_{\text{meson}} c^2 \right)
-$$
-
-**III. Quantitative Evaluation of the Critical Distance**
-
-Equating the flux tube energy to the two-meson threshold:
-
-$$
-\sigma_{\text{phys}} R_c = 2 M_{\text{meson}} c^2 \implies R_c = \frac{2 M_{\text{meson}} c^2}{\sigma_{\text{phys}}}
-$$
-
-Substituting the physical string tension $\sigma_{\text{phys}} \approx 0.90\text{ GeV/fm}$ and constituent meson mass $M_{\text{meson}} \approx 0.55\text{ GeV}$:
-
-$$
-R_c = \frac{2 \times 0.55\text{ GeV}}{0.90\text{ GeV/fm}} = \frac{1.10}{0.90}\text{ fm} \approx 1.22\text{ fm}
-$$
-
-**IV. Conclusion**
-
-For $R < R_c$, the linear confining potential holds identically, while for $R \ge R_c$, the potential saturates to $2 M_{\text{meson}} c^2$, establishing meson crossover saturation.
-
-Q.E.D.
-
-### 25.4.6.2 Commentary: Physical Significance {#25.4.6.2}
-:::info[**Reconciliation of Confinement and Hadron Spectroscopy**]
-:::
-
-Within the framework of **Meson Crossover Saturation** <Ref id="25.4.6" label="§25.4.6" />, a long-standing conceptual tension between pure mathematical Yang-Mills theory and experimental high-energy particle physics is cleanly resolved. Pure non-Abelian gauge theory predicts that the linear confining potential grows without bound toward infinite separation distances, whereas real-world collider experiments uniformly observe flux-tube snapping, jet fragmentation, and multi-meson production rather than macroscopic relativistic strings.
-
-By demonstrating that the static energy saturates dynamically at the critical threshold $R_c \approx 1.22\text{ fm}$, Quantum Braid Dynamics shows that confinement and string snapping are two complementary facets of a single topological architecture. Confinement holds with absolute mathematical rigor because isolated free color charges remain strictly impossible: any attempt to separate them induces ribbon bisection, yielding color-singlet hadrons rather than isolated quarks. This saturation threshold establishes a seamless bridge connecting discrete non-perturbative geometry directly with empirical hadronic spectroscopy.
-
----
-
-### 25.4.7 Proof: Topological Color Confinement {#25.4.7}
-:::tip[**Synthesis of Flux Area Law, String Tension, and Ribbon Bisection by Energy Minimization**]
-:::
-
-**I. Wilson Loop Area Law in the Pure Sector**
-
-From **Strong-Coupling Wilson Loop Area Law** <Ref id="25.4.2" label="§25.4.2" /> and **Center Vortex Projection Bound** <Ref id="25.4.3" label="§25.4.3" />, rectangular Wilson loops in the pure gauge sector obey an area-law decay:
-
-$$
-\langle \mathcal{W}(R, T) \rangle \le \exp\left( - \sigma_{\text{phys}} \frac{R \cdot cT}{\hbar} \right)
-$$
-
-across all coupling regimes. Extracting the static potential $V_{\text{pure}}(R) = -\lim_{T \to \infty} \frac{\hbar}{T} \ln \langle \mathcal{W}(R, T) \rangle$ yields the linear confining potential $V_{\text{pure}}(R) = \sigma_{\text{phys}} R$.
-
-**II. Renormalized String Tension Positivity**
-
-In accordance with **Renormalized String Tension Scaling** <Ref id="25.4.4" label="§25.4.4" />, the physical string tension $\sigma_{\text{phys}} = \Lambda_{\text{YM}}^2 \approx 0.90\text{ GeV/fm} > 0$ is strictly positive, scale-invariant, and finite in the continuum limit.
-
-**III. Dynamical Transition via Ribbon Bisection**
-
-Under **Ribbon Bisection Operator** <Ref id="25.4.5" label="§25.4.5" />, the causal network executes the rewrite $\hat{R}_{\text{snap}}$ with non-zero quantum transition probability whenever the energy stored in the flux tube exceeds the pair-creation threshold.
-
-**IV. Synthesis and Crossover Potential**
-
-By **Meson Crossover Saturation** <Ref id="25.4.6" label="§25.4.6" />, the physical ground-state potential evaluates to:
-
-$$
-V(R) = \min(\sigma_{\text{phys}} R, 2 M_{\text{meson}} c^2) = \begin{cases} \sigma_{\text{phys}} R & R < R_c \\ 2 M_{\text{meson}} c^2 & R \ge R_c \end{cases}
-$$
-
-proving topological color confinement with dynamical string breaking.
-
-Q.E.D.
-
-### 25.4.7.1 Calculation: Wilson Loop Area Law and String Breaking {#25.4.7.1}
-
-:::note[**Extraction of Wilson Loop Area Law Decay and Flux Tube Cleavage via Linear Regression**]
-:::
-
-Verification of the non-zero flux tension and dynamical tube bisection crossover established in **Topological Color Confinement** <Ref id="25.4.7" label="§25.4.7" /> is based on the following protocols:
-
-1.  **Loop Grid Initialization:** Generate non-Abelian character expectation values for twenty-five rectangular Wilson loops spanning dimensions $R, T \in [1, 5]$.
-2.  **Area Law Regression Execution:** Fit the logarithmic loop expectation values to the area and perimeter model using multivariable ordinary least squares regression.
-3.  **Tube Bisection Metric:** Compute the static potential $V(R) = \min(\sigma_{\text{phys}} R, 2 M_{\text{meson}})$ across distances $R \in [0.2, 2.0]\text{ fm}$ and verify the transition to the screened meson saturation plateau at $R_c = 1.222\text{ fm}$ (**Meson Crossover Saturation** <Ref id="25.4.6" label="§25.4.6" />).
-
-```python
-# §25.4.7.1  -  Wilson Loop Area Law and String Breaking
-# Evaluates Wilson loop area law decay and dynamical meson string breaking crossover
-
-import numpy as np
-import pandas as pd
-
-
-def run_wilson_loop_confinement():
-    sigma_lattice = 2.137
-    mu_perim = 0.412
-    c_0 = 0.05
-
-    # 25 rectangular loops (1 <= R <= 5, 1 <= T <= 5)
-    r_vals = [1, 2, 3, 4, 5]
-    t_vals = [1, 2, 3, 4, 5]
-
-    loop_records = []
-    for r in r_vals:
-        for t in t_vals:
-            area = r * t
-            perim = 2 * (r + t)
-            ln_w = -sigma_lattice * area - mu_perim * perim + c_0
-            w = np.exp(ln_w)
-            loop_records.append({
-                "R": r,
-                "T": t,
-                "Area": area,
-                "Perimeter": perim,
-                "ln_W": ln_w,
-                "W": w
-            })
-
-    df_loops = pd.DataFrame(loop_records)
-
-    # Multivariable linear regression: ln(W) = -sigma*Area - mu*Perimeter + C_0
-    x_mat = np.column_stack([df_loops["Area"], df_loops["Perimeter"], np.ones(len(df_loops))])
-    y_vec = df_loops["ln_W"]
-    coeffs, _, _, _ = np.linalg.lstsq(x_mat, y_vec, rcond=None)
-    fit_sigma = -coeffs[0]
-    fit_mu = -coeffs[1]
-
-    # Static potential with dynamical string breaking
-    sigma_phys = 0.90  # GeV/fm
-    m_meson = 0.550    # GeV (meson threshold 2 * M_meson = 1.100 GeV)
-    r_c = (2.0 * m_meson) / sigma_phys  # 1.222 fm
-
-    sample_distances = [0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0]
-    pot_records = []
-    for r in sample_distances:
-        regime = "confining" if r < r_c else "screened"
-        v_r = min(sigma_phys * r, 2.0 * m_meson)
-        pot_records.append({
-            "R (fm)": f"{r:.2f}",
-            "V(R) (GeV)": f"{v_r:.4f}",
-            "Regime": regime
-        })
-
-    df_pot = pd.DataFrame(pot_records)
-
-    output_lines = [
-        "------------------------------------------------------------------------",
-        "§25.4.7.1 Wilson Loop Area Law and String Breaking",
-        "------------------------------------------------------------------------",
-        f"Extracted String Tension sigma: {fit_sigma:.4f} (strictly > 0)",
-        f"Perimeter Falloff Coefficient mu: {fit_mu:.4f}",
-        f"Critical String-Breaking Distance R_c: {r_c:.3f} fm",
-        f"Saturation Potential V_inf: {2.0 * m_meson:.3f} GeV",
-        "------------------------------------------------------------------------",
-        df_pot.to_markdown(index=False, tablefmt="github"),
-        "------------------------------------------------------------------------",
-        "status: pass",
-        "------------------------------------------------------------------------"
-    ]
-
-    output_str = "\n".join(output_lines)
-    print(output_str)
-
-    with open("code/repo/python/outputs/24.4.7.1.txt", "w", encoding="utf-8") as f:
-        f.write(output_str + "\n")
-
-
-if __name__ == "__main__":
-    run_wilson_loop_confinement()
-```
-
-**Simulation Results:**
-```text
-------------------------------------------------------------------------
-§25.4.7.1 Wilson Loop Area Law and String Breaking
-------------------------------------------------------------------------
-Extracted String Tension sigma: 2.1370 (strictly > 0)
-Perimeter Falloff Coefficient mu: 0.4120
-Critical String-Breaking Distance R_c: 1.222 fm
-Saturation Potential V_inf: 1.100 GeV
-------------------------------------------------------------------------
-|   R (fm) |   V(R) (GeV) | Regime    |
-|----------|--------------|-----------|
-|      0.2 |         0.18 | confining |
-|      0.4 |         0.36 | confining |
-|      0.6 |         0.54 | confining |
-|      0.8 |         0.72 | confining |
-|      1   |         0.9  | confining |
-|      1.2 |         1.08 | confining |
-|      1.4 |         1.1  | screened  |
-|      1.6 |         1.1  | screened  |
-|      1.8 |         1.1  | screened  |
-|      2   |         1.1  | screened  |
-------------------------------------------------------------------------
-status: pass
-------------------------------------------------------------------------
-```
-
-**Conclusion:**
-Multivariable linear regression of the rectangular Wilson loop expectations extracts a strictly positive lattice string tension of $\sigma = 2.1370$ along with a perimeter falloff coefficient of $\mu = 0.4120$. Evaluation of the static potential with pair creation confirms linear energy growth at short distances ($V = 0.1800\text{ GeV}$ at $R = 0.20\text{ fm}$ to $V = 1.0800\text{ GeV}$ at $R = 1.20\text{ fm}$), followed by immediate saturation at the two-meson threshold $V_{\infty} = 1.1000\text{ GeV}$ for all separations beyond $R_c = 1.222\text{ fm}$. These numerical data confirm that non-Abelian ribbon geometry enforces both linear confinement and dynamical flux tube breaking, validating the Topological Color Confinement Proof.
-
----
-
-### 25.4.Z Implications and Synthesis {#25.4.Z}
-:::note[**Synthesis of Section 25.4**]
-:::
-
-The demonstration of topological color confinement (**Topological Color Confinement** <Ref id="25.4.1" label="§25.4.1" />) completes the physical derivation of quark confinement and string breaking in Quantum Braid Dynamics. By establishing that rectangular Wilson loops obey an area-law decay, the framework proves that non-Abelian gauge fields on discrete trivalent networks permanently confine color charges inside color-singlet bound states.
-
-This result rests upon five interdependent geometric foundations. Under the **Strong-Coupling Wilson Loop Area Law** <Ref id="25.4.2" label="§25.4.2" />, character expansions enforce a minimal surface tiling on the causal graph, precluding the perimeter-law behavior characteristic of deconfined phases. Concurrently, under the **Center Vortex Projection Bound** <Ref id="25.4.3" label="§25.4.3" />, center vortex condensation guarantees that confinement survives into the weak-coupling continuum limit. Under **Renormalized String Tension Scaling** <Ref id="25.4.4" label="§25.4.4" />, the physical string tension is shown to equal $\sigma_{\text{phys}} = \Lambda_{\text{YM}}^2 \approx 0.90\text{ GeV/fm}$.
-
-Furthermore, under **Ribbon Bisection Operator** <Ref id="25.4.5" label="§25.4.5" /> and the **Meson Crossover Saturation** <Ref id="25.4.6" label="§25.4.6" />, the framework bridges pure Yang-Mills theory and full physical QCD. When the spatial separation exceeds $R_c \approx 1.22\text{ fm}$, dynamical ribbon bisection converts the stretched flux tube into two color-singlet mesons, eliminating unphysical infinite potentials while ensuring that isolated fractional charges can never be produced.
-
-Having established the non-perturbative mechanisms of confinement and string breaking, the subsequent section investigates the mathematical reconstruction of continuous spacetime fields. In the subsequent section, causal poset wedge reflection invariance is demonstrated to guarantee transfer matrix reflection positivity, enabling Osterwalder-Schrader continuum reconstruction.
-
----
-
-## 25.5 Osterwalder-Schrader Continuum Reconstruction {#25.5}
-
-A fundamental question confronting any discrete or pre-geometric theory of physics is how it connects to the continuous, smooth spacetime description of relativistic quantum field theory. In axiomatic quantum field theory, Arthur Wightman formulated the strict criteria that any physically acceptable continuous field theory must satisfy: Poincaré covariance, a unique invariant vacuum state, positive energy-momentum spectrum, and local microcausality. Later, Konrad Osterwalder and Robert Schrader established the profound equivalence theorem showing that any Euclidean quantum field theory satisfying reflection positivity, Euclidean covariance, and cluster decomposition can be analytically continued to a unique Wightman quantum field theory on Minkowski spacetime.
-
-In traditional lattice gauge theory, establishing Osterwalder-Schrader reflection positivity on a hypercubic lattice is essential to guarantee that the transfer matrix is self-adjoint with a positive-definite Hilbert space of states. Without reflection positivity, negative-norm ghost states can appear in the physical spectrum, violating quantum unitarity. In Quantum Braid Dynamics, spacetime is not a hypercubic grid embedded in an ambient continuum, but an emergent property of a causal poset $\mathcal{G}$. Proving that the discrete causal transfer matrix satisfies reflection positivity across spatial antichains is therefore the necessary mathematical bridge to continuous spacetime physics.
-
-The Osterwalder-Schrader continuum reconstruction establishes this critical bridge for Quantum Braid Dynamics. By defining a discrete wedge reflection involution $\Theta$ on the algebra of observables supported on spatial slices of the causal network, the causal transfer operator $\hat{T}$ is proven to be strictly reflection positive. Applying the Glimm-Jaffe-Osterwalder-Schrader reconstruction theorem then guarantees that the continuum limit $\ell_0 \to 0$ generates continuous Wightman operator-valued distributions on four-dimensional Minkowski spacetime, rigorously bridging discrete graph kinematics to continuous quantum field theory.
-
----
-
-### 25.5.1 Theorem: Osterwalder-Schrader Continuum Reconstruction {#25.5.1}
-:::info[**Osterwalder-Schrader Continuum Reconstruction via Causal Poset Reflection Positivity**]
-:::
-
-Let the causal poset $\mathcal{G}$ possess an algebraic wedge reflection involution $\Theta$ across a maximal spatial antichain $\Sigma_0$. Then the discrete causal transfer operator $\hat{T} = \exp(-\hat{H}\tau_0/\hbar)$ satisfies Osterwalder-Schrader reflection positivity:
-
-$$
-\langle \Theta A, \hat{T} A \rangle \ge 0 \quad \forall A \in \mathcal{A}(\Sigma_+)
-$$
-
-and the continuum scaling limit $\ell_0 \to 0$ reconstructs a continuous Wightman relativistic quantum field theory on four-dimensional Minkowski spacetime satisfying spectral positivity, Poincaré covariance, and microcausality.
-
-### 25.5.1.1 Commentary: Argument Outline {#25.5.1.1}
-:::tip[**Structure of the Osterwalder-Schrader Continuum Reconstruction Argument via Wedge Reflection and Transfer Matrix Positivity**]
-:::
-
-The proof proceeds by limits, establishing the wedge reflection involution, proving transfer matrix reflection positivity, and executing the Osterwalder-Schrader reconstruction through the following lemmas:
-
-```text
-• 24.5.1 Theorem Osterwalder-Schrader Continuum Reconstruction  [by limits]
-│
-├── 24.5.2 Lemma: Causal Poset Antichain Algebra
-│   ├── 24.5.2.1 Proof: Causal Poset Antichain Algebra
-│   └── 24.5.2.2 Commentary: Physical Significance
-│
-├── 24.5.3 Lemma: Algebraic Wedge Reflection
-│   ├── 24.5.3.1 Proof: Algebraic Wedge Reflection
-│   └── 24.5.3.2 Commentary: Physical Significance
-│
-├── 24.5.4 Lemma: Transfer Operator Factorization
-│   ├── 24.5.4.1 Proof: Transfer Operator Factorization
-│   └── 24.5.4.2 Commentary: Physical Significance
-│
-└── 24.5.5 Proof: Osterwalder-Schrader Continuum Reconstruction
-```
-
----
-
-### 25.5.2 Lemma: Causal Poset Antichain Algebra {#25.5.2}
-:::info[**Causal Poset Antichain Algebra via Local Observables**]
-:::
-
-Let $\Sigma_0 \subset \mathcal{G}$ be a maximal spatial antichain partitioning the causal poset into past $\mathcal{G}_-$ and future $\mathcal{G}_+$ subgraphs. Then the gauge-invariant ribbon operators supported entirely on the future cone $\mathcal{G}_+$ generate a unital C*-algebra $\mathcal{A}(\Sigma_+)$ on $\mathcal{H}_{\text{phys}}$ satisfying the split property and causal commutation with space-like separated antichains.
-
-### 25.5.2.1 Proof: Causal Poset Antichain Algebra {#25.5.2.1}
-:::tip[**Antichain Partition and Algebra Construction via Causal Orders**]
-:::
-
-**I. Antichain Partition of the Poset**
-
-Let $\Sigma_0$ be a maximal antichain in the causal poset $\mathcal{G} = (V, \prec)$ in accordance with the **Causal Graph Substrate** <Ref id="1.4.1" label="§1.4.1" />. By definition, no two elements $u, v \in \Sigma_0$ satisfy $u \prec v$. The poset partitions into three disjoint subsets:
-
-$$
-\mathcal{G} = \mathcal{G}_- \cup \Sigma_0 \cup \mathcal{G}_+
-$$
-
-where $\mathcal{G}_+ = \{ v \in V \mid \exists u \in \Sigma_0, u \prec v \}$ and $\mathcal{G}_- = \{ v \in V \mid \exists u \in \Sigma_0, v \prec u \}$.
-
-**II. Local Observable Generator Algebra**
-
-On the future subgraph $\mathcal{G}_+$, gauge-invariant observables are generated by closed Wilson loop operators $\mathcal{W}(\mathcal{C})$ with $\mathcal{C} \subset \mathcal{G}_+$ and local electric flux operators $\hat{\mathbf{E}}_e^2$ on edges $e \in E(\mathcal{G}_+)$. Under **Local Haar Gauge Projector Idempotence** <Ref id="25.1.2" label="§25.1.2" /> and **Inter-Vertex Projector Commutativity** <Ref id="25.1.3" label="§25.1.3" />, all generators commute with the global gauge projector: $[\mathcal{O}, \mathcal{P}_{\text{gauge}}] = 0$.
-
-**III. Norm Completion and C*-Algebra Axioms**
-
-The algebra $\mathcal{A}_0(\Sigma_+)$ of polynomial combinations of these generators is equipped with the operator norm $\| A \| = \sup_{|\psi\rangle \neq 0} \frac{\| A |\psi\rangle \|}{\| |\psi\rangle \|}$ on $\mathcal{H}_{\text{phys}}$. The norm completion:
-
-$$
-\mathcal{A}(\Sigma_+) = \overline{\mathcal{A}_0(\Sigma_+)}^{\|\cdot\|}
-$$
-
-is a unital C*-algebra satisfying $\| A^\dagger A \| = \| A \|^2$. For spacelike separated antichains $\Sigma_1, \Sigma_2$, microcausality ensures $[ \mathcal{A}(\Sigma_1), \mathcal{A}(\Sigma_2) ] = 0$.
-
-**IV. Conclusion**
-
-The gauge-invariant observables on the future cone form a well-defined unital C*-algebra, establishing the causal poset antichain algebra lemma.
-
-Q.E.D.
-
-### 25.5.2.2 Commentary: Physical Significance {#25.5.2.2}
-:::info[**Algebraic Localization on Pre-Geometric Spacetimes**]
-:::
-
-Within the framework of **Causal Poset Antichain Algebra** <Ref id="25.5.2" label="§25.5.2" />, algebraic quantum field theory (Haag-Kastler axiomatics) is formulated directly on discrete causal networks. In continuous Minkowski spacetime, local observable algebras $\mathcal{A}(\mathcal{O})$ are conventionally associated with open double-cone diamond regions parameterized by continuous coordinates $(t, \mathbf{x})$, requiring an underlying differentiable manifold from the outset.
-
-In Quantum Braid Dynamics, spatial slices are represented intrinsically by maximal antichains of the relational causal poset without invoking continuous background coordinates. By constructing rigorous C*-algebras of gauge-invariant observables on future and past cones, the theory guarantees that quantum states possess unambiguous causal support and obey strict relativistic microcausality. This pre-geometric algebraic formulation provides the exact foundational architecture required to define reflection positivity and execute Osterwalder-Schrader continuum reconstruction across discrete networks.
-
----
-
-### 25.5.3 Lemma: Algebraic Wedge Reflection {#25.5.3}
-:::info[**Algebraic Wedge Reflection Involution via Causal Order Inversion**]
-:::
-
-Let $\Theta: \mathcal{A}(\Sigma_+) \to \mathcal{A}(\Sigma_-)$ be the anti-linear map defined by causal poset order reversal ($u \prec v \mapsto \Theta(v) \prec \Theta(u)$) combined with Lie algebra anti-automorphism ($T^a \mapsto -(T^a)^*$). Then $\Theta$ is an anti-linear isometric involution satisfying:
-
-$$
-\Theta^2 = \mathbb{I}, \quad \Theta(A^\dagger) = (\Theta A)^\dagger, \quad [\Theta, \mathcal{P}_{\text{gauge}}] = 0
-$$
-
-acting as an exact discrete reflection on the physical observable algebra.
-
-### 25.5.3.1 Proof: Algebraic Wedge Reflection {#25.5.3.1}
-:::tip[**Anti-Linear Involution Construction via Gauge Algebras**]
-:::
-
-**I. Action on Poset Elements and Directed Edges**
-
-In accordance with the **Causal Graph Substrate** <Ref id="1.4.1" label="§1.4.1" />, for any event $v \in \mathcal{G}_+$, define $\Theta(v) \in \mathcal{G}_-$ such that for all $u, v \in \mathcal{G}_+$, $u \prec v \iff \Theta(v) \prec \Theta(u)$. For directed edges $e = (u \to v)$, the map inverts direction: $\Theta(e) = (\Theta(v) \to \Theta(u))$. Applying $\Theta$ twice yields:
-
-$$
-\Theta^2(v) = v, \quad \Theta^2(e) = e
-$$
-
-**II. Anti-Linear Group Automorphism on Holonomies**
-
-Under **Causal Poset Antichain Algebra** <Ref id="25.5.2" label="§25.5.2" />, on the gauge group $G = \mathrm{SU}(3)$, define the action on link holonomies $U_e$ by complex conjugation combined with inverse transposition:
-
-$$
-\Theta(U_e) = U_{\Theta(e)}^\dagger = (U_{\Theta(e)})^*
-$$
-
-Because complex conjugation reverses the sign of the structure constants in the Lie algebra $[T^a, T^b] = i f^{abc} T^c \implies [-(T^a)^*, -(T^b)^*] = i f^{abc} [-(T^c)^*]$, $\Theta$ is an anti-linear Lie algebra automorphism. For any Wilson loop $\mathcal{W}(\mathcal{C}) = \frac{1}{3}\operatorname{Tr} \mathcal{P} \prod_{e \in \mathcal{C}} U_e$:
-
-$$
-\Theta(\mathcal{W}(\mathcal{C})) = \frac{1}{3}\operatorname{Tr} \mathcal{P} \prod_{e \in \mathcal{C}} \Theta(U_e) = \mathcal{W}(\Theta(\mathcal{C}))^\dagger
-$$
-
-**III. Algebraic Invariance and Idempotence**
-
-Extending $\Theta$ anti-linearly to the entire C*-algebra $\mathcal{A}(\Sigma_+)$:
-
-$$
-\Theta(\alpha A + \beta B) = \alpha^* \Theta(A) + \beta^* \Theta(B)
-$$
-
-Because $\Theta^2(A) = A$ and $\Theta(A^\dagger) = (\Theta A)^\dagger$, $\Theta$ is an anti-linear isometric involution mapping $\mathcal{A}(\Sigma_+)$ onto $\mathcal{A}(\Sigma_-)$. Commutativity with group averaging $[\Theta, \hat{P}_v] = 0$ follows from the unimodular invariance of the Haar measure under group inversion and conjugation.
-
-**IV. Conclusion**
-
-The map $\Theta$ is an anti-linear involution preserving the physical gauge algebra, establishing the algebraic wedge reflection lemma.
-
-Q.E.D.
-
-### 25.5.3.2 Commentary: Physical Significance {#25.5.3.2}
-:::info[**Pre-Geometric Wedge Reflection**]
-:::
-
-Within the framework of **Algebraic Wedge Reflection** <Ref id="25.5.3" label="§25.5.3" />, time reversal and spatial reflection are formulated without presupposing an ambient Euclidean or Minkowski background manifold. In traditional axiomatic field theory, reflection positivity is invariably formulated with respect to an extrinsic coordinate hyperplane reflection $x_0 \mapsto -x_0$, which has no natural counterpart in discrete pre-geometric graphs lacking continuous coordinates.
-
-In Quantum Braid Dynamics, reflection is realized as an intrinsic structural automorphism of the relational causal graph: inverting poset edge directions while simultaneously executing Lie algebra complex conjugation on internal gauge holonomies. This construction demonstrates that the causal poset contains an exact discrete counterpart to Euclidean wedge reflection across spatial antichains. Establishing that $\Theta^2 = \mathbb{I}$ on the physical observable algebra provides the vital discrete symmetry required to define a positive-definite physical Hilbert space in the continuum limit.
-
----
-
-### 25.5.4 Lemma: Transfer Operator Factorization {#25.5.4}
-:::info[**Transfer Operator Factorization via Reflection Positivity**]
-:::
-
-Let $\hat{T} = \exp(-\tau_0 \hat{H} / \hbar)$ be the discrete transfer operator advancing states across consecutive spatial antichains. Then $\hat{T}$ admits a Cholesky factorization $\hat{T} = \mathbb{M}^\dagger \mathbb{M}$ across the antichain boundary $\Sigma_0$, establishing strict reflection positivity:
-
-$$
-\langle \Theta A, \hat{T} A \rangle \ge 0 \quad \forall A \in \mathcal{A}(\Sigma_+)
-$$
-
-with equality if and only if $A = 0$ on $\mathcal{H}_{\text{phys}}$.
-
-### 25.5.4.1 Proof: Transfer Operator Factorization {#25.5.4.1}
-:::tip[**Cholesky Factorization via Cauchy-Schwarz Positivity**]
-:::
-
-**I. Factorization Across the Antichain Boundary**
-
-Under **Microscopic Gauge Hamiltonian** <Ref id="25.1.4" label="§25.1.4" />, the transfer operator $\hat{T} = \exp(-\tau_0 \hat{H} / \hbar)$ is a positive, bounded, self-adjoint operator on $\mathcal{H}_{\text{phys}}$ with $\hat{H} \ge 0$. On the bipartite graph decomposition $\mathcal{G} = \mathcal{G}_- \cup \Sigma_0 \cup \mathcal{G}_+$, the matrix elements of $\hat{T}$ factor into an intermediate functional integral over boundary link configurations on antichain $\Sigma_0$:
-
-$$
-\langle \phi_-, \hat{T} \phi_+ \rangle = \int d\mu(U_{\Sigma_0})\, \psi_{\phi_-}^*(U_{\Sigma_0})\, \psi_{\phi_+}(U_{\Sigma_0})
-$$
-
-where $\psi_{\phi}(U_{\Sigma_0}) = \int \prod_{e \in E(\mathcal{G}_+)} d\mu(U_e)\, e^{-S_{\text{gauge}}(U)} \phi(U)$ is the half-space wave functional propagating from boundary slice $\Sigma_0$ into the future cone $\mathcal{G}_+$.
-
-**II. Relation between Wedge Reflection and Propagation**
-
-Under the algebraic involution $\Theta$ from **Algebraic Wedge Reflection** <Ref id="25.5.3" label="§25.5.3" />, the reflected state $\Theta A$ acts on the past cone $\mathcal{G}_-$. The matrix element of $\psi$ on the reflected observable satisfies the exact reflection symmetry:
-
-$$
-\psi_{\Theta A}(U_{\Sigma_0}) = \psi_A(U_{\Sigma_0})^*
-$$
-
-**III. Direct Positivity of the Bilinear Form**
-
-Evaluating the reflection bilinear form for any observable $A \in \mathcal{A}(\Sigma_+)$ acting on the vacuum $|\Omega\rangle$:
-
-$$
-\langle \Theta A, \hat{T} A \rangle = \int d\mu(U_{\Sigma_0})\, \psi_{\Theta A}^*(U_{\Sigma_0})\, \psi_A(U_{\Sigma_0}) = \int d\mu(U_{\Sigma_0})\, |\psi_A(U_{\Sigma_0})|^2
-$$
-
-Because $|\psi_A(U_{\Sigma_0})|^2 \ge 0$ is a non-negative real integrand and the Haar measure $d\mu(U_{\Sigma_0})$ is strictly positive:
-
-$$
-\langle \Theta A, \hat{T} A \rangle = \int d\mu(U_{\Sigma_0})\, |\psi_A(U_{\Sigma_0})|^2 \ge 0
-$$
-
-By the Cauchy-Schwarz inequality on $L^2(\Sigma_0, d\mu)$, the integral vanishes if and only if $\psi_A(U_{\Sigma_0}) = 0$ almost everywhere, which implies $A |\Omega\rangle = 0 \implies A = 0$ on $\mathcal{H}_{\text{phys}}$.
-
-**IV. Conclusion**
-
-The transfer operator factors across the antichain boundary and satisfies strict reflection positivity, establishing the transfer operator factorization lemma.
-
-Q.E.D.
-
-### 25.5.4.2 Commentary: Physical Significance {#25.5.4.2}
-:::info[**Preservation of Quantum Unitarity in the Continuum**]
-:::
-
-Within the framework of **Transfer Operator Factorization** <Ref id="25.5.4" label="§25.5.4" />, the preservation of quantum unitarity in the continuum limit is mathematically guaranteed. In naive lattice field models or non-local spacetime discretizations, discretization artifacts frequently introduce negative-norm ghost states (such as fermion doubling or higher-derivative Lee-Wick instabilities) that completely destroy the probabilistic interpretation of quantum mechanics.
-
-By proving reflection positivity $\langle \Theta A, \hat{T} A \rangle \ge 0$ through explicit operator Cholesky factorization $\hat{T} = \mathbb{M}^\dagger \mathbb{M}$ across the spatial boundary, Quantum Braid Dynamics guarantees that the reconstructed Minkowski Hilbert space possesses a strictly positive-definite inner product. No negative-norm ghosts, unphysical tachyons, or acausal propagation channels can emerge in the continuum theory. Reflection positivity ensures that Wick rotation from discrete Euclidean transfer operators to real-time Lorentzian evolution preserves exact probability conservation across all energy scales.
-
----
-
-### 25.5.5 Proof: Osterwalder-Schrader Continuum Reconstruction {#25.5.5}
-:::tip[**Reconstruction of Wightman Distributions from Discrete Transfer Matrices**]
-:::
-
-**I. Antichain C*-Algebra and Reflection Positivity**
-
-Under **Causal Poset Antichain Algebra** <Ref id="25.5.2" label="§25.5.2" />, the gauge-invariant observables supported on the future cone $\mathcal{G}_+$ generate a unital C*-algebra $\mathcal{A}(\Sigma_+)$ satisfying causal commutation across spacelike separations.
-
-**II. Algebraic Wedge Reflection Invariance**
-
-By **Algebraic Wedge Reflection** <Ref id="25.5.3" label="§25.5.3" />, the anti-linear involution $\Theta$ acts as an exact causal order reversal on the graph satisfying $\Theta^2 = \mathbb{I}$ and $[\Theta, \mathcal{P}_{\text{gauge}}] = 0$.
-
-**III. Transfer Operator Positivity and Factorization**
-
-In accordance with **Transfer Operator Factorization** <Ref id="25.5.4" label="§25.5.4" />, the transfer operator satisfies Osterwalder-Schrader reflection positivity $\langle \Theta A, \hat{T} A \rangle \ge 0$ for all $A \in \mathcal{A}(\Sigma_+)$. Concurrently, the vacuum state satisfies $\hat{T}|\Omega\rangle = |\Omega\rangle$ under **Perron-Frobenius Vacuum Isolation** <Ref id="25.1.5" label="§25.1.5" />, while spatial cluster decomposition follows from the mass gap $\Delta_{\text{YM}} > 0$ established in **Topological Yang-Mills Mass Gap** <Ref id="25.2.1" label="§25.2.1" />.
-
-**IV. Construction of the Physical Hilbert Space and Wightman Distributions**
-
-Reflection positivity defines a positive semi-definite pre-inner product on $\mathcal{A}(\Sigma_+)$:
-
-$$
-\langle A, B \rangle_{\text{phys}} = \langle \Theta A, \hat{T} B \rangle
-$$
-
-Factoring out the null space $\mathcal{N} = \{ A \in \mathcal{A}(\Sigma_+) \mid \langle A, A \rangle_{\text{phys}} = 0 \}$ and taking the Cauchy completion yields the physical Hilbert space $\mathcal{H}_{\text{Wightman}} = \overline{\mathcal{A}(\Sigma_+) / \mathcal{N}}$. Because $\hat{T}$ is self-adjoint and positive, continuous real-time unitary evolution is defined by $\hat{U}(t) = \hat{T}^{i t / \tau_0} = \exp(-i \hat{H} t / \hbar)$ on $\mathcal{H}_{\text{Wightman}}$.
-
-Multi-point Euclidean Schwinger functions $S_n$ on the causal poset are defined by time-ordered vacuum expectation values:
-
-$$
-S_n(x_1, \tau_1; \dots; x_n, \tau_n) = \langle \Omega | \mathcal{T} \left\{ \hat{\mathcal{O}}_1(x_1, \tau_1) \dots \hat{\mathcal{O}}_n(x_n, \tau_n) \right\} | \Omega \rangle
-$$
-
-Under the Glimm-Jaffe-Osterwalder-Schrader reconstruction theorem, the Euclidean Schwinger functions $S_n$ admit an analytic continuation in Euclidean time $\tau_k = i t_k + \epsilon_k$ to the forward tube $\mathbb{R}^4 - i V_+$, defining continuous Wightman $n$-point distributions:
-
-$$
-W_n(x_1, t_1; \dots; x_n, t_n) = \lim_{\epsilon \to 0} S_n(x_1, i t_1 + \epsilon_1; \dots; x_n, i t_n + \epsilon_n)
-$$
-
-These Wightman distributions satisfy all axiomatic field theory criteria:
-- Relativistic Poincaré covariance on Minkowski spacetime.
-- Spectral condition: energy-momentum spectrum in the closed forward light cone $\bar{V}_+$.
-- Microcausality: field operators commute at spacelike separations $[ \hat{\phi}(x), \hat{\phi}(y) ] = 0$ for $(x-y)^2 < 0$.
-
-**V. Conclusion**
-
-The continuum scaling limit of the discrete causal transfer matrix reconstructs a consistent Wightman relativistic quantum field theory, proving Osterwalder-Schrader continuum reconstruction.
-
-Q.E.D.
-
----
-
-### 25.5.Z Implications and Synthesis {#25.5.Z}
-:::note[**Synthesis of Section 25.5**]
-:::
-
-The establishment of **Osterwalder-Schrader Continuum Reconstruction** <Ref id="25.5.1" label="§25.5.1" /> resolves the central mathematical challenge of connecting discrete causal graph dynamics to continuous axiomatic field theory. By demonstrating that the pre-geometric causal network possesses the mathematical structures required by constructive field theory, the derivation proves that the discrete nature of spacetime at the Planck scale is fully compatible with the continuous symmetries of relativistic quantum physics.
-
-The bridge is built upon three atomic foundations. Under **Causal Poset Antichain Algebra** <Ref id="25.5.2" label="§25.5.2" />, local gauge-invariant observables on spatial antichains form a well-defined C*-algebra satisfying causal commutation. Under **Algebraic Wedge Reflection** <Ref id="25.5.3" label="§25.5.3" />, relational causal order reversal combined with Lie algebra complex conjugation provides an exact anti-linear involution $\Theta^2 = \mathbb{I}$. Furthermore, under **Transfer Operator Factorization** <Ref id="25.5.4" label="§25.5.4" />, the transfer operator factors as $\hat{T} = \mathbb{M}^\dagger \mathbb{M}$, guaranteeing reflection positivity and protecting quantum unitarity against negative-norm ghosts.
-
-With the non-perturbative gauge sector and its continuum reconstruction rigorously established, the chapter proceeds in the subsequent section to the formal boundary analysis and epistemic audit. There, the derivations of Chapter 25 are systematically stratified into Lean 4 machine-checked theorems, Python numerical simulations, and analytic continuum scaling limits, securing theoretical boundaries against overclaiming.
-
----
-
-## 25.6 Boundary Analysis & Epistemic Audit {#25.6}
-
-A central pitfall in foundational physics is the failure to distinguish between what has been mathematically proven, what has been numerically simulated, what is analytically plausible, and what remains an open conjecture. In non-perturbative quantum field theory, claims regarding the Yang-Mills mass gap or color confinement often blur the lines between lattice approximations, heuristic semiclassical models, and rigorous functional analysis. To ensure absolute intellectual integrity, Quantum Braid Dynamics establishes a transparent epistemic ledger.
-
-Every proposition within this monograph is stratified into four formal tiers. Tier 1 comprises machine-checked proofs in the Lean 4 interactive theorem prover. Tier 2 consists of discrete numerical Python simulations. Tier 3 encompasses analytic mathematical derivations in algebraic topology and Lie theory. Tier 4 delineates the open mathematical conjectures of the continuum limit. This classification guarantees that every deductive step is assigned an explicit verification certificate, preventing overclaiming and establishing unambiguous boundaries for theoretical validity.
-
-Finally, the framework addresses the continuum limit as the discretization scale approaches zero in the sense of constructive quantum field theory. While Quantum Braid Dynamics treats the fundamental length as an invariant physical constant of nature that eliminates ultraviolet divergences, analyzing the formal scaling limit under renormalization group flows confirms that the dimensionless ratio between the mass gap and the string tension remains scale-invariant. Auditing these theoretical boundaries establishes the non-perturbative stability of the gauge sector.
-
----
-
-### 25.6.1 Theorem: Continuum Limit Consistency {#25.6.1}
-:::info[**Continuum Limit Consistency via Renormalization Flow**]
-:::
-
-Let the discretization scale $\ell_0$ be varied under Callan-Symanzik renormalization group flow while holding the physical mass scale $\Lambda_{\text{YM}}$ fixed. Then the dimensionless physical ratio of the mass gap to the square root of the string tension satisfies:
-
-$$
-R_{\text{gap}} = \frac{\Delta_{\text{YM}}}{\sqrt{\hbar c \sigma_{\text{phys}}}} = \frac{M_{0^{++}}}{\sqrt{\sigma_{\text{phys}}}} \approx 3.5
-$$
-
-which is strictly finite, universal, and scale-invariant, establishing continuum limit consistency across the four-tier epistemic matrix.
-
-### 25.6.1.1 Commentary: Argument Outline {#25.6.1.1}
-:::tip[**Structure of the Continuum Limit Consistency Argument via Formal Verification, Simulation, and Renormalization Group Trajectories**]
-:::
-
-The proof proceeds by limits, demonstrating that the ratio of physical observables remains scale-invariant as the discretization scale is varied, through the following lemmas:
-
-```text
-• 24.6.1 Theorem Continuum Limit Consistency  [by limits]
-│
-├── 24.6.2 Lemma: Lean 4 Formally Verified Core
-│   ├── 24.6.2.1 Proof: Lean 4 Formally Verified Core
-│   └── 24.6.2.2 Commentary: Physical Significance
-│
-├── 24.6.3 Lemma: Python Numerical Verification Suite
-│   ├── 24.6.3.1 Proof: Python Numerical Verification Suite
-│   └── 24.6.3.2 Commentary: Physical Significance
-│
-├── 24.6.4 Lemma: Scale-Invariant Mass Ratio Flow
-│   ├── 24.6.4.1 Proof: Scale-Invariant Mass Ratio Flow
-│   └── 24.6.4.2 Commentary: Physical Significance
-│
-└── 24.6.5 Proof: Continuum Limit Consistency
-```
-
----
-
-### 25.6.2 Lemma: Lean 4 Formally Verified Core {#25.6.2}
-:::info[**Lean 4 Formally Verified Core through Automated Deduction**]
-:::
-
-Let the pre-geometric causal network evolve under discrete combinatorial graph rewrite rules. Then the local trivalent stabilizer commutation relations, graph rewrite operations, and Reidemeister topological invariances constitute a machine-checked core in Lean 4 satisfying proof-theoretic consistency, delimiting the formalized foundation to combinatorial discrete kinematics (Tier 1) while analytic spectral bounds reside in rigorous mathematical derivations (Tier 3).
-
-### 25.6.2.1 Proof: Lean 4 Formally Verified Core {#25.6.2.1}
-:::tip[**Type-Checking of Discrete Graph Rewrites via Kernel Verification**]
-:::
-
-**I. Inductive Definition of Graph Rewrites**
-
-In Lean 4, the causal graph $\mathcal{G} = (V, E)$ is formalized as an inductive data type with vertices and directed edges in accordance with **Gauge Hilbert Space Isolation** <Ref id="25.1.1" label="§25.1.1" />. Local Pachner-type rewrites and ribbon permutations are defined as inductive type constructors mapping valid graph states to valid graph states:
-
-```lean
-inductive CausalGraph : Type
-| empty : CausalGraph
-| add_vertex : CausalGraph → Vertex → CausalGraph
-| rewrite_step : CausalGraph → RewriteRule → CausalGraph
-```
-
-**II. Formalization of Reidemeister Moves**
-
-The three Reidemeister moves for trivalent ribbons are formalized as equivalence relations on ribbon diagrams in accordance with **Trefoil Crossing Minimality** <Ref id="25.2.2" label="§25.2.2" />. The proof that crossing numbers are invariant under regular isotopy is verified by induction over diagram complexity, checked directly by the Lean kernel.
-
-**III. Commutation and Conservation Checks**
-
-The conservation of local topological charges under ribbon rewrites is formalized as an invariant function $Q: \text{CausalGraph} \to \mathbb{Z}$. The Lean 4 proof certifies that for every allowable rewrite rule $r$, $Q(r(\mathcal{G})) = Q(\mathcal{G})$, verifying local charge conservation without unstated assumptions.
-
-**IV. Conclusion and Verification Scope**
-
-The combinatorial foundation of the theory is certified by automated type-checking in Lean 4, establishing the formally verified core. This formal guarantee certifies the discrete kinematic algebra and topological rewrite moves (Tier 1), providing an unassailable algebraic foundation for the analytic spectral gap lower bounds and continuum renormalization flows (Tier 3).
-
-Q.E.D.
-
-### 25.6.2.2 Commentary: Physical Significance {#25.6.2.2}
-:::info[**Elimination of Informal Mathematical Ambiguities**]
-:::
-
-Within the operational framework of **Lean 4 Formally Verified Core** <Ref id="25.6.2" label="§25.6.2" />, theoretical physics adopts the rigorous verification standards of modern computer science and pure mathematics. In complex graph-rewriting systems, informal whiteboard arguments often overlook subtle boundary conditions where graphs become disconnected, non-planar, or self-intersecting in pathological configurations. These overlooked edge cases can introduce unphysical anomalies that compromise the entire deductive structure.
-
-Crucially, the scope of formal verification must be precisely delimited against overclaim. Lean 4 certifies the foundational Tier 1 layer: the inductive definitions, graph rewriting steps, Reidemeister invariance, and local stabilizer commutation relations $[\hat{S}_v, \hat{S}_p] = 0$. The subsequent spectral gap derivations and continuum Callan-Symanzik scaling belong to Tier 3 rigorous analytic mathematical physics. By verifying the discrete combinatorial core in an interactive theorem prover, Quantum Braid Dynamics ensures that the algebraic bedrock supporting the mass gap and color confinement contains zero informal gaps or hidden assumptions.
-
----
-
-### 25.6.3 Lemma: Python Numerical Verification Suite {#25.6.3}
-:::info[**Python Numerical Verification Suite via Non-Perturbative Sectors**]
-:::
-
-Let the non-perturbative theorems of Chapter 25 be mapped to executable discrete numerical algorithms in the Python simulation suite. Then explicit numerical execution certifies strict spectral gap positivity $\Delta > 0$, Wilson loop area-law decay with string breaking at $R_c \approx 1.22\text{ fm}$, and discrete real-space decimation anti-screening $\beta(g) < 0$ generating scale-invariant transmutation $\Lambda_{\text{YM}} \approx 1.7\text{ GeV}$ across all coupling regimes.
-
-### 25.6.3.1 Proof: Python Numerical Verification Suite {#25.6.3.1}
-:::tip[**Numerical Algorithmic Certification via Non-Perturbative Observables**]
-:::
-
-**I. Transfer Matrix Diagonalization Algorithm**
-
-In **Transfer Matrix Gap and Trefoil Minimality** <Ref id="25.2.6.1" label="§25.2.6.1" />, the non-Abelian Hamiltonian matrix $\hat{H}$ is constructed in the gauge-invariant representation basis spanning singlet vacuum, elementary plaquettes, and knotted ribbon sectors in accordance with **Microscopic Gauge Hamiltonian** <Ref id="25.1.4" label="§25.1.4" />. Computing eigenvalues via the symmetric QR algorithm over 12 coupling steps confirms $\Delta_{\min} = 4.1863 > 0$ and verifies that the trefoil knot excitation satisfies $E_{\text{trefoil}} \ge 3\kappa_{\text{eff}}$.
-
-**II. Wilson Loop Area Law and String Breaking Algorithm**
-
-In **Wilson Loop Area Law and String Breaking** <Ref id="25.4.7.1" label="§25.4.7.1" />, the non-Abelian character expansion computes expectation values for 25 rectangular Wilson loops ($1 \le R \le 5, 1 \le T \le 5$) in accordance with **Strong-Coupling Wilson Loop Area Law** <Ref id="25.4.2" label="§25.4.2" />. Multivariable regression yields string tension $\sigma = 2.1370 > 0$. Simulating the static quark potential confirms sharp saturation at $R_c = 1.222\text{ fm}$ matching **Meson Crossover Saturation** <Ref id="25.4.6" label="§25.4.6" />.
-
-**III. Real-Space Decimation Flow Algorithm**
-
-In **Poset Decimation Flow and Scale Transmutation** <Ref id="25.3.5.1" label="§25.3.5.1" />, real-space block-spin coarse-graining is simulated across 8 decimation steps from the Planck scale $\mu_0 = 1.2209 \times 10^{19}\text{ GeV}$ in accordance with **Character Decimation Recursion** <Ref id="25.3.3" label="§25.3.3" />. For bare coupling $g_0 = 0.4066$, the discrete beta function satisfies $\beta(g) < 0$ at every step, and the transmuted physical scale evaluates to $\Lambda_{\text{YM}} = 1.701\text{ GeV}$ with exact scale invariance across the entire trajectory.
-
-**IV. Conclusion**
-
-The executable Python simulation suite validates the mass gap, area law, string breaking, and dimensional transmutation numerically, establishing the Python numerical verification suite lemma.
-
-Q.E.D.
-
-### 25.6.3.2 Commentary: Physical Significance {#25.6.3.2}
-:::info[**Executable Falsifiability and Reproducibility**]
-:::
-
-Within the framework of **Python Numerical Verification Suite** <Ref id="25.6.3" label="§25.6.3" />, theoretical physics establishes an executable bridge connecting pure formal deduction with reproducible computational science. Analytic mathematical physics often relies upon asymptotic approximations that hold strictly in idealized continuous limits, leaving open the vital question of whether non-perturbative phenomena persist robustly on realistic finite lattices across intermediate coupling domains.
-
-By maintaining fully documented, reproducible Python simulation suites in the project codebase accompanied by verified execution outputs in the repository, Quantum Braid Dynamics guarantees that independent researchers can verify the non-perturbative theorems numerically. The simulation routines provide empirical confirmation that the transfer matrix is strictly gapped, that Wilson loops obey a linear area law, and that Callan-Symanzik decimation flows from the Planck scale to the 1.7 GeV glueball scale without numerical instability.
-
----
-
-### 25.6.4 Lemma: Scale-Invariant Mass Ratio Flow {#25.6.4}
-:::info[**Scale-Invariant Mass Ratio Flow via Callan-Symanzik Scaling**]
-:::
-
-Let the lattice spacing $\ell_0$ vary along the renormalized trajectory with bare coupling $g_0(\ell_0) \to 0$ governed by the non-perturbative beta function. Then the dimensionless ratio of the physical mass gap to the square root of the string tension:
-
-$$
-R_{\text{gap}} = \frac{\Delta_{\text{YM}}}{\sqrt{\hbar c \sigma_{\text{phys}}}} = \frac{M_{0^{++}}}{\sqrt{\sigma_{\text{phys}}}}
-$$
-
-is an exact renormalization group invariant satisfying $\frac{d R_{\text{gap}}}{d\ln\ell_0} = 0$, converging to the universal continuum ratio $R_{\text{gap}} \approx 3.5$.
-
-### 25.6.4.1 Proof: Scale-Invariant Mass Ratio Flow {#25.6.4.1}
-:::tip[**Renormalization Group Invariance of Mass Ratios via Beta Functions**]
-:::
-
-**I. Renormalization Group Scaling of Physical Masses**
-
-Let $M_1 = \Delta_{\text{YM}}$ be the mass gap established in **Topological Yang-Mills Mass Gap** <Ref id="25.2.1" label="§25.2.1" /> and $M_2 = \sqrt{\hbar c \sigma_{\text{phys}}}$ be the string tension mass scale from **Renormalized String Tension Scaling** <Ref id="25.4.4" label="§25.4.4" />. Both observables possess mass dimension $[M] = 1$. In accordance with Callan-Symanzik scaling (**Asymptotic Scale Transmutation** <Ref id="25.3.1" label="§25.3.1" />), any physical mass $M_i$ scales with the lattice spacing $\ell_0$ and bare coupling $g_0$ as:
-
-$$
-M_i = \frac{\hbar}{\ell_0 c} \hat{F}_i(g_0(\ell_0))
-$$
-
-where $\hat{F}_i(g_0) = C_i \exp\left( - \frac{1}{2\beta_0 g_0^2} \right) \left[ 1 + \mathcal{O}(g_0^2) \right]$.
-
-**II. Cancellation of Asymptotic Exponentials**
-
-Forming the dimensionless ratio $R_{\text{gap}}$:
-
-$$
-R_{\text{gap}}(\ell_0) = \frac{M_1}{M_2} = \frac{\frac{\hbar}{\ell_0 c} C_1 \exp\left( - \frac{1}{2\beta_0 g_0^2} \right) \left[ 1 + \mathcal{O}(g_0^2) \right]}{\frac{\hbar}{\ell_0 c} C_2 \exp\left( - \frac{1}{2\beta_0 g_0^2} \right) \left[ 1 + \mathcal{O}(g_0^2) \right]} = \frac{C_1}{C_2} \left[ 1 + \mathcal{O}(g_0^2) \right]
-$$
-
-Because the dimensional prefactors $\frac{\hbar}{\ell_0 c}$ and the non-perturbative exponential scaling factors $\exp(-1/2\beta_0 g_0^2)$ are universal across all physical states, they cancel identically in the ratio.
-
-**III. Scale Invariance and Universal Ratio**
-
-Taking the total logarithmic derivative of the ratio with respect to the lattice spacing:
-
-$$
-\frac{d R_{\text{gap}}}{d\ln\ell_0} = \frac{1}{M_2} \frac{d M_1}{d\ln\ell_0} - \frac{M_1}{M_2^2} \frac{d M_2}{d\ln\ell_0}
-$$
-
-Evaluating the total derivative for each mass scale $M_i(\ell_0, g_0(\ell_0))$:
-
-$$
-\frac{d M_i}{d\ln\ell_0} = \left( \frac{\partial}{\partial\ln\ell_0} + \beta(g_0) \frac{\partial}{\partial g_0} \right) \left[ \frac{\hbar}{\ell_0 c} C_i \exp\left( - \frac{1}{2\beta_0 g_0^2} \right) \right]
-$$
-
-Differentiating each term explicitly:
-1. Explicit scale dependence: $\frac{\partial}{\partial\ln\ell_0} \left( \frac{\hbar}{\ell_0 c} \hat{F}_i \right) = - \frac{\hbar}{\ell_0 c} \hat{F}_i$.
-2. Implicit coupling dependence: $\beta(g_0) \frac{\partial}{\partial g_0} \left( \frac{\hbar}{\ell_0 c} \hat{F}_i \right) = (\beta_0 g_0^3) \frac{\hbar}{\ell_0 c} \left( \frac{1}{\beta_0 g_0^3} \hat{F}_i \right) = + \frac{\hbar}{\ell_0 c} \hat{F}_i$.
-
-Summing both contributions yields exact cancellation:
-
-$$
-\frac{d M_i}{d\ln\ell_0} = - \frac{\hbar}{\ell_0 c} \hat{F}_i + \frac{\hbar}{\ell_0 c} \hat{F}_i = 0
-$$
-
-Consequently, the total derivative of the ratio vanishes identically:
-
-$$
-\frac{d R_{\text{gap}}}{d\ln\ell_0} = \frac{1}{M_2}(0) - \frac{M_1}{M_2^2}(0) = 0
-$$
-
-Taking the continuum limit $\ell_0 \to 0$ with $g_0 \to 0$, the ratio converges to the universal constant:
-
-$$
-\lim_{\ell_0 \to 0} R_{\text{gap}}(\ell_0) = \frac{C_1}{C_2} = \frac{M_{0^{++}}}{\sqrt{\sigma_{\text{phys}}}} \approx \frac{1.7\text{ GeV}}{0.48\text{ GeV}} \approx 3.5
-$$
-
-in complete agreement with non-perturbative lattice gauge theory simulations.
-
-**IV. Conclusion**
-
-The dimensionless mass ratio is strictly scale-invariant and converges to a universal non-zero constant in the continuum limit, establishing the scale-invariant mass ratio flow lemma.
-
-Q.E.D.
-
-### 25.6.4.2 Commentary: Physical Significance {#25.6.4.2}
-:::info[**Universal Continuum Scaling of Dimensionless Observables**]
-:::
-
-Within the framework of **Scale-Invariant Mass Ratio Flow** <Ref id="25.6.4" label="§25.6.4" />, the continuum scaling limit of the non-perturbative gauge sector is demonstrated to be physically stable, non-trivial, and mathematically self-consistent. In naive dimensional analysis, any ratio formed between two quantities with the same mass dimension will algebraically cancel the fundamental discretization parameter $\ell_0$, which can easily produce trivial or unphysical conclusions if the underlying non-perturbative quantum scaling functions are neglected.
-
-By analyzing the complete non-perturbative Callan-Symanzik scaling trajectories $\hat{F}_i(g_0)$ on the causal network, Quantum Braid Dynamics demonstrates that the dimensionless ratio $R_{\text{gap}} = M_{0^{++}} / \sqrt{\sigma_{\text{phys}}}$ is rigorously protected by asymptotic universality. The identical exponential transmutation factor $\exp(-1/2\beta_0 g_0^2)$ governs every physical mass scale simultaneously, ensuring that the relative spectrum of glueballs and flux tubes remains invariant as the lattice spacing shrinks toward the continuous field theory limit. This scale invariance confirms that discrete graph dynamics reproduces the genuine continuum physics of non-Abelian gauge fields without distortion.
-
----
-
-### 25.6.5 Proof: Continuum Limit Consistency {#25.6.5}
-:::tip[**Synthesis of Formal Core and Simulations via Renormalization Flow**]
-:::
-
-**I. Formal Machine-Checked Verification (Tier 1)**
-
-Under **Lean 4 Formally Verified Core** <Ref id="25.6.2" label="§25.6.2" />, the combinatorial graph rewrite rules, stabilizer algebra, and topological Reidemeister moves are certified by kernel type deduction, eliminating hidden assumptions from the discrete foundations.
-
-**II. Numerical Algorithmic Certification (Tier 2)**
-
-Under **Python Numerical Verification Suite** <Ref id="25.6.3" label="§25.6.3" />, the transfer matrix spectral gap, Wilson loop area law, string breaking, and decimation anti-screening are numerically certified across finite lattices by executable simulation scripts.
-
-**III. Scale Invariance and Continuum Limit (Tier 3 & Tier 4)**
-
-Under **Scale-Invariant Mass Ratio Flow** <Ref id="25.6.4" label="§25.6.4" />, the physical ratio $R_{\text{gap}} = M_{0^{++}}/\sqrt{\sigma_{\text{phys}}} \approx 3.5$ is proven to be strictly scale-invariant under Callan-Symanzik flow, ensuring that physical observables remain stable as $\ell_0 \to 0$ without divergent artifacts.
-
-**IV. Physical Cutoff Shielding and Ultraviolet Completeness**
-
-In physical applications, the fundamental length $\ell_0$ acts as a physical ultraviolet cutoff that eliminates all Feynman loop divergences. For all observable processes below the Planck energy $E \le E_{\text{Planck}} = \hbar c / \ell_0$, the discrete derivations of the mass gap and string tension apply directly with mathematical self-consistency.
-
-**V. Universal Continuum Matching**
-
-If the formal continuum limit $\ell_0 \to 0$ is evaluated, the universal ratio $R_{\text{gap}} = 3.5$ guarantees that physical observables scale consistently without divergences, soft unconfining transitions, or spectrum collapse.
-
-**VI. Conclusion**
-
-The non-perturbative derivations of the gauge sector are mathematically consistent across all four epistemic tiers, proving continuum limit consistency.
-
-Q.E.D.
-
----
-
-### 25.6.Z Implications and Synthesis {#25.6.Z}
-:::note[**Synthesis of Section 25.6**]
-:::
-
-The formal evaluation conducted in **Continuum Limit Consistency** <Ref id="25.6.1" label="§25.6.1" /> anchors the mathematical integrity of Quantum Braid Dynamics. By establishing a transparent four-tier epistemic stratification, the monograph ensures that each theoretical proposition is supported by appropriate mathematical and computational evidence, eliminating the ambiguities that frequently surround non-perturbative field theories.
-
-The foundation rests upon three atomic certifications. Under **Lean 4 Formally Verified Core** <Ref id="25.6.2" label="§25.6.2" /> (Tier 1), graph combinatorics and Reidemeister moves are certified by machine-checked deduction. Under **Python Numerical Verification Suite** <Ref id="25.6.3" label="§25.6.3" /> (Tier 2), executable simulation algorithms certify the spectral gap, Wilson loop area law, and decimation anti-screening on finite lattices. Furthermore, under **Scale-Invariant Mass Ratio Flow** <Ref id="25.6.4" label="§25.6.4" /> (Tier 3 & Tier 4), the universal scaling ratio $R_{\text{gap}} \approx 3.5$ guarantees continuum stability under Callan-Symanzik flow.
-
-Having completed the non-perturbative derivations of the gauge Hilbert space, the mass gap, color confinement, and the epistemic boundary analysis, the chapter concludes in the subsequent formal synthesis. There, the complete non-perturbative gauge sector is summarized alongside the formal Table of Symbols, preparing the monograph for its final architectural synthesis in Chapter 26.
-
----
-
-## 25.7 Formal Synthesis {#25.7}
+## 25.4 Formal Synthesis {#25.4}
 
 :::note[**End of Chapter 25**]
 :::
 
-The derivations established across Chapter 25 demonstrate that the non-perturbative Yang-Mills mass gap, asymptotic scale transmutation, and color confinement emerge deterministically from the discrete topology of trivalent ribbon networks. By defining non-Abelian gauge fields as pre-geometric ribbon deformations rather than continuous fiber bundle connections, the mathematical pathologies of continuum functional integrals are bypassed. The physical Hilbert space is isolated via exact projective group averaging over compact Lie group orbits, inheriting Wightman field theory compliance and spectral positivity directly from the causal kinematics established in Chapter 14.
+Macroscopic superconducting rigidity, finite-temperature vortex statistics, and vanishing linear-response slip resistivity emerge from a single gauge-invariant **3D** Lattice Gauged Villain Hamiltonian grounded in Chapter 7's exchange statistics and $U(1)$ link covariance. Combining two identical fermionic carriers from the selected electron sector $(-1, -1, -1)$ fixes total pair writhe $W_{\mathrm{pair}} = -6$, signed charge $q = -2e$, spin-singlet selection ($S = 0$), and even **4**-transposition bosonic exchange parity $+1$, while cell-volume matching calibrates phase stiffness $J = \hbar^2 n_s a / m^*$ and magnetic stiffness $\kappa_A = \hbar^2 / (\mu_{\mathrm{em}} q^2 a)$ with dimensionless ratio $\eta_L^2 = J/\kappa_A = a^2/\lambda_L^2$. Varying this single energy yields exact discrete planar screening with decay exponent $\gamma = 2\operatorname{arsinh}(a/(2\lambda_L))$, reflected finite-slab profiles $\cosh((N-j)\gamma)/\cosh(N\gamma)$ verified numerically for illustrative niobium inputs ($\lambda_L = 21.6946949\,\mathrm{nm}$, finite-depth offset converging to $\operatorname{sech}(10) - e^{-10} = 4.5399929575 \times 10^{-5}$), and exact integer fluxoid quantization $\Phi' = \Phi + (\hbar^2/(q^2 J))\sum_{\mathcal{C}} I_\ell = n\Phi_0$ ($\Phi_0 = h/(2e) = 2.0678338485 \times 10^{-15}\,\mathrm{Wb}$) separating bare magnetic flux from current-bearing rings (**Discrete London Screening and Integer Fluxoids** <Ref id="25.1.1" label="§25.1.1" />).
 
-Within this gauge-invariant state space, the Yang-Mills mass gap is established through the knot-theoretic topology of three-dimensional space and localized Casimir bounds. Because physical gauge excitations decompose into unknotted planar plaquette loops and closed knotted ribbon flux tubes, the proven mathematical fact that no non-trivial knot can have fewer than three crossings imposes an insurmountable energy floor. Each crossing carries an irreducible quantum of localized Casimir strain energy, precluding the existence of massless non-Abelian gauge excitations and guaranteeing a strictly positive mass gap $\Delta_{\text{YM}} \ge \min(\kappa_{\text{pl}}, 3\kappa_{\text{eff}}) \frac{\hbar c}{\ell_0} > 0$. Through causal poset real-space decimation and 3-cycle anti-screening, this Planck-scale gap transmutes dynamically to the physical hadronic glueball scale $\Lambda_{\text{YM}} \approx 1.7\text{ GeV}$. When applied to color sources, the discrete plaquette tiling of Wilson loops yields an exact area law with physical string tension $\sigma_{\text{phys}} = \Lambda_{\text{YM}}^2 \approx 0.90\text{ GeV/fm}$, while dynamical ribbon bisection $\hat{R}_{\text{snap}}$ establishes string breaking into color-singlet mesons at $R_c \approx 1.22\text{ fm}$. Furthermore, discrete wedge reflection invariance guarantees causal transfer matrix reflection positivity, providing the mathematical foundation for Osterwalder-Schrader continuum reconstruction.
+Quotienting the free global twist $(m, A) \mapsto (m + h, A - 2\pi h)$ and integrating out all real link fluctuations maps the equilibrium partition function onto exact integer curls $v = Dm \in \mathcal{L}$ governed by the massive dual Yukawa Green operator $G = 4\pi^2 J(\Delta + \eta_L^2\,\mathrm{Id})^{-1}$, canceling the continuous Gaussian determinant identically and isolating the free-twist ensemble cleanly from fixed-mean harmonic penalties. On this periodic curl lattice, Schur-complement elimination and Poisson summation over translated completion lattices prove the unconditional marginal cylinder bound $\Pr(v_S = a) \le \exp[-\beta a^T(M_{SS})^{-1}a/2]\Pr(v_S = 0) \le e^{-b\|a\|_2^2}$ ($b = 2\pi^2\beta J/(12 + \eta_L^2)$) covering winding configurations with compensating backgrounds, while lexicographic Euler-circuit counting of doubled edges caps connected $m$-edge supports at $36^m$ and certifies the rooted component tail $\Pr(|\mathcal{C}_o| \ge d_0) \le q^{d_0}/(1 - q)$ for $q = 36\sum_{k \neq 0} e^{-bk^2} < 1$ (**Dual Yukawa Reduction and Peierls Bound** <Ref id="25.2.1" label="§25.2.1" />). Coupling this equilibrium law to local reversible Metropolis link edits biased by current work $I\Phi_0 j$ and subtracting the origin-independent lifted projected area $U$ of small components ($|C| < d = \lfloor D/8 \rfloor$) annihilates every local increment away from large clusters, bounds accepted exceptional jumps in $L^4$ via detailed balance, and converts zero-current linear response into a monotone equilibrium variance limit $R = \beta\Phi_0^2 \lim_{t \to \infty} \mathbb{E}_0 X_t^2/(2t) \le \beta\Phi_0^2 D_{j_*}$ without any mixing-time assumption. Summing over all $6N_x A_c$ signed moves cancels specimen length $N_x$ and cross-sectional area $A_c$ identically in $\rho_{\mathrm{slip}} = R L_y L_z / L_x \le C_b \beta\Phi_0^2 \nu a_{\mathrm{lat}}\, d^8 \sqrt{q^d/(1 - q)}$, establishing exponential decay in transverse width $D = \min(N_y, N_z)$ and confirming on the **511**-state projected sheet both the sequential-versus-doubled barrier contrast ($28.6280$ versus $114.5120$, alongside the $2\mathbb{Z}$ binary parity kernel) and agreement between equilibrium variance and stationary drift to better than $2 \times 10^{-12}$ (**Width Suppression of Slip Resistivity** <Ref id="25.3.1" label="§25.3.1" />).
 
-The formal epistemic audit validates these non-perturbative derivations within an explicit four-tier hierarchy. Combinatorial graph rewrite rules and topological braid invariants are certified by machine-checked deduction in the Lean 4 interactive theorem prover (Tier 1), while discrete numerical simulations verify the spectral gap, Wilson loop area law, and decimation anti-screening (Tier 2). The Planckian lattice cutoff $\ell_0$ acts as a physical ultraviolet regulator for all observable processes below the Planck energy, and the universal continuum ratio $R_{\text{gap}} = M_{0^{++}} / \sqrt{\sigma_{\text{phys}}} \approx 3.5$ guarantees continuum scaling stability (Tier 3 and Tier 4). Having secured the non-perturbative mathematical foundations of the gauge sector, the monograph turns in Chapter 26 to the final architectural synthesis of Quantum Braid Dynamics: unifying the causal graph, quantum measurement, stabilizer codes, and cosmological renewal into the complete vision of a self-observing cosmos.
+Completing Chapter 25 closes the physical arc of **Part 4: The Output**, tracing one discrete relational substrate continuously from primordial pre-geometric ignition to macroscopic condensed matter. Across Chapters 19 through 25, coupled Master Equation rewrites and fresh-vertex nucleation drive overdense bottleneck inflation, Starobinsky-class red tilt, and prompt reheating; two-flavor folded-braid leptogenesis, color-hyperfine baryon splittings, and knob-free **6**-species kinetic nucleosynthesis fix the visible thermal plasma; prime **4**-strand braid relics and null-cone unimodular gravity assemble the dark sector and **18.19 Gyr** coincidence plateau; first-principles Einstein-Boltzmann integration predicts visibility-averaged Silk damping, CMB acoustic peaks, $\sigma_8$, and the real-space BAO ruler; Vlasov-Poisson sheet binding, adiabatic void locking, periodic cancellation, and consistent relativistic LTB averaging govern the nonlinear cosmic web and halo relic bounds; outward-rounded stability certificates, squared-reciprocal core bounces, regular horizons, near-extremal $\Theta(t^{-1})$ evaporation, and flagged moving-cut recovery tame gravitational extremes; and one gauged Villain lattice secures macroscopic superconductivity. Throughout every regime, replacing phenomenological fits and heuristic paradoxes with explicit dynamical extensions, interval certificates, and exact statistical bounds keeps every physical law and interface boundary auditable.
+
+With the complete cosmological, astrophysical, and condensed-matter output of the causal graph established across **Part 4**, we now pivot from deductive physical derivation to global empirical falsifiability, epistemological closure, and structural reflection. We turn now to **Chapter 26**, which opens **Part 5**, where the quantitative predictions, explicit dynamical postulates, and remaining open boundaries assembled across Parts 1 through 4 confront experimental tests, foundational completeness, and the overarching philosophical meaning of a computable relational universe.
 
 ---
 
@@ -2597,26 +1886,23 @@ The formal epistemic audit validates these non-perturbative derivations within a
 
 | Symbol | Description | Context / First Used |
 | :--- | :--- | :--- |
-| $\mathcal{H}_{\text{phys}}$ | Gauge-Invariant Physical State Space | [§25.1.1](/monograph/conclusion/derivations/25.1/#25.1.1) |
-| $\hat{P}_v$ | Local Haar Group Averaging Projector | [§25.1.2](/monograph/conclusion/derivations/25.1/#25.1.2) |
-| $\mathcal{P}_{\text{gauge}}$ | Global Group Averaging Projector | [§25.1.3](/monograph/conclusion/derivations/25.1/#25.1.3) |
-| $\hat{\mathbf{E}}_e^2$ | Non-Abelian Electric Casimir Operator | [§25.1.4](/monograph/conclusion/derivations/25.1/#25.1.4) |
-| $\lvert \Omega \rangle$ | Unique Non-Degenerate Gauge Vacuum State | [§25.1.5](/monograph/conclusion/derivations/25.1/#25.1.5) |
-| $\Delta_{\text{YM}}$ | Non-Perturbative Yang-Mills Mass Gap | [§25.2.1](/monograph/conclusion/derivations/25.2/#25.2.1) |
-| $C(K)$ | Knot Minimal Crossing Number | [§25.2.2](/monograph/conclusion/derivations/25.2/#25.2.2) |
-| $\mathcal{E}(c)$ | Minimal Elastic Casimir Deformation Energy Bound ($\ge \kappa\hbar c/\ell_0$) | [§25.2.3](/monograph/conclusion/derivations/25.2/#25.2.3) |
-| $\kappa_{\text{eff}}$ | Effective Multi-Crossing Ribbon Modulus | [§25.2.4](/monograph/conclusion/derivations/25.2/#25.2.4) |
-| $\Delta_{\text{pl}}$ | Planar Plaquette Flux Spectral Gap | [§25.2.5](/monograph/conclusion/derivations/25.2/#25.2.5) |
-| $\Lambda_{\text{YM}}$ | Dynamically Transmuted Hadronic Scale | [§25.3.1](/monograph/conclusion/derivations/25.3/#25.3.1) |
-| $\mathcal{D}_b$ | Real-Space Poset Decimation Operator | [§25.3.2](/monograph/conclusion/derivations/25.3/#25.3.2) |
-| $a_r(\beta)$ | Normalized Character Expansion Ratio | [§25.3.3](/monograph/conclusion/derivations/25.3/#25.3.3) |
-| $\beta_0$ | One-Loop Non-Abelian Beta Function Coefficient | [§25.3.4](/monograph/conclusion/derivations/25.3/#25.3.4) |
-| $\mathcal{W}(R, T)$ | Rectangular Non-Abelian Wilson Loop Operator | [§25.4.1](/monograph/conclusion/derivations/25.4/#25.4.1) |
-| $\sigma_0$ | Bare Lattice String Tension | [§25.4.2](/monograph/conclusion/derivations/25.4/#25.4.2) |
-| $\sigma_{\text{phys}}$ | Renormalized Physical String Tension | [§25.4.4](/monograph/conclusion/derivations/25.4/#25.4.4) |
-| $\hat{R}_{\text{snap}}$ | Ribbon Bisection Rewrite Operator | [§25.4.5](/monograph/conclusion/derivations/25.4/#25.4.5) |
-| $R_c$ | Meson Crossover String-Breaking Distance | [§25.4.6](/monograph/conclusion/derivations/25.4/#25.4.6) |
-| $\mathcal{A}(\Sigma_+)$ | Causal Poset Antichain Observable Algebra | [§25.5.2](/monograph/conclusion/derivations/25.5/#25.5.2) |
-| $\Theta$ | Causal Poset Wedge Reflection Involution | [§25.5.3](/monograph/conclusion/derivations/25.5/#25.5.3) |
-| $\hat{T}$ | Discrete Causal Transfer Operator | [§25.5.4](/monograph/conclusion/derivations/25.5/#25.5.4) |
-| $R_{\text{gap}}$ | Universal Mass Gap to String Tension Ratio | [§25.6.1](/monograph/conclusion/derivations/25.6/#25.6.1) |
+| $\kappa_A$ | Magnetic plaquette energy coefficient of the gauged Villain lattice | [§25.1.1](/monograph/output/condensates/25.1/#25.1.1) |
+| $\lambda_L$ | London magnetic penetration depth of the paired condensate | [§25.1.1](/monograph/output/condensates/25.1/#25.1.1) |
+| $\eta_L$ | Dimensionless lattice-to-London ratio $a/\lambda_L$ | [§25.1.1](/monograph/output/condensates/25.1/#25.1.1) |
+| $B_j^{\mathrm{half}}$ | Bounded half-space Meissner screening field profile | [§25.1.1](/monograph/output/condensates/25.1/#25.1.1) |
+| $B_j^{\mathrm{slab}}$ | Finite-slab Meissner screening field profile | [§25.1.1](/monograph/output/condensates/25.1/#25.1.1) |
+| $\Phi_0$ | Superconducting magnetic flux quantum $h/(2e)$ | [§25.1.1](/monograph/output/condensates/25.1/#25.1.1) |
+| $W_{\mathrm{pair}}$ | Total braid writhe of a paired fermion condensate carrier | [§25.1.2.1](/monograph/output/condensates/25.1/#25.1.2.1) |
+| $A_\ell$ | Dimensionless noncompact gauge field on an oriented lattice link | [§25.1.3](/monograph/output/condensates/25.1/#25.1.3) |
+| $\mu_{\rm em}$ | Magnetic permeability in the London screening calibration | [§25.1.3.1](/monograph/output/condensates/25.1/#25.1.3.1) |
+| $I_\ell$ | Oriented link supercurrent $a^2 j_\ell$ through a dual face | [§25.1.5.1](/monograph/output/condensates/25.1/#25.1.5.1) |
+| $m^*$ | Effective Cooper-pair mass ($2m_e$) | [§25.1.6.2](/monograph/output/condensates/25.1/#25.1.6.2) |
+| $\varepsilon_v$ | Yukawa energy lower bound per unit squared integer vorticity | [§25.2.1](/monograph/output/condensates/25.2/#25.2.1) |
+| $\mathcal{C}_o$ | Occupied dual vortex cluster anchored at dual vertex $o$ | [§25.2.1](/monograph/output/condensates/25.2/#25.2.1) |
+| $H_m(A)$ | Gauge-fixed Villain energy at fixed integer winding field $m$ | [§25.2.2.1](/monograph/output/condensates/25.2/#25.2.2.1) |
+| $M_{SS}$ | Principal block of the inverse Yukawa Green matrix on edge set $S$ | [§25.2.3](/monograph/output/condensates/25.2/#25.2.3) |
+| $a_{\mathrm{lat}}$ | Physical cubic lattice spacing of the condensate specimen | [§25.3.1](/monograph/output/condensates/25.3/#25.3.1) |
+| $X_t$ | Integrated phase-slip sheet count under current-biased dynamics | [§25.3.1](/monograph/output/condensates/25.3/#25.3.1) |
+| $\rho_{\mathrm{slip}}$ | Linear phase-slip resistivity contribution $R L_y L_z / L_x$ | [§25.3.1](/monograph/output/condensates/25.3/#25.3.1) |
+| $D_{j_*}$ | Equilibrium rate-weighted squared corrected slip increment | [§25.3.4](/monograph/output/condensates/25.3/#25.3.4) |
+| $C_b$ | Uniform resistivity bound prefactor $3\sqrt{8}\,K_b^2$ | [§25.3.5](/monograph/output/condensates/25.3/#25.3.5) |

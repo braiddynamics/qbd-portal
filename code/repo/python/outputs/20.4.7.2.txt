@@ -1,0 +1,3 @@
+Weak checks: detailed-balance err=5.55e-17, cold r_np*tau_n=1.000000
+Linked Ch.20 (6.10575e-10): Y_p=0.24184, D/H=3.3642e-05, T_peak(d)=0.0718 MeV, Yd/Yn@peak(Yd)=0.0613, sum=1.000000000000
+Planck Ref   (6.12000e-10): Y_p=0.24186, D/H=3.3527e-05, T_peak(d)=0.0718 MeV, Yd/Yn@peak(Yd)=0.0615, sum=1.000000000000

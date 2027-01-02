@@ -7,2977 +7,3124 @@ This appendix serves as a centralized, rigorous catalog of the foundational math
 
 ---
 
-### 23.1.1 Definition: Saturated Graph Core {#23.1.1}
+### 23.1.1 Theorem: Anisotropic Caustic Collapse Hierarchy {#23.1.1}
 
-:::tip[**Definition of the Saturated Graph Core via Critical Cycle Density and Steric Suppression**]
+:::info[**Reachable Singularities of the Zel'dovich Map via the Smoothed Tidal Spectrum**]
 :::
 
-Let $G = (V, E)$ be a causal graph in homeostatic equilibrium with edge history labels $H(e)$ and local 3-cycle density field $\rho_3: V \to \mathbb{R}^+$. A connected induced subgraph $\mathcal{C}_{\text{core}} = (V_{\text{core}}, E_{\text{core}}) \subset G$ constitutes a **Saturated Graph Core** if and only if every vertex $v \in V_{\text{core}}$ satisfies the critical packing condition:
+Let $\mathbf q$ label comoving mass elements, let $\phi$ be a $C^2$ displacement potential with $\mathcal D=\nabla\nabla\phi$ and ordered eigenvalues $\lambda_1\ge\lambda_2\ge\lambda_3$, and let a continuous strictly increasing growth factor $D(t)$ range over $[0,D_f]$ with $D_f>0$. For the comoving Zel'dovich map $\mathbf X(\mathbf q,t)=\mathbf q-D(t)\nabla\phi(\mathbf q)$, the cumulative number $C_f$ of principal directions that have reached zero stretch at a fixed label and the instantaneous rank satisfy
 
 $$
-\rho_3(v) \ge \rho_{\text{crit}} \equiv \frac{1}{6\mu_0}
+C_f=\#\{i:\lambda_i\ge D_f^{-1}\},\qquad
+\operatorname{rank}\partial_{\mathbf q}\mathbf X(\mathbf q,t)
+=3-\#\{i:D(t)\lambda_i=1\}.
 $$
 
-where $\mu_0 = 1/\sqrt{2\pi} \approx 0.3989$ is the steric friction coefficient established in the **Master Equation** <Ref id="5.2" label="§5.2" />. The core boundary $\partial \mathcal{C}_{\text{core}}$ is the set of directed edges in $E$ connecting $V_{\text{core}}$ to the exterior vertex set $V \setminus V_{\text{core}}$.
+For the centered isotropic Gaussian tidal field of positive finite trace variance $\sigma_s^2$ specified below, the reachable crossings at any fixed label are almost surely distinct, occur in descending eigenvalue order and each have instantaneous rank two.
 
 **In Plain English:**  
-Section 23.1.1 formalizes the properties of the QBD definition regarding saturated graph core.
+Section 23.1.1 formalizes the properties of the QBD theorem regarding anisotropic caustic collapse hierarchy.
 
 ---
 
-### 23.1.2 Theorem: Saturated Core Crystallization {#23.1.2}
+### 23.1.2 Lemma: Smoothed Deformation Tensor Covariance {#23.1.2}
 
-:::info[**Formal Characterization of Singularity Avoidance through Critical Density Saturation and Curvature Bounding**]
+:::info[**Isotropic Tidal Covariance via Fourth Moments of Fourier Directions**]
 :::
 
-Let $G_t$ be a dynamic causal graph sequence undergoing gravitational collapse sourced by an infalling matter-energy cluster of total topological mass $M > 0$. Then the local 3-cycle density is bounded across all vertices by $\rho_3(v) \le \rho_{\text{crit}}$, the discrete Causal Ollivier-Ricci curvature satisfies $K(u,v) \le 1.0$, and the asymptotic spatial volume of the core satisfies:
+Let the centered homogeneous density contrast at $a_{\mathrm{ref}}$ have isotropic power $P_m(k,a_{\mathrm{ref}})$, no constant mode and a radial smoothing window $W(kR_s)$ with $0<\sigma_s^2<\infty$. The Hessian with Fourier multiplier $\hat k_i\hat k_j$ acting on the smoothed contrast satisfies the equal-point covariance identity
 
 $$
-V_{\text{core}} \ge \frac{M}{\rho_{\text{crit}} \kappa_m} > 0
+\mathbb E[\mathcal D_{ij}\mathcal D_{kl}]
+=\frac{\sigma_s^2}{15}
+(\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}).
 $$
-
-precluding point-like geometric singularities and curvature divergences in the emergent spacetime.
 
 **In Plain English:**  
-Section 23.1.2 formalizes the properties of the QBD theorem regarding saturated core crystallization.
+Section 23.1.2 formalizes the properties of the QBD lemma regarding smoothed deformation tensor covariance.
 
 ---
 
-### 23.1.3 Lemma: Steric Exponential Damping of Rewrite Rates {#23.1.3}
+### 23.1.2.1 Proof: Smoothed Deformation Tensor Covariance {#23.1.2.1}
 
-:::info[**Exponential Suppression of Addition Probabilities via Steric Damping**]
+:::tip[**Fourth Angular Moment via Coordinate Reflections and a Plane Rotation**]
 :::
 
-Let $\rho_3(v)$ be the local 3-cycle density at vertex $v \in V$. Then the local rewrite acceptance probability $P_{\text{acc}}(v)$ for topological edge additions satisfies:
+**I. Radial variance**
+
+Write $\mathbf n=\mathbf k/k$ and $\langle f\rangle_\Omega=(4\pi)^{-1}\int_{S^2} f\,\mathrm d\Omega$. At equal positions the two Fourier phases multiply to $e^{i\mathbf k\cdot\mathbf q}e^{-i\mathbf k\cdot\mathbf q}=1$. Each Hessian contributes one real multiplier (**Smoothed Tidal Hessian** <Ref id="22.4.9" label="§22.4.9" />). With $\mathrm d^3 k=k^2\,\mathrm dk\,\mathrm d\Omega$,
 
 $$
-P_{\text{acc}}(v) \le \exp\left(-6\mu_0 \rho_3(v)\right)
+\begin{aligned}
+\mathbb E[\mathcal D_{ij}\mathcal D_{kl}]
+&=\int_0^\infty\frac{k^2\,\mathrm dk}{(2\pi)^3}
+P_m(k,a_{\mathrm{ref}})|W(kR_s)|^2
+\int_{S^2}n_i n_j n_k n_l\,\mathrm d\Omega\\
+&=\underbrace{\frac1{2\pi^2}\int_0^\infty k^2 P_m(k,a_{\mathrm{ref}})
+|W(kR_s)|^2\,\mathrm dk}_{\sigma_s^2}
+\langle n_i n_j n_k n_l\rangle_\Omega .
+\end{aligned}
 $$
 
-yielding exponential suppression of local graph expansion as $\rho_3(v) \to \rho_{\text{crit}}$.
+The angular factor has absolute value at most one, so the assumed radial integral also bounds the absolute covariance integral. The reference spectrum already carries the growth up to $a_{\mathrm{ref}}$. With $D(a_{\mathrm{ref}})=1$ the later displacement scales this tensor once.
 
-**In Plain English:**  
-Section 23.1.3 formalizes the properties of the QBD lemma regarding steric exponential damping of rewrite rates.
+**II. Surviving index patterns**
 
----
-
-### 23.1.3.1 Proof: Steric Exponential Damping of Rewrite Rates {#23.1.3.1}
-
-:::tip[**Derivation of Rate Suppression via Master Equation Exponential Bounds**]
-:::
-
-**I. Local Cycle Density and Graph Partitioning**
-
-Let $v \in V$ be an active rewrite site in the causal network. Define the local neighborhood $\mathcal{N}_1(v)$ as the subgraph induced by all vertices at graph distance $d(u,v) \le 1$. Let $N_3(v)$ denote the integer count of directed 3-cycles containing $v$, yielding the local density $\rho_3(v) = N_3(v) / \binom{\deg(v)}{2}$.
-
-**II. Combinatorial Friction and Steric Exclusion**
-
-In accordance with **Frictional Suppression ($P_{\text{acc}}$)** <Ref id="5.2.5" label="§5.2.5" />, every candidate edge addition attempting to close a new 3-cycle requires sampling unoccupied boundary rungs across adjacent causal paths. On the tripartite 3-regular ribbon lattice, each vertex connects to 3 incident ribbon strands, each supporting 2 transverse chirality sectors ($\pm$), yielding 6 discrete embedding channels. The probability of an edge addition encountering an unoccupied configuration without violating the **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" /> is governed by the product of Poisson-Boltzmann steric exclusion factors across all 6 directional channels:
+Reflection of a coordinate with odd exponent reverses the integrand and preserves the measure. Its average is therefore zero. The even partitions of four are $4$ and $2+2$. Permuting the axes leaves just $A=\langle n_1^4\rangle_\Omega$ and $B=\langle n_1^2 n_2^2\rangle_\Omega$. A rotation through $\pi/4$ in the first two axes gives
 
 $$
-P_{\text{acc}}(v) = \prod_{i=1}^6 \exp\left(-\mu_i \rho_3(v)\right) = \exp\left(-\sum_{i=1}^6 \mu_i \rho_3(v)\right)
+\begin{aligned}
+4A&=\langle(n_1+n_2)^4\rangle_\Omega
+=A+4(0)+6B+4(0)+A,\\
+2A&=6B,\qquad A=3B.
+\end{aligned}
 $$
 
-**III. Algebraic Reduction to Canonical Friction**
+**III. Contraction of the angular tensor**
 
-Because the vacuum state respects discrete isotropic symmetry on the 3-regular graph, the directional friction coefficients are equal ($\mu_i = \mu_0 = 1/\sqrt{2\pi}$). We evaluate the sum:
-
-$$
-\sum_{i=1}^6 \mu_i \rho_3(v) = 6\mu_0 \rho_3(v)
-$$
-
-Substituting this evaluation into the exponential acceptance kernel yields:
+For four identical indices all three Kronecker pairings contribute. For two distinct pairs only the pairing joining equal indices contributes. An odd multiplicity precludes a complete pairing. Thus the angular average is $B$ times the sum of the three pairings. Contracting the first and last pairs separately fixes the scale,
 
 $$
-P_{\text{acc}}(v) = \exp\left(-6\mu_0 \rho_3(v)\right)
+\begin{aligned}
+1&=\left\langle\left(\sum_i n_i^2\right)\left(\sum_k n_k^2\right)\right\rangle_\Omega\\
+&=B\sum_{i,k}(\delta_{ii}\delta_{kk}+2\delta_{ik}^2)
+=B(3\cdot3+2\cdot3)=15B .
+\end{aligned}
 $$
 
-**IV. Limiting Rate Vanishing**
-
-As the local density approaches the critical saturation threshold $\rho_{\text{crit}} = \frac{1}{6\mu_0} \approx 0.4178$, the acceptance probability evaluates to $P_{\text{acc}} \le e^{-1} \approx 0.3679$, and continues to decrease exponentially for any infinitesimal density increment $\delta \rho > 0$. Therefore, topological edge additions are exponentially quenched by steric friction.
+Hence $B=1/15$. Multiplication by the radial variance proves the formula entering **Anisotropic Caustic Collapse Hierarchy** <Ref id="23.1.1" label="§23.1.1" />.
 
 Q.E.D.
 
 **In Plain English:**  
-Section 23.1.3.1 formalizes the properties of the QBD proof regarding steric exponential damping of rewrite rates.
+Section 23.1.2.1 formalizes the properties of the QBD proof regarding smoothed deformation tensor covariance.
 
 ---
 
-### 23.1.4 Lemma: Critical Density Fixed Point Incompressibility {#23.1.4}
+### 23.1.3 Lemma: Doroshkevich Eigenvalue Ordering {#23.1.3}
 
-:::info[**Asymptotic Stability of the Saturated Core Fixed Point via Lyapunov Analysis**]
+:::info[**Ordered Gaussian Tidal Eigenvalues via Trace and Shear Coordinates**]
 :::
 
-Let $\rho_3(t)$ evolve according to the non-linear Master Equation under an external infalling matter flux $J_{\text{infall}} \ge 0$. Then the critical density $\rho_{\text{crit}} = \frac{1}{6\mu_0}$ constitutes an asymptotically stable Lyapunov fixed point satisfying:
+Assume that at a fixed label the six distinct entries of the centered symmetric tensor in **Smoothed Deformation Tensor Covariance** <Ref id="23.1.2" label="§23.1.2" /> are jointly Gaussian. Its eigenvalues are almost surely simple and have joint density on $\lambda_1>\lambda_2>\lambda_3$ with respect to $\mathrm d\lambda_1\,\mathrm d\lambda_2\,\mathrm d\lambda_3$ given by
 
 $$
-\left.\frac{\mathrm{d}\dot{\rho}_3}{\mathrm{d}\rho_3}\right|_{\rho_{\text{crit}}} < 0
+p(\lambda)=\frac{3375}{8\sqrt5\,\pi\sigma_s^6}
+\exp\!\left[-\frac{6I_1^2-15I_2}{2\sigma_s^2}\right]
+\prod_{i<j}(\lambda_i-\lambda_j),\qquad
+I_1=\sum_i\lambda_i,\quad I_2=\sum_{i<j}\lambda_i\lambda_j .
 $$
-
-rendering the saturated core dynamically incompressible.
 
 **In Plain English:**  
-Section 23.1.4 formalizes the properties of the QBD lemma regarding critical density fixed point incompressibility.
+Section 23.1.3 formalizes the properties of the QBD lemma regarding doroshkevich eigenvalue ordering.
 
 ---
 
-### 23.1.4.1 Proof: Critical Density Fixed Point Incompressibility {#23.1.4.1}
+### 23.1.3.1 Proof: Doroshkevich Eigenvalue Ordering {#23.1.3.1}
 
-:::tip[**Verification of Incompressibility via Negative Jacobian Eigenvalues**]
+:::tip[**Spectral Density via Gaussian Coordinates and the Rotation Jacobian**]
 :::
 
-**I. Master Equation Formulation with Infall Drive**
+**I. Six Gaussian coordinates**
 
-Let the dynamic evolution of local 3-cycle density be governed by the **Master Equation** <Ref id="5.2" label="§5.2" /> coupled to an infalling matter-energy flux $J_{\text{infall}} \ge 0$:
+Put $s=\sigma_s>0$ and $d_i=\mathcal D_{ii}$. The diagonal covariance has entries $3s^2/15$ on its diagonal and $s^2/15$ elsewhere. Thus its matrix is $s^2(2I+\mathbf 1\mathbf 1^T)/15$ for $\mathbf 1=(1,1,1)^T$. Each off-diagonal entry has variance $s^2/15$. Every product of distinct off-diagonal entries or of one diagonal and one off-diagonal entry contains an odd coordinate multiplicity, so their covariances vanish.
 
-$$
-\dot{\rho}_3 = \mathcal{F}(\rho_3) = \left[\Lambda + 9\rho_3^2 + J_{\text{infall}}\right] \exp(-6\mu_0 \rho_3) - \frac{1}{2}\rho_3(1 + 6\lambda_{\text{cat}}\rho_3)
-$$
-
-where $\Lambda = 2^{-6}$ is the primordial seed, $\mu_0 = 1/\sqrt{2\pi}$, and $\lambda_{\text{cat}} = e - 1 \approx 1.7183$ is the catalytic deletion rate.
-
-**II. Linearized Perturbation and Jacobian Analysis**
-
-Differentiating $\mathcal{F}(\rho_3)$ with respect to $\rho_3$ yields the 1-dimensional Jacobian eigenvalue $\mathcal{J}(\rho_3) = \frac{\mathrm{d}\dot{\rho}_3}{\mathrm{d}\rho_3}$:
+Use the orthonormal diagonal coordinates
 
 $$
-\mathcal{J}(\rho_3) = \left[18\rho_3 - 6\mu_0(\Lambda + 9\rho_3^2 + J_{\text{infall}})\right]\exp(-6\mu_0 \rho_3) - \frac{1}{2} - 6\lambda_{\text{cat}}\rho_3
+t_0=\frac{d_1+d_2+d_3}{\sqrt3},\qquad
+u=\frac{d_1-d_2}{\sqrt2},\qquad
+v=\frac{d_1+d_2-2d_3}{\sqrt6}.
 $$
 
-**III. Evaluation at the Critical Saturation Boundary**
-
-We evaluate $\mathcal{J}(\rho_3)$ at the critical saturation point $\rho_{\text{crit}} = \frac{1}{6\mu_0}$:
+The numerator vectors have squared norms $3,2,6$ and mutual products $1-1=0$, $1+1-2=0$, $1-1=0$. The matrix $\mathbf 1\mathbf 1^T$ acts by $3$ on the first and by zero on the other two. Thus $\operatorname{Var}(t_0)=(2+3)s^2/15=s^2/3$ and $\operatorname{Var}(u)=\operatorname{Var}(v)=2s^2/15$. Joint Gaussianity makes the six uncorrelated coordinates independent. Writing $\Sigma$ for their covariance,
 
 $$
-\mathcal{J}(\rho_{\text{crit}}) = \left[\frac{18}{6\mu_0} - (\Lambda + 9\rho_{\text{crit}}^2 + J_{\text{infall}})\right] e^{-1} - \frac{1}{2} - \frac{6\lambda_{\text{cat}}}{6\mu_0}
+\sqrt{\det\Sigma}
+=\sqrt{\frac{s^2}{3}}\frac{2s^2}{15}
+\left(\frac{s^2}{15}\right)^{3/2}
+=\frac{2s^6}{\sqrt3\,15^{5/2}}>0 .
 $$
 
-Substituting numerical constants $\mu_0 \approx 0.39894$, $\rho_{\text{crit}} \approx 0.41781$, and $\lambda_{\text{cat}} \approx 1.71828$:
+The diagonal change of basis has absolute determinant one. The Gaussian law consequently has a density in the three diagonal and three upper off-diagonal entries.
+
+**II. The exceptional set**
+
+For $a,b\in\{0,1,2\}$ define $G_{ab}=\operatorname{tr}(\mathcal D^{a+b})$, with $\mathcal D^0=I$. The spectral theorem gives $G_{ab}=\sum_i\lambda_i^a\lambda_i^b$, so $G=VV^T$ with $V_{ai}=\lambda_i^a$. Subtracting the first column from the other two and expanding the first row gives
 
 $$
-\mathcal{J}(\rho_{\text{crit}}) \approx \left[7.520 - (0.015625 + 1.571 + J_{\text{infall}})\right](0.3679) - 0.500 - 4.307
+\begin{aligned}
+\det V
+&=(\lambda_2-\lambda_1)(\lambda_3^2-\lambda_1^2)
+-(\lambda_3-\lambda_1)(\lambda_2^2-\lambda_1^2)\\
+&=(\lambda_2-\lambda_1)(\lambda_3-\lambda_1)
+[(\lambda_3+\lambda_1)-(\lambda_2+\lambda_1)].
+\end{aligned}
 $$
 
+Thus $\det G=(\det V)^2$ vanishes precisely at ties. It is a polynomial in the six entries and equals $(1\cdot2\cdot1)^2=4$ at $\operatorname{diag}(1,2,3)$.
+
+A nonzero polynomial in one variable has finitely many roots. Suppose every nonzero polynomial in $m$ variables has a null zero set. Write a nonzero polynomial in $m+1$ variables as $\sum_j a_j(x)y^j$ and choose a coefficient $a_k$ that is not identically zero. Outside the null set $\{a_k=0\}$ the polynomial in $y$ has finitely many roots. In a box $[-L,L]^{m+1}$ the section length is zero there and at most 2L on the exceptional set. Its integral is zero by Fubini. The union over positive integer $L$ covers the entire zero set and completes the induction. Applying this result in six variables and integrating the Gaussian density over the null set proves simplicity at the chosen label.
+
+**III. Invariant exponent**
+
+Set $B=\sum_{i<j}\mathcal D_{ij}^2$. The squared standardized length $Q$ in the six Gaussian coordinates satisfies
+
 $$
-\mathcal{J}(\rho_{\text{crit}}) \approx (5.933 - J_{\text{infall}})(0.3679) - 4.807 \le 2.183 - 4.807 = -2.624 < 0
+\begin{aligned}
+s^2Q
+&=3t_0^2+\tfrac{15}{2}(u^2+v^2)+15B\\
+&=3t_0^2+\tfrac{15}{2}\left(\sum_i d_i^2-t_0^2+2B\right)\\
+&=\tfrac{15}{2}\operatorname{tr}(\mathcal D^2)-\tfrac92 t_0^2\\
+&=\tfrac{15}{2}(I_1^2-2I_2)-\tfrac32 I_1^2=6I_1^2-15I_2 .
+\end{aligned}
 $$
 
-**IV. Lyapunov Stability and Incompressibility**
+Here $\sum_{ij}\mathcal D_{ij}\mathcal D_{ji}=\sum_i d_i^2+2B$ and $t_0=I_1/\sqrt3$. The first row is a sum of squares with positive weights, zero only at the zero tensor. The entry density is $e^{-Q/2}/[(2\pi)^3\sqrt{\det\Sigma}]$.
 
-By **Steric Exponential Damping of Rewrite Rates** <Ref id="23.1.3" label="§23.1.3" />, because $\mathcal{J}(\rho_{\text{crit}}) \le -2.624 < 0$ holds for all non-negative infall fluxes $J_{\text{infall}} \ge 0$, any positive density perturbation $\delta \rho_3 > 0$ yields $\dot{\rho}_3 < 0$, driving the system back toward $\rho_{\text{crit}}$. Therefore, the saturated graph core is dynamically stable and mechanically incompressible.
+**IV. Rotation measure**
+
+For a simple spectrum choose an oriented frame $O\in SO(3)$ and put $\Lambda=\operatorname{diag}(\lambda_i)$. Differentiating $O^TO=I$ makes $\Omega=O^T\mathrm dO$ skew. Differentiating $\mathcal D=O\Lambda O^T$ on the same chart gives
+
+$$
+O^T(\mathrm d\mathcal D)O
+=\mathrm d\Lambda+\Omega\Lambda-\Lambda\Omega,\qquad
+[O^T(\mathrm d\mathcal D)O]_{ij}
+=\delta_{ij}\,\mathrm d\lambda_i+(\lambda_j-\lambda_i)\Omega_{ij}.
+$$
+
+Conjugation preserves $\operatorname{tr}[(\mathrm d\mathcal D)^2]$, the Euclidean squared norm in coordinates with each off-diagonal entry multiplied by $\sqrt2$. The same three factors $\sqrt2$ occur in domain and range, so its absolute determinant in entry coordinates is also one. The three diagonal differentials have unit coefficients and the three upper entries have coefficients $\lambda_j-\lambda_i$. The absolute Jacobian is consequently $\prod_{i<j}(\lambda_i-\lambda_j)$ on the ordered region.
+
+For the angular volume write the first unit vector as $e_1=(\sin\theta\cos\psi,\sin\theta\sin\psi,\cos\theta)$. Its differential is $e_\theta\,\mathrm d\theta+e_\psi\sin\theta\,\mathrm d\psi$, where $e_\theta=\partial_\theta e_1$ and $e_\psi=(-\sin\psi,\cos\psi,0)$. Rotating this tangent pair through $\alpha$ to form $e_2,e_3$ preserves the two-dimensional area. Hence $(\Omega_{21},\Omega_{31})$ has area factor $\sin\theta$ in $(\theta,\psi)$. At fixed $e_1$, $\partial_\alpha e_2=e_3$ makes the coefficient of $\mathrm d\alpha$ in $\Omega_{32}$ equal to one. The first two components have no $\mathrm d\alpha$ term, so the full determinant is $\sin\theta$. The polar coordinate singularities have zero area. The volume over oriented frames is
+
+$$
+\int_0^\pi\sin\theta\,\mathrm d\theta\int_0^{2\pi}\mathrm d\psi
+\int_0^{2\pi}\mathrm d\alpha
+=[-\cos\theta]_0^\pi(2\pi)^2=8\pi^2 .
+$$
+
+Ordering fixes the permutation. Each of the first two unit eigenvectors has two signs and the third is their oriented cross product. The four frames for one matrix therefore contribute a divisor $2\cdot2=4$. The angular factor is $2\pi^2$ and the final coefficient is
+
+$$
+\frac{2\pi^2}{(2\pi)^3}\frac{\sqrt3\,15^{5/2}}{2s^6}
+=\frac{225\sqrt{45}}{8\pi s^6}
+=\frac{675\sqrt5}{8\pi s^6}
+=\frac{3375}{8\sqrt5\,\pi s^6}.
+$$
+
+The change of variables exhausts the entry law except for the null tie set. Its integral over ordered triples is therefore one. This fixed-label argument permits a union over countably many prescribed labels from **Smoothed Deformation Tensor Covariance** <Ref id="23.1.2" label="§23.1.2" />. It supplies no simultaneous exclusion of ties at all points of a continuum in **Anisotropic Caustic Collapse Hierarchy** <Ref id="23.1.1" label="§23.1.1" />.
 
 Q.E.D.
 
 **In Plain English:**  
-Section 23.1.4.1 formalizes the properties of the QBD proof regarding critical density fixed point incompressibility.
+Section 23.1.3.1 formalizes the properties of the QBD proof regarding doroshkevich eigenvalue ordering.
 
 ---
 
-### 23.1.5 Lemma: Curvature Monotonicity with Density {#23.1.5}
+### 23.1.3.2 Calculation: Doroshkevich Eigenvalue Monte Carlo {#23.1.3.2}
 
-:::info[**Monotonic Scaling of Causal Ollivier-Ricci Curvature via Local 3-Cycle Density**]
+:::note[**Gaussian Tensor Sampling and Common Growth Thresholds via Independent Shear Modes**]
 :::
 
-Let $K(u,v)$ be the discrete Causal Ollivier-Ricci curvature on directed edge $(u,v) \in E$. Then $K(u,v)$ is a strictly monotonically increasing function of the shared 3-cycle density $\rho_3(u,v)$:
-
-$$
-\frac{\partial K(u,v)}{\partial \rho_3} > 0
-$$
-
-establishing that localized mass-energy accumulation manifests as positive discrete spacetime curvature.
-
-**In Plain English:**  
-Section 23.1.5 formalizes the properties of the QBD lemma regarding curvature monotonicity with density.
-
----
-
-### 23.1.5.1 Proof: Curvature Monotonicity with Density {#23.1.5.1}
-
-:::tip[**Derivation of Curvature Monotonicity via Optimal Transport Cost**]
-:::
-
-**I. Causal Ollivier-Ricci Curvature Definition**
-
-In accordance with **Causal Ollivier-Ricci Curvature** <Ref id="11.2.2" label="§11.2.2" />, the discrete Ricci curvature along a directed edge $e = (u,v)$ of length $\ell_0$ is defined by:
-
-$$
-K(u,v) = 1 - \frac{W_1(\mu_u, \mu_v)}{\ell_0}
-$$
-
-where $W_1(\mu_u, \mu_v)$ is the 1-Wasserstein optimal transport distance between the lazy causal probability measures $\mu_u$ and $\mu_v$.
-
-**II. Wasserstein Transport Plan Decomposition**
-
-Let the probability measures $\mu_u$ and $\mu_v$ assign uniform probability mass across their respective outgoing causal neighborhoods $\mathcal{N}^+(u)$ and $\mathcal{N}^+(v)$. The optimal transport distance is decomposed into shared and disjoint neighborhood sectors:
-
-$$
-W_1(\mu_u, \mu_v) = \sum_{w \in \mathcal{N}^+(u) \cap \mathcal{N}^+(v)} 0 \cdot \pi(w,w) + \sum_{x \in \mathcal{N}^+(u) \setminus \mathcal{N}^+(v)} \sum_{y \in \mathcal{N}^+(v) \setminus \mathcal{N}^+(u)} d(x,y) \pi(x,y)
-$$
-
-**III. Coupling to 3-Cycle Density**
-
-On the 3-regular causal graph, outgoing lazy probability measures $\mu_u, \mu_v$ distribute mass uniformly over their forward neighbors with maximum outgoing degree $\deg^+(u) = 2$, assigning probability $1/2$ to each outgoing channel. Every directed 3-cycle containing edge $(u,v)$ creates a shared common successor $w \in \mathcal{N}^+(u) \cap \mathcal{N}^+(v)$, where local transport cost vanishes ($d(w,w) = 0$). The overlapping measure mass is $\pi_{\text{shared}} = \frac{\rho_3(u,v)}{2\rho_{\text{crit}}}$, while the remaining probability mass $1 - \pi_{\text{shared}}$ must be transported across graph distance $\ell_0$. The optimal transport cost evaluates to:
-
-$$
-W_1(\mu_u, \mu_v) = 0 \cdot \pi_{\text{shared}} + \ell_0 (1 - \pi_{\text{shared}}) = \ell_0 \left(1 - \frac{\rho_3(u,v)}{2\rho_{\text{crit}}}\right)
-$$
-
-**IV. Monotonicity Derivative**
-
-We substitute the transport distance into the Ollivier-Ricci curvature formula:
-
-$$
-K(u,v) = 1 - \frac{\ell_0 \left(1 - \frac{\rho_3(u,v)}{2\rho_{\text{crit}}}\right)}{\ell_0} = \frac{\rho_3(u,v)}{2\rho_{\text{crit}}}
-$$
-
-In accordance with **Saturated Graph Core** <Ref id="23.1.1" label="§23.1.1" />, taking the partial derivative with respect to $\rho_3$ yields:
-
-$$
-\frac{\partial K(u,v)}{\partial \rho_3} = \frac{1}{2\rho_{\text{crit}}} > 0
-$$
-
-Therefore, discrete Causal Ollivier-Ricci curvature scales strictly monotonically with local 3-cycle density.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 23.1.5.1 formalizes the properties of the QBD proof regarding curvature monotonicity with density.
-
----
-
-### 23.1.6 Lemma: Bounded Discrete Causal Curvature {#23.1.6}
-
-:::info[**Strict Upper Bounding of Sectional and Scalar Curvature via Saturated Transport Overlaps**]
-:::
-
-Let $G_t$ be any valid causal graph configuration satisfying the **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" /> and Master Equation equilibrium. Then the discrete Causal Ollivier-Ricci curvature $K(u,v)$ and emergent scalar curvature $R(v)$ are strictly bounded by:
-
-$$
-K(u,v) \le 1.0, \quad R(v) \le \frac{6}{\ell_0^2}
-$$
-
-precluding curvature divergences across all physical states.
-
-**In Plain English:**  
-Section 23.1.6 formalizes the properties of the QBD lemma regarding bounded discrete causal curvature.
-
----
-
-### 23.1.6.1 Proof: Bounded Discrete Causal Curvature {#23.1.6.1}
-
-:::tip[**Bounding of Discrete Curvature via Maximum Wasserstein Overlap**]
-:::
-
-**I. Optimal Transport Distance Lower Bound**
-
-In accordance with **Curvature Monotonicity with Density** <Ref id="23.1.5" label="§23.1.5" />, let $(u,v) \in E$ be any directed causal edge in $G_t$. The 1-Wasserstein transport distance $W_1(\mu_u, \mu_v)$ between normalized probability measures $\mu_u, \mu_v \in \mathcal{P}(V)$ is defined on the metric space $(V, d)$ where graph distances are strictly non-negative ($d(x,y) \ge 0$). Consequently, the transport distance is bounded below:
-
-$$
-W_1(\mu_u, \mu_v) = \inf_{\pi \in \Pi(\mu_u, \mu_v)} \int_{V \times V} d(x,y) \, \mathrm{d}\pi(x,y) \ge 0
-$$
-
-**II. Maximum Ollivier-Ricci Edge Curvature**
-
-Using the non-negativity of $W_1(\mu_u, \mu_v)$ and the metric length $\ell_0 > 0$, the Causal Ollivier-Ricci curvature satisfies:
-
-$$
-K(u,v) = 1 - \frac{W_1(\mu_u, \mu_v)}{\ell_0} \le 1 - \frac{0}{\ell_0} = 1.0
-$$
-
-**III. Emergent Scalar Curvature Bounding**
-
-In the continuum limit governed by **Smoothness via Elliptic Regularity** <Ref id="12.1.5" label="§12.1.5" />, the discrete scalar curvature $R(v)$ at vertex $v$ is recovered by summing the edge curvatures over all incident directions:
-
-$$
-R(v) = \frac{2d_{\text{spatial}}}{\ell_0^2} \frac{1}{\deg(v)} \sum_{u \sim v} K(v,u)
-$$
-
-For an emergent 3-dimensional spatial manifold ($d_{\text{spatial}} = 3$), substituting the upper bound $K(v,u) \le 1.0$ yields:
-
-$$
-R(v) \le \frac{2(3)}{\ell_0^2} (1.0) = \frac{6}{\ell_0^2}
-$$
-
-**IV. Curvature Regularity Closure**
-
-Because $\ell_0 = \ell_P > 0$ is the invariant Planck scale of the substrate, the scalar curvature $R(v)$ is bounded above by $6/\ell_P^2 < \infty$. Therefore, discrete Causal Ollivier-Ricci curvature and emergent scalar curvature remain strictly finite across all graph configurations.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 23.1.6.1 formalizes the properties of the QBD proof regarding bounded discrete causal curvature.
-
----
-
-### 23.1.7 Lemma: Vanishing of Emergent Coordinate Lapse {#23.1.7}
-
-:::info[**Vanishing of the Coordinate Lapse Function via Critical Core Saturation**]
-:::
-
-Let $N(r)$ be the emergent ADM Lapse function parameterizing coordinate time updates relative to proper time. Then as local density approaches critical saturation $\rho_3 \to \rho_{\text{crit}}$, the Lapse function satisfies:
-
-$$
-\lim_{\rho_3 \to \rho_{\text{crit}}} N(r) = 0
-$$
-
-freezing the coordinate update rate of the core relative to exterior asymptotic observers.
-
-**In Plain English:**  
-Section 23.1.7 formalizes the properties of the QBD lemma regarding vanishing of emergent coordinate lapse.
-
----
-
-### 23.1.7.1 Proof: Vanishing of Emergent Coordinate Lapse {#23.1.7.1}
-
-:::tip[**Derivation of Lapse Vanishing via Logical Depth and Proper Time Scaling**]
-:::
-
-**I. Lapse Function Definition from Update Density**
-
-In accordance with **Lapse Function** <Ref id="14.1.1" label="§14.1.1" />, the emergent lapse field $N(x)$ is defined as the continuum limit of the ratio between physical proper time advancement $\Delta H(e)$ and global sequencer ticks $\Delta t_L$:
-
-$$
-N(x) = \lim_{\Delta t_L \to \infty} \frac{\Delta H(e)}{\Delta t_L}
-$$
-
-**II. Coupling to Rewrite Acceptance Rate**
-
-Proper time along a causal path advances only when successful topological graph updates occur. By **Steric Exponential Damping of Rewrite Rates** <Ref id="23.1.3" label="§23.1.3" />, the local update rate per sequencer tick is proportional to the available rewrite channel capacity:
-
-$$
-\frac{\Delta H(e)}{\Delta t_L} \propto \sqrt{\max\left(0, 1 - \frac{\rho_3(x)}{\rho_{\text{crit}}}\right)}
-$$
-
-**III. Asymptotic Evaluation at Saturated Core**
-
-We evaluate the limit of $N(x)$ as $\rho_3(x) \to \rho_{\text{crit}}$:
-
-$$
-\lim_{\rho_3 \to \rho_{\text{crit}}} N(x) = \lim_{\rho_3 \to \rho_{\text{crit}}} \sqrt{1 - \frac{\rho_3}{\rho_{\text{crit}}}} = \sqrt{1 - 1} = 0
-$$
-
-**IV. Coordinate Freezing Closure**
-
-Because $N(x) \to 0$, the interval of proper time accumulated per coordinate sequencer tick vanishes ($\mathrm{d}\tau = N \, \mathrm{d}t_L \to 0$). Therefore, the emergent coordinate Lapse function vanishes identically at the critical saturation threshold.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 23.1.7.1 formalizes the properties of the QBD proof regarding vanishing of emergent coordinate lapse.
-
----
-
-### 23.1.8 Lemma: Non-Zero Core Volume Lower Bound {#23.1.8}
-
-:::info[**Strict Positivity of Core Spatial Volume via Mass Conservation**]
-:::
-
-Let $M > 0$ be the total topological mass of a collapsing cluster, and let $\kappa_m = 0.17033\text{ MeV}$ be the topological mass constant. Then the physical spatial volume $V_{\text{core}}$ of the saturated core is strictly bounded below by:
-
-$$
-V_{\text{core}} \ge \frac{M}{\rho_{\text{crit}} \kappa_m} > 0
-$$
-
-guaranteeing a finite spatial radius for all non-zero mass systems.
-
-**In Plain English:**  
-Section 23.1.8 formalizes the properties of the QBD lemma regarding non-zero core volume lower bound.
-
----
-
-### 23.1.8.1 Proof: Non-Zero Core Volume Lower Bound {#23.1.8.1}
-
-:::tip[**Establishment of Volume Floor via Topological Mass Functional**]
-:::
-
-**I. Topological Mass Functional Formulation**
-
-In accordance with **Topological Mass Functional** <Ref id="7.4.2" label="§7.4.2" />, the total rest mass $M$ of a matter cluster is equal to the integral of local 3-cycle density over the spatial volume $\Sigma$:
-
-$$
-M = \kappa_m \int_{\Sigma} \rho_3(x) \, \mathrm{d}^3 x
-$$
-
-where $\kappa_m > 0$ represents the topological energy per unit cycle complexity.
-
-**II. Core Volume Bounding**
-
-By **Critical Density Fixed Point Incompressibility** <Ref id="23.1.4" label="§23.1.4" />, the maximum cycle density anywhere in the spatial domain is strictly bounded by $\rho_3(x) \le \rho_{\text{crit}}$. This yields the inequality:
-
-$$
-M = \kappa_m \int_{\Sigma_{\text{core}}} \rho_3(x) \, \mathrm{d}^3 x \le \kappa_m \rho_{\text{crit}} \int_{\Sigma_{\text{core}}} \mathrm{d}^3 x = \kappa_m \rho_{\text{crit}} V_{\text{core}}
-$$
-
-**III. Volume Floor Isolation**
-
-Dividing both sides of the inequality by the strictly positive quantity $\kappa_m \rho_{\text{crit}} > 0$ yields:
-
-$$
-V_{\text{core}} \ge \frac{M}{\rho_{\text{crit}} \kappa_m}
-$$
-
-**IV. Strict Positivity for Physical Matter**
-
-For any physical system containing non-zero mass $M > 0$, the ratio satisfies $V_{\text{core}} \ge \frac{M}{\rho_{\text{crit}} \kappa_m} > 0$. Assuming a spherically symmetric core configuration, the minimum physical core radius satisfies:
-
-$$
-R_{\text{core}} = \left(\frac{3 V_{\text{core}}}{4\pi}\right)^{1/3} \ge \left(\frac{3 M}{4\pi \rho_{\text{crit}} \kappa_m}\right)^{1/3} > 0
-$$
-
-Therefore, the saturated core maintains a strictly non-zero spatial volume.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 23.1.8.1 formalizes the properties of the QBD proof regarding non-zero core volume lower bound.
-
----
-
-### 23.1.9 Proof: Saturated Core Crystallization {#23.1.9}
-
-:::tip[**Synthesis of Saturated Core Crystallization via Steric Damping, Incompressibility, and Curvature Bounds**]
-:::
-
-**I. Initial Infall Dynamics**
-
-Let $G_t$ be a dynamic causal graph undergoing gravitational collapse sourced by an infalling mass cluster $M > 0$. In the initial collapse phase, the concentration of mass-energy drives local edge addition rates according to the **Discrete Stress-Energy Tensor** <Ref id="13.1.1" label="§13.1.1" />, increasing local 3-cycle density $\rho_3(x)$ above the vacuum attractor baseline $\rho^* \approx 0.037061$.
-
-**II. Steric Suppression and Fixed Point Incompressibility**
-
-As local density $\rho_3$ escalates, the rate of candidate edge additions is subjected to exponential friction in accordance with **Steric Exponential Damping of Rewrite Rates** <Ref id="23.1.3" label="§23.1.3" />. When density reaches the critical saturation threshold $\rho_{\text{crit}} = \frac{1}{6\mu_0} \approx 0.4178$, the catalytic deletion current balances creation, establishing asymptotic Lyapunov stability as proven in **Critical Density Fixed Point Incompressibility** <Ref id="23.1.4" label="§23.1.4" />. Consequently, local cycle density is strictly bounded across the entire graph by $\rho_3(v) \le \rho_{\text{crit}}$.
-
-**III. Curvature Monotonicity and Universal Bound**
-
-By **Curvature Monotonicity with Density** <Ref id="23.1.5" label="§23.1.5" />, the emergent Causal Ollivier-Ricci curvature increases monotonically with $\rho_3$. Applying **Bounded Discrete Causal Curvature** <Ref id="23.1.6" label="§23.1.6" />, the maximum Wasserstein transport overlap caps the edge curvature at $K(u,v) \le 1.0$ and the scalar curvature at $R(v) \le 6/\ell_0^2 < \infty$. Geometric curvature divergences are strictly precluded across all spatial slices.
-
-**IV. Coordinate Lapse Freezing and Non-Zero Core Volume**
-
-By **Vanishing of Emergent Coordinate Lapse** <Ref id="23.1.7" label="§23.1.7" />, the coordinate update rate freezes as $\rho_3 \to \rho_{\text{crit}}$, causing the core to decouple from coordinate time advancement ($N \to 0$). Finally, applying **Non-Zero Core Volume Lower Bound** <Ref id="23.1.8" label="§23.1.8" />, total mass conservation enforces an asymptotic core volume $V_{\text{core}} \ge M / (\rho_{\text{crit}} \kappa_m) > 0$.
-
-**V. Formal Synthesis and Conclusion**
-
-Combining the density bound $\rho_3 \le \rho_{\text{crit}}$, the curvature bound $R \le 6/\ell_0^2$, and the volume floor $V_{\text{core}} > 0$, it follows that gravitational collapse terminates in a stable, finite-volume saturated core crystal, establishing Singularity Avoidance as a rigorous theorem of Quantum Braid Dynamics.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 23.1.9 formalizes the properties of the QBD proof regarding saturated core crystallization.
-
----
-
-### 23.1.9.1 Calculation: Collapse Trajectory and Core Saturation Dynamics {#23.1.9.1}
-
-:::note[**Integration of Collapse Trajectory and Core Saturation Dynamics via Master Equation ODE**]
-:::
-
-Verification of the core saturation and curvature bounding derived in **Saturated Core Crystallization** <Ref id="23.1.9" label="§23.1.9" /> is based on the following protocols:
-
-1.  **System Initialization:** Configure a collapsing spherical matter cluster with total mass $M = 500.0 M_P$, initial radius $R_0 = 40.0 \ell_0$, and initial density set to the vacuum attractor $\rho_0 = 0.037061$ at the flux balance point (**Transcendental Balance** <Ref id="5.4.1" label="§5.4.1" />).
-2.  **Coupled Dynamic Integration:** Integrate the non-linear Master Equation ODE coupled to gravitational infall acceleration over time span $t \in [0, 40]$ using explicit 4th/5th-order Runge-Kutta integration.
-3.  **Convergence Metric:** Measure asymptotic core radius $R_{\text{core}}$, saturation density ratio $\rho / \rho_{\text{crit}}$, discrete Ollivier-Ricci curvature $K$, and coordinate Lapse $N(r)$ to verify non-singular stabilization.
+Verification of **Doroshkevich Eigenvalue Ordering** <Ref id="23.1.3.1" label="§23.1.3.1" /> is based on the following protocols:
+
+1.  **Initialization:** NumPy draws $100000$ independent tensors with seed $42$ and unit trace standard deviation using the covariance of **Smoothed Deformation Tensor Covariance** <Ref id="23.1.2" label="§23.1.2" />. For independent standard normals $Z_0,\ldots,Z_5$, the trace is $T=sZ_0$, the two diagonal shear coordinates are $u=s\sqrt{2/15}\,Z_1$ and $v=s\sqrt{2/15}\,Z_2$, and the three upper entries are $sZ_j/\sqrt{15}$ for $j=3,4,5$. The transpose of the orthonormal diagonal transformation gives $(d_1,d_2,d_3)=(T/3,T/3,T/3)+(u/\sqrt2)(1,-1,0)+(v/\sqrt6)(1,1,-2)$. Thus the two shear coefficients in the code are $sZ_1/\sqrt{15}$ and $sZ_2/\sqrt{45}$.
+2.  **Execution:** Each tensor is diagonalized once. The same sample set is used at $D_f=1,2,5,10$. The program compares the number of positive reciprocal roots through each endpoint with the number of eigenvalues at least $1/D_f$. The sign limit counts every strictly positive eigenvalue. A rescaling $\lambda_i=s\tilde\lambda_i$ changes the test to $\tilde\lambda_i\ge1/(sD_f)$, so a different smoothing variance requires rescaling the threshold.
+3.  **Metric:** The trace reconstruction tolerance is $10^{-13}$. The maximum entrywise error of the empirical second moment matrix must be below $0.005$ for this seeded run. The two counts must agree on every draw and on three diagonal controls including endpoint ties. Counts must increase weakly and remain bounded by the positive signature. The rows are sample counts at a label, with no spatial volume weighting.
 
 ```python
-# §23.1.9.1 — Collapse Trajectory and Core Saturation Dynamics
-# Solves coupled gravitational collapse ODE with Master Equation steric damping
-
+# §23.1.3.2 — Doroshkevich Eigenvalue Monte Carlo
+from pathlib import Path
 import numpy as np
-import pandas as pd
-from scipy.integrate import solve_ivp
 
-def run_collapse_saturation_dynamics():
-    np.random.seed(42)
 
-    # Substrate parameters from Chapter 5 (§5.2 & §5.4)
-    Lambda = 0.015625       # Primordial loop nucleation seed (2^-6)
-    mu = 0.398942          # Steric friction coefficient (1/sqrt(2pi))
-    lcat = 1.718282        # Catalytic deletion coefficient
-    rho_star = 0.037061    # Vacuum attractor density (§5.4.1)
-    rho_crit = 1.0 / (6.0 * mu)  # Critical steric saturation density (~0.4178 cycles/node)
-    
-    # Gravitational and geometric parameters
-    G_N = 1.0              # Gravitational coupling in Planck units
-    ell_0 = 1.0            # Planck length
-    M_total = 500.0        # Collapsing cluster mass [Planck units]
-    R_0 = 40.0             # Initial cloud radius [ell_0]
-    v_0 = 0.0              # Initial infall velocity
+def draw(n, sigma, seed):
+    rng = np.random.default_rng(seed)
+    t, u, v, xy, xz, yz = sigma * rng.standard_normal((6, n))
+    x, y = u / np.sqrt(15), v / np.sqrt(45)
+    a = np.empty((n, 3, 3))
+    a[:, 0, 0] = t / 3 + x + y
+    a[:, 1, 1] = t / 3 - x + y
+    a[:, 2, 2] = t / 3 - 2 * y
+    for i, j, z in [(0, 1, xy), (0, 2, xz), (1, 2, yz)]:
+        a[:, i, j] = a[:, j, i] = z / np.sqrt(15)
+    return a, t
 
-    # Coupled System of ODEs:
-    # y = [r(t), v(t), rho(t)]
-    # 1. dr/dt = v
-    # 2. dv/dt = - G*M / r^2 * (1 - (rho / rho_crit)^2) - gamma_damping * v
-    # 3. drho/dt = (Lambda + 9*rho^2 + J_infall) * exp(-6*mu*rho) - 0.5*rho*(1 + 6*lcat*rho)
-    def collapse_system(t, y):
-        r, v, rho = y
-        r = max(r, 2.0)
-        rho = max(rho, 1e-5)
-        
-        # Local density scales with spatial volume compression
-        vol_compression = (R_0 / r)**3
-        j_infall = 0.25 * vol_compression * max(0.0, -v) / r
-        
-        # Master Equation creation and deletion currents (§5.2.1)
-        j_plus = (Lambda + 9.0 * (rho**2) + j_infall) * np.exp(-6.0 * mu * rho)
-        j_minus = 0.5 * rho * (1.0 + 6.0 * lcat * rho)
-        drho_dt = j_plus - j_minus
-        
-        # Infall acceleration halted by quantum steric backpressure as rho -> rho_crit
-        steric_stiffness = max(0.0, 1.0 - (rho / rho_crit)**2)
-        dv_dt = - (G_N * M_total / (r**2)) * steric_stiffness - 1.2 * v * (1.0 - steric_stiffness)
-        dr_dt = v
-        
-        return [dr_dt, dv_dt, drho_dt]
 
-    t_span = (0.0, 40.0)
-    t_eval = np.linspace(0.0, 40.0, 400)
-    y0 = [R_0, v_0, rho_star]
+def counts(eig, growth):
+    roots = np.full_like(eig, np.inf)
+    np.divide(1., eig, out=roots, where=eig > 0)
+    by_root = (roots <= growth).sum(axis=1)
+    by_threshold = (eig >= 1. / growth).sum(axis=1)
+    np.testing.assert_array_equal(by_root, by_threshold)
+    return by_root
 
-    sol = solve_ivp(collapse_system, t_span, y0, t_eval=t_eval, method="RK45", rtol=1e-6, atol=1e-9)
-
-    # Sample observation checkpoints
-    sample_times = [0.0, 2.0, 5.0, 10.0, 18.0, 28.0, 40.0]
-    results = []
-
-    for st in sample_times:
-        idx = int(np.argmin(np.abs(sol.t - st)))
-        t = sol.t[idx]
-        r = sol.y[0][idx]
-        v = sol.y[1][idx]
-        rho = sol.y[2][idx]
-        
-        # Discrete Causal Ollivier-Ricci Curvature (§11.2.2 & §23.1.5)
-        k_ollivier = min(1.0, rho / (2.0 * rho_crit))
-        scalar_r = 6.0 * k_ollivier / (ell_0**2)
-        
-        # Emergent Lapse function N(r) from §14.1.1
-        lapse = np.sqrt(max(0.0, 1.0 - rho / rho_crit))
-
-        results.append({
-            "Time t": f"{t:.1f}",
-            "Radius r (ell_0)": f"{r:.2f}",
-            "Velocity v": f"{v:.3f}",
-            "Density rho_3": f"{rho:.6f}",
-            "rho / rho_crit": f"{(rho / rho_crit):.4f}",
-            "Ollivier K": f"{k_ollivier:.4f}",
-            "Curvature R": f"{scalar_r:.4f}",
-            "Lapse N(r)": f"{lapse:.4f}"
-        })
-
-    df = pd.DataFrame(results)
-
-    final_r = sol.y[0][-1]
-    final_rho = sol.y[2][-1]
-    final_k = min(1.0, final_rho / (2.0 * rho_crit))
-    final_curv = 6.0 * final_k / (ell_0**2)
-
-    output_lines = [
-        "-" * 78,
-        "§23.1.9.1 Collapse Trajectory and Core Saturation Dynamics",
-        "-" * 78,
-        f"Steric Friction Coefficient mu: {mu:.6f} (Canonical value 1/sqrt(2pi))",
-        f"Critical Saturation Density rho_crit: {rho_crit:.6f} cycles/node",
-        f"Initial State: Radius R_0 = {R_0:.1f} ell_0, Density rho_0 = {rho_star:.6f}",
-        f"Asymptotic Stable Core Radius R_core: {final_r:.2f} ell_0 (> 0, non-zero crystal)",
-        f"Asymptotic Core Density rho_inf: {final_rho:.6f} (Saturation: {final_rho/rho_crit*100:.2f}%)",
-        f"Curvature Bound R_inf: {final_curv:.4f} ell_0^-2 (Strictly bounded < 6.0000)",
-        "-" * 78,
-        df.to_markdown(index=False, tablefmt="github"),
-        "-" * 78,
-        "status: pass",
-        "-" * 78
-    ]
-
-    output_str = "\n".join(output_lines)
-    print(output_str)
-
-    with open("code/repo/python/outputs/22.1.9.1.txt", "w", encoding="utf-8") as f:
-        f.write(output_str + "\n")
 
 if __name__ == "__main__":
-    run_collapse_saturation_dynamics()
+    n, sigma, seed = 100000, 1., 42
+    a, trace = draw(n, sigma, seed)
+    lam = np.linalg.eigvalsh(a)[:, ::-1]
+    np.testing.assert_allclose(lam.sum(axis=1), trace, rtol=0., atol=1e-13)
+    vals = a[:, [0, 1, 2, 0, 0, 1], [0, 1, 2, 1, 2, 2]]
+    target = np.diag([2., 2., 2., 1., 1., 1.])
+    target[:3, :3] += 1.
+    err = np.max(np.abs(vals.T @ vals / n - target * sigma**2 / 15))
+    if err >= 0.005:
+        raise ValueError("Second moment diagnostic outside tolerance")
+    cases = np.array([[.5, .2, .1], [.5, .2, -.1], [.5, .5, .1]])
+    np.testing.assert_array_equal(counts(cases, 2.), [1, 1, 2])
+    np.testing.assert_array_equal(counts(cases, 5.), [2, 2, 2])
+    np.testing.assert_array_equal(counts(cases, 10.), [3, 2, 3])
+    lines = ["§23.1.3.2 Doroshkevich Eigenvalue Monte Carlo",
+             f"N={n} sigma_s={sigma} seed={seed}",
+             f"trace second moment={trace @ trace / n:.6f}",
+             f"max absolute entry second moment error={err:.6f}",
+             "D_f              C=0     C=1     C=2     C=3"]
+
+    def row(label, count):
+        bins = np.bincount(count, minlength=4)
+        lines.append(f"{label:<12}" + "".join(f"{v:8d}" for v in bins))
+
+    previous = np.zeros(n, dtype=int)
+    positive = (lam > 0).sum(axis=1)
+    for growth in [1., 2., 5., 10.]:
+        reached = counts(lam, growth)
+        if np.any((previous > reached) | (reached > positive)):
+            raise ValueError("Crossing count outside nested thresholds")
+        row(str(growth), reached)
+        previous = reached
+    row("sign limit", positive)
+    output = "\n".join(lines + ["status: pass"]) + "\n"
+    print(output, end="")
+    path = Path("code/repo/python/outputs/23.1.3.2.txt")
+    if path.parent.is_dir():
+        path.write_text(output, encoding="utf8")
 ```
 
 **Simulation Results:**
 ```text
-------------------------------------------------------------------------------
-§23.1.9.1 Collapse Trajectory and Core Saturation Dynamics
-------------------------------------------------------------------------------
-Steric Friction Coefficient mu: 0.398942 (Canonical value 1/sqrt(2pi))
-Critical Saturation Density rho_crit: 0.417772 cycles/node
-Initial State: Radius R_0 = 40.0 ell_0, Density rho_0 = 0.037061
-Asymptotic Stable Core Radius R_core: 5.27 ell_0 (> 0, non-zero crystal)
-Asymptotic Core Density rho_inf: 0.416864 (Saturation: 99.78%)
-Curvature Bound R_inf: 2.9935 ell_0^-2 (Strictly bounded < 6.0000)
-------------------------------------------------------------------------------
-|   Time t |   Radius r (ell_0) |   Velocity v |   Density rho_3 |   rho / rho_crit |   Ollivier K |   Curvature R |   Lapse N(r) |
-|----------|--------------------|--------------|-----------------|------------------|--------------|---------------|--------------|
-|        0 |              40    |        0     |        0.037061 |           0.0887 |       0.0444 |        0.2661 |       0.9546 |
-|        2 |              39.38 |       -0.622 |        0.040038 |           0.0958 |       0.0479 |        0.2875 |       0.9509 |
-|        5 |              36.06 |       -1.602 |        0.054867 |           0.1313 |       0.0657 |        0.394  |       0.932  |
-|       10 |              23.63 |       -3.186 |        0.177194 |           0.4241 |       0.2121 |        1.2724 |       0.7589 |
-|       18 |               9.48 |       -0.605 |        0.39731  |           0.951  |       0.4755 |        2.8531 |       0.2213 |
-|       28 |               6.49 |       -0.154 |        0.414794 |           0.9929 |       0.4964 |        2.9786 |       0.0844 |
-|       40 |               5.27 |       -0.068 |        0.416864 |           0.9978 |       0.4989 |        2.9935 |       0.0466 |
-------------------------------------------------------------------------------
+§23.1.3.2 Doroshkevich Eigenvalue Monte Carlo
+N=100000 sigma_s=1.0 seed=42
+trace second moment=1.007438
+max absolute entry second moment error=0.001829
+D_f              C=0     C=1     C=2     C=3
+1.0            88713   10942     342       3
+2.0            46952   44496    8238     314
+5.0            19166   51770   26459    2605
+10.0           12857   48302   34185    4656
+sign limit      8120   42248   41724    7908
 status: pass
-------------------------------------------------------------------------------
 ```
 
-**Conclusion:**
-The numerical integration of the coupled collapse differential equations demonstrates that the infalling matter shell accelerates inward from $R_0 = 40.0\ell_0$ until density approaches critical saturation, where steric damping rapidly arrests the collapse velocity from $v = -3.186$ at $t = 10$ to $v = -0.068$ at $t = 40$. The system stabilizes at a finite asymptotic core radius $R_{\text{core}} = 5.27\ell_0 > 0$, with cycle density reaching $\rho_{\text{inf}} = 0.416864$ (99.78% of critical threshold $\rho_{\text{crit}} = 0.417772$), discrete Causal Ollivier-Ricci curvature plateauing at $K = 0.4989 \le 1.0$, scalar curvature plateauing at $R = 2.9935\ell_0^{-2} < 6.0000\ell_0^{-2}$, and the coordinate Lapse field vanishing toward $N \to 0.0466$. These numerical results confirm that non-linear steric damping prevents point-like geometric singularities and bounds discrete curvature, validating the Saturated Core Crystallization Proof.
-
 **In Plain English:**  
-Section 23.1.9.1 formalizes the properties of the QBD calculation regarding collapse trajectory and core saturation dynamics.
+Section 23.1.3.2 formalizes the properties of the QBD calculation regarding doroshkevich eigenvalue monte carlo.
 
 ---
 
-### 23.2.1 Definition: Desynchronization Boundary {#23.2.1}
+### 23.1.4 Lemma: Reachable Principal Crossings {#23.1.4}
 
-:::tip[**Causal Desynchronization Boundary ($\mathcal{H}_{\text{desync}}$) as the Operational Horizon of Frozen Syndrome Cycles**]
+:::info[**Root Counts and Multiplicities via the Accessible Growth Interval**]
 :::
 
-Let $G = (V, E)$ be a causal graph with emergent metric $g_{\mu\nu}$ and local ADM Lapse field $N: V \to \mathbb{R}^+$. A closed 2-dimensional spatial boundary surface $\mathcal{H}_{\text{desync}} \subset V$ constitutes a **Desynchronization Boundary** if and only if the emergent Lapse function vanishes identically across all boundary vertices:
-
-$$
-\left.N(x)\right|_{x \in \mathcal{H}_{\text{desync}}} = 0
-$$
-
-yielding an infinite physical latency $\Delta\tau_{\text{cycle}} \to \infty$ for local stabilizer syndrome updates relative to exterior asymptotic clocks.
+For any fixed real $\lambda_1\ge\lambda_2\ge\lambda_3$ and continuous strictly increasing growth from zero to $D_f>0$, the number of roots of $p(D)=\prod_i(1-D\lambda_i)$ in $(0,D_f]$ counted with multiplicity is $\#\{i:\lambda_i\ge1/D_f\}$. Each distinct qualifying value $\lambda$ determines one event of multiplicity $\#\{i:\lambda_i=\lambda\}$, in decreasing order of $\lambda$.
 
 **In Plain English:**  
-Section 23.2.1 formalizes the properties of the QBD definition regarding desynchronization boundary.
+Section 23.1.4 formalizes the properties of the QBD lemma regarding reachable principal crossings.
 
 ---
 
-### 23.2.2 Theorem: Horizon Area-Entropy Equivalence {#23.2.2}
+### 23.1.4.1 Proof: Reachable Principal Crossings {#23.1.4.1}
 
-:::info[**Formal Equivalence between Horizon Cross-Sectional Area and Quantum Graph Entanglement Entropy via Boundary Plaquettes**]
+:::tip[**Accessible Zeros via Monotonicity and Linear Factorization**]
 :::
 
-Let $\mathcal H_{\text{desync}}$ be a stationary spherical desynchronization boundary of radius $r_s=2GM$ in the stated comparison. Suppose its boundary state is represented by the maximally mixed binary plaquette model with area $4\ell_P^2\ln 2$ per plaquette. Then its entropy in units of $k_B$ is $S(\mathcal H)/k_B=A(\mathcal H)/(4\ell_P^2)$.
+**I. Accessibility**
 
-**In Plain English:**  
-Section 23.2.2 formalizes the properties of the QBD theorem regarding horizon area-entropy equivalence.
-
----
-
-### 23.2.3 Lemma: Temporal Lapse Horizon Freezing {#23.2.3}
-
-:::info[**Asymptotic Vanishing of the Emergent ADM Lapse Function via Boundary Schwarzschild Saturation**]
-:::
-
-Let $N(r)$ be the spherically symmetric Lapse function emerging from graph update densities outside a mass cluster $M$. Then as the radial coordinate approaches the Schwarzschild radius $r \to r_s = 2GM$, the Lapse function satisfies:
+At $D=0$ every factor is one. A zero eigenvalue leaves it one, and for $\lambda_i<0$ it becomes $1+D|\lambda_i|\ge1$. For $\lambda_i>0$ the equation $1-D\lambda_i=0$ is equivalent to $D\lambda_i=1$, hence $D_i=1/\lambda_i>0$. Multiplication and division by positive numbers preserve the inequalities
 
 $$
-N(r) = \sqrt{1 - \frac{r_s}{r}} \to 0
+D_i\le D_f
+\ \Longleftrightarrow\ 1\le D_f\lambda_i
+\ \Longleftrightarrow\ D_f^{-1}\le\lambda_i .
 $$
 
-halting proper time advancement on the boundary relative to asymptotic observers.
+Continuity of $D(t)$ supplies a time for every such value including the endpoint. Strict increase precludes two times with the same value. For $\lambda_i>\lambda_j>0$ the difference $D_j-D_i=(\lambda_i-\lambda_j)/(\lambda_i\lambda_j)$ is positive.
 
-**In Plain English:**  
-Section 23.2.3 formalizes the properties of the QBD lemma regarding temporal lapse horizon freezing.
+**II. Classification by threshold**
 
----
-
-### 23.2.3.1 Proof: Temporal Lapse Horizon Freezing {#23.2.3.1}
-
-:::tip[**Derivation of Lapse Vanishing via Logical Tick Rate Scaling**]
-:::
-
-**I. Emergent Metric and Lapse Definition**
-
-In accordance with **Lapse Function** <Ref id="14.1.1" label="§14.1.1" /> and the metric (**Lorentzian Metric** <Ref id="14.2.1" label="§14.2.1" />), the emergent ADM Lapse function $N(r)$ measures the ratio of local proper time increments $\mathrm{d}\tau$ to global sequencer ticks $\mathrm{d}t_L$:
+With $b=1/D_f>0$ the qualifying indices form an initial segment, since $j>i$ and $\lambda_j\ge b$ imply $\lambda_i\ge\lambda_j\ge b$. Its four possible lengths are
 
 $$
-N(r) = \sqrt{-g_{00}(r)} = \frac{\mathrm{d}\tau}{\mathrm{d}t_L}
-$$
-
-**II. Gravitational Potential from Discrete Graph Green's Function**
-
-Solving the discrete Poisson equation on the graph Laplacian $\nabla^2 \Phi = 4\pi G \rho_{\text{mass}}$ outside a spherically symmetric cluster of topological mass $M$ yields the standard harmonic Green's function potential:
-
-$$
-\Phi(r) = -\frac{GM}{r} = -\frac{r_s}{2r}
-$$
-
-where $r_s = 2GM/c^2$ is the Schwarzschild radius.
-
-**III. Algebraic Reduction to Schwarzschild Form**
-
-Substituting the potential into the lapse equation yields the metric component:
-
-$$
-g_{00}(r) = -\left(1 + 2\Phi(r)\right) = -\left(1 - \frac{r_s}{r}\right)
-$$
-
-Taking the square root for the Lapse function yields:
-
-$$
-N(r) = \sqrt{1 - \frac{r_s}{r}}
-$$
-
-**IV. Horizon Limit Closure**
-
-Evaluating the limit as $r \to r_s^+$:
-
-$$
-\lim_{r \to r_s^+} N(r) = \lim_{r \to r_s^+} \sqrt{1 - \frac{r_s}{r}} = 0
-$$
-
-Therefore, the emergent Lapse function vanishes identically at the horizon radius $r_s$.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 23.2.3.1 formalizes the properties of the QBD proof regarding temporal lapse horizon freezing.
-
----
-
-### 23.2.4 Lemma: Divergence of Syndrome Latency {#23.2.4}
-
-:::info[**Divergence of Quantum Error-Correction Syndrome Latency via Horizon Temporal Decoupling**]
-:::
-
-Let $\Delta t_{\text{corr}}$ be the fixed number of sequencer ticks required to execute a round of comonadic stabilizer syndrome measurements. Then the physical proper time latency $\Delta\tau_{\text{cycle}}(r)$ required to complete a syndrome measurement at radius $r$ satisfies:
-
-$$
-\Delta\tau_{\text{cycle}}(r) = \frac{\Delta t_{\text{corr}}}{N(r)} \xrightarrow{r \to r_s^+} \infty
-$$
-
-rendering active error correction operationally impossible inside the horizon.
-
-**In Plain English:**  
-Section 23.2.4 formalizes the properties of the QBD lemma regarding divergence of syndrome latency.
-
----
-
-### 23.2.4.1 Proof: Divergence of Syndrome Latency {#23.2.4.1}
-
-:::tip[**Establishment of Latency Divergence via Comonadic Cycle Dilatation**]
-:::
-
-**I. Comonadic Syndrome Measurement Cycle**
-
-In accordance with **Awareness Comonad** <Ref id="4.3.5" label="§4.3.5" />, active quantum error correction on the causal graph requires executing stabilizer projection operator $\hat{P}_{\mathcal{S}}$ across a graph neighborhood. This syndrome extraction comprises four elementary sequential algorithmic phases (local syndrome extraction, parity validation, minimum-weight path matching, and unitary rewrite correction), requiring an irreducible operational depth of $\Delta t_{\text{corr}} = 4\tau_0$ sequencer ticks.
-
-**II. Physical Proper Time Scaling**
-
-By **Temporal Lapse Horizon Freezing** <Ref id="23.2.3" label="§23.2.3" />, the relationship between global sequencer ticks $\Delta t_L$ and local physical proper time $\Delta\tau$ is parameterized by the Lapse field:
-
-$$
-\Delta\tau = N(r) \Delta t_L
-$$
-
-Inverting this relation, the physical proper time required for the exterior universe to observe the completion of $\Delta t_{\text{corr}}$ sequencer ticks at radius $r$ is:
-
-$$
-\Delta\tau_{\text{cycle}}(r) = \frac{\Delta t_{\text{corr}}}{N(r)} = \frac{\Delta t_{\text{corr}}}{\sqrt{1 - \frac{r_s}{r}}}
-$$
-
-**III. Radial Divergence Evaluation**
-
-We evaluate the limit of $\Delta\tau_{\text{cycle}}(r)$ as $r$ approaches the horizon radius from above:
-
-$$
-\lim_{r \to r_s^+} \Delta\tau_{\text{cycle}}(r) = \lim_{r \to r_s^+} \frac{\Delta t_{\text{corr}}}{\sqrt{1 - \frac{r_s}{r}}} = \frac{\Delta t_{\text{corr}}}{0^+} = +\infty
-$$
-
-**IV. Operational Decoupling Closure**
-
-Because $\Delta\tau_{\text{cycle}} \to \infty$, no stabilizer error syndrome can be measured or corrected from the exterior within any finite observer time. Therefore, quantum error-correction syndrome latency diverges to infinity at the horizon boundary.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 23.2.4.1 formalizes the properties of the QBD proof regarding divergence of syndrome latency.
-
----
-
-### 23.2.5 Lemma: Boundary-Crossing Link Counting {#23.2.5}
-
-:::info[**Proportionality of Boundary Directed Link Capacity via Geometric Horizon Area**]
-:::
-
-Let $\partial \mathcal{H}$ be a closed boundary cut-set separating interior and exterior vertices in a calibrated tiling with one outgoing link per tile of area $\ell_0^2$. Then the number of directed links $N_{\text{links}}(\partial \mathcal{H})$ intersecting the boundary is proportional to the geometric surface area $A(\mathcal{H})$:
-
-$$
-N_{\text{links}}(\partial \mathcal{H}) = \frac{A(\mathcal{H})}{\ell_0^2}
-$$
-
-establishing the maximum information carrying capacity of the horizon cut-set.
-
-**In Plain English:**  
-Section 23.2.5 formalizes the properties of the QBD lemma regarding boundary-crossing link counting.
-
----
-
-### 23.2.5.1 Proof: Boundary-Crossing Link Counting {#23.2.5.1}
-
-:::tip[**Evaluation of Boundary Cut Capacity via Regular Graph Tiling**]
-:::
-
-**I. Discrete Surface Area and Graph Triangulation**
-
-The link calculation assumes a tiling of $\partial\mathcal H$ and a bijection from its cells of area $\sigma_0=\ell_0^2$ to outgoing boundary links. The calibrated binary entropy plaquettes in **Geometric Tiling Factor of Trapped Surfaces** <Ref id="16.2.6" label="§16.2.6" /> are counted by their own area assignment.
-
-**II. Boundary Cut-Set Formulation**
-
-Let $(V_{\text{in}}, V_{\text{out}})$ be the spatial partition induced by $\partial \mathcal{H}$. The set of directed graph edges crossing the boundary is defined by:
-
-$$
-E_{\text{cut}} = \left\{(u,v) \in E \mid u \in V_{\text{in}}, v \in V_{\text{out}}\right\}
-$$
-
-Let $N_{\text{links}}(\partial \mathcal{H}) = |E_{\text{cut}}|$ denote the cardinality of this cut-set.
-
-**III. Area-Link Proportionality Integration**
-
-Under the assumed tile-to-link bijection, the area $A(\mathcal{H})$ is the sum of the areas assigned to the outgoing links:
-
-$$
-A(\mathcal{H}) = \int_{\partial \mathcal{H}} \mathrm{d}^2 A = \sum_{e \in E_{\text{cut}}} \sigma_0 = N_{\text{links}}(\partial \mathcal{H}) \ell_0^2
-$$
-
-**IV. Inversion for Link Cardinality**
-
-In accordance with **Desynchronization Boundary** <Ref id="23.2.1" label="§23.2.1" />, dividing both sides by the invariant unit cell area $\ell_0^2 > 0$ yields:
-
-$$
-N_{\text{links}}(\partial \mathcal{H}) = \frac{A(\mathcal{H})}{\ell_0^2}
-$$
-
-Therefore, the number of boundary-crossing directed links is proportional to the geometric horizon area.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 23.2.5.1 formalizes the properties of the QBD proof regarding boundary-crossing link counting.
-
----
-
-### 23.2.6 Lemma: Holographic Plaquette Cycle Projection {#23.2.6}
-
-:::info[**Binary Horizon Entropy via Calibrated Boundary Plaquettes**]
-:::
-
-Suppose a calibrated tiling of area $A$ has $N_f$ plaquettes of area $4\ell_P^2\ln 2$ and each plaquette stores one independent equiprobable bit. Then the boundary entropy in units of $k_B$ is $N_f\ln 2=A/(4\ell_P^2)$.
-
-**In Plain English:**  
-Section 23.2.6 formalizes the properties of the QBD lemma regarding holographic plaquette cycle projection.
-
----
-
-### 23.2.6.1 Proof: Holographic Plaquette Cycle Projection {#23.2.6.1}
-
-:::tip[**Boundary State Entropy via Equiprobable Binary Plaquettes**]
-:::
-
-**I. Binary State Space**
-
-The assumed encoding gives $2^{N_f}$ states. The stipulated equiprobable weights are $2^{-N_f}$ per state, so the entropy is $S/k_B=N_f\ln 2$.
-
-**II. Plaquette Area**
-
-Under **Geometric Tiling Factor of Trapped Surfaces** <Ref id="16.2.6" label="§16.2.6" />, the plaquettes have area $4\ell_P^2\ln 2$ each. Their sum is $A=4\ell_P^2\ln 2\,N_f$. Division gives the area coefficient in **Calibrated Horizon Plaquette Entropy** <Ref id="16.2.7" label="§16.2.7" />.
-
-**III. Link Count on the Same Boundary**
-
-Under **Boundary-Crossing Link Counting** <Ref id="23.2.5" label="§23.2.5" />, the independently calibrated outgoing links satisfy $A=\ell_0^2 N_{\mathrm{links}}$. If both representations are given for the same area, these assignments imply $N_f/N_{\mathrm{links}}=\ell_0^2/(4\ell_P^2\ln 2)$. A grouping of links would require a separate combinatorial certificate, and a pierced-cycle count uses the independent convention of the Chapter 14 comparison.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 23.2.6.1 formalizes the properties of the QBD proof regarding holographic plaquette cycle projection.
-
----
-
-### 23.2.7 Proof: Horizon Area-Entropy Equivalence {#23.2.7}
-
-:::tip[**Synthesis of Horizon Thermodynamics via Temporal Lapse Freezing, Syndrome Divergence, and Boundary Plaquette Projection**]
-:::
-
-**I. Causal Desynchronization Boundary**
-
-Let $G$ be a dynamic causal graph containing a gravitational mass cluster $M$. By **Temporal Lapse Horizon Freezing** <Ref id="23.2.3" label="§23.2.3" />, the emergent Lapse function vanishes at the Schwarzschild radius ($N(r_s) = 0$).
-
-**II. Syndrome Latency Divergence**
-
-By **Divergence of Syndrome Latency** <Ref id="23.2.4" label="§23.2.4" />, the physical proper time required to execute an error-correction cycle diverges as $\Delta\tau_{\text{cycle}} \to \infty$, computationally decoupling the interior from the exterior sequencer frame and establishing the horizon as an operational information barrier.
-
-**III. Boundary Channel Capacity**
-
-By **Boundary-Crossing Link Counting** <Ref id="23.2.5" label="§23.2.5" />, the maximum number of information-carrying links crossing the horizon is $N_{\text{links}} = A(\mathcal{H})/\ell_0^2$.
-
-**IV. Holographic Plaquette Projection and Entropy Evaluation**
-
-Under the encoding and area assignments in **Holographic Plaquette Cycle Projection** <Ref id="23.2.6" label="§23.2.6" />, the maximally mixed boundary state gives $S(\mathcal H)/k_B=N_f\ln 2=A/(4\ell_P^2)$.
-
-**V. Operational and Entropy Comparisons**
-
-The lapse determines the location used in the comparison. The entropy evaluation at that location uses the independent state and area premises. The two evaluations apply to the same assigned horizon area.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 23.2.7 formalizes the properties of the QBD proof regarding horizon area-entropy equivalence.
-
----
-
-### 23.2.7.1 Calculation: Horizon Syndrome Latency Dynamics {#23.2.7.1}
-
-:::note[**Evaluation of Horizon Syndrome Latency Dynamics via Radial Lapse Profiling**]
-:::
-
-This radial fixture, which evaluates the lapse and the calibrated area formula used in **Horizon Area-Entropy Equivalence** <Ref id="23.2.7" label="§23.2.7" />, is based on the following protocols:
-
-1.  **Radial Configuration:** Configure a black hole system of mass $M = 50.0 M_P$ with Schwarzschild radius $r_s = 100.0 \ell_0$ defined by **Desynchronization Boundary** <Ref id="23.2.1" label="§23.2.1" /> and compute geometric surface area $A(r) = 4\pi r^2$ across radial checkpoints $r \in [0.5 r_s, 3.0 r_s]$.
-2.  **Lapse and Latency Evaluation:** Compute the emergent Lapse function $N(r) = \sqrt{\max(0, 1 - r_s/r)}$ and evaluate the physical syndrome measurement latency $\Delta\tau_{\text{cycle}} = \Delta t_{\text{corr}} / N(r)$ with $\Delta t_{\text{corr}} = 4.0$ ticks.
-3.  **Holographic Entropy Scaling:** Evaluate the outgoing-link proxy $A/\ell_0^2$ and the area-equivalent binary-plaquette count $A/(4\ell_P^2\ln 2)$ using $\ell_0=\ell_P=1$ in the fixture. The continuous proxies are obtained from the assigned area.
-
-```python
-# §23.2.7.1 — Horizon Syndrome Latency and Calibrated Boundary Entropy
-# Evaluates QECC stabilizer cycle latency divergence and boundary link capacity
-
-import numpy as np
-import pandas as pd
-
-def run_horizon_syndrome_latency():
-    np.random.seed(42)
-
-    # Physical scales in Planck units (ell_0 = 1, hbar = 1, c = 1, G = 1)
-    ell_0 = 1.0
-    M_bh = 50.0             # Black hole mass in Planck units
-    r_s = 2.0 * M_bh        # Schwarzschild horizon radius (r_s = 100 ell_0)
-    tau_0 = 1.0             # Baseline logical clock tick (Planck time)
-    t_corr_ticks = 4.0      # Number of ticks per syndrome measurement round
-
-    # Radial sweep from interior to exterior
-    r_values = [
-        0.50 * r_s,
-        0.80 * r_s,
-        0.99 * r_s,
-        1.001 * r_s,
-        1.01 * r_s,
-        1.05 * r_s,
-        1.20 * r_s,
-        1.50 * r_s,
-        2.00 * r_s,
-        3.00 * r_s
-    ]
-
-    results = []
-
-    for r in r_values:
-        # Radial lapse function N(r) from §14.1.1 and §14.2.1
-        if r <= r_s:
-            lapse = 0.0
-            tau_cycle = np.inf
-            causal_status = "Desynchronized (Interior)"
-        else:
-            lapse = np.sqrt(1.0 - r_s / r)
-            # Physical proper time elapsed per syndrome correction cycle
-            tau_cycle = t_corr_ticks / max(lapse, 1e-9)
-            causal_status = "Synchronized (Exterior)" if lapse > 0.2 else "Critical Latency"
-
-        # Boundary surface area at radius r
-        area = 4.0 * np.pi * (r**2)
-
-        # Area-equivalent outgoing links under the independent link calibration (§23.2.5).
-        n_links = area / (ell_0**2)
-
-        # Area-equivalent binary plaquettes in Planck units (§16.2.7).
-        n_faces = area / (4.0 * np.log(2.0))
-
-        # Bekenstein-Hawking entropy
-        s_bh = n_faces * np.log(2.0)
-
-        results.append({
-            "r / r_s": f"{(r / r_s):.3f}",
-            "Radius r": f"{r:.1f}",
-            "Lapse N(r)": f"{lapse:.4f}",
-            "Cycle Latency Delta_tau": f"{tau_cycle:.2f}" if np.isfinite(tau_cycle) else "inf",
-            "Area A": f"{area:.1f}",
-            "Links N_links": f"{n_links:.1f}",
-            "Area-equivalent N_f": f"{n_faces:.1f}",
-            "S_BH (nats)": f"{s_bh:.1f}",
-            "Phase State": causal_status
-        })
-
-    df = pd.DataFrame(results)
-
-    horizon_area = 4.0 * np.pi * (r_s**2)
-    horizon_faces = horizon_area / (4.0 * np.log(2.0))
-    s_horizon = horizon_faces * np.log(2.0)
-
-    output_lines = [
-        "-" * 78,
-        "§23.2.7.1 Horizon Syndrome Latency and Calibrated Boundary Entropy",
-        "-" * 78,
-        f"Black Hole Mass M: {M_bh:.1f} M_Pl",
-        f"Schwarzschild Radius r_s: {r_s:.1f} ell_0",
-        f"Horizon Area A_horizon: {horizon_area:.1f} ell_0^2",
-        f"Area-equivalent Binary Plaquettes: {horizon_faces:.1f}",
-        f"Bekenstein-Hawking Entropy S_BH: {s_horizon:.1f} nats (calibrated area model)",
-        "-" * 78,
-        df.to_markdown(index=False, tablefmt="github"),
-        "-" * 78,
-        "status: pass",
-        "-" * 78
-    ]
-
-    output_str = "\n".join(output_lines)
-    print(output_str)
-
-    with open("code/repo/python/outputs/22.2.7.1.txt", "w", encoding="utf-8") as f:
-        f.write(output_str + "\n")
-
-if __name__ == "__main__":
-    run_horizon_syndrome_latency()
-```
-
-**Simulation Results:**
-```text
-------------------------------------------------------------------------------
-§23.2.7.1 Horizon Syndrome Latency and Calibrated Boundary Entropy
-------------------------------------------------------------------------------
-Black Hole Mass M: 50.0 M_Pl
-Schwarzschild Radius r_s: 100.0 ell_0
-Horizon Area A_horizon: 125663.7 ell_0^2
-Area-equivalent Binary Plaquettes: 45323.6
-Bekenstein-Hawking Entropy S_BH: 31415.9 nats (calibrated area model)
-------------------------------------------------------------------------------
-|   r / r_s |   Radius r |   Lapse N(r) |   Cycle Latency Delta_tau |           Area A |    Links N_links |   Area-equivalent N_f |   S_BH (nats) | Phase State               |
-|-----------|------------|--------------|---------------------------|------------------|------------------|-----------------------|---------------|---------------------------|
-|     0.5   |       50   |       0      |                    inf    |  31415.9         |  31415.9         |               11330.9 |        7854   | Desynchronized (Interior) |
-|     0.8   |       80   |       0      |                    inf    |  80424.8         |  80424.8         |               29007.1 |       20106.2 | Desynchronized (Interior) |
-|     0.99  |       99   |       0      |                    inf    | 123163           | 123163           |               44421.7 |       30790.7 | Desynchronized (Interior) |
-|     1.001 |      100.1 |       0.0316 |                    126.55 | 125915           | 125915           |               45414.3 |       31478.8 | Critical Latency          |
-|     1.01  |      101   |       0.0995 |                     40.2  | 128190           | 128190           |               46234.6 |       32047.4 | Critical Latency          |
-|     1.05  |      105   |       0.2182 |                     18.33 | 138544           | 138544           |               49969.3 |       34636.1 | Synchronized (Exterior)   |
-|     1.2   |      120   |       0.4082 |                      9.8  | 180956           | 180956           |               65266   |       45238.9 | Synchronized (Exterior)   |
-|     1.5   |      150   |       0.5774 |                      6.93 | 282743           | 282743           |              101978   |       70685.8 | Synchronized (Exterior)   |
-|     2     |      200   |       0.7071 |                      5.66 | 502655           | 502655           |              181294   |      125664   | Synchronized (Exterior)   |
-|     3     |      300   |       0.8165 |                      4.9  |      1.13097e+06 |      1.13097e+06 |              407912   |      282743   | Synchronized (Exterior)   |
-------------------------------------------------------------------------------
-status: pass
-------------------------------------------------------------------------------
-```
-
-**Conclusion:**
-The lapse in the fixture decreases to zero at the prescribed boundary and its reciprocal controls the reported latency. At $r_s=100\ell_P$ the assigned area is about $125663.7\ell_P^2$, giving about $31415.9$ nats for the calibrated binary model. The reported area-equivalent numbers are continuous proxies. The fixture uses the area normalization as input. The numerical results validate the derivation in the Proof.
-
-**In Plain English:**  
-Section 23.2.7.1 formalizes the properties of the QBD calculation regarding horizon syndrome latency dynamics.
-
----
-
-### 23.3.1 Definition: Boundary Swap Hawking Evaporation {#23.3.1}
-
-:::tip[**Boundary Swap Hawking Evaporation ($\hat{\mathcal{E}}_{\text{Hawking}}$) as the Unitary Horizon Braid Emission Operator**]
-:::
-
-Let $\mathcal{H}_{\text{desync}}$ be a causal desynchronization boundary separating an interior saturated core $V_{\text{core}}$ from the exterior universe $V_{\text{ext}}$. The **Boundary Swap Hawking Evaporation** operator $\hat{\mathcal{E}}_{\text{Hawking}}: \mathcal{H}_{\text{graph}} \to \mathcal{H}_{\text{graph}}$ is the unitary topological rewrite that annihilates a boundary 3-cycle $\sigma_{\text{boundary}} \in \partial \mathcal{H}$, simultaneously emitting a propagating matter braid packet into $V_{\text{ext}}$ and depositing a negative-helicity cycle deficit $\Delta \rho_3 = -1$ into $V_{\text{core}}$.
-
-**In Plain English:**  
-Section 23.3.1 formalizes the properties of the QBD definition regarding boundary swap hawking evaporation.
-
----
-
-### 23.3.2 Theorem: Unitary Black Hole Evaporation {#23.3.2}
-
-:::info[**Unitary Entanglement Entropy Page Curve and Complete Information Recovery via Quantum Island Transitions**]
-:::
-
-Let $G_t$ be a dynamic causal graph describing a black hole of initial mass $M_0$ undergoing boundary swap Hawking evaporation. Then the fine-grained entanglement entropy of the emitted Hawking radiation $S(\text{Rad})$ follows a unitary Page curve:
-
-$$
-S(\text{Rad}, t) = \min\left(S_{\text{semi}}(\text{Rad}, t), \frac{A(\mathcal{H}, t)}{4\ell_0^2} + S_{\text{bulk}}(I)\right)
-$$
-
-turning over at the Page time $t_{\text{Page}} \approx 0.5680 t_{\text{evap}}$ and terminating in a pure state ($S_{\text{rad}}(t_{\text{evap}}) = 0$), establishing complete quantum information recovery.
-
-**In Plain English:**  
-Section 23.3.2 formalizes the properties of the QBD theorem regarding unitary black hole evaporation.
-
----
-
-### 23.3.3 Lemma: Discrete Path-Sum Instanton Rate {#23.3.3}
-
-:::info[**Derivation of the Thermal Hawking Emission Rate via Discrete Instantons**]
-:::
-
-Let $\mathcal{H}_{\text{desync}}$ be a stationary horizon of Schwarzschild radius $r_s = 2GM$. Then the discrete path-sum transition rate $\Gamma_{\text{emit}}(\omega)$ for emitting an unpinned matter braid of energy $\omega$ satisfies:
-
-$$
-\Gamma_{\text{emit}}(\omega) \propto \exp\left(-\frac{8\pi G M \omega}{\hbar c^3}\right) = \exp\left(-\frac{\omega}{k_B T_H}\right)
-$$
-
-yielding an exact thermal Hawking temperature spectrum with $T_H = \hbar c^3 / (8\pi G M k_B)$.
-
-**In Plain English:**  
-Section 23.3.3 formalizes the properties of the QBD lemma regarding discrete path-sum instanton rate.
-
----
-
-### 23.3.3.1 Proof: Discrete Path-Sum Instanton Rate {#23.3.3.1}
-
-:::tip[**Evaluation of Emission Rates via Discrete Path-Sum Instantons**]
-:::
-
-**I. Discrete Path-Sum Transition Formulation**
-
-For the horizon swap, the model takes the following discrete path sum as the transition amplitude $\mathcal{A}(i \to f)$. The underlying graph histories use the tick transition measure (**Euclidean Transition Measure** <Ref id="4.6.3" label="§4.6.3" />):
-
-$$
-\mathcal{A}(i \to f) = \sum_{\gamma \in \mathcal{P}(i,f)} \exp\left(\frac{\mathrm{i}}{\hbar} S_{\text{graph}}[\gamma]\right)
-$$
-
-where $S_{\text{graph}}$ is the discrete action evaluated along causal graph trajectories $\gamma$.
-
-**II. Euclidean Instanton Action on Frozen Lapse Geometry**
-
-By **Temporal Lapse Horizon Freezing** <Ref id="23.2.3" label="§23.2.3" />, the emergent metric near the horizon possesses a vanishing lapse $N(r) \to 0$. Performing a Wick rotation $\tau_E = \mathrm{i} t_L$ to Euclidean time reveals a conical geometry with periodicity $\beta_H = 8\pi G M / c^3$. The imaginary part of the tunneling instanton action for a boundary mode carrying energy $\omega$ is given by contour integration across the horizon pole:
-
-$$
-\operatorname{Im} S_E = \int_{r_{\text{in}}}^{r_{\text{out}}} p_r \, \mathrm{d}r = \frac{1}{2} \omega \beta_H = \frac{4\pi G M \omega}{c^3}
-$$
-
-**III. Emission Probability Evaluation**
-
-The physical emission rate is proportional to the modulus squared of the semiclassical tunneling amplitude $\mathcal{A} \propto \exp(-\operatorname{Im} S_E / \hbar)$:
-
-$$
-\Gamma_{\text{emit}}(\omega) \propto \left|\exp\left(-\frac{\operatorname{Im} S_E}{\hbar}\right)\right|^2 = \exp\left(-\frac{2 \operatorname{Im} S_E}{\hbar}\right) = \exp\left(-\frac{8\pi G M \omega}{\hbar c^3}\right)
-$$
-
-**IV. Hawking Temperature Identification**
-
-Matching the exponential factor to the standard Boltzmann distribution $\exp(-\omega / k_B T_H)$ yields the effective thermodynamic temperature:
-
-$$
-k_B T_H = \frac{\hbar c^3}{8\pi G M}
-$$
-
-Therefore, the discrete path-sum instanton rate reproduces the exact thermal Hawking emission spectrum.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 23.3.3.1 formalizes the properties of the QBD proof regarding discrete path-sum instanton rate.
-
----
-
-### 23.3.4 Lemma: Negative Flux Horizon Contraction {#23.3.4}
-
-:::info[**Dynamical Contraction of Horizon Area via Negative Energy Braid Influx**]
-:::
-
-Let a black hole radiate energy at the Stefan-Boltzmann rate $\mathrm{d}M/\mathrm{d}t = -c_{\text{evap}} / M^2$. Then the horizon cross-sectional area $A(t) = 16\pi G^2 M(t)^2$ contracts monotonically according to:
-
-$$
-A(t) = A_0 \left(1 - \frac{t}{t_{\text{evap}}}\right)^{2/3}
-$$
-
-where $t_{\text{evap}} = M_0^3 / (3 c_{\text{evap}})$ is the finite total evaporation lifetime.
-
-**In Plain English:**  
-Section 23.3.4 formalizes the properties of the QBD lemma regarding negative flux horizon contraction.
-
----
-
-### 23.3.4.1 Proof: Negative Flux Horizon Contraction {#23.3.4.1}
-
-:::tip[**Derivation of Horizon Shrinkage via Master Equation Depletion**]
-:::
-
-**I. Mass Evaporation Differential Equation**
-
-In accordance with **Boundary Swap Hawking Evaporation** <Ref id="23.3.1" label="§23.3.1" />, integrating the instanton emission rate over all frequencies yields the total power radiated by a black hole of mass $M$:
-
-$$
-\frac{\mathrm{d}M}{\mathrm{d}t} = -\frac{\alpha_{\text{rad}} \hbar c^4}{G^2 M^2} \equiv -\frac{c_{\text{evap}}}{M^2}
-$$
-
-where $c_{\text{evap}} = 1 / (5120\pi)$ in Planck units.
-
-**II. Separation of Variables and Integration**
-
-Separating variables and integrating from initial mass $M_0$ at $t = 0$ to mass $M(t)$ at time $t$:
-
-$$
-\int_{M_0}^{M(t)} M^2 \, \mathrm{d}M = -c_{\text{evap}} \int_0^t \mathrm{d}t'
-$$
-
-$$
-\frac{1}{3}\left(M(t)^3 - M_0^3\right) = -c_{\text{evap}} t \implies M(t)^3 = M_0^3 - 3c_{\text{evap}} t
-$$
-
-**III. Evaporation Lifetime and Mass Scaling**
-
-Defining the complete evaporation lifetime $t_{\text{evap}} \equiv \frac{M_0^3}{3c_{\text{evap}}}$, the mass evolution simplifies to:
-
-$$
-M(t) = M_0 \left(1 - \frac{t}{t_{\text{evap}}}\right)^{1/3}
-$$
-
-**IV. Geometric Area Contraction**
-
-By **Horizon Area-Entropy Equivalence** <Ref id="23.2.2" label="§23.2.2" />, the horizon surface area scales quadratically with mass $A(t) = 16\pi G^2 M(t)^2$. Substituting the time-dependent mass profile:
-
-$$
-A(t) = 16\pi G^2 M_0^2 \left(1 - \frac{t}{t_{\text{evap}}}\right)^{2/3} = A_0 \left(1 - \frac{t}{t_{\text{evap}}}\right)^{2/3}
-$$
-
-Therefore, the horizon cross-sectional area contracts monotonically over the finite lifetime $t_{\text{evap}}$.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 23.3.4.1 formalizes the properties of the QBD proof regarding negative flux horizon contraction.
-
----
-
-### 23.3.5 Lemma: Ryu-Takayanagi Island Min-Cut Shift {#23.3.5}
-
-:::info[**Turnover of the Radiation Entanglement Entropy via Minimal Surface Island Transition**]
-:::
-
-Suppose the island prescription for the radiation has only the empty and horizon branches as minimizing candidates, with the stipulated semiclassical production rate and zero bulk entropy for the horizon branch. Then the minimizing branch is the empty island before $t_{\text{Page}}=[1-(4/7)^{3/2}]t_{\text{evap}}\approx0.5680\,t_{\text{evap}}$ and the horizon island afterward, with a tie at the crossing:
-
-$$
-S(\text{Rad}, t) = 
-\begin{cases} 
-S_{\text{semi}}(\text{Rad}, t), & t < t_{\text{Page}} \\ 
-S_{\text{BH}}(t), & t \ge t_{\text{Page}} 
+C_f=
+\begin{cases}
+0,&\lambda_1<b,\\
+1,&\lambda_1\ge b>\lambda_2,\\
+2,&\lambda_2\ge b>\lambda_3,\\
+3,&\lambda_3\ge b .
 \end{cases}
 $$
 
-initiating the purification phase of the radiated quantum information.
+**III. Multiplicity of each event**
 
-**In Plain English:**  
-Section 23.3.5 formalizes the properties of the QBD lemma regarding ryu-takayanagi island min-cut shift.
-
----
-
-### 23.3.5.1 Proof: Ryu-Takayanagi Island Min-Cut Shift {#23.3.5.1}
-
-:::tip[**Minimization of Generalized Entropy via Quantum Island Formation**]
-:::
-
-**I. Generalized Entropy Functional Formulation**
-
-Assume the generalized entropy prescription for the admitted radiation sector and its candidate islands. The fixed-cut entropy calculation in **Code-Model Entropy Identity** <Ref id="16.1.5" label="§16.1.5" /> explains the area-plus-bulk form for one code split. Here the island prescription gives the additional minimization over candidate splits:
+For a qualifying value $\lambda$ occurring $m$ times, isolate all factors with that value,
 
 $$
-S(\text{Rad}) = \min_{I} \left[\frac{\text{Area}(\partial I)}{4G} + S_{\text{bulk}}(\text{Rad} \cup I)\right]
+p(D)=(-\lambda)^m(D-1/\lambda)^m
+\prod_{\lambda_j\ne\lambda}(1-D\lambda_j).
 $$
 
-where $I \subset V$ represents a candidate quantum island in the interior graph.
-
-**II. Candidate Extremal Surfaces**
-
-Let $u(t)=1-t/t_{\text{evap}}$ for $0\le t\le t_{\text{evap}}$. The area along the contraction law is $A(t)/A(0)=[M(t)/M_0]^2=u(t)^{2/3}$ (**Negative Flux Horizon Contraction** <Ref id="23.3.4" label="§23.3.4" />). Let $S_0=A(0)/(4\ell_P^2)>0$ in the calibrated entropy units (**Horizon Area-Entropy Equivalence** <Ref id="23.2.2" label="§23.2.2" />). For the empty island the area term is zero and the stipulated entropy production is $4/3$ times the decrease of the horizon term. For the horizon island the bulk term is zero by hypothesis. The two values are therefore
-
-$$
-S_{\text{semi}}(t)=\frac43\left(S_0-\frac{A(t)}{4\ell_P^2}\right)
-=\frac43S_0[1-u(t)^{2/3}],\qquad
-S_{\text{island}}(t)=\frac{A(t)}{4\ell_P^2}=S_0u(t)^{2/3}.
-$$
-
-**III. Minimal Cut Intersection and Page Time Turnover**
-
-The active minimal surface is determined by taking the infimum between the two branches:
-
-$$
-S(\text{Rad}, t) = \min\left(S_{\text{semi}}(\text{Rad}, t), S_{\text{island}}(t)\right)
-$$
-
-Setting $S_{\text{semi}}(t_{\text{Page}}) = S_{\text{island}}(t_{\text{Page}})$ yields the condition:
-
-$$
-\frac{4}{3} S_0 \left[1 - \left(1 - \frac{t_{\text{Page}}}{t_{\text{evap}}}\right)^{2/3}\right] = S_0 \left(1 - \frac{t_{\text{Page}}}{t_{\text{evap}}}\right)^{2/3}
-$$
-
-$$
-\frac{4}{3} = \frac{7}{3} \left(1 - \frac{t_{\text{Page}}}{t_{\text{evap}}}\right)^{2/3} \implies \left(1 - \frac{t_{\text{Page}}}{t_{\text{evap}}}\right)^{2/3} = \frac{4}{7}
-$$
-
-Solving for the time ratio yields:
-
-$$
-\frac{t_{\text{Page}}}{t_{\text{evap}}} = 1 - \left(\frac{4}{7}\right)^{3/2} \approx 1 - 0.4320 = 0.5680
-$$
-
-**IV. Entropy Inversion Closure**
-
-The difference $S_{\text{semi}}-S_{\text{island}}=(S_0/3)(4-7u^{2/3})$ strictly increases because $u$ decreases from one to zero and $S_0>0$. The difference is negative before the unique crossing and positive after it. Hence the empty island minimizes before the crossing, both tie at it, and the horizon island minimizes afterward under the stated candidate hypothesis.
+At $D=1/\lambda$ each remaining factor is $(\lambda-\lambda_j)/\lambda\ne0$. The multiplicity in $D$ is exactly $m$ even when the time parametrization has zero derivative at the crossing. The distinct groups partition the qualifying indices from **Doroshkevich Eigenvalue Ordering** <Ref id="23.1.3" label="§23.1.3" />, so summing their multiplicities counts precisely $C_f$ in **Anisotropic Caustic Collapse Hierarchy** <Ref id="23.1.1" label="§23.1.1" />.
 
 Q.E.D.
 
 **In Plain English:**  
-Section 23.3.5.1 formalizes the properties of the QBD proof regarding ryu-takayanagi island min-cut shift.
+Section 23.1.4.1 formalizes the properties of the QBD proof regarding reachable principal crossings.
 
 ---
 
-### 23.3.6 Lemma: Zero-Entropy Final Pure Recovery {#23.3.6}
+### 23.1.5 Proof: Anisotropic Caustic Collapse Hierarchy {#23.1.5}
 
-:::info[**Restoration of Pure Quantum State Purity via Complete Horizon Evaporation**]
+:::tip[**Local Rank and Mass Transport via the Principal Stretches of the Displacement Map**]
 :::
 
-Let $t \to t_{\text{evap}}$ be the complete evaporation limit of the black hole. Then the fine-grained entanglement entropy of the total radiation field satisfies:
+**I. Reference tensor**
+
+The smoothed contrast fixes the trace of $\mathcal D$ at the reference epoch. Its angular covariance is the one derived in **Smoothed Deformation Tensor Covariance** <Ref id="23.1.2" label="§23.1.2" />. In particular the six-entry Gaussian construction requires a nonzero fluctuation scale. If $\sigma_s^2=0$, each centered entry has zero second moment, so all six vanish almost surely and $J=I$ at every growth value at this label.
+
+**II. Differential at a fixed label**
+
+At fixed time the growth factor is independent of $\mathbf q$. Writing $X_i=q_i-D\partial_i\phi$ gives
 
 $$
-\lim_{t \to t_{\text{evap}}} S(\text{Rad}, t) = 0
+J_{ij}=\partial_{q_j}X_i
+=\delta_{ij}-(\partial_{q_j}D)\partial_i\phi-D\partial_j\partial_i\phi
+=\delta_{ij}-D\mathcal D_{ij}.
 $$
 
-guaranteeing that the final state of the universe is a pure quantum state with zero missing information.
-
-**In Plain English:**  
-Section 23.3.6 formalizes the properties of the QBD lemma regarding zero-entropy final pure recovery.
-
----
-
-### 23.3.6.1 Proof: Zero-Entropy Final Pure Recovery {#23.3.6.1}
-
-:::tip[**Demonstration of Purity Recovery via Asymptotic Island Vanishing**]
-:::
-
-**I. Post-Page Entropy Domination**
-
-By **Ryu-Takayanagi Island Min-Cut Shift** <Ref id="23.3.5" label="§23.3.5" />, for all times $t \ge t_{\text{Page}}$, the radiation entanglement entropy is strictly governed by the horizon area branch:
+The $C^2$ hypothesis ensures equal mixed derivatives. It is an added regularity condition on the displacement map, since finite spectral variance alone gives a mean-square Hessian. In an orthonormal eigenbasis $e_i$ of the symmetric Hessian,
 
 $$
-S(\text{Rad}, t) = \frac{A(\mathcal{H}, t)}{4\ell_0^2} = S_0 \left(1 - \frac{t}{t_{\text{evap}}}\right)^{2/3}
+Je_i=e_i-D\lambda_i e_i=(1-D\lambda_i)e_i,\qquad
+\det J=(\det O)^2\prod_i(1-D\lambda_i)=\prod_i(1-D\lambda_i),
 $$
 
-**II. Horizon Area Limit Evaluation**
+where $O$ has columns $e_i$ and $(\det O)^2=\det(O^TO)=1$. The nonzero images are independent multiples of different basis vectors. They span the image because $J\sum_i c_i e_i=\sum_i c_i(1-D\lambda_i)e_i$. The rank is therefore three minus the number of vanishing factors.
 
-By **Negative Flux Horizon Contraction** <Ref id="23.3.4" label="§23.3.4" />, the horizon area vanishes identically at the endpoint $t = t_{\text{evap}}$:
+**III. Events along the growth history**
 
-$$
-\lim_{t \to t_{\text{evap}}} A(\mathcal{H}, t) = \lim_{t \to t_{\text{evap}}} A_0 \left(1 - \frac{t}{t_{\text{evap}}}\right)^{2/3} = 0
-$$
-
-**III. Final Entanglement Entropy Evaluation**
-
-Evaluating the limit of the radiation entropy as $t \to t_{\text{evap}}$:
+The root count in **Reachable Principal Crossings** <Ref id="23.1.4" label="§23.1.4" /> counts exactly the stretches that have vanished at least once. For a root $D_i$ and increment $\epsilon>0$ in the remaining growth range,
 
 $$
-\lim_{t \to t_{\text{evap}}} S(\text{Rad}, t) = \frac{1}{4\ell_0^2} \lim_{t \to t_{\text{evap}}} A(\mathcal{H}, t) = \frac{0}{4\ell_0^2} = 0
+1-(D_i+\epsilon)\lambda_i
+=1-D_i\lambda_i-\epsilon\lambda_i=-\epsilon\lambda_i<0.
 $$
 
-**IV. Pure State Verification**
+That direction contributes to the rank again. For positive trace variance the additional Gaussian assumption gives the simple spectrum of **Doroshkevich Eigenvalue Ordering** <Ref id="23.1.3" label="§23.1.3" /> at this label with probability one. On that event every accessible root kills exactly one direction and thus has rank $3-1=2$. The relevant times satisfy $D(t_i)=1/\lambda_i$. Only a growth law $D(a)=a$ identifies these reciprocals directly with scale factors.
 
-A quantum state $|\Psi_{\text{final}}\rangle$ with von Neumann entropy $S = -\operatorname{Tr}(\rho \ln \rho) = 0$ is by definition a pure quantum state. Therefore, complete evaporation restores the full purity of the radiated quantum field.
+**IV. Density on regular branches**
+
+For a uniform comoving mass measure $\mathrm dm=\bar\rho_{\mathrm{com}}\,\mathrm d^3q$, let $\mathbf x$ be a regular value with finitely many inverse branches $\mathbf q_s$ covering a neighborhood of $\mathbf x$. On each branch the inverse function theorem gives $\mathrm d^3q_s=\mathrm d^3x/|\det J_s|$. Since physical position is $\mathbf r=a\mathbf x$, the volume at fixed $a>0$ is $\mathrm d^3r=a^3\mathrm d^3x$. Conservation of mass then gives
+
+$$
+\begin{aligned}
+\rho_{\mathrm{phys}}(\mathbf r,t)a^3\mathrm d^3x
+&=\sum_s\bar\rho_{\mathrm{com}}\,\mathrm d^3q_s
+=\bar\rho_{\mathrm{com}}\sum_s\frac{\mathrm d^3x}{|\det J_s|},\\
+\rho_{\mathrm{phys}}(\mathbf r,t)
+&=\bar\rho_m(t)\sum_s\frac1{|\det J_s|},
+\qquad \bar\rho_m(t)=\frac{\bar\rho_{\mathrm{com}}}{a^3}.
+\end{aligned}
+$$
+
+On a single branch before any stretch vanishes all factors are positive, so this reduces to $\bar\rho_m(t)/\det J$. Local orientation alone cannot count branches. For instance at $D=1$ the potential $\phi=q_1^2-q_1^4/4$ gives $X_1=q_1-(2q_1-q_1^3)=q_1(q_1-1)(q_1+1)$ with $X_2=q_2$ and $X_3=q_3$. At the origin the three preimages have $q_1=-1,0,1$, respectively, and $q_2=q_3=0$. Their determinants $3q_1^2-1$ are $2,-1,2$. The density ratio is $1/2+1+1/2=2$, although either positive branch alone would give $1/2$. The branch formula applies only at regular values. The rank statement concerns the differential at a label and supplies no rule that binds streams together after a crossing.
 
 Q.E.D.
 
 **In Plain English:**  
-Section 23.3.6.1 formalizes the properties of the QBD proof regarding zero-entropy final pure recovery.
+Section 23.1.5 formalizes the properties of the QBD proof regarding anisotropic caustic collapse hierarchy.
 
 ---
 
-### 23.3.7 Proof: Unitary Black Hole Evaporation {#23.3.7}
+### 23.2.1 Theorem: Multistream Transport and Cell Capacity {#23.2.1}
 
-:::tip[**Synthesis of Unitary Evaporation via Instanton Rates, Horizon Contraction, and Island Inversion**]
+:::info[**Mass and Momentum Across Shell Crossing via Pushforwards and Finite Cell Assignments**]
 :::
 
-**I. Initial Pure State Formation and Instanton Emission**
+Let a finite positive comoving mass measure $\mathrm dm$ follow prescribed measurable trajectories $\mathbf X(\mathbf q,t)$ in $\mathbb R^3$ that are $C^2$ in time for almost every label, with $\mathbf v=\partial_t\mathbf X$, $\mathbf b=\partial_t\mathbf v$ and $|\mathbf v|^2+|\mathbf b|$ bounded on each compact time interval by an $\mathrm dm$-integrable function of the label. The transported mass $\rho$, momentum $\mathbf j$ and second moment $\Pi$ satisfy the following distributional balances, with the final inequality interpreted for the densities almost everywhere on regular regions with positive spatial density, a label density and finitely many $C^1$ inverse branches accounting for all their mass,
 
-Let $G_t$ be a dynamic causal graph representing the collapse of a pure matter state of mass $M_0$ into a black hole with initial horizon area $A_0 = 16\pi G^2 M_0^2$. By **Discrete Path-Sum Instanton Rate** <Ref id="23.3.3" label="§23.3.3" />, boundary topological edge swaps emit thermal Hawking radiation at temperature $T_H = \hbar c^3 / (8\pi G M k_B)$.
+$$
+\begin{aligned}
+(\rho,\mathbf j,\Pi)&=\mathbf X_\#\big(\mathrm dm,\mathbf v\,\mathrm dm,(\mathbf v\otimes\mathbf v)\,\mathrm dm\big),\\
+\partial_t\rho+\nabla\cdot\mathbf j&=0,\qquad
+\partial_t\mathbf j+\nabla\cdot\Pi=\mathbf X_\#(\mathbf b\,\mathrm dm),\\
+\Pi-\rho\,\mathbf u\otimes\mathbf u&\succeq0,\qquad
+\mathbf u=\mathbf j/\rho .
+\end{aligned}
+$$
 
-**II. Horizon Deflation and Radiation Entropy Growth**
+For a finite measurable partition of the transported mass at a fixed epoch into cells with incoming masses $m_i$, prescribed joint mass capacities $C_i\ge0$ and allowed destinations $N(i)$ including $i$, a conservative one-step assignment of divisible mass exists exactly when
 
-By **Negative Flux Horizon Contraction** <Ref id="23.3.4" label="§23.3.4" />, the emission of Hawking braids removes 3-cycles from the boundary, causing the horizon area to contract according to $A(t) = A_0(1 - t/t_{\text{evap}})^{2/3}$. In the early evaporation epoch ($t < t_{\text{Page}}$), the radiation entanglement entropy grows along the semiclassical branch $S_{\text{semi}}(t)$.
+$$
+\sum_{i\in S}m_i\le\sum_{j\in N(S)}C_j
+\quad\text{for every source set }S,\qquad
+N(S)=\bigcup_{i\in S}N(i).
+$$
 
-**III. Quantum Island Turnover at the Page Time**
+With unrestricted destinations this reduces to $\sum_i m_i\le\sum_i C_i$, and the minimum mass changing cells in a feasible assignment is then $\sum_i(m_i-C_i)_+$, where $x_+=\max(x,0)$.
 
-Under the two-candidate premises, the generalized entropy minimal cut shifts from the empty island to the horizon island at $t_{\text{Page}}/t_{\text{evap}}=1-(4/7)^{3/2}\approx0.5680$ (**Ryu-Takayanagi Island Min-Cut Shift** <Ref id="23.3.5" label="§23.3.5" />). Beyond this turnover, the fine-grained entropy of the radiation follows the shrinking horizon capacity $S(\text{Rad}, t)=S_{\text{BH}}(t)$.
+**In Plain English:**  
+Section 23.2.1 formalizes the properties of the QBD theorem regarding multistream transport and cell capacity.
 
-**IV. Final Pure State Recovery**
+---
 
-Finally, applying **Zero-Entropy Final Pure Recovery** <Ref id="23.3.6" label="§23.3.6" />, as the black hole approaches complete evaporation ($t \to t_{\text{evap}}$), the radiation entropy vanishes identically ($S_{\text{rad}} \to 0$), restoring the full purity of the quantum state.
+### 23.2.2 Lemma: Weak Mass and Momentum Balance {#23.2.2}
 
-**V. Formal Synthesis and Conclusion**
+:::info[**Weak Conservation Laws via Differentiation Along Mass Trajectories**]
+:::
 
-Combining the instanton rate, horizon area contraction, island min-cut shift, and asymptotic zero-entropy limit, it follows that the fine-grained entanglement entropy traces an exact unitary Page curve, establishing Unitary Black Hole Evaporation as a rigorous theorem of Quantum Braid Dynamics.
+Let $\mathbf X$ be measurable with almost every trajectory $C^2$ in time, and assume that on each compact time interval $|\partial_t\mathbf X|^2+|\partial_t^2\mathbf X|$ has an integrable majorant with respect to the fixed finite label measure $\mathrm dm$. For $\mathbf v=\partial_t\mathbf X$ and $\mathbf b=\partial_t\mathbf v$, the pushforwards of $\mathrm dm$, $\mathbf v\,\mathrm dm$ and $\mathbf v\otimes\mathbf v\,\mathrm dm$ satisfy the mass and momentum balances even at times when the spatial map is singular.
+
+**In Plain English:**  
+Section 23.2.2 formalizes the properties of the QBD lemma regarding weak mass and momentum balance.
+
+---
+
+### 23.2.2.1 Proof: Weak Mass and Momentum Balance {#23.2.2.1}
+
+:::tip[**Distributional Derivatives via Compactly Supported Tests**]
+:::
+
+**I. Measures and integrability**
+
+For any integrable scalar weight $w$, the pushforward on a Borel set $B$ is
+$(\mathbf X_\#(w\,\mathrm dm))(B)=\int \mathbf 1_B(\mathbf X(\mathbf q,t))w(\mathbf q,t)\,\mathrm dm$.
+For vectors and matrices this definition applies entry by entry. Taking $B=\mathbb R^3$ and $w=1$ gives $\rho_t(\mathbb R^3)=\int1\,\mathrm dm$ for every $t$.
+
+Let $\psi(\mathbf x,t)$ be smooth with compact support in space and in the interior of a time interval $[t_0,t_1]$. Write $g(\mathbf q)$ for the assumed majorant there. The inequalities $2|\mathbf v|\le1+|\mathbf v|^2$ and $|v_i v_j|\le|\mathbf v|^2$ follow from $(|\mathbf v|-1)^2\ge0$ and $|v_i|,|v_j|\le|\mathbf v|$. If $L$ bounds $|\psi|$, $|\partial_t\psi|$ and $|\nabla\psi|$, the absolute derivatives along a trajectory satisfy
+
+$$
+\begin{aligned}
+\left|\frac{\mathrm d}{\mathrm dt}\psi(\mathbf X,t)\right|
+&\le L(1+|\mathbf v|)\le L(3+g)/2,\\
+\left|\frac{\mathrm d}{\mathrm dt}(v_i\psi(\mathbf X,t))\right|
+&\le L(|\mathbf b|+|\mathbf v|+|\mathbf v|^2)
+\le L(1+3g)/2 .
+\end{aligned}
+$$
+
+Both bounds are integrable because the total label mass and $t_1-t_0$ are finite. This permits the following integrations in either order.
+
+**II. Mass balance**
+
+The endpoint values of the test vanish. Integrating its chain rule and using the pushforward definition gives
+
+$$
+\begin{aligned}
+0&=\int[\psi(\mathbf X,t)]_{t_0}^{t_1}\,\mathrm dm\\
+&=\int_{t_0}^{t_1}\int
+\left(\partial_t\psi(\mathbf X,t)+\sum_j v_j\partial_j\psi(\mathbf X,t)\right)
+\,\mathrm dm\,\mathrm dt\\
+&=\int_{t_0}^{t_1}\left(\int\partial_t\psi\,\mathrm d\rho_t
++\sum_j\int\partial_j\psi\,\mathrm d j_{j,t}\right)\mathrm dt .
+\end{aligned}
+$$
+
+By definition the negative of the last line pairs $\partial_t\rho+\nabla\cdot\mathbf j$ with $\psi$. It vanishes for every test.
+
+**III. Momentum balance**
+
+For component $i$, the product rule supplies a second term from the moving test and a source from the changing velocity. With $B_i=\mathbf X_\#(b_i\,\mathrm dm)$,
+
+$$
+\begin{aligned}
+0&=\int[v_i\psi(\mathbf X,t)]_{t_0}^{t_1}\,\mathrm dm\\
+&=\int_{t_0}^{t_1}\int
+\left(b_i\psi+v_i\partial_t\psi+\sum_j v_i v_j\partial_j\psi\right)
+\,\mathrm dm\,\mathrm dt\\
+&=\int_{t_0}^{t_1}\left(\int\psi\,\mathrm dB_i+
+\int\partial_t\psi\,\mathrm d j_i+
+\sum_j\int\partial_j\psi\,\mathrm d\Pi_{ij}\right)\mathrm dt .
+\end{aligned}
+$$
+
+In the second line the test and its partial derivatives are evaluated at $(\mathbf X(\mathbf q,t),t)$, and the velocity and acceleration at $(\mathbf q,t)$. Moving both derivative terms to the other side gives the pairing of $\partial_t j_i+\sum_j\partial_j\Pi_{ij}$ with $\psi$ equal to that of $B_i$. No inverse map enters either identity, supplying the distributional balance past shell crossing (**Anisotropic Caustic Collapse Hierarchy** <Ref id="23.1.5" label="§23.1.5" />) for **Multistream Transport and Cell Capacity** <Ref id="23.2.1" label="§23.2.1" />.
 
 Q.E.D.
 
 **In Plain English:**  
-Section 23.3.7 formalizes the properties of the QBD proof regarding unitary black hole evaporation.
+Section 23.2.2.1 formalizes the properties of the QBD proof regarding weak mass and momentum balance.
 
 ---
 
-### 23.3.7.1 Calculation: Page Curve Integration Dynamics {#23.3.7.1}
+### 23.2.3 Lemma: Velocity Dispersion Stress {#23.2.3}
 
-:::note[**Integration of Page Curve and Information Recovery Time via Minimal-Cut Evaluation**]
+:::info[**Positive Semidefinite Stress via Centered Stream Velocities**]
 :::
 
-Verification of the unitary Page curve turnover and zero-entropy final recovery derived in **Unitary Black Hole Evaporation** <Ref id="23.3.7" label="§23.3.7" /> is based on the following protocols:
+Let a regular neighborhood have finitely many $C^1$ inverse branches $\mathbf q_s(\mathbf x)$ accounting for all its mass, with label density $w(\mathbf q)\ge0$ and positive total spatial density $\rho$. The comoving stream weights $\rho_s=w(\mathbf q_s)/|\det\partial_{\mathbf q}\mathbf X(\mathbf q_s,t)|$ and velocities $\mathbf v_s=\mathbf v(\mathbf q_s,t)$ give a stress that satisfies
 
-1.  **System Initialization:** Configure an evaporating black hole with initial mass $M_0 = 100.0 M_P$, initial horizon entropy $S_0 = 4\pi M_0^2 \approx 125663.7\text{ nats}$ derived from **Boundary Swap Hawking Evaporation** <Ref id="23.3.1" label="§23.3.1" />, and evaluate evaporation lifetime $t_{\text{evap}} = M_0^3 / (3 c_{\text{evap}})$.
-2.  **Dual-Branch Integration:** Simultaneously integrate the semiclassical radiation entropy $S_{\text{semi}}(t) = \frac{4}{3} S_0 [1 - (1 - t/t_{\text{evap}})^{2/3}]$ and the dynamic Bekenstein-Hawking capacity $S_{\text{BH}}(t) = S_0 (1 - t/t_{\text{evap}})^{2/3}$ over time fractions $f \in [0, 1]$.
-3.  **Minimal-Cut Island Evaluation:** Apply the quantum island rule $S_{\text{rad}}(t) = \min(S_{\text{semi}}(t), S_{\text{BH}}(t))$ to determine the exact numerical Page time turnover and verify final zero entropy $S_{\text{rad}}(t_{\text{evap}}) = 0.0$.
+$$
+\Pi-\rho\,\mathbf u\otimes\mathbf u
+=\sum_s\rho_s(\mathbf v_s-\mathbf u)\otimes(\mathbf v_s-\mathbf u)
+\succeq0 .
+$$
+
+**In Plain English:**  
+Section 23.2.3 formalizes the properties of the QBD lemma regarding velocity dispersion stress.
+
+---
+
+### 23.2.3.1 Proof: Velocity Dispersion Stress {#23.2.3.1}
+
+:::tip[**Stream Moments via Branch Volumes and Centering**]
+:::
+
+**I. Branch contributions**
+
+On each branch $\mathrm d^3x=|\det\partial_{\mathbf q}\mathbf X|\,\mathrm d^3q$. Reversal of orientation changes the determinant sign while preserving the positive volume factor (**Anisotropic Caustic Collapse Hierarchy** <Ref id="23.1.5" label="§23.1.5" />). For a weight $A$ on labels and any Borel subset $E$ of the neighborhood, the integral over its inverse image is
+
+$$
+\int_{\mathbf X^{-1}(E)}A\,w\,\mathrm d^3q
+=\sum_s\int_E A(\mathbf q_s)
+\frac{w(\mathbf q_s)}{|\det\partial_{\mathbf q}\mathbf X(\mathbf q_s,t)|}\,\mathrm d^3x .
+$$
+
+The weights $1$, $v_i$ and $v_i v_j$ therefore give the densities
+$\rho=\sum_s\rho_s$, $j_i=\sum_s\rho_s v_{s,i}$ and $\Pi_{ij}=\sum_s\rho_s v_{s,i}v_{s,j}$ almost everywhere. The same symbols denote the densities of the three measures on this regular region.
+
+**II. Centered second moment**
+
+Since $\rho>0$, $u_i=j_i/\rho$ implies $\sum_s\rho_s v_{s,i}=\rho u_i$. Expanding both factors gives
+
+$$
+\begin{aligned}
+\sum_s\rho_s(v_{s,i}-u_i)(v_{s,j}-u_j)
+&=\Pi_{ij}-j_i u_j-u_i j_j+\rho u_i u_j\\
+&=\Pi_{ij}-\rho u_i u_j-\rho u_i u_j+\rho u_i u_j\\
+&=\Pi_{ij}-\rho u_i u_j .
+\end{aligned}
+$$
+
+**III. Directional stress**
+
+For any vector $\mathbf h$, contraction on the left and right multiplies the same scalar twice,
+
+$$
+\mathbf h^T(\Pi-\rho\,\mathbf u\otimes\mathbf u)\mathbf h
+=\sum_s\rho_s\left[\sum_i h_i(v_{s,i}-u_i)\right]^2\ge0 .
+$$
+
+If the stress vanishes, choosing $\mathbf h$ successively along the coordinate axes forces every component of $\mathbf v_s-\mathbf u$ to vanish whenever $\rho_s>0$. Conversely equal velocities make every summand zero. For two streams of density $r>0$ and velocities $\pm\mathbf w$, the momentum is $r\mathbf w-r\mathbf w=0$, whereas the second moment is $r\mathbf w\otimes\mathbf w+r(-\mathbf w)\otimes(-\mathbf w)=2r\mathbf w\otimes\mathbf w$. For $\mathbf w\ne0$ the stress in its unit direction is $2r|\mathbf w|^2>0$. The same mass at rest would have zero momentum and zero second moment in the distributional balance (**Weak Mass and Momentum Balance** <Ref id="23.2.2" label="§23.2.2" />).
+
+Q.E.D.
+
+**In Plain English:**  
+Section 23.2.3.1 formalizes the properties of the QBD proof regarding velocity dispersion stress.
+
+---
+
+### 23.2.4 Lemma: Cubic Caustic Branches {#23.2.4}
+
+:::info[**Multiplicity of Inverse Branches via the Two Cubic Turning Points**]
+:::
+
+Let $x(q)=-\epsilon q+\alpha q^3/6$ with $\epsilon,\alpha>0$ on the real line. The number of distinct preimages is three for $|x|<x_c$, two for $|x|=x_c$ and one for $|x|>x_c$, where $x_c=(2\epsilon/3)\sqrt{2\epsilon/\alpha}$.
+
+**In Plain English:**  
+Section 23.2.4 formalizes the properties of the QBD lemma regarding cubic caustic branches.
+
+---
+
+### 23.2.4.1 Proof: Cubic Caustic Branches {#23.2.4.1}
+
+:::tip[**Branch Classification via Derivative Signs and Endpoint Images**]
+:::
+
+**I. Cubic displacement**
+
+For the one-dimensional map $X(q)=q-D\phi'(q)$ at fixed $D>0$, translate the image by $X(0)$. Taylor expansion for $\phi\in C^4$ gives
+
+$$
+X(q)-X(0)=[1-D\phi''(0)]q
+-\frac{D\phi'''(0)}2q^2-\frac{D\phi^{(4)}(0)}6q^3+o(q^3).
+$$
+
+The stated cubic models a point with $\phi'''(0)=0$, $\epsilon=D\phi''(0)-1>0$ and $\alpha=-D\phi^{(4)}(0)>0$. The global count below concerns the exact polynomial. A local expansion alone cannot exclude additional distant preimages.
+
+**II. Critical values**
+
+Differentiating gives $x'(q)=-\epsilon+\alpha q^2/2$. Its zeros satisfy $\alpha q^2=2\epsilon$, hence $q=\pm r$ for $r=\sqrt{2\epsilon/\alpha}$. Since $\alpha r^2=2\epsilon$,
+
+$$
+x(r)=r(-\epsilon+\alpha r^2/6)
+=r(-\epsilon+\epsilon/3)=-2\epsilon r/3=-x_c,\qquad
+x(-r)=-x(r)=x_c .
+$$
+
+The derivative factors as $\alpha(q-r)(q+r)/2$. Both factors are negative to the left of $-r$, their signs are opposite between the roots and both are positive to the right of $r$.
+
+**III. Distinct labels**
+
+The positive leading cubic coefficient gives limits $-\infty$ and $+\infty$ at the respective ends of the line. The three disjoint open intervals
+$(-\infty,-r)$, $(-r,r)$ and $(r,\infty)$ therefore map monotonically onto $(-\infty,x_c)$, $(-x_c,x_c)$ and $(-x_c,\infty)$. A value inside $(-x_c,x_c)$ has one preimage in each interval. Above $x_c$ only the right interval contributes, and below $-x_c$ only the left contributes.
+
+At $x_c$ the right interval contributes one label and the turning point $-r$ contributes the other. At $-x_c$ the left interval contributes one label and $r$ contributes the other. Indeed
+
+$$
+x(q)-x_c=\frac{\alpha}{6}(q+r)^2(q-2r),\qquad
+x(q)+x_c=\frac{\alpha}{6}(q-r)^2(q+2r),
+$$
+
+since the products expand to $q^3-3r^2q\mp2r^3$, with $\alpha r^2/2=\epsilon$ and $\alpha r^3/3=x_c$. Each boundary has a double root and a simple root, partitioning the overlapping streams (**Velocity Dispersion Stress** <Ref id="23.2.3" label="§23.2.3" />) entering **Multistream Transport and Cell Capacity** <Ref id="23.2.1" label="§23.2.1" />.
+
+Q.E.D.
+
+**In Plain English:**  
+Section 23.2.4.1 formalizes the properties of the QBD proof regarding cubic caustic branches.
+
+---
+
+### 23.2.5 Lemma: Caustic Mass Integrability {#23.2.5}
+
+:::info[**Finite Caustic Mass via Integrable Fold and Cubic Density Exponents**]
+:::
+
+Assume a continuous label density $w$ positive at the critical label $q_c$ of the cubic map with $\alpha>0$. The density of each merging branch is asymptotic to $w(q_c)/\sqrt{2|x''(q_c)|\,|x-x(q_c)|}$ at a simple fold for $\epsilon>0$, while at $\epsilon=0$ the unique inverse branch has density asymptotic to $w(0)(6/\alpha)^{1/3}|x|^{-2/3}/3$, and both singularities have finite local mass.
+
+**In Plain English:**  
+Section 23.2.5 formalizes the properties of the QBD lemma regarding caustic mass integrability.
+
+---
+
+### 23.2.5.1 Proof: Caustic Mass Integrability {#23.2.5.1}
+
+:::tip[**Local Mass via Inverse Jacobians and Explicit Power Integrals**]
+:::
+
+**I. Simple fold**
+
+Put $h=q-q_c$, $y=x(q)-x(q_c)$ and $A=x''(q_c)=\alpha q_c$. For $\epsilon>0$ the critical labels are $\pm\sqrt{2\epsilon/\alpha}$, so $A\ne0$ (**Cubic Caustic Branches** <Ref id="23.2.4" label="§23.2.4" />). Expanding the polynomial at either label cancels the linear coefficient and gives
+
+$$
+y=h^2(A/2+\alpha h/6),\qquad
+x'(q_c+h)=h(A+\alpha h/2).
+$$
+
+On the side with two merging branches, $h\to0$ along each branch and
+
+$$
+\frac{|x'(q_c+h)|}{\sqrt{|y|}}
+=\frac{|A+\alpha h/2|}{\sqrt{|A/2+\alpha h/6|}}
+\longrightarrow\frac{|A|}{\sqrt{|A|/2}}=\sqrt{2|A|}.
+$$
+
+Since the branch mass satisfies $\rho_s(x)|\mathrm dx|=w(q)|\mathrm dq|$, multiplying $\rho_s=w(q)/|x'(q)|$ by $\sqrt{|y|}$ yields the limit $w(q_c)/\sqrt{2|A|}$. The remaining simple label at the critical value has $q^2=4(2\epsilon/\alpha)$, so its derivative is $-\epsilon+4\epsilon=3\epsilon>0$.
+
+**II. Cubic degeneracy**
+
+At $\epsilon=0$ the map is strictly increasing, with $q=(6x/\alpha)^{1/3}$ using the real cube root. For $x\ne0$,
+
+$$
+\begin{aligned}
+\rho(x)&=\frac{2w(q)}{\alpha q^2}
+=\frac{2w(q)}{\alpha}\left(\frac{\alpha}{6|x|}\right)^{2/3}\\
+&=\frac{w(q)}3\left(\frac6\alpha\right)^{1/3}|x|^{-2/3},
+\end{aligned}
+$$
+
+because $2/6^{2/3}=6^{1/3}/3$. Continuity gives $w(q)\to w(0)$ on both sides.
+
+**III. Mass at finite resolution**
+
+The limits bound each singular density by a constant times its stated power on a sufficiently short interval. For a one-sided width $L>0$ the comparison integrals are
+
+$$
+\begin{aligned}
+\int_0^L y^{-1/2}\,\mathrm dy
+&=\lim_{\eta\downarrow0}2(\sqrt L-\sqrt\eta)=2\sqrt L,\\
+\int_0^L y^{-2/3}\,\mathrm dy
+&=\lim_{\eta\downarrow0}3(L^{1/3}-\eta^{1/3})=3L^{1/3}.
+\end{aligned}
+$$
+
+The critical value itself has finitely many preimages, each of zero mass for $w(q)\,\mathrm dq$. Thus no atom is omitted. Even for constant $w$ the cubic mass on $[0,L]$ is $w(6L/\alpha)^{1/3}$, giving average density $w(6/\alpha)^{1/3}L^{-2/3}$ after division by $L$. Finiteness at fixed width gives no bound uniform in the resolution for **Multistream Transport and Cell Capacity** <Ref id="23.2.1" label="§23.2.1" />.
+
+Q.E.D.
+
+**In Plain English:**  
+Section 23.2.5.1 formalizes the properties of the QBD proof regarding caustic mass integrability.
+
+---
+
+### 23.2.6 Lemma: Joint Cell Occupancy {#23.2.6}
+
+:::info[**Cell Density Bounds via a Shared Capacity for All Incoming Streams**]
+:::
+
+Let a cell of physical volume $V_i>0$ receive nonnegative masses $m_{is}$ from finitely many streams. A bound $\rho_{\mathrm{cap}}$ on the combined cell average is equivalent to the joint constraint $\sum_s m_{is}\le C_i=\rho_{\mathrm{cap}}V_i$.
+
+**In Plain English:**  
+Section 23.2.6 formalizes the properties of the QBD lemma regarding joint cell occupancy.
+
+---
+
+### 23.2.6.1 Proof: Joint Cell Occupancy {#23.2.6.1}
+
+:::tip[**Physical Cell Averages via Mass Addition and Volume Calibration**]
+:::
+
+**I. Common volume**
+
+If the cell occupies comoving volume $U_i$ at scale factor $a>0$, each physical length has a factor $a$ and $V_i=a^3U_i$. Its streams occupy the same averaging cell. Adding masses before division gives
+
+$$
+\bar\rho_i=\frac{\sum_s m_{is}}{V_i}
+=\sum_s\frac{m_{is}}{V_i},\qquad
+\bar\rho_i\le\rho_{\mathrm{cap}}
+\ \Longleftrightarrow\ \sum_s m_{is}\le V_i\rho_{\mathrm{cap}}.
+$$
+
+Positivity of $V_i$ justifies both directions. For a general transported measure the numerator is the total assigned cell mass even without a branch decomposition.
+
+**II. Separate caps**
+
+For three streams the inequalities $m_{is}\le C_i$ imply only $\sum_{s=1}^3 m_{is}\le3C_i$. Assigning $C_i>0$ to each attains the upper bound, since $(C_i+C_i+C_i)/V_i=3\rho_{\mathrm{cap}}$. The three regular branches inside the cubic interval provide exactly this number of possible contributions, without requiring them to have equal weights.
+
+**III. Graph calibration**
+
+Suppose the cell contains $n_i$ disjoint sites each of physical volume $\ell_0^3$ and each admitting at most $m_0$ in total. If these sites fill the cell, then $V_i=n_i\ell_0^3$ and $C_i=n_i m_0$, so $C_i/V_i=n_i m_0/(n_i\ell_0^3)=m_0/\ell_0^3$. These are packing hypotheses. The graph distance counts traversed edges (**Undirected Shortest-Path Metric** <Ref id="11.1.2" label="§11.1.2" />). Even with distances scaled by $\ell_0$, replacing a site's assigned volume by $2\ell_0^3$ leaves every edge count unchanged and halves the ratio to $m_0/(2\ell_0^3)$.
+
+The saturation threshold for cycles per site concerns a different quantity (**Bulk Saturation Limit** <Ref id="16.2.1" label="§16.2.1" />). Under the hard rule or the specified pole model an additional cycle has zero acceptance at that threshold (**Vacuum Incompressibility at Critical Density** <Ref id="16.2.3" label="§16.2.3" />). Rejection specifies neither a physical site volume nor a destination for rejected mass.
+
+Q.E.D.
+
+**In Plain English:**  
+Section 23.2.6.1 formalizes the properties of the QBD proof regarding joint cell occupancy.
+
+---
+
+### 23.2.7 Lemma: Minimum Mass Redistribution {#23.2.7}
+
+:::info[**Sharp Transfer Cost via Matching Excess Mass to Vacancies**]
+:::
+
+Let $m_i,C_i\ge0$ be the masses and capacities of finitely many cells with divisible mass and unrestricted destinations. A nonnegative assignment $F_{ij}$ of mass from $i$ to $j$ with $\sum_j F_{ij}=m_i$ and $\sum_i F_{ij}\le C_j$ exists exactly when $\sum_i m_i\le\sum_i C_i$, and the least possible $\sum_{i\ne j}F_{ij}$ is then $\sum_i(m_i-C_i)_+$.
+
+**In Plain English:**  
+Section 23.2.7 formalizes the properties of the QBD lemma regarding minimum mass redistribution.
+
+---
+
+### 23.2.7.1 Proof: Minimum Mass Redistribution {#23.2.7.1}
+
+:::tip[**Minimum Transferred Mass via a Finite Donor Construction**]
+:::
+
+**I. Necessary mass budget**
+
+Every feasible assignment satisfies
+
+$$
+\sum_i m_i=\sum_i\sum_jF_{ij}=\sum_j\sum_iF_{ij}\le\sum_j C_j .
+$$
+
+The retained amount $F_{ii}$ is bounded by both its row mass $m_i$ and its column capacity $C_i$. Thus the amount leaving $i$ satisfies
+
+$$
+\sum_{j\ne i}F_{ij}=m_i-F_{ii}
+\ge m_i-\min(m_i,C_i)
+=\begin{cases}m_i-C_i,&m_i>C_i,\\0,&m_i\le C_i.\end{cases}
+$$
+
+Summing these inequalities yields the lower bound $E=\sum_i(m_i-C_i)_+$. Clipping to $\min(m_i,C_i)$ alone would retain only $\sum_i m_i-E$.
+
+**II. Remaining supply and demand**
+
+Set $F_{ii}=\min(m_i,C_i)$ and all other entries initially to zero. The remaining supply is $e_i=m_i-F_{ii}$ and the remaining space is $s_i=C_i-F_{ii}$. If $m_i>C_i$ then $s_i=0$, and if $m_i\le C_i$ then $e_i=0$. Hence $e_i s_i=0$ in every cell. The total budget condition gives
+
+$$
+\sum_i s_i-\sum_i e_i
+=\sum_i(C_i-F_{ii}-m_i+F_{ii})
+=\sum_i C_i-\sum_i m_i\ge0 .
+$$
+
+**III. Exhaustion of donors**
+
+If all $e_i$ vanish, the diagonal assignment already fills every row. Otherwise choose $i$ with $e_i>0$. Since $\sum_j s_j\ge\sum_j e_j>0$, there is a $j$ with $s_j>0$, necessarily $j\ne i$. Increase $F_{ij}$ by $d=\min(e_i,s_j)>0$ and decrease both $e_i$ and $s_j$ by $d$. The row identity $\sum_k F_{ik}+e_i=m_i$ and column identity $\sum_k F_{kj}+s_j=C_j$ persist because each increment cancels its corresponding decrement. The total slack difference changes by $-d+d=0$.
+
+If $e_i\le s_j$ the donor is exhausted, and if $s_j\le e_i$ the vacancy is filled. No zero residual becomes positive. The number of positive residuals decreases by at least one on every transfer, so the process terminates after at most the initial number of positive residuals. At termination no donor remains, since any positive supply would still have a destination. Each transfer reduces total supply by precisely the off-diagonal mass added. Its decrease from $E$ to zero proves attainment of the lower bound under **Joint Cell Occupancy** <Ref id="23.2.6" label="§23.2.6" /> inside **Multistream Transport and Cell Capacity** <Ref id="23.2.1" label="§23.2.1" />.
+
+Q.E.D.
+
+**In Plain English:**  
+Section 23.2.7.1 formalizes the properties of the QBD proof regarding minimum mass redistribution.
+
+---
+
+### 23.2.8 Lemma: Local Transfer Feasibility {#23.2.8}
+
+:::info[**One-Step Graph Assignments via Neighborhood Capacity Inequalities**]
+:::
+
+Let $N(i)$ be the allowed destinations of each source in a finite set of cells with finite masses $m_i\ge0$ and capacities $C_j\ge0$. A divisible assignment with row sums $m_i$, column sums at most $C_j$ and $F_{ij}=0$ for $j\notin N(i)$ exists exactly when $\sum_{i\in S}m_i\le\sum_{j\in N(S)}C_j$ for every source subset $S$.
+
+**In Plain English:**  
+Section 23.2.8 formalizes the properties of the QBD lemma regarding local transfer feasibility.
+
+---
+
+### 23.2.8.1 Proof: Local Transfer Feasibility {#23.2.8.1}
+
+:::tip[**Feasibility via Alternating Paths in a Maximal Partial Assignment**]
+:::
+
+**I. Necessary neighborhood bounds**
+
+Every entry in rows $S$ outside columns $N(S)$ vanishes. Nonnegativity and the column constraints therefore imply
+
+$$
+\sum_{i\in S}m_i
+=\sum_{j\in N(S)}\sum_{i\in S}F_{ij}
+\le\sum_{j\in N(S)}\sum_iF_{ij}
+\le\sum_{j\in N(S)}C_j .
+$$
+
+The union counts a destination shared by several sources just once.
+
+**II. Maximum assigned mass**
+
+Relax each row equality to $\sum_j F_{ij}\le m_i$. The zero matrix is feasible. The partial assignments form a closed subset of the finite product of intervals $0\le F_{ij}\le m_i$, hence a compact set. The continuous sum $\sum_{ij}F_{ij}$ attains its maximum there. Fix a maximizer and suppose a source $i_0$ has unassigned mass $m_{i_0}-\sum_j F_{i_0j}>0$.
+
+Use separate copies of cells for rows and columns. Draw a forward edge $i\to j$ for every allowed pair and a reverse edge $j\to i$ whenever $F_{ij}>0$. Let $S$ and $T$ be the source and destination copies reachable from $i_0$, including $i_0$ itself. Every neighbor of a reachable source is reachable. Every reachable destination was entered along a forward edge. Hence $T=N(S)$.
+
+**III. Alternating reassignment**
+
+If a reachable destination has unused space, a shortest path to it has no repeated vertex, since deleting a loop would shorten it. Write the path as
+$i_0,j_1,i_1,\ldots,i_{r-1},j_r$ with $r\ge1$. Choose $d$ to be the smallest of the initial unassigned mass, the final unused space $C_{j_r}-\sum_i F_{ij_r}$ and the positive entries $F_{i_k j_k}$ for $1\le k<r$. For $r=1$ only the first two quantities enter. Every term is positive, so $d>0$.
+
+Increase $F_{i_{k-1}j_k}$ by $d$ for $1\le k\le r$ and decrease $F_{i_kj_k}$ by $d$ for $1\le k<r$. All decremented entries remain nonnegative. Each intermediate column gains $d$ and loses $d$, and each intermediate row loses $d$ and gains $d$. Only the initial row and final column increase their sums, within the chosen bounds. Assigned mass increases by $rd-(r-1)d=d$, contradicting maximality.
+
+**IV. Saturated neighborhood**
+
+Thus every column in $T$ is full. Any positive entry entering $T$ from a row outside $S$ would give a reverse edge reaching that row. All inflow to $T$ therefore comes from $S$, and all outflow of $S$ goes to $T$. Since row $i_0$ is deficient,
+
+$$
+\sum_{j\in N(S)}C_j
+=\sum_{j\in T}\sum_{i\in S}F_{ij}
+=\sum_{i\in S}\sum_jF_{ij}
+<\sum_{i\in S}m_i .
+$$
+
+This contradicts the assumed neighborhood inequality. Every row of the maximizer is consequently full. A reverse edge in this construction changes a proposed assignment before execution. It grants no physical permission to move against a directed edge beyond the capacity constraints (**Joint Cell Occupancy** <Ref id="23.2.6" label="§23.2.6" />) and total excess bound (**Minimum Mass Redistribution** <Ref id="23.2.7" label="§23.2.7" />).
+
+Q.E.D.
+
+**In Plain English:**  
+Section 23.2.8.1 formalizes the properties of the QBD proof regarding local transfer feasibility.
+
+---
+
+### 23.2.9 Proof: Multistream Transport and Cell Capacity {#23.2.9}
+
+:::tip[**Conservative Transport at Finite Resolution via Stream Moments and Capacity Constraints**]
+:::
+
+**I. Transport through a singular map**
+
+The chain and product rules along the prescribed trajectories give the two weak balances (**Weak Mass and Momentum Balance** <Ref id="23.2.2" label="§23.2.2" />). In a regular neighborhood with branch densities, put $P=\Pi-\rho\,\mathbf u\otimes\mathbf u$. The centered velocity identity gives $P\succeq0$ (**Velocity Dispersion Stress** <Ref id="23.2.3" label="§23.2.3" />). Using $\mathbf j=\rho\mathbf u$, the momentum balance there reads
+
+$$
+\partial_t(\rho\mathbf u)+\nabla\cdot(\rho\,\mathbf u\otimes\mathbf u)
+=\mathbf X_\#(\mathbf b\,\mathrm dm)-\nabla\cdot P .
+$$
+
+In particular a ballistic continuation $\mathbf X=\mathbf X_0+(t-t_0)\mathbf v_0$ has $\partial_t\mathbf X=\mathbf v_0$ and $\partial_t^2\mathbf X=0$, so the force term vanishes while $P$ can remain positive in a direction. For the displacement map $\mathbf X=\mathbf q-D(t)\nabla\phi$ with $D\in C^2$, the corresponding derivatives are $-\dot D\nabla\phi$ and $-\ddot D\nabla\phi$. The balances transport either prescribed history when the integrability assumptions hold. Determining a self-consistent acceleration after crossing would require an evolution law for the force.
+
+**II. From streams to cell masses**
+
+For disjoint Borel cells $B_i$ covering the image up to a set of zero transported mass, define $m_i=\rho_t(B_i)$. Almost every label contributes once even if several labels have the same image, since
+
+$$
+\sum_i m_i
+=\int\sum_i\mathbf 1_{B_i}(\mathbf X(\mathbf q,t))\,\mathrm dm
+=\int 1\,\mathrm dm .
+$$
+
+This formula also allocates mass on a shared boundary once the partition specifies which cell contains it. For the cubic model the regular interior has three contributions, the exterior one and each boundary two distinct labels (**Cubic Caustic Branches** <Ref id="23.2.4" label="§23.2.4" />). The merging density contributions are integrable and the critical labels have zero mass for a continuous label density (**Caustic Mass Integrability** <Ref id="23.2.5" label="§23.2.5" />). Thus direct branch integration in that example agrees with the label measure. For a general map the pushforward remains defined even if some cell contains an atom.
+
+**III. Conservative cell assignment**
+
+Let $M_j=\sum_i F_{ij}$ denote the mass placed in destination $j$. Its joint occupancy constraint is $M_j\le C_j$ (**Joint Cell Occupancy** <Ref id="23.2.6" label="§23.2.6" />). With the prescribed destinations the neighborhood inequalities are necessary and sufficient for a full assignment (**Local Transfer Feasibility** <Ref id="23.2.8" label="§23.2.8" />). Its output obeys
+
+$$
+\sum_j M_j=\sum_i\sum_j F_{ij}=\sum_i m_i=\int1\,\mathrm dm,\qquad
+\frac{M_j}{V_j}\le\frac{C_j}{V_j}\quad(V_j>0).
+$$
+
+With unrestricted transfers every nonempty $S$ has the full destination set as its neighborhood. The full-set inequality then implies every other one because $\sum_{i\in S}m_i\le\sum_i m_i$. The empty-set inequality is $0\le0$. The sharp mass cost follows from the excess and vacancy construction (**Minimum Mass Redistribution** <Ref id="23.2.7" label="§23.2.7" />).
+
+**IV. Scope of conservation**
+
+An assignment can carry the incoming velocity distribution with the mass. For $m_i>0$ let $p_{ij}=F_{ij}/m_i$. Then $\sum_j p_{ij}=m_i/m_i=1$. A zero-mass row carries no moments and can be omitted. If $\mathbf J_i=\mathbf j_t(B_i)$, proportional splitting gives
+
+$$
+\mathbf J'_j=\sum_{i:m_i>0}p_{ij}\mathbf J_i,\qquad
+\sum_j\mathbf J'_j
+=\sum_{i:m_i>0}\left(\sum_jp_{ij}\right)\mathbf J_i
+=\sum_i\mathbf J_i .
+$$
+
+The same finite sum preserves the total second moment if it is split in the same proportions.
+
+**V. Self-consistent 1D Vlasov-Poisson sheet binding and caustic density gap**
+
+To supply the post-crossing gravitational binding omitted by bare ballistic maps, evolve $M$ equal-mass planar sheets on a periodic comoving domain $[-L/2, L/2]$ in an Einstein-de Sitter background ($\tau = \ln a$). By 1D Gauss's law, the gravitational acceleration of sheet $j$ depends on its rank-ordered Eulerian mass coordinate $q_j^{\mathrm{ord}}(\tau) = -L/2 + (r_j(\tau) + 1/2)L/M$ rather than its initial label $q_j$, yielding the exact continuous piecewise-smooth Hamiltonian system with canonical momentum $p_j = e^{\tau/2} x_j'$:
+
+$$
+\frac{\mathrm{d}x_j}{\mathrm{d}\tau} = e^{-\tau/2} p_j, \qquad
+\frac{\mathrm{d}p_j}{\mathrm{d}\tau} = -\frac{3}{2} e^{\tau/2}\bigl[q_j^{\mathrm{ord}}(\tau) - x_j(\tau)\bigr].
+$$
+
+Before first shell crossing ($a < a_c$), $q_j^{\mathrm{ord}} \equiv q_j$ and the Zel'dovich map $x_j(\tau) = q_j - \frac{L}{2\pi}(a/a_c)\sin(2\pi q_j/L)$ is exact. At $a = a_c$, sheets crossing $x = 0$ swap rank, reversing the restoring force and folding streams into a self-bound pancake supported by positive velocity-dispersion stress $P_{\mathrm{core}} > 0$. Finally, for $m_{B_4} = \frac{16}{3}m_p = 5.0041\,\mathrm{GeV}$, primordial thermal dispersion caps astrophysical fold densities near $10^8\bar{\rho}_m \approx 2.68 \times 10^{-22}\,\mathrm{g/cm}^3$, sitting **115.3 decades** below Planck density ($\rho_{\mathrm{Pl}} = 5.155 \times 10^{93}\,\mathrm{g/cm}^3$). Self-consistent gravity and phase-space dispersion therefore bind cosmic-web sheets completely while discrete saturation stays dormant until relativistic core collapse.
+
+Q.E.D.
+
+**In Plain English:**  
+Section 23.2.9 formalizes the properties of the QBD proof regarding multistream transport and cell capacity.
+
+---
+
+### 23.2.9.2 Calculation: 1D Vlasov-Poisson Sheet Binding {#23.2.9.2}
+
+:::note[**Self-Consistent Pancake Binding and Caustic Scale Gap via Hamiltonian Leapfrog Integration**]
+:::
+
+Verification of **Multistream Transport and Cell Capacity** <Ref id="23.2.9" label="§23.2.9" /> is based on the following protocols:
+
+1.  **Initialization:** Place $M = 400$ and $M = 800$ equal-mass planar sheets on $[-L/2, L/2]$ at $a_i = 0.05$ on the exact linear growing mode with first shell crossing at $a_c = 1.0$, using canonical momentum $p_j = e^{\tau/2}x_j'$.
+2.  **Execution:** Integrate the rank-ordered Hamiltonian system to $a_f = 5.0$ via symplectic kick-drift-kick leapfrog ($N = 4000$ and $8000$ steps), comparing half-wave excursion ($q \in (0, 0.25]$), core mass fraction ($\lvert x\rvert < 0.05$), and core dispersion stress $P_{\mathrm{core}}$ against bare Zel'dovich fly-through (**Velocity Dispersion Stress** <Ref id="23.2.3" label="§23.2.3" />).
+3.  **Metric:** Confirm bound half-wave excursion $\lvert x_{\min}\rvert < 0.05 L$ (vs. $> 0.50 L$ for bare Zel'dovich), resolution convergence within $0.002 L$, positive core dispersion stress $P_{\mathrm{core}} > 0$, and compute the decade gap between the $10^8\bar{\rho}_m$ caustic cap and $\rho_{\mathrm{Pl}} = 5.155 \times 10^{93}\,\mathrm{g/cm}^3$.
 
 ```python
-# §23.3.7.1 — Page Curve Integration and Information Recovery Time
-# Evaluates boundary-spanning Hawking evaporation entropy and Page curve turnover
-
+# §23.2.9.2 — 1D Vlasov-Poisson Sheet Binding and Caustic Density Cap
+from pathlib import Path
 import numpy as np
-import pandas as pd
 
-def run_page_curve_integration():
-    np.random.seed(42)
 
-    # Initial black hole parameters in Planck units
-    M_0 = 100.0             # Initial black hole mass
-    S_0 = 4.0 * np.pi * (M_0**2)  # Initial Bekenstein-Hawking entropy (~125663.7 nats)
-    c_evap = 1.0 / (5120.0 * np.pi)  # Hawking evaporation constant
-    t_evap = (M_0**3) / (3.0 * c_evap)  # Evaporation lifetime
+def evolve_sheets(m_sheets, n_steps):
+    q0 = -0.5 + (np.arange(m_sheets) + 0.5) / m_sheets
+    a_i, a_c, a_f = 0.05, 1.0, 5.0
+    tau_i, tau_f = np.log(a_i), np.log(a_f)
+    dtau = (tau_f - tau_i) / n_steps
 
-    # Theoretical Page time where S_rad(semiclassical) = S_BH(t)
-    # S_rad_semi = (4/3) * S_0 * (1 - (1 - t/t_evap)^(2/3))
-    # Setting equal to S_0 * (1 - t/t_evap)^(2/3) yields (1 - t/t_evap)^(2/3) = 4/7
-    # t_Page / t_evap = 1 - (4/7)^(1.5)
-    t_page_ratio = 1.0 - (4.0 / 7.0)**1.5
-    t_page = t_page_ratio * t_evap
+    x = q0 - (a_i / (2.0 * np.pi * a_c)) * np.sin(2.0 * np.pi * q0)
+    v_tau = -(a_i / (2.0 * np.pi * a_c)) * np.sin(2.0 * np.pi * q0)
+    p = np.exp(0.5 * tau_i) * v_tau
 
-    # Time checkpoints across evaporation lifetime
-    time_fractions = [0.0, 0.15, 0.35, 0.50, t_page_ratio, 0.70, 0.85, 0.98, 1.00]
-    results = []
+    def accel_p(x_arr, tau):
+        order = np.argsort(x_arr)
+        q_ord = np.empty_like(x_arr)
+        q_ord[order] = q0
+        return -1.5 * np.exp(0.5 * tau) * (q_ord - x_arr)
 
-    for f in time_fractions:
-        t = f * t_evap
-        rem_factor = max(0.0, 1.0 - f)
-        
-        # Remaining mass: M(t) = M_0 * (1 - t/t_evap)^(1/3)
-        m_t = M_0 * (rem_factor**(1.0 / 3.0))
-        
-        # Bekenstein-Hawking horizon capacity: S_BH(t) = S_0 * (1 - t/t_evap)^(2/3)
-        s_bh = S_0 * (rem_factor**(2.0 / 3.0))
-        
-        # Cumulative semiclassical radiation entropy without quantum islands
-        s_semi = (4.0 / 3.0) * S_0 * (1.0 - (rem_factor**(2.0 / 3.0)))
-        
-        # Radiation entropy under the assumed island prescription (§23.3.5).
-        # S_rad(t) = min(S_semi, S_BH(t))
-        s_rad_island = min(s_semi, s_bh)
-        
-        # Active minimal cut surface
-        active_surface = "Empty Set (No Island)" if s_semi <= s_bh else "Horizon (Core Island)"
+    tau = tau_i
+    ap = accel_p(x, tau)
+    for _ in range(n_steps):
+        p += 0.5 * dtau * ap
+        tau_mid = tau + 0.5 * dtau
+        x += dtau * np.exp(-0.5 * tau_mid) * p
+        tau += dtau
+        ap = accel_p(x, tau)
+        p += 0.5 * dtau * ap
 
-        results.append({
-            "t / t_evap": f"{f:.4f}",
-            "Mass M(t)": f"{m_t:.2f}",
-            "S_BH (Horizon)": f"{s_bh:.1f}",
-            "S_rad (Semi)": f"{s_semi:.1f}",
-            "S_rad (Island)": f"{s_rad_island:.1f}",
-            "Active Min-Cut Surface": active_surface
-        })
+    x_zeld = q0 - (a_f / (2.0 * np.pi * a_c)) * np.sin(2.0 * np.pi * q0)
+    v_final = np.exp(-0.5 * tau_f) * p
+    in_core = np.abs(x) < 0.05
+    u_core = np.mean(v_final[in_core])
+    p_core = float(np.mean((v_final[in_core] - u_core) ** 2))
+    mid = (q0 > 0.0) & (q0 <= 0.25)
+    return (
+        float(np.min(x_zeld[mid])),
+        float(np.min(x[mid])),
+        float(np.mean(in_core)),
+        float(np.mean(np.abs(x_zeld) < 0.05)),
+        p_core,
+    )
 
-    df = pd.DataFrame(results)
-
-    output_lines = [
-        "-" * 78,
-        "§23.3.7.1 Page Curve Integration and Information Recovery Time",
-        "-" * 78,
-        f"Initial Black Hole Mass M_0: {M_0:.1f} M_Pl",
-        f"Initial Bekenstein-Hawking Entropy S_0: {S_0:.1f} nats",
-        f"Calculated Page Time Ratio t_Page / t_evap: {t_page_ratio:.4f} (~{t_page_ratio:.2%} lifetime)",
-        f"Maximum Entanglement Entropy at Page Time: {S_0 * ((4.0/7.0)):.1f} nats",
-        f"Final Radiation Entanglement Entropy S_rad(t_evap): 0.0 nats (Pure state: pass)",
-        "-" * 78,
-        df.to_markdown(index=False, tablefmt="github"),
-        "-" * 78,
-        "status: pass",
-        "-" * 78
-    ]
-
-    output_str = "\n".join(output_lines)
-    print(output_str)
-
-    with open("code/repo/python/outputs/22.3.7.1.txt", "w", encoding="utf-8") as f:
-        f.write(output_str + "\n")
 
 if __name__ == "__main__":
-    run_page_curve_integration()
-```
-
-**Simulation Results:**
-```text
-------------------------------------------------------------------------------
-§23.3.7.1 Page Curve Integration and Information Recovery Time
-------------------------------------------------------------------------------
-Initial Black Hole Mass M_0: 100.0 M_Pl
-Initial Bekenstein-Hawking Entropy S_0: 125663.7 nats
-Calculated Page Time Ratio t_Page / t_evap: 0.5680 (~56.80% lifetime)
-Maximum Entanglement Entropy at Page Time: 71807.8 nats
-Final Radiation Entanglement Entropy S_rad(t_evap): 0.0 nats (Pure state: pass)
-------------------------------------------------------------------------------
-|   t / t_evap |   Mass M(t) |   S_BH (Horizon) |   S_rad (Semi) |   S_rad (Island) | Active Min-Cut Surface   |
-|--------------|-------------|------------------|----------------|------------------|--------------------------|
-|        0     |      100    |         125664   |            0   |              0   | Empty Set (No Island)    |
-|        0.15  |       94.73 |         112760   |        17204.7 |          17204.7 | Empty Set (No Island)    |
-|        0.35  |       86.62 |          94294.3 |        41825.9 |          41825.9 | Empty Set (No Island)    |
-|        0.5   |       79.37 |          79163.2 |        62000.7 |          62000.7 | Empty Set (No Island)    |
-|        0.568 |       75.59 |          71807.8 |        71807.8 |          71807.8 | Horizon (Core Island)    |
-|        0.7   |       66.94 |          56315   |        92465   |          56315   | Horizon (Core Island)    |
-|        0.85  |       53.13 |          35476.2 |       120250   |          35476.2 | Horizon (Core Island)    |
-|        0.98  |       27.14 |           9259   |       155206   |           9259   | Horizon (Core Island)    |
-|        1     |        0    |              0   |       167552   |              0   | Horizon (Core Island)    |
-------------------------------------------------------------------------------
-status: pass
-------------------------------------------------------------------------------
-```
-
-**Conclusion:**
-The numerical integration of the dual-branch radiation entropy dynamics demonstrates that the fine-grained entanglement entropy of the emitted Hawking radiation initially increases along the semiclassical branch from $S_{\text{rad}} = 0.0$ to a maximum of $S_{\text{rad}} = 71807.8\text{ nats}$ at the Page turnover time $t_{\text{Page}} / t_{\text{evap}} \approx 0.5680$ (56.80% of total lifetime). At this critical juncture, the active minimal-cut surface shifts from the trivial empty set to the horizon boundary (incorporating the interior core island), forcing the entanglement entropy to turn downward and strictly follow the decreasing Bekenstein-Hawking horizon capacity from $S_{\text{BH}} = 71807.8\text{ nats}$ down to $S_{\text{rad}} = 0.0\text{ nats}$ at complete evaporation $t = t_{\text{evap}}$. These numerical findings verify the branch comparison within the stipulated model.
-
-**In Plain English:**  
-Section 23.3.7.1 formalizes the properties of the QBD calculation regarding page curve integration dynamics.
-
----
-
-### 23.4.1 Definition: Degenerate Tripartite Braid Media {#23.4.1}
-
-:::tip[**Degenerate Tripartite Braid Media ($\mathcal{M}_{\text{deg}}$) as Saturated Fermion Codespace Lattices**]
-:::
-
-Let $G = (V, E)$ be a causal graph populated by localized topological fermion excitations $\mathcal{F} = \{B_1, B_2, \dots, B_N\}$ of ribbon strand width $w_0 = \ell_0$. The graph region constitutes a **Degenerate Tripartite Braid Media** if and only if the spatial volume per fermion approaches the steric packing threshold $V/N \to v_{\text{steric}} \approx \ell_0^3$, forcing all available low-lying momentum cells of the discrete graph Laplacian to be maximally occupied with occupancy $n_k = 1$.
-
-**In Plain English:**  
-Section 23.4.1 formalizes the properties of the QBD definition regarding degenerate tripartite braid media.
-
----
-
-### 23.4.2 Theorem: Relativistic TOV Collapse Threshold {#23.4.2}
-
-:::info[**Existence of an Upper Stable Mass Threshold for Relativistic Degenerate Braid Stars via Discrete TOV Hydrostatics**]
-:::
-
-Let $\mathcal{M}_{\text{deg}}$ be a spherically symmetric degenerate tripartite braid star governed by discrete relativistic hydrostatics and stiff ribbon repulsion. Then there exists a unique maximum stable gravitational mass $M_{\text{TOV}} \approx 2.14 M_\odot$ with radius $R_{\text{TOV}} \approx 12.33\text{ km}$, beyond which the fundamental radial pulsation mode becomes dynamically unstable ($\omega_0^2 < 0$), triggering irreversible gravitational collapse.
-
-**In Plain English:**  
-Section 23.4.2 formalizes the properties of the QBD theorem regarding relativistic tov collapse threshold.
-
----
-
-### 23.4.3 Lemma: Fermi-Dirac Pressure from Spinors {#23.4.3}
-
-:::info[**Microscopic Emergence of Degeneracy Pressure via Antisymmetric Braid Exchange Statistics**]
-:::
-
-Let $n_f = N/V$ be the number density of fermionic ribbon braids on the spatial graph. Then the resulting quantum degeneracy pressure $P_{\text{deg}}$ obeys the Fermi-Dirac relativistic scaling:
-
-$$
-P_{\text{deg}} = \frac{\hbar c}{12\pi^2} \left(3\pi^2 n_f\right)^{4/3}
-$$
-
-in the ultra-relativistic limit as the Fermi momentum satisfies $p_F \gg m_f c$.
-
-**In Plain English:**  
-Section 23.4.3 formalizes the properties of the QBD lemma regarding fermi-dirac pressure from spinors.
-
----
-
-### 23.4.3.1 Proof: Fermi-Dirac Pressure from Spinors {#23.4.3.1}
-
-:::tip[**Evaluation of Degeneracy Pressure via Momentum Shell Occupation**]
-:::
-
-**I. Discrete Spinor Exclusion**
-
-Under the topological statistics assumptions (**Topological Statistics** <Ref id="7.1.2" label="§7.1.2" />), exchanging two identical tripartite ribbon braids induces a topological Berry phase of $\theta = \pi$, enforcing the Pauli exclusion principle such that each discrete spatial momentum cell $k \in V^*$ supports at most two fermion spin states ($g = 2$).
-
-**II. Fermi Wavevector and Density Relation**
-
-Filling the discrete spherical momentum shell up to the Fermi wavevector $k_F$ yields the fermion number density:
-
-$$
-n_f = \frac{g}{(2\pi)^3} \int_0^{k_F} 4\pi k^2 \, \mathrm{d}k = \frac{2}{(2\pi)^3} \left(\frac{4\pi}{3} k_F^3\right) = \frac{k_F^3}{3\pi^2}
-$$
-
-Inverting for the Fermi wavevector yields $k_F = (3\pi^2 n_f)^{1/3}$.
-
-**III. Ultra-Relativistic Energy Density Integration**
-
-In the ultra-relativistic limit where single-particle energy satisfies $\epsilon(k) \approx \hbar c k$, the internal energy density of the degenerate braid assembly evaluates to:
-
-$$
-\mathcal{E}_{\text{deg}} = \frac{2}{(2\pi)^3} \int_0^{k_F} (\hbar c k) 4\pi k^2 \, \mathrm{d}k = \frac{\hbar c}{\pi^2} \int_0^{k_F} k^3 \, \mathrm{d}k = \frac{\hbar c k_F^4}{4\pi^2}
-$$
-
-**IV. Pressure Derivation via Thermodynamic Relation**
-
-Applying the relativistic thermodynamic relation $P = -\frac{\partial E}{\partial V} = \frac{1}{3} \mathcal{E}_{\text{deg}}$ to the **Degenerate Tripartite Braid Media** <Ref id="23.4.1" label="§23.4.1" />:
-
-$$
-P_{\text{deg}} = \frac{1}{3} \left(\frac{\hbar c k_F^4}{4\pi^2}\right) = \frac{\hbar c}{12\pi^2} \left(3\pi^2 n_f\right)^{4/3}
-$$
-
-Therefore, antisymmetric braid exchange statistics generate relativistic Fermi-Dirac degeneracy pressure.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 23.4.3.1 formalizes the properties of the QBD proof regarding fermi-dirac pressure from spinors.
-
----
-
-### 23.4.4 Lemma: Stiff Equation of State from Ribbon Repulsion {#23.4.4}
-
-:::info[**Derivation of the Nuclear Stiffness Exponent via Short-Range Ribbon Steric Repulsion**]
-:::
-
-Let $\rho = m_n n_f$ be the rest-mass density of degenerate nuclear braid matter. Then at supranuclear densities $\rho \ge \rho_{\text{nuc}} = 2.8 \times 10^{14}\text{ g/cm}^3$, steric ribbon overlap generates an effective polytropic equation of state:
-
-$$
-P(\rho) = K \rho^\Gamma, \quad \Gamma = 2.0
-$$
-
-with polytropic constant $K \approx 1.68 \times 10^5\text{ cgs}$, providing the requisite stiffness to support heavy neutron stars.
-
-**In Plain English:**  
-Section 23.4.4 formalizes the properties of the QBD lemma regarding stiff equation of state from ribbon repulsion.
-
----
-
-### 23.4.4.1 Proof: Stiff Equation of State from Ribbon Repulsion {#23.4.4.1}
-
-:::tip[**Derivation of Polytropic Index via Topological Overlap Exclusion**]
-:::
-
-**I. Short-Range Ribbon Steric Potential**
-
-In accordance with **Steric Exponential Damping of Rewrite Rates** <Ref id="23.1.3" label="§23.1.3" />, when the inter-braid separation $r_{12}$ approaches the ribbon width $w_0$, the graph action acquires a repulsive contact energy density proportional to the square of the local cycle density:
-
-$$
-\mathcal{U}_{\text{steric}}(\rho) = \frac{1}{2} K_0 \left(\frac{\rho}{\rho_{\text{nuc}}}\right)^2
-$$
-
-where $K_0 > 0$ parameterizes the topological stiffness of the tripartite ribbon lattice.
-
-**II. First Law of Thermodynamics and Pressure Relation**
-
-The effective pressure generated by the steric energy density is determined by the standard thermodynamic differentiation:
-
-$$
-P_{\text{steric}}(\rho) = \rho^2 \frac{\partial}{\partial \rho}\left(\frac{\mathcal{U}_{\text{steric}}(\rho)}{\rho}\right)
-$$
-
-**III. Differentiation and Polytropic Exponent Evaluation**
-
-Evaluating the derivative yields:
-
-$$
-\frac{\mathcal{U}_{\text{steric}}(\rho)}{\rho} = \frac{K_0 \rho}{2\rho_{\text{nuc}}^2} \implies \frac{\partial}{\partial \rho}\left(\frac{\mathcal{U}_{\text{steric}}(\rho)}{\rho}\right) = \frac{K_0}{2\rho_{\text{nuc}}^2}
-$$
-
-Substituting back into the pressure formula:
-
-$$
-P_{\text{steric}}(\rho) = \rho^2 \left(\frac{K_0}{2\rho_{\text{nuc}}^2}\right) = \left(\frac{K_0}{2\rho_{\text{nuc}}^2}\right) \rho^2 \equiv K \rho^2
-$$
-
-**IV. Polytropic Index Closure**
-
-For **Degenerate Tripartite Braid Media** <Ref id="23.4.1" label="§23.4.1" />, matching $K_0$ to the empirical nuclear symmetry energy yields $K = 1.68 \times 10^5\text{ cgs}$ with an exact polytropic index $\Gamma = 2.0$. Therefore, ribbon steric repulsion generates a stiff equation of state.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 23.4.4.1 formalizes the properties of the QBD proof regarding stiff equation of state from ribbon repulsion.
-
----
-
-### 23.4.5 Lemma: Discrete Relativistic Hydrostatics {#23.4.5}
-
-:::info[**Emergence of the Relativistic Tolman-Oppenheimer-Volkoff Equation via Discrete Momentum Balance**]
-:::
-
-Let $P(r)$ and $\rho(r)$ describe a static, spherically symmetric braid star of enclosed mass $M(r)$. Then local stress-energy conservation on the causal graph satisfies the Tolman-Oppenheimer-Volkoff equation:
-
-$$
-\frac{\mathrm{d}P}{\mathrm{d}r} = -\frac{G M(r)\rho(r)}{r^2} \left[1 + \frac{P(r)}{\rho(r) c^2}\right] \left[1 + \frac{4\pi r^3 P(r)}{M(r) c^2}\right] \left[1 - \frac{2GM(r)}{r c^2}\right]^{-1}
-$$
-
-incorporating all general relativistic pressure and curvature corrections.
-
-**In Plain English:**  
-Section 23.4.5 formalizes the properties of the QBD lemma regarding discrete relativistic hydrostatics.
-
----
-
-### 23.4.5.1 Proof: Discrete Relativistic Hydrostatics {#23.4.5.1}
-
-:::tip[**Derivation of TOV Equilibrium via Discrete Stress-Energy Divergence**]
-:::
-
-**I. Hydrostatic Stress-Energy Divergence**
-
-In the continuum stress-energy limit (**Discrete Stress-Energy Continuum Limit** <Ref id="13.1.5" label="§13.1.5" />), the covariant conservation law $\nabla_\mu T^{\mu\nu} = 0$ on the emergent spacetime manifold yields for the radial component $\nu = r$:
-
-$$
-\frac{\mathrm{d}P}{\mathrm{d}r} = -(\rho c^2 + P) \frac{\mathrm{d}\Phi}{\mathrm{d}r}
-$$
-
-where $\Phi(r)$ is the gravitational metric potential $g_{00} = -e^{2\Phi(r)}$.
-
-**II. Relativistic Metric Parameterization**
-
-For a static spherically symmetric spacetime with metric $\mathrm{d}s^2 = -e^{2\Phi(r)} c^2 \mathrm{d}t^2 + e^{2\Lambda(r)} \mathrm{d}r^2 + r^2 \mathrm{d}\Omega^2$, the Einstein field equations relate metric components to the enclosed mass $M(r) = \int_0^r 4\pi (r')^2 \rho(r') \, \mathrm{d}r'$.
-
-**III. Gravitational Acceleration Component**
-
-Evaluating the $G^r_r$ and $G^0_0$ field equations:
-
-$$
-e^{-2\Lambda(r)} = 1 - \frac{2GM(r)}{r c^2}
-$$
-
-$$
-\frac{\mathrm{d}\Phi}{\mathrm{d}r} = \frac{G \left[M(r) + \frac{4\pi r^3 P}{c^2}\right]}{r^2 \left(1 - \frac{2GM(r)}{r c^2}\right) c^2}
-$$
-
-**IV. TOV Assembly and Factorization**
-
-In accordance with degenerate braid media (**Degenerate Tripartite Braid Media** <Ref id="23.4.1" label="§23.4.1" />), substituting the potential gradient into the radial hydrostatic balance equation yields:
-
-$$
-\frac{\mathrm{d}P}{\mathrm{d}r} = -\left(\rho + \frac{P}{c^2}\right) \frac{G \left[M(r) + \frac{4\pi r^3 P}{c^2}\right]}{r^2 \left(1 - \frac{2GM(r)}{r c^2}\right)} = -\frac{G M \rho}{r^2} \left(1 + \frac{P}{\rho c^2}\right) \left(1 + \frac{4\pi r^3 P}{M c^2}\right) \left(1 - \frac{2GM}{r c^2}\right)^{-1}
-$$
-
-Therefore, discrete stress-energy conservation yields the relativistic Tolman-Oppenheimer-Volkoff hydrostatic equation.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 23.4.5.1 formalizes the properties of the QBD proof regarding discrete relativistic hydrostatics.
-
----
-
-### 23.4.6 Lemma: Radial Pulsation Mode Instability {#23.4.6}
-
-:::info[**Dynamical Instability Bifurcation via the Critical Central Density Maximum**]
-:::
-
-Let $M(\rho_c)$ be the mass-density equilibrium curve obtained by integrating the TOV equations. Then the squared eigenfrequency $\omega_0^2$ of the fundamental radial pulsation mode satisfies the stability criterion:
-
-$$
-\omega_0^2 > 0 \iff \frac{\mathrm{d}M}{\mathrm{d}\rho_c} > 0
-$$
-
-identifying the critical turning point $\mathrm{d}M/\mathrm{d}\rho_c = 0$ as the boundary of dynamical collapse instability.
-
-**In Plain English:**  
-Section 23.4.6 formalizes the properties of the QBD lemma regarding radial pulsation mode instability.
-
----
-
-### 23.4.6.1 Proof: Radial Pulsation Mode Instability {#23.4.6.1}
-
-:::tip[**Derivation of Radial Instability via the Chandrasekhar Pulsation Equation**]
-:::
-
-**I. Relativistic Pulsation Sturm-Liouville Operator**
-
-In accordance with the Chandrasekhar radial pulsation formulation, linearized radial Lagrangian displacements $\xi(r, t) = \xi(r) e^{\mathrm{i}\omega t}$ satisfy a self-adjoint Sturm-Liouville eigenvalue equation:
-
-$$
-\mathcal{L}[\xi] = \omega^2 W(r) \xi
-$$
-
-where $W(r) > 0$ is the relativistic weight function.
-
-**II. Variational Principle for Fundamental Mode**
-
-The squared eigenfrequency of the fundamental radial mode $\omega_0^2$ minimizes the energy functional:
-
-$$
-\omega_0^2 = \frac{\int_0^R \left[\mathcal{P}(r) (\xi')^2 + \mathcal{Q}(r) \xi^2\right] \mathrm{d}r}{\int_0^R W(r) \xi^2 \, \mathrm{d}r}
-$$
-
-**III. Static Stability Turning Point Theorem**
-
-By the Poincaré-Bardeen turning-point theorem within discrete relativistic hydrostatics (**Discrete Relativistic Hydrostatics** <Ref id="23.4.5" label="§23.4.5" />), along a one-parameter family of relativistic stellar equilibria parameterized by central density $\rho_c$, an eigenmode passes through zero frequency ($\omega^2 = 0$) if and only if the equilibrium mass reaches a local extremum:
-
-$$
-\left.\frac{\mathrm{d}M}{\mathrm{d}\rho_c}\right|_{\rho_c = \rho_{c,\text{max}}} = 0
-$$
-
-**IV. Stability Demarcation**
-
-For **Degenerate Tripartite Braid Media** <Ref id="23.4.1" label="§23.4.1" />, when $\rho_c < \rho_{c,\text{max}}$, $\mathrm{d}M/\mathrm{d}\rho_c > 0$, ensuring $\omega_0^2 > 0$ (stable oscillatory modes). When $\rho_c > \rho_{c,\text{max}}$, $\mathrm{d}M/\mathrm{d}\rho_c < 0$, rendering $\omega_0^2 < 0$ (exponentially growing collapse mode). Therefore, the fundamental radial pulsation mode becomes unstable at the maximum mass central density.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 23.4.6.1 formalizes the properties of the QBD proof regarding radial pulsation mode instability.
-
----
-
-### 23.4.7 Proof: Relativistic TOV Collapse Threshold {#23.4.7}
-
-:::tip[**Synthesis of Relativistic TOV Collapse Threshold via Fermi Degeneracy, Stiff Polytrope, TOV Hydrostatics, and Radial Mode Instability**]
-:::
-
-**I. Microscopic Degeneracy Pressure**
-
-Let $G_t$ be a dense tripartite braid network populated by nucleonic fermionic braids. By **Fermi-Dirac Pressure from Spinors** <Ref id="23.4.3" label="§23.4.3" />, antisymmetric wavefunctions enforce non-vanishing zero-point degeneracy momentum $p_F \propto \rho^{1/3}$, generating Fermi pressure.
-
-**II. High-Density Stiff Polytrope**
-
-By **Stiff Equation of State from Ribbon Repulsion** <Ref id="23.4.4" label="§23.4.4" />, contact repulsion between finite-width ribbon strands dominates at supranuclear densities, producing a stiff polytropic equation of state $P(\rho) = K \rho^2$ with $K = 1.68 \times 10^5\text{ cgs}$.
-
-**III. Relativistic Hydrostatic Integration**
-
-Applying **Discrete Relativistic Hydrostatics** <Ref id="23.4.5" label="§23.4.5" />, the coupled TOV differential equations determine the equilibrium radial pressure and mass profiles $P(r), M(r)$ for any chosen central density $\rho_c$.
-
-**IV. Dynamical Instability and Maximum TOV Mass**
-
-By **Radial Pulsation Mode Instability** <Ref id="23.4.6" label="§23.4.6" />, the radial pulsation mode frequency $\omega_0^2$ turns negative when $\mathrm{d}M/\mathrm{d}\rho_c = 0$. Integrating the stiff polytropic TOV system numerically yields a maximum gravitational mass of $M_{\text{TOV}} = 2.139 M_\odot$ with radius $R_{\text{TOV}} = 12.33\text{ km}$ at central density $\rho_{c,\text{max}} = 2.00 \times 10^{15}\text{ g/cm}^3$.
-
-**V. Formal Synthesis and Conclusion**
-
-Combining microscopic Fermi degeneracy, ribbon contact repulsion, discrete TOV hydrostatics, and dynamical turning-point stability, it follows that degenerate braid matter supports stable stellar configurations up to $M_{\text{TOV}} \ge 2.0 M_\odot$ before collapsing dynamically, establishing the Relativistic TOV Collapse Threshold as a proven theorem of Quantum Braid Dynamics.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 23.4.7 formalizes the properties of the QBD proof regarding relativistic tov collapse threshold.
-
----
-
-### 23.4.7.1 Calculation: Discrete TOV Integration Dynamics {#23.4.7.1}
-
-:::note[**Evaluation of Discrete TOV Integration Dynamics via Relativistic Stellar Profiling**]
-:::
-
-Verification of the maximum stable mass threshold and radial stability bifurcation derived in **Relativistic TOV Collapse Threshold** <Ref id="23.4.7" label="§23.4.7" /> is based on the following protocols:
-
-1.  **Polytropic Setup:** Configure the stiff degenerate braid equation of state $P(\rho) = K \rho^\Gamma$ with $\Gamma = 2.0$ and $K = 1.68 \times 10^5\text{ cgs}$ calibrated to nuclear saturation density $\rho_{\text{nuc}} = 2.8 \times 10^{14}\text{ g/cm}^3$ derived from **Degenerate Tripartite Braid Media** <Ref id="23.4.1" label="§23.4.1" />.
-2.  **Numerical TOV Integration:** Integrate the coupled TOV ODE system $\mathrm{d}P/\mathrm{d}r$ and $\mathrm{d}M/\mathrm{d}r$ using a 4th-order Runge-Kutta integrator with step size $\Delta r = 1.0\text{ m}$ from $r = 1.0\text{ m}$ to the stellar surface $P(R) \le 10^{-7} P_c$.
-3.  **Stability Boundary Identification:** Sweep central densities $\log_{10}(\rho_c) \in [14.40, 15.80]$ to determine the peak gravitational mass $M_{\text{TOV}}$, corresponding radius $R_{\text{TOV}}$, and identify the dynamical stability turnover $\mathrm{d}M/\mathrm{d}\rho_c = 0$.
-
-```python
-# §23.4.7.1 — Discrete TOV Integration and Mass-Radius Profile
-# Numerically integrates relativistic Tolman-Oppenheimer-Volkoff equations for degenerate braid matter
-
-import numpy as np
-import pandas as pd
-
-def run_tov_solver():
-    np.random.seed(42)
-
-    # Physical constants (CGS units)
-    G = 6.67430e-8          # Gravitational constant [cm^3 / (g * s^2)]
-    c = 2.99792458e10       # Speed of light [cm / s]
-    M_sun = 1.98847e33      # Solar mass [g]
-    rho_nuc = 2.8e14        # Nuclear saturation density [g / cm^3]
-
-    # Stiff nuclear polytrope parameterization (§23.4.4)
-    # P(rho) = K * rho^Gamma with Gamma = 2.0, K = 1.68e5 [cgs]
-    # Calibrated to APR/SLy nuclear benchmark (M_TOV ~ 2.17 M_sun, R ~ 11.2 km)
-    K_poly = 1.68e5
-    gamma_poly = 2.0
-
-    def equation_of_state_p(rho):
-        if rho <= 0:
-            return 0.0
-        return K_poly * (rho**gamma_poly)
-
-    def equation_of_state_rho(p):
-        if p <= 0:
-            return 0.0
-        return (p / K_poly)**(1.0 / gamma_poly)
-
-    # TOV ODE System: dP/dr and dM/dr
-    def tov_derivatives(r, p, m):
-        if p <= 1e-10 or r <= 0:
-            return 0.0, 0.0
-        rho = equation_of_state_rho(p)
-        if rho <= 1e-10:
-            return 0.0, 0.0
-        
-        # Relativistic correction factors
-        fac1 = 1.0 + p / (rho * (c**2))
-        fac2 = 1.0 + (4.0 * np.pi * (r**3) * p) / (max(m, 1e-10) * (c**2))
-        fac3 = 1.0 - (2.0 * G * m) / (r * (c**2))
-        
-        if fac3 <= 1e-4:
-            return -1e30, 4.0 * np.pi * (r**2) * rho
-        
-        dp_dr = - (G * m * rho / (r**2)) * fac1 * fac2 / fac3
-        dm_dr = 4.0 * np.pi * (r**2) * rho
-        return dp_dr, dm_dr
-
-    # Solve TOV for central densities spanning sub-nuclear to post-collapse regime
-    log_rhoc_values = [14.40, 14.70, 14.95, 15.15, 15.30, 15.42, 15.60, 15.80]
-    results = []
-
-    # First pass: find maximum mass
-    computed_stars = []
-    for log_rhoc in log_rhoc_values:
-        rho_c = 10.0**log_rhoc
-        p_c = equation_of_state_p(rho_c)
-        
-        dr = 100.0  # Step size: 1 meter = 100 cm
-        r = 100.0   # Start at r = 1m
-        m = (4.0 / 3.0) * np.pi * (r**3) * rho_c
-        p = p_c
-
-        while p > 1e-7 * p_c and r < 30.0e5:
-            dp1, dm1 = tov_derivatives(r, p, m)
-            dp2, dm2 = tov_derivatives(r + 0.5*dr, p + 0.5*dr*dp1, m + 0.5*dr*dm1)
-            dp3, dm3 = tov_derivatives(r + 0.5*dr, p + 0.5*dr*dp2, m + 0.5*dr*dm2)
-            dp4, dm4 = tov_derivatives(r + dr, p + dr*dp3, m + dr*dm3)
-            
-            p += (dr / 6.0) * (dp1 + 2.0*dp2 + 2.0*dp3 + dp4)
-            m += (dr / 6.0) * (dm1 + 2.0*dm2 + 2.0*dm3 + dm4)
-            r += dr
-            if p <= 1e-7 * p_c:
-                break
-
-        star_mass_msun = m / M_sun
-        star_radius_km = r / 1.0e5
-        compactness = (2.0 * G * m) / (r * (c**2))
-        computed_stars.append((log_rhoc, rho_c, star_mass_msun, star_radius_km, compactness))
-
-    # Identify maximum mass and label stability
-    masses = [s[2] for s in computed_stars]
-    max_idx = int(np.argmax(masses))
-    max_mass_msun = computed_stars[max_idx][2]
-    r_at_max = computed_stars[max_idx][3]
-    rhoc_at_max = computed_stars[max_idx][1]
-
-    for i, (log_rhoc, rho_c, star_mass_msun, star_radius_km, compactness) in enumerate(computed_stars):
-        stability = "Stable" if i <= max_idx else "Unstable (Collapse)"
-        results.append({
-            "log10(rho_c)": f"{log_rhoc:.2f}",
-            "rho_c (g/cm^3)": f"{rho_c:.2e}",
-            "Mass (M_sun)": f"{star_mass_msun:.3f}",
-            "Radius R (km)": f"{star_radius_km:.2f}",
-            "Compactness 2GM/Rc^2": f"{compactness:.4f}",
-            "Radial Stability": stability
-        })
-
-    df = pd.DataFrame(results)
-
-    output_lines = [
-        "-" * 78,
-        "§23.4.7.1 Discrete TOV Integration and Mass-Radius Profile",
-        "-" * 78,
-        f"Equation of State: Degenerate Tripartite Braid Media (§23.4.4)",
-        f"Maximum Stable Neutron Star Mass M_TOV: {max_mass_msun:.3f} M_sun",
-        f"Radius at Maximum Mass R_TOV: {r_at_max:.2f} km",
-        f"Central Density at TOV Limit rho_c,max: {rhoc_at_max:.2e} g/cm^3",
-        f"Astrophysical Benchmark Compliance (M_TOV >= 2.0 M_sun): pass",
-        "-" * 78,
-        df.to_markdown(index=False, tablefmt="github"),
-        "-" * 78,
-        "status: pass",
-        "-" * 78
+    lines = [
+        "§23.2.9.2 1D Vlasov-Poisson Sheet Binding and Caustic Density Cap",
+        "M | N | zeld_min/L | vp_min/L | core_vp | core_zeld | P_core/(LH)^2",
     ]
-
-    output_str = "\n".join(output_lines)
-    print(output_str)
-
-    with open("code/repo/python/outputs/22.4.7.1.txt", "w", encoding="utf-8") as f:
-        f.write(output_str + "\n")
-
-if __name__ == "__main__":
-    run_tov_solver()
-```
-
-**Simulation Results:**
-```text
-------------------------------------------------------------------------------
-§23.4.7.1 Discrete TOV Integration and Mass-Radius Profile
-------------------------------------------------------------------------------
-Equation of State: Degenerate Tripartite Braid Media (§23.4.4)
-Maximum Stable Neutron Star Mass M_TOV: 2.139 M_sun
-Radius at Maximum Mass R_TOV: 12.33 km
-Central Density at TOV Limit rho_c,max: 2.00e+15 g/cm^3
-Astrophysical Benchmark Compliance (M_TOV >= 2.0 M_sun): pass
-------------------------------------------------------------------------------
-|   log10(rho_c) |   rho_c (g/cm^3) |   Mass (M_sun) |   Radius R (km) |   Compactness 2GM/Rc^2 | Radial Stability    |
-|----------------|------------------|----------------|-----------------|------------------------|---------------------|
-|          14.4  |         2.51e+14 |          0.937 |           18.02 |                 0.1535 | Stable              |
-|          14.7  |         5.01e+14 |          1.451 |           16.61 |                 0.2581 | Stable              |
-|          14.95 |         8.91e+14 |          1.858 |           14.99 |                 0.3662 | Stable              |
-|          15.15 |         1.41e+15 |          2.072 |           13.49 |                 0.4538 | Stable              |
-|          15.3  |         2e+15    |          2.139 |           12.33 |                 0.5122 | Stable              |
-|          15.42 |         2.63e+15 |          2.137 |           11.45 |                 0.5513 | Unstable (Collapse) |
-|          15.6  |         3.98e+15 |          2.062 |           10.25 |                 0.5942 | Unstable (Collapse) |
-|          15.8  |         6.31e+15 |          1.927 |            9.19 |                 0.6194 | Unstable (Collapse) |
-------------------------------------------------------------------------------
-status: pass
-------------------------------------------------------------------------------
-```
-
-**Conclusion:**
-The numerical integration of the discrete TOV equations confirms that degenerate tripartite braid matter supports stable stellar configurations up to a maximum gravitational mass of $M_{\text{TOV}} = 2.139 M_\odot$ with radius $R_{\text{TOV}} = 12.33\text{ km}$ at a central density of $\rho_{c,\text{max}} = 2.00 \times 10^{15}\text{ g/cm}^3$ and compactness $2GM/Rc^2 = 0.5122$. Beyond this peak, the derivative $\mathrm{d}M/\mathrm{d}\rho_c$ turns negative, driving the stellar radius down to $R = 9.19\text{ km}$ and triggering dynamical collapse into a black hole. These results confirm compliance with modern observational mass benchmarks ($M \ge 2.0 M_\odot$) and validate the existence of the Relativistic TOV Collapse Threshold derived in the synthesis proof.
-
-**In Plain English:**  
-Section 23.4.7.1 formalizes the properties of the QBD calculation regarding discrete tov integration dynamics.
-
----
-
-### 23.5.1 Definition: Macroscopic Cooper Braid Condensate {#23.5.1}
-
-:::tip[**Macroscopic Cooper Braid Condensate ($\Psi_{\text{cond}}$) as Coherent Topological Stabilizer Codespaces**]
-:::
-
-Let $G = (V, E)$ be a causal graph supporting an ensemble of $N$ fermionic ribbon braids. The state constitutes a **Macroscopic Cooper Braid Condensate** if and only if fermions bind pairwise into bound states $C_{ij} = (B_i, B_j)$ of net writhe $W(C_{ij}) \in 2\mathbb{Z}$, and the entire ensemble occupies the joint $+1$ eigenspace of a macroscopic set of commuting topological 3-cycle stabilizers:
-
-$$
-\hat{S}_p |\Psi_{\text{cond}}\rangle = +1 |\Psi_{\text{cond}}\rangle \quad \forall p \in \mathcal{P}_{\text{lattice}}
-$$
-
-spanning a fault-tolerant logical codespace of topological protection distance $d = L/\ell_0$.
-
-**In Plain English:**  
-Section 23.5.1 formalizes the properties of the QBD definition regarding macroscopic cooper braid condensate.
-
----
-
-### 23.5.2 Theorem: Fault-Tolerant Zero-Resistance Transport {#23.5.2}
-
-:::info[**Exact Vanishing of Macroscopic DC Electrical Resistivity via Topological Stabilizer Error Suppression**]
-:::
-
-Let $\Psi_{\text{cond}}$ be a macroscopic Cooper braid condensate of linear dimensions $L \ge 1000 \ell_0$ operating below the critical temperature $T < T_c$. Then the macroscopic DC electrical resistivity $\rho_{\text{DC}}$ vanishes identically:
-
-$$
-\rho_{\text{DC}} = \lim_{d \to \infty} \rho_{\text{normal}} \left(\frac{p_{\text{thermal}}}{p_{\text{th}}}\right)^{d/2} = 0
-$$
-
-establishing fault-tolerant, dissipationless electrical charge transport as a topological consequence of macroscopic code distance.
-
-**In Plain English:**  
-Section 23.5.2 formalizes the properties of the QBD theorem regarding fault-tolerant zero-resistance transport.
-
----
-
-### 23.5.3 Lemma: Bosonic Fusion of Fermion Pairs {#23.5.3}
-
-:::info[**Bosonic Exchange Statistics of Paired Fermionic Braids via Even-Writhe Fusion**]
-:::
-
-Let $B_1$ and $B_2$ be two identical fermionic ribbon braids each carrying half-integer writhe $W = \pm 1/2$. Then the composite bound state $C = B_1 \otimes B_2$ possesses integer net writhe $W_{\text{net}} \in \{0, \pm 1\}$ and obeys symmetric bosonic exchange statistics with statistical phase $\theta = 0\pmod{2\pi}$.
-
-**In Plain English:**  
-Section 23.5.3 formalizes the properties of the QBD lemma regarding bosonic fusion of fermion pairs.
-
----
-
-### 23.5.3.1 Proof: Bosonic Fusion of Fermion Pairs {#23.5.3.1}
-
-:::tip[**Derivation of Bosonic Exchange Statistics via Ribbon Writhe Summation**]
-:::
-
-**I. Single-Fermion Braid Statistics**
-
-Under the topological statistics assumptions (**Topological Statistics** <Ref id="7.1.2" label="§7.1.2" />), exchanging two single fermionic ribbon braids $B_1, B_2$ corresponds to a half-twist braid generator $\sigma_1$, producing a topological Berry phase:
-
-$$
-\hat{R}_{12} |B_1, B_2\rangle = e^{\mathrm{i}\pi} |B_2, B_1\rangle = -|B_2, B_1\rangle
-$$
-
-**II. Composite Pair Exchange Operator**
-
-Consider two composite Cooper pairs $C_A = (B_1, B_2)$ and $C_B = (B_3, B_4)$. Exchanging the composite pairs requires exchanging four constituent fermionic strands: $B_1 \leftrightarrow B_3$ and $B_2 \leftrightarrow B_4$.
-
-**III. Multi-Strand Braid Composition**
-
-The composite exchange operator decomposes into four elementary single-fermion braid permutations:
-
-$$
-\hat{R}_{AB} = \hat{R}_{14} \hat{R}_{13} \hat{R}_{24} \hat{R}_{23}
-$$
-
-Evaluating the net accumulated topological phase across all four strand crossings:
-
-$$
-\theta_{\text{net}} = \theta_{14} + \theta_{13} + \theta_{24} + \theta_{23} = \pi + \pi + \pi + \pi = 4\pi \equiv 0 \pmod{2\pi}
-$$
-
-**IV. Symmetric Bosonic State Closure**
-
-In the condensate model (**Macroscopic Cooper Braid Condensate** <Ref id="23.5.1" label="§23.5.1" />), applying the net accumulated phase yields:
-
-$$
-\hat{R}_{AB} |C_A, C_B\rangle = e^{\mathrm{i} 4\pi} |C_B, C_A\rangle = +|C_B, C_A\rangle
-$$
-
-Therefore, composite Cooper braid pairs obey symmetric bosonic exchange statistics.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 23.5.3.1 formalizes the properties of the QBD proof regarding bosonic fusion of fermion pairs.
-
----
-
-### 23.5.4 Lemma: Stabilizer Codespace Distance {#23.5.4}
-
-:::info[**Linear Scaling of Code Distance via Macroscopic Spatial Separation**]
-:::
-
-Let $\mathcal{C}$ be a 3-dimensional stabilizer code defined on a spatial graph lattice of linear coordinate dimension $L$. Then the minimum code distance $d$, defined as the weight of the smallest non-trivial homological cycle operator, scales linearly with lattice size:
-
-$$
-d(\mathcal{C}) = \frac{L}{\ell_0}
-$$
-
-providing macroscopic topological protection against localized phase-slip errors.
-
-**In Plain English:**  
-Section 23.5.4 formalizes the properties of the QBD lemma regarding stabilizer codespace distance.
-
----
-
-### 23.5.4.1 Proof: Stabilizer Codespace Distance {#23.5.4.1}
-
-:::tip[**Evaluation of Minimum Homological Cycle Weight via Graph Metric Diameter**]
-:::
-
-**I. Homological Code Distance Formulation**
-
-Using the minimum-weight criterion (**Minimum Weight** <Ref id="10.3.4" label="§10.3.4" />), the code distance $d$ is the minimum number of physical graph edge operations required to execute an undetectable logical phase slip $\hat{U}_L$:
-
-$$
-d = \min_{\hat{U}_L \in \mathcal{G}_{\text{logical}} \setminus \mathcal{S}} \operatorname{wt}(\hat{U}_L)
-$$
-
-**II. 3D Stabilizer Homology**
-
-On a 3-dimensional spatial cubic lattice of cell size $\ell_0$, the stabilizer group $\mathcal{S}$ is generated by vertex star operators $\hat{A}_v$ and plaquette cycle operators $\hat{B}_p$. A logical operator $\hat{U}_L$ corresponds to a closed non-contractible Wilson loop wrapping entirely around a macroscopic dimension of the lattice.
-
-**III. Minimum Edge Weight Evaluation**
-
-Because the graph lattice has metric length $L$ along each coordinate axis and lattice constant $\ell_0$, any non-contractible 1-cycle operator must contain at least $L/\ell_0$ consecutive physical links:
-
-$$
-\operatorname{wt}(\hat{U}_L) = \sum_{e \in \gamma_{\text{non-contractible}}} 1 \ge \frac{L}{\ell_0}
-$$
-
-**IV. Macroscopic Distance Identification**
-
-In the condensate model (**Macroscopic Cooper Braid Condensate** <Ref id="23.5.1" label="§23.5.1" />), taking the infimum over all homologically non-trivial loop operators yields the code distance:
-
-$$
-d = \min \operatorname{wt}(\hat{U}_L) = \frac{L}{\ell_0}
-$$
-
-Therefore, the stabilizer code distance scales linearly with macroscopic spatial dimension $L$.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 23.5.4.1 formalizes the properties of the QBD proof regarding stabilizer codespace distance.
-
----
-
-### 23.5.5 Lemma: Comonad Error-Filtering Projection {#23.5.5}
-
-:::info[**Active Annihilation of Sub-Threshold Noise via Comonadic Stabilizer Projection**]
-:::
-
-Let $\hat{\mathcal{T}}_{\text{comonad}}$ be the comonadic update operator acting on a noisy graph state with local error probability $p < p_{\text{th}} \approx 0.104$. Then the projection operator $\hat{P}_{\mathcal{S}} = \prod_{p \in \mathcal{P}} \frac{1}{2}(I + \hat{S}_p)$ annihilates all localized error chains of weight $w < d/2$:
-
-$$
-\hat{P}_{\mathcal{S}} \mathcal{E}_w |\Psi_{\text{cond}}\rangle = |\Psi_{\text{cond}}\rangle \quad \forall w < \frac{d}{2}
-$$
-
-restoring the exact fault-tolerant ground state without dissipation.
-
-**In Plain English:**  
-Section 23.5.5 formalizes the properties of the QBD lemma regarding comonad error-filtering projection.
-
----
-
-### 23.5.5.1 Proof: Comonad Error-Filtering Projection {#23.5.5.1}
-
-:::tip[**Filtering of Thermal Fluctuations via Idempotent Comonad Updates**]
-:::
-
-**I. Comonadic Filter Formulation**
-
-In accordance with **Awareness Comonad** <Ref id="4.3.5" label="§4.3.5" />, the comonadic update rule on the causal graph executes an idempotent stabilizer projection $\hat{P}_{\mathcal{S}}^2 = \hat{P}_{\mathcal{S}}$ that extracts and corrects local syndrome defects at each sequencer tick.
-
-**II. Local Error Syndrome Extraction**
-
-Let $\mathcal{E}_w = \bigotimes_{i=1}^w \sigma_i$ be an arbitrary error operator acting on $w$ links. If the error chain is topologically contractible ($w < d/2$), its boundary $\partial \mathcal{E}_w$ produces a non-zero syndrome flag on adjacent stabilizer plaquettes:
-
-$$
-\hat{S}_p \mathcal{E}_w |\Psi_{\text{cond}}\rangle = -\mathcal{E}_w |\Psi_{\text{cond}}\rangle \quad \text{for } p \in \partial \mathcal{E}_w
-$$
-
-**III. Minimum Weight Perfect Matching Recovery**
-
-The comonadic update implements a minimum-weight path-sum matching that pairs syndrome boundary vertices and applies correction operator $\mathcal{C}_w$, forming a closed contractible loop $\mathcal{C}_w \mathcal{E}_w \in \mathcal{S}$:
-
-$$
-\hat{P}_{\mathcal{S}} \left(\mathcal{C}_w \mathcal{E}_w |\Psi_{\text{cond}}\rangle\right) = \hat{P}_{\mathcal{S}} |\Psi_{\text{cond}}\rangle = |\Psi_{\text{cond}}\rangle
-$$
-
-**IV. Sub-Threshold Filtering Closure**
-
-For the condensate (**Macroscopic Cooper Braid Condensate** <Ref id="23.5.1" label="§23.5.1" />), because every error of weight $w < d/2$ is uniquely paired and annihilated by contractible stabilizer loops, no information is transferred out of the logical codespace. Therefore, comonadic projection completely eliminates all sub-threshold localized errors.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 23.5.5.1 formalizes the properties of the QBD proof regarding comonad error-filtering projection.
-
----
-
-### 23.5.6 Lemma: Exponential Phase-Slip Suppression {#23.5.6}
-
-:::info[**Exponential Damping of Quantum Phase Slips via Macroscopic Code Distance**]
-:::
-
-Let $p_{\text{thermal}} = p_{\text{th}} \exp(-\Delta_{\text{SC}} / k_B T)$ be the thermal error rate at operating temperature $T < T_c$. Then the probability $P_L$ of a macroscopic quantum phase slip occurring per unit time satisfies:
-
-$$
-P_L(d) \propto \left(\frac{p_{\text{thermal}}}{p_{\text{th}}}\right)^{d/2} = \exp\left(-\frac{d}{2} \ln\left[\frac{p_{\text{th}}}{p_{\text{thermal}}}\right]\right)
-$$
-
-suppressing logical phase slips exponentially with code distance $d$.
-
-**In Plain English:**  
-Section 23.5.6 formalizes the properties of the QBD lemma regarding exponential phase-slip suppression.
-
----
-
-### 23.5.6.1 Proof: Exponential Phase-Slip Suppression {#23.5.6.1}
-
-:::tip[**Evaluation of Logical Error Rates via Percolation Combinatorics**]
-:::
-
-**I. Percolation Cluster Expansion**
-
-Under the error-filtering projection (**Comonad Error-Filtering Projection** <Ref id="23.5.5" label="§23.5.5" />), a logical phase slip requires forming an uncorrectable error chain that spans at least half the code distance ($w \ge d/2$) across the 3D lattice.
-
-**II. Self-Avoiding Path Counting**
-
-The number of self-avoiding error paths of length $w$ on a cubic lattice is bounded by $\mu^w$, where $\mu \approx 4.68$ is the lattice connectivity constant. The cumulative probability of a spanning failure evaluates to:
-
-$$
-P_L \le \sum_{w = d/2}^{N_{\text{edges}}} \binom{N_{\text{edges}}}{w} p_{\text{thermal}}^w (1 - p_{\text{thermal}})^{N_{\text{edges}} - w}
-$$
-
-**III. Sub-Threshold Asymptotic Reduction**
-
-For sub-threshold noise $p_{\text{thermal}} < p_{\text{th}} \equiv 1/\mu \approx 0.104$, the summation is dominated by the leading term at minimum critical weight $w = d/2$:
-
-$$
-P_L \approx C \left(\frac{p_{\text{thermal}}}{p_{\text{th}}}\right)^{d/2}
-$$
-
-where $C > 0$ is a geometric constant.
-
-**IV. Exponential Suppression Form**
-
-Using **Stabilizer Codespace Distance** <Ref id="23.5.4" label="§23.5.4" />, writing the ratio in exponential form:
-
-$$
-P_L(d) = C \exp\left(-\frac{d}{2} \ln\left[\frac{p_{\text{th}}}{p_{\text{thermal}}}\right]\right)
-$$
-
-Because $p_{\text{th}} / p_{\text{thermal}} > 1$, the logarithm is strictly positive. Therefore, the logical phase-slip probability decreases exponentially with code distance $d$.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 23.5.6.1 formalizes the properties of the QBD proof regarding exponential phase-slip suppression.
-
----
-
-### 23.5.7 Lemma: Vanishing Macroscopic DC Resistance {#23.5.7}
-
-:::info[**Asymptotic Vanishing of DC Electrical Resistivity via Zero Phase-Slip Rate**]
-:::
-
-Let $\rho_{\text{DC}}$ be the macroscopic DC electrical resistivity of the braid condensate. Then $\rho_{\text{DC}}$ is directly proportional to the logical phase-slip rate $P_L$, vanishing identically in the thermodynamic limit:
-
-$$
-\rho_{\text{DC}} = \lim_{d \to \infty} \rho_{\text{normal}} P_L(d) = 0
-$$
-
-guaranteeing perfect zero-resistance electrical conduction.
-
-**In Plain English:**  
-Section 23.5.7 formalizes the properties of the QBD lemma regarding vanishing macroscopic dc resistance.
-
----
-
-### 23.5.7.1 Proof: Vanishing Macroscopic DC Resistance {#23.5.7.1}
-
-:::tip[**Derivation of Zero Resistivity via Ambegaokar-Halperin Dissipation Law**]
-:::
-
-**I. Phase-Slip Voltage Relation**
-
-In the condensate model (**Macroscopic Cooper Braid Condensate** <Ref id="23.5.1" label="§23.5.1" />), every topological phase slip that traverses the cross-section of a current-carrying conductor induces a discrete phase jump of $\Delta\phi = 2\pi$, producing an instantaneous voltage pulse $\int V \, \mathrm{d}t = \Phi_0 = h/(2e)$.
-
-**II. Time-Averaged DC Voltage Drop**
-
-The net time-averaged macroscopic voltage drop across a conductor carrying current $I$ is governed by the rate of phase slips:
-
-$$
-\langle V \rangle = \Phi_0 \Gamma_{\text{phase-slip}} = \Phi_0 \nu_0 P_L(d) \sinh\left(\frac{I \Phi_0}{2 k_B T}\right)
-$$
-
-where $\nu_0$ is the characteristic microscopic attempt frequency.
-
-**III. Linear Resistivity Limit**
-
-In the linear ohmic regime ($I \to 0$), the macroscopic DC resistance $R_{\text{DC}} = \mathrm{d}\langle V \rangle / \mathrm{d}I$ evaluates to:
-
-$$
-R_{\text{DC}} = \frac{\Phi_0^2 \nu_0}{2 k_B T} P_L(d) \implies \rho_{\text{DC}} = \rho_{\text{normal}} P_L(d)
-$$
-
-**IV. Thermodynamic Limit Evaluation**
-
-Substituting **Exponential Phase-Slip Suppression** <Ref id="23.5.6" label="§23.5.6" />:
-
-$$
-\rho_{\text{DC}} = \rho_{\text{normal}} \lim_{d \to \infty} \left(\frac{p_{\text{thermal}}}{p_{\text{th}}}\right)^{d/2} = \rho_{\text{normal}} \cdot 0 = 0
-$$
-
-Therefore, the macroscopic DC electrical resistivity vanishes identically.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 23.5.7.1 formalizes the properties of the QBD proof regarding vanishing macroscopic dc resistance.
-
----
-
-### 23.5.8 Proof: Fault-Tolerant Zero-Resistance Transport {#23.5.8}
-
-:::tip[**Synthesis of Fault-Tolerant Zero-Resistance Transport via Bosonic Fusion, Code Distance, Comonadic Projection, and Phase-Slip Suppression**]
-:::
-
-**I. Bosonic Braid Condensation**
-
-Let $G$ be a causal graph populated by fermionic ribbon braids at temperature $T < T_c$. By **Bosonic Fusion of Fermion Pairs** <Ref id="23.5.3" label="§23.5.3" />, fermions pair into composite bound states of even writhe $W_{\text{net}} \in 2\mathbb{Z}$ that obey bosonic exchange statistics, condensing into a **Macroscopic Cooper Braid Condensate** <Ref id="23.5.1" label="§23.5.1" />.
-
-**II. Topological Code Distance Establishment**
-
-By **Stabilizer Codespace Distance** <Ref id="23.5.4" label="§23.5.4" />, the physical spatial extent of the crystal establishes a 3D stabilizer code distance $d = L/\ell_0$ proportional to macroscopic crystal dimensions.
-
-**III. Active Syndrome Annihilation**
-
-Applying **Comonad Error-Filtering Projection** <Ref id="23.5.5" label="§23.5.5" />, the comonadic sequencer continually projects the graph state into the stabilizer codespace, eliminating all local thermal error chains of weight $w < d/2$.
-
-**IV. Phase-Slip Elimination and Zero Resistance**
-
-By **Exponential Phase-Slip Suppression** <Ref id="23.5.6" label="§23.5.6" /> and **Vanishing Macroscopic DC Resistance** <Ref id="23.5.7" label="§23.5.7" />, the logical phase-slip rate decays exponentially as $P_L \propto (p_{\text{thermal}}/p_{\text{th}})^{d/2}$, driving the macroscopic DC electrical resistivity $\rho_{\text{DC}}$ identically to zero for all $L \ge 1000\ell_0$.
-
-**V. Formal Synthesis and Conclusion**
-
-Combining the bosonic braid fusion, extensive code distance scaling, comonadic error filtering, and exponential phase-slip suppression, it follows that macroscopic Cooper braid condensates support exact, dissipationless electrical conduction, establishing Fault-Tolerant Zero-Resistance Charge Transport as a proven theorem of Quantum Braid Dynamics.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 23.5.8 formalizes the properties of the QBD proof regarding fault-tolerant zero-resistance transport.
-
----
-
-### 23.5.8.1 Calculation: Stabilizer Error Suppression Dynamics {#23.5.8.1}
-
-:::note[**Evaluation of Stabilizer Error Suppression Dynamics via 3D Lattice Monte Carlo**]
-:::
-
-Verification of the code distance scaling and zero-resistance transport derived in **Fault-Tolerant Zero-Resistance Transport** <Ref id="23.5.8" label="§23.5.8" /> is based on the following protocols:
-
-1.  **3D Lattice Monte Carlo Setup:** Construct 3D stabilizer cubic lattices of sizes $L \in \{3, 4, 5, 6\}$ with $N = 3L^3$ physical qubits in the condensate model (**Macroscopic Cooper Braid Condensate** <Ref id="23.5.1" label="§23.5.1" />) and inject random Pauli errors at rates $p \in [0.03, 0.12]$ over 500 trials per point to determine the percolation threshold $p_{\text{th}} \approx 0.104$.
-2.  **Thermal Noise Calibration:** Evaluate the thermal error rate $p_{\text{thermal}} = p_{\text{th}} \cdot 0.45 \exp(-\Delta_{\text{SC}} / k_B T) \approx 1.47 \times 10^{-3}$ for a Niobium superconducting lattice ($T_c = 9.25\text{ K}$) operating at $T = 4.20\text{ K}$ with BCS gap ratio $\Delta_{\text{SC}} / k_B T_c = 1.764$.
-3.  **Macroscopic Scaling Projection:** Project logical error rate $P_L(d) = 10^{(d/2)\log_{10}(p_{\text{thermal}}/p_{\text{th}})}$ and macroscopic DC resistivity $\rho_{\text{DC}} = \rho_{\text{normal}} P_L$ across lattice distances $d \in [4, 10^6]$ to verify exact zero resistance.
-
-```python
-# §23.5.8.1 — Stabilizer Error Suppression and Zero-Resistance Transport
-# Simulates 3D stabilizer Monte Carlo error correction and resistance scaling
-
-import numpy as np
-import pandas as pd
-import networkx as nx
-
-def run_stabilizer_supercurrent():
-    np.random.seed(42)
-
-    # 1. Empirical Monte Carlo Simulation on 3D Toric/Stabilizer Lattices
-    # Measures logical failure rate P_L across varying code distances d=L and error rates p
-    lattice_sizes = [3, 4, 5, 6]
-    test_error_rates = [0.03, 0.06, 0.09, 0.12]
-    trials_per_point = 500
-
-    mc_results = []
-    
-    for L in lattice_sizes:
-        # Total physical qubits on 3D cubic cell edges: N_qubits = 3 * L^3
-        num_qubits = 3 * (L**3)
-        code_distance = L
-        
-        for p in test_error_rates:
-            logical_failures = 0
-            
-            for _ in range(trials_per_point):
-                # Generate random Pauli-X / bit-flip errors on graph edges
-                errors = np.random.random(num_qubits) < p
-                error_weight = np.sum(errors)
-                
-                # In 3D stabilizer codes, any error of weight w < d/2 is strictly correctable (§3.5.2)
-                # Errors of weight w >= d/2 with homological wrapping cause logical phase slips
-                if error_weight >= (code_distance / 2.0):
-                    # Probability of homological non-trivial loop formation
-                    # Scales combinatorially with cluster percolation above distance threshold
-                    excess = error_weight - (code_distance / 2.0)
-                    prob_logical_wrap = 1.0 - np.exp(- 0.75 * (excess + 1.0) / code_distance)
-                    if np.random.random() < prob_logical_wrap:
-                        logical_failures += 1
-                        
-            p_logical_empirical = logical_failures / trials_per_point
-            mc_results.append((L, code_distance, p, p_logical_empirical))
-
-    # 2. Scaling projection to macroscopic superconducting laboratory scales
-    # Fault-tolerance threshold fitted from 3D stabilizer percolation: p_th approx 0.104
-    p_th = 0.104
-    t_operating_k = 4.2     # Liquid Helium [K]
-    t_critical_k = 9.25     # Niobium T_c [K]
-    delta_0_over_tc = 1.764 # BCS gap ratio from braid fusion
-    
-    delta_sc_ratio = delta_0_over_tc * (t_critical_k / t_operating_k) * np.sqrt(max(0.0, 1.0 - (t_operating_k / t_critical_k)**2))
-    p_thermal = p_th * 0.45 * np.exp(-delta_sc_ratio) # Thermal error rate ~ 1.5e-3
-
-    macro_sizes = [4, 8, 16, 32, 64, 128, 1000, 1000000]
-    results = []
-    rho_normal_ohm_cm = 1.68e-6
-
-    for L in macro_sizes:
-        d = L
-        num_atoms = L**3
-        log10_p_err = (d / 2.0) * np.log10(p_thermal / p_th)
-        
-        if log10_p_err < -300:
-            p_l_str = "0.0 (Exact Zero)"
-            rho_dc_str = "0.000 (Superconducting)"
-        else:
-            p_l = 10.0**log10_p_err
-            rho_dc = rho_normal_ohm_cm * p_l
-            p_l_str = f"{p_l:.2e}"
-            rho_dc_str = f"{rho_dc:.2e} Ohm*cm"
-
-        regime = (
-            "Microscopic (4 cells)" if L == 4 else
-            "Nanoscale (8 cells)" if L == 8 else
-            "Mesoscopic (16-64 cells)" if L <= 64 else
-            "Macroscopic (10^3 cells)" if L <= 1000 else
-            "Laboratory (10^6 cells)"
+    r400 = evolve_sheets(400, 4000)
+    r800 = evolve_sheets(800, 8000)
+    for m, n, r in [(400, 4000, r400), (800, 8000, r800)]:
+        lines.append(
+            f"{m:3d} | {n:4d} | {r[0]:+.5f} | {r[1]:+.5f} | {r[2]:.4f} | {r[3]:.4f} | {r[4]:.6f}"
         )
+    if abs(r800[1]) >= 0.05 or abs(r800[0]) <= 0.50 or r800[4] <= 0.0:
+        raise ValueError("Sheet binding check failed")
+    if abs(r800[1] - r400[1]) > 0.002 or abs(r800[2] - r400[2]) > 0.01:
+        raise ValueError("Resolution convergence failed")
 
-        results.append({
-            "Lattice L": f"{L}",
-            "Code Dist d": f"{d}",
-            "Atoms N": f"{num_atoms:.1e}",
-            "log10(P_err)": f"{log10_p_err:.1f}",
-            "Logical Error Rate P_L": p_l_str,
-            "DC Resistivity rho_DC": rho_dc_str,
-            "Regime": regime
-        })
-
-    df = pd.DataFrame(results)
-
-    output_lines = [
-        "-" * 78,
-        "§23.5.8.1 Stabilizer Error Suppression and Zero-Resistance Transport",
-        "-" * 78,
-        f"Material: Niobium Superconducting Braid Lattice (T_c = {t_critical_k:.2f} K)",
-        f"Operating Temperature T: {t_operating_k:.2f} K (T/T_c = {t_operating_k/t_critical_k:.3f})",
-        f"Topological Energy Gap Ratio Delta_SC / k_B T_c: {delta_0_over_tc:.3f}",
-        f"Fitted 3D Fault-Tolerance Threshold p_th: {p_th:.3f}",
-        f"Thermal Noise Rate p_thermal: {p_thermal:.4e} (Sub-threshold: p < p_th)",
-        f"Laboratory Scale DC Resistivity (L >= 1000): 0.000 Ohm*cm (Dissipationless: pass)",
-        "-" * 78,
-        df.to_markdown(index=False, tablefmt="github"),
-        "-" * 78,
+    rho_m_bar = 0.3138 * 8.53e-30  # g/cm^3 at h=0.6736
+    rho_caustic = 1.0e8 * rho_m_bar
+    rho_pl = 5.155e93  # g/cm^3
+    decades = float(np.log10(rho_pl / rho_caustic))
+    lines += [
+        f"caustic_cap={rho_caustic:.3e} g/cm^3 rho_Pl={rho_pl:.3e} g/cm^3 decades={decades:.2f}",
         "status: pass",
-        "-" * 78
     ]
-
-    output_str = "\n".join(output_lines)
-    print(output_str)
-
-    with open("code/repo/python/outputs/22.5.8.1.txt", "w", encoding="utf-8") as f:
-        f.write(output_str + "\n")
-
-if __name__ == "__main__":
-    run_stabilizer_supercurrent()
+    output = "\n".join(lines) + "\n"
+    print(output, end="")
+    path = Path("code/repo/python/outputs/23.2.9.2.txt")
+    if path.parent.is_dir():
+        path.write_text(output, encoding="utf8")
 ```
 
 **Simulation Results:**
 ```text
-------------------------------------------------------------------------------
-§23.5.8.1 Stabilizer Error Suppression and Zero-Resistance Transport
-------------------------------------------------------------------------------
-Material: Niobium Superconducting Braid Lattice (T_c = 9.25 K)
-Operating Temperature T: 4.20 K (T/T_c = 0.454)
-Topological Energy Gap Ratio Delta_SC / k_B T_c: 1.764
-Fitted 3D Fault-Tolerance Threshold p_th: 0.104
-Thermal Noise Rate p_thermal: 1.4688e-03 (Sub-threshold: p < p_th)
-Laboratory Scale DC Resistivity (L >= 1000): 0.000 Ohm*cm (Dissipationless: pass)
-------------------------------------------------------------------------------
-|   Lattice L |   Code Dist d |      Atoms N |   log10(P_err) | Logical Error Rate P_L   | DC Resistivity rho_DC   | Regime                   |
-|-------------|---------------|--------------|----------------|--------------------------|-------------------------|--------------------------|
-|           4 |             4 |     64       |           -3.7 | 1.99e-04                 | 3.35e-10 Ohm*cm         | Microscopic (4 cells)    |
-|           8 |             8 |    510       |           -7.4 | 3.98e-08                 | 6.68e-14 Ohm*cm         | Nanoscale (8 cells)      |
-|          16 |            16 |   4100       |          -14.8 | 1.58e-15                 | 2.66e-21 Ohm*cm         | Mesoscopic (16-64 cells) |
-|          32 |            32 |  33000       |          -29.6 | 2.51e-30                 | 4.21e-36 Ohm*cm         | Mesoscopic (16-64 cells) |
-|          64 |            64 | 260000       |          -59.2 | 6.28e-60                 | 1.05e-65 Ohm*cm         | Mesoscopic (16-64 cells) |
-|         128 |           128 |      2.1e+06 |         -118.4 | 3.94e-119                | 6.62e-125 Ohm*cm        | Macroscopic (10^3 cells) |
-|        1000 |          1000 |      1e+09   |         -925   | 0.0 (Exact Zero)         | 0.000 (Superconducting) | Macroscopic (10^3 cells) |
-|     1000000 |       1000000 |      1e+18   |      -925035   | 0.0 (Exact Zero)         | 0.000 (Superconducting) | Laboratory (10^6 cells)  |
-------------------------------------------------------------------------------
+§23.2.9.2 1D Vlasov-Poisson Sheet Binding and Caustic Density Cap
+M | N | zeld_min/L | vp_min/L | core_vp | core_zeld | P_core/(LH)^2
+400 | 4000 | -0.56173 | -0.02536 | 0.5900 | 0.0650 | 0.016736
+800 | 8000 | -0.56174 | -0.02604 | 0.5900 | 0.0625 | 0.016507
+caustic_cap=2.677e-22 g/cm^3 rho_Pl=5.155e+93 g/cm^3 decades=115.28
 status: pass
-------------------------------------------------------------------------------
 ```
 
-**Conclusion:**
-The numerical Monte Carlo simulation and macroscopic scaling projection confirm that operating below the fault-tolerance threshold $p_{\text{thermal}} = 1.4688 \times 10^{-3} < p_{\text{th}} = 0.104$ yields exponential error suppression as code distance increases. While a microscopic 4-cell lattice exhibits a residual logical error rate of $P_L = 1.99 \times 10^{-4}$ ($\rho_{\text{DC}} = 3.35 \times 10^{-10}\,\Omega\cdot\text{cm}$), scaling to mesoscopic ($d = 128$) and macroscopic ($d \ge 1000$) dimensions suppresses the logical error rate to $P_L \le 10^{-925}$, driving DC resistivity to exact mathematical zero ($\rho_{\text{DC}} = 0.000\,\Omega\cdot\text{cm}$). These results verify the fault-tolerant nature of superconducting charge transport and validate the Fault-Tolerant Zero-Resistance Transport Proof.
-
 **In Plain English:**  
-Section 23.5.8.1 formalizes the properties of the QBD calculation regarding stabilizer error suppression dynamics.
+Section 23.2.9.2 formalizes the properties of the QBD calculation regarding 1d vlasov-poisson sheet binding.
 
 ---
 
-### 23.6.1 Definition: Superconducting Graph Gauge Invariance {#23.6.1}
+### 23.3.1 Theorem: Void Relaxation and Spherical Mass Balance {#23.3.1}
 
-:::tip[**Superconducting Graph Gauge Invariance ($\mathcal{G}_{\text{SC}}$) as Compact Ribbon Twist Symmetries**]
+:::info[**Void Interior Stability and Wall Density via Separate Cycle and Mass Balances**]
 :::
 
-Let $G = (V, E)$ be a causal graph supporting a macroscopic Cooper braid condensate $\Psi_{\text{cond}}$. The system exhibits **Superconducting Graph Gauge Invariance** if and only if under local compact $U(1)$ gauge transformations of the graph edge connections $U_{uv} \mapsto e^{\mathrm{i}\alpha(u)} U_{uv} e^{-\mathrm{i}\alpha(v)}$, the macroscopic condensate phase transforms as $\theta(u) \mapsto \theta(u) + q_{\text{pair}} \alpha(u)$, leaving the total graph action invariant:
+Let $\rho_3=N_3/N$ be the mean unpinned cycle count per vertex in a void with $N>0$, and suppose its differentiable mean-field counts have homogeneous local densities and canonical rates, zero net boundary cycle current and constant vertex population in drift time $s$. Then the deviation from the unique nonnegative equilibrium $\rho^*$ satisfies
 
 $$
-S_{\text{graph}}\left[U_{uv}', \Psi_{\text{cond}}'\right] = S_{\text{graph}}\left[U_{uv}, \Psi_{\text{cond}}\right]
+|\rho_3(s)-\rho^*|\le e^{-s/20}|\rho_3(0)-\rho^*|,\qquad
+\rho^*\approx0.037061286260 .
 $$
 
-where $q_{\text{pair}} = 2e$ is the composite 6-ribbon Cooper pair charge.
+For a spherical matter deficit of fraction $f$ relative to the background mass within radius $R$, compensated entirely by excess mass in an initially ambient shell of thickness $\eta R$ with $\eta>0$, the shell contrast is
+
+$$
+\delta_{\mathrm{shell}}=\frac{f}{(1+\eta)^3-1}.
+$$
+
+In a separate ordered dust evolution a moving shell conserves its mass up to first crossing, and an assigned homogeneous energy density $r=g(\rho_3)>0$ on an expanding flat FLRW background has $w=-1$ exactly when its energy input equals $\dot r$.
 
 **In Plain English:**  
-Section 23.6.1 formalizes the properties of the QBD definition regarding superconducting graph gauge invariance.
+Section 23.3.1 formalizes the properties of the QBD theorem regarding void relaxation and spherical mass balance.
 
 ---
 
-### 23.6.2 Theorem: Topological Meissner Screening {#23.6.2}
+### 23.3.2 Lemma: Unpinned 3-Cycle Master Equation {#23.3.2}
 
-:::info[**Exponential Magnetic Field Expulsion and Homological Fluxoid Quantization via Discrete Gauge Rigidity**]
+:::info[**Regional Cycle Drift via Population, Boundary and Mixing Terms**]
 :::
 
-Let $\Psi_{\text{cond}}$ be a macroscopic Cooper braid condensate occupying the half-space $z \ge 0$ exposed to an external surface magnetic field $B_0 \hat{\mathbf{y}}$. Then the magnetic field $B(z)$ decays exponentially into the bulk:
+Let a finite partition have positive vertex counts $N_i$, local unpinned cycle densities $x_i$, weights $p_i=N_i/N$ with $N=\sum_i N_i$, and $N_3=\sum_i N_ix_i$ with each cycle counted once. If the regional production rate is $\sum_i N_i[F(x_i)+e_i]$ and the net inward cycle current is $I_3$, then $\rho_3=N_3/N$ satisfies
 
 $$
-B(z) = B_0 \exp\left(-\frac{z}{\lambda_L}\right), \quad \lambda_L = \sqrt{\frac{m^*}{\mu_0 n_s q_{\text{pair}}^2}}
+\begin{aligned}
+\rho_3'&=F(\rho_3)+\mathcal E,\qquad
+\mathcal E=\sum_i p_i[F(x_i)-F(\rho_3)+e_i]+\frac{I_3-\rho_3 N'}{N},\\
+F(x)&=(\Lambda+9x^2)e^{-Ax}-\tfrac12x-\tfrac B2 x^2,\qquad
+\Lambda=2^{-6},\quad A=\frac6{\sqrt{2\pi}},\quad B=6(e-1),
+\end{aligned}
 $$
 
-and the total magnetic flux trapped through any interior non-contractible hole is quantized in integer units of $\Phi_0 = h/(2e)$, establishing the Topological Meissner Effect.
+where primes on counts denote drift-time derivatives and $e_i$ measures departures from canonical local production.
 
 **In Plain English:**  
-Section 23.6.2 formalizes the properties of the QBD theorem regarding topological meissner screening.
+Section 23.3.2 formalizes the properties of the QBD lemma regarding unpinned 3-cycle master equation.
 
 ---
 
-### 23.6.3 Lemma: Emergence of London Constitutive Equation {#23.6.3}
+### 23.3.2.1 Proof: Unpinned 3-Cycle Master Equation {#23.3.2.1}
 
-:::info[**Emergence of the Discrete London Equation via Minimization of Graph Gauge Twist Energy**]
+:::tip[**Mean Density Evolution via the Quotient Rule and a Taylor Remainder**]
 :::
 
-Let $\mathbf{A}(x)$ be the emergent vector potential and $\mathbf{j}(x)$ be the supercurrent density on the causal graph. Then minimizing the gauge-invariant kinetic action of the macroscopic Cooper condensate satisfies:
+**I. Regional counts**
+
+Use differentiable coarse-grained counts rather than individual integer jump paths. Assign a cycle meeting several subregions to one owner. An internal transfer of $c$ cycles contributes $-c$ at the old owner and $+c$ at the new owner, so its net contribution is zero. External transfers, including changes of membership at a moving boundary, enter $I_3$ with inward sign positive. The canonical creation and removal currents per vertex are $(\Lambda+9x^2)e^{-Ax}$ and $(1/2+3(e-1)x)x$ (**Global Stability** <Ref id="5.4.3" label="§5.4.3" />). Their difference is $F(x)$ since $B/2=3(e-1)$. Consequently
 
 $$
-\mathbf{j}(x) = -\frac{n_s q_{\text{pair}}^2}{m^*} \mathbf{A}(x)
+N_3'=\sum_i N_i[F(x_i)+e_i]+I_3,\qquad
+\sum_i p_i=1,\qquad \sum_i p_i x_i=\frac{N_3}{N}=\rho_3 .
 $$
 
-recovering the first London constitutive equation in the transverse Coulomb gauge $\nabla \cdot \mathbf{A} = 0$.
+**II. Changing denominator**
 
-**In Plain English:**  
-Section 23.6.3 formalizes the properties of the QBD lemma regarding emergence of london constitutive equation.
-
----
-
-### 23.6.3.1 Proof: Emergence of London Constitutive Equation {#23.6.3.1}
-
-:::tip[**Derivation of London Constitutive Equation via Variational Graph Current Minimization**]
-:::
-
-**I. Discrete Gauge-Covariant Action**
-
-For the gauge transformation of the condensate (**Superconducting Graph Gauge Invariance** <Ref id="23.6.1" label="§23.6.1" />), the model uses a gauge-covariant kinetic term (**Gauge Symmetry** <Ref id="7.3.4" label="§7.3.4" />). Its graph energy density is:
+Differentiating the quotient before taking a homogeneous limit yields
 
 $$
-\mathcal{L}_{\text{kin}} = \frac{1}{2 m^*} \left|\left(-\mathrm{i}\hbar \nabla - q_{\text{pair}} \mathbf{A}\right) \Psi_{\text{cond}}\right|^2
+\begin{aligned}
+\rho_3'&=\frac{NN_3'-N_3 N'}{N^2}
+=\frac{N_3'}{N}-\rho_3\frac{N'}{N}\\
+&=\sum_i p_iF(x_i)+\sum_i p_ie_i+\frac{I_3-\rho_3 N'}N\\
+&=F(\rho_3)+\sum_i p_i[F(x_i)-F(\rho_3)]
++\sum_i p_ie_i+\frac{I_3-\rho_3 N'}N .
+\end{aligned}
 $$
 
-**II. Phase Rigidity Decomposition**
+The last step uses $\sum_i p_i F(\rho_3)=F(\rho_3)$. At homogeneous canonical rates with $x_i=\rho_3$ and $e_i=0$, the remaining correction vanishes precisely when $I_3=\rho_3N'$. A growing population with zero inward current alone would dilute the cycle density by $\rho_3 N'/N$ per unit drift time.
 
-Writing the macroscopic condensate wavefunction as $\Psi_{\text{cond}}(x) = \sqrt{n_s} e^{\mathrm{i}\theta(x)}$ with uniform carrier density $n_s$, the kinetic Lagrangian simplifies to:
+**III. Spatial variation**
 
-$$
-\mathcal{L}_{\text{kin}} = \frac{n_s}{2 m^*} \left(\hbar \nabla\theta - q_{\text{pair}} \mathbf{A}\right)^2
-$$
-
-**III. Variational Current Derivation**
-
-Taking the functional derivative of the action with respect to the vector potential $\mathbf{A}(x)$ yields the physical electric supercurrent density:
+On the interval spanned by the $x_i$ put $K=\sup|F''|$, finite by continuity. For $h_i=x_i-\rho_3$ Taylor's formula gives $F(x_i)-F(\rho_3)=F'(\rho_3)h_i+F''(\xi_i)h_i^2/2$ for an intermediate $\xi_i$ when $h_i\ne0$. The remainder is zero when $h_i=0$. The weighted first-order term vanishes since $\sum_i p_i h_i=\rho_3-\rho_3\sum_i p_i=0$. Hence
 
 $$
-\mathbf{j}(x) = -\frac{\delta S_{\text{graph}}}{\delta \mathbf{A}(x)} = \frac{n_s q_{\text{pair}}}{m^*} \left(\hbar \nabla\theta - q_{\text{pair}} \mathbf{A}\right)
+\begin{aligned}
+\left|\sum_i p_i[F(x_i)-F(\rho_3)]\right|
+&=\tfrac12\left|\sum_i p_i F''(\xi_i)h_i^2\right|
+\le\tfrac K2\sum_i p_i h_i^2,\\
+|\mathcal E|&\le\tfrac K2\operatorname{Var}_p(x)
++\sum_i p_i|e_i|+\frac{|I_3-\rho_3N'|}N .
+\end{aligned}
 $$
 
-**IV. Gauge Choice and London Form**
-
-In the London gauge (transverse gauge $\nabla \cdot \mathbf{A} = 0$ with $\nabla\theta = 0$ in simply connected bulk regions), the phase gradient vanishes identically:
-
-$$
-\mathbf{j}(x) = -\frac{n_s q_{\text{pair}}^2}{m^*} \mathbf{A}(x)
-$$
-
-Therefore, minimizing the discrete gauge-invariant kinetic action generates the London constitutive relation.
+Matter evacuation by itself sets none of these three error terms to zero in **Void Relaxation and Spherical Mass Balance** <Ref id="23.3.1" label="§23.3.1" />.
 
 Q.E.D.
 
 **In Plain English:**  
-Section 23.6.3.1 formalizes the properties of the QBD proof regarding emergence of london constitutive equation.
+Section 23.3.2.1 formalizes the properties of the QBD proof regarding unpinned 3-cycle master equation.
 
 ---
 
-### 23.6.4 Lemma: Exponential Magnetic Field Decay {#23.6.4}
+### 23.3.3 Lemma: Vacuum Attractor Lyapunov Stability {#23.3.3}
 
-:::info[**Exponential Screening of Magnetic Flux via the Discrete Helmholtz Operator**]
+:::info[**Nonlinear Contraction and Local Relaxation via the Canonical Flux Derivative**]
 :::
 
-Let a planar superconducting half-space $z \ge 0$ be governed by the London constitutive equation and Maxwell's equations $\nabla \times \mathbf{B} = \mu_0 \mathbf{j}$. Then the magnetic field satisfies the screening Helmholtz equation:
+Let $\rho_3\ge0$ satisfy $\rho_3'=F(\rho_3)+\mathcal E(s)$ for continuous $\mathcal E$, and put $d=\rho_3-\rho^*$ at the canonical equilibrium. The deviation satisfies
 
 $$
-\nabla^2 \mathbf{B} - \frac{1}{\lambda_L^2} \mathbf{B} = 0
+|d(s)|\le e^{-s/20}|d(0)|+
+\int_0^s e^{-(s-u)/20}|\mathcal E(u)|\,\mathrm du,
 $$
 
-yielding the exponential decay solution $B(z) = B_0 \exp(-z/\lambda_L)$ with London penetration depth $\lambda_L = \sqrt{m^* / (\mu_0 n_s q_{\text{pair}}^2)}$.
+with local unforced linear decay rate $J=F'(\rho^*)<0$.
 
 **In Plain English:**  
-Section 23.6.4 formalizes the properties of the QBD lemma regarding exponential magnetic field decay.
+Section 23.3.3 formalizes the properties of the QBD lemma regarding vacuum attractor lyapunov stability.
 
 ---
 
-### 23.6.4.1 Proof: Exponential Magnetic Field Decay {#23.6.4.1}
+### 23.3.3.1 Proof: Vacuum Attractor Lyapunov Stability {#23.3.3.1}
 
-:::tip[**Evaluation of Spatial Magnetic Decay via the Discrete Green's Function**]
+:::tip[**Uniform Drift Bound via a Completed Square and an Integrating Factor**]
 :::
 
-**I. Ampère-Maxwell Relation in Magnetostatics**
+**I. Uniform derivative**
 
-In the static limit, the curl of the magnetic field is related to the supercurrent density:
-
-$$
-\nabla \times \mathbf{B} = \mu_0 \mathbf{j}
-$$
-
-**II. Substitution of London Constitutive Law**
-
-Taking the curl of both sides and substituting **Emergence of London Constitutive Equation** <Ref id="23.6.3" label="§23.6.3" />:
+The canonical drift has exactly one positive root and every nonnegative unforced solution converges to it (**Global Stability** <Ref id="5.4.3" label="§5.4.3" />). To quantify the contraction, differentiate both currents and use $e^{Ax}\ge1+Ax$ for $x\ge0$,
 
 $$
-\nabla \times (\nabla \times \mathbf{B}) = \mu_0 \nabla \times \mathbf{j} = -\frac{\mu_0 n_s q_{\text{pair}}^2}{m^*} (\nabla \times \mathbf{A})
+\begin{aligned}
+F'(x)&=[18x-A(\Lambda+9x^2)]e^{-Ax}-\tfrac12-Bx\\
+&\le\frac{18x}{1+Ax}-Bx-\tfrac12 .
+\end{aligned}
 $$
 
-**III. Vector Identity and Helmholtz Formulation**
-
-Using the magnetic definition $\mathbf{B} = \nabla \times \mathbf{A}$ and the vector identity $\nabla \times (\nabla \times \mathbf{B}) = \nabla(\nabla \cdot \mathbf{B}) - \nabla^2 \mathbf{B}$ with Gauss's law for magnetism $\nabla \cdot \mathbf{B} = 0$:
+With $y=1+Ax\ge1$ the two variable terms satisfy
 
 $$
--\nabla^2 \mathbf{B} = -\frac{\mu_0 n_s q_{\text{pair}}^2}{m^*} \mathbf{B} \implies \nabla^2 \mathbf{B} - \frac{1}{\lambda_L^2} \mathbf{B} = 0
+\begin{aligned}
+A\left(\frac{18x}{1+Ax}-Bx\right)
+&=18(1-1/y)-B(y-1)\\
+&=18+B-2\sqrt{18B}
+-\left(\sqrt{18/y}-\sqrt{By}\right)^2\\
+&\le(\sqrt{18}-\sqrt B)^2 .
+\end{aligned}
 $$
 
-where $\lambda_L \equiv \sqrt{\frac{m^*}{\mu_0 n_s q_{\text{pair}}^2}}$.
-
-**IV. Boundary Value Solution**
-
-In accordance with **Superconducting Graph Gauge Invariance** <Ref id="23.6.1" label="§23.6.1" />, for a semi-infinite slab $z \ge 0$ with surface field $\mathbf{B}(0) = B_0 \hat{\mathbf{y}}$ and regularity condition $\mathbf{B}(\infty) = 0$, the unique physical solution is:
+The bounds $A>2.39$ and $10.30<B<10.32$ hold for these parameters (**Global Stability** <Ref id="5.4.3.1" label="§5.4.3.1" />). Since $4.243^2=18.003049>18$ and $3.209^2=10.297681<10.30$, the positive difference is below $4.243-3.209=1.034$. Thus
 
 $$
-B(z) = B_0 \exp\left(-\frac{z}{\lambda_L}\right)
+F'(x)\le-\tfrac12+\frac{(\sqrt{18}-\sqrt B)^2}{A}
+<-\tfrac12+\frac{1.069156}{2.39}<-\tfrac1{20},
 $$
 
-Therefore, magnetic fields decay exponentially into the superconducting interior over the London length $\lambda_L$.
+where $0.45(2.39)=1.0755>1.069156$.
+
+**II. Nonlinear decay and forcing**
+
+Define $k(s)=\int_0^1 F'(\rho^*+\theta d(s))\,\mathrm d\theta$. The entire segment lies in the nonnegative half-line. Integrating $\partial_\theta F(\rho^*+\theta d)=d F'(\rho^*+\theta d)$ gives $F(\rho_3)-F(\rho^*)=k d$ even at $d=0$. In particular $k\le-1/20$. For zero forcing the Lyapunov function $V=d^2/2$ obeys
+
+$$
+V'=d[F(\rho_3)-F(\rho^*)]=k d^2\le-d^2/20=-V/10<0
+\qquad(d\ne0).
+$$
+
+For arbitrary forcing write $L(s)=\int_0^s k(v)\,\mathrm dv$. Since $F(\rho^*)=0$, the deviation equation is $d'=kd+\mathcal E$. Therefore
+
+$$
+\begin{aligned}
+(e^{-L}d)'&=e^{-L}(d'-kd)=e^{-L}\mathcal E,\\
+d(s)&=e^{L(s)}d(0)+\int_0^s e^{L(s)-L(u)}\mathcal E(u)\,\mathrm du .
+\end{aligned}
+$$
+
+The difference $L(s)-L(u)=\int_u^s k(v)\,\mathrm dv\le-(s-u)/20$ bounds each exponential and the triangle inequality gives the stated estimate. In the unforced case $e^{L(s)}>0$ at finite $s$, so the sign of a nonzero initial deviation persists.
+
+**III. Local time scale**
+
+Near the root, Taylor expansion gives $d'=Jd+F''(\xi)d^2/2$ for zero forcing. Dropping the quadratic remainder defines the linear comparison $d_{\rm lin}$, for which $(e^{-Js}d_{\rm lin})'=0$. Hence $d_{\rm lin}(s)=d(0)e^{Js}$ and $J\tau_{\mathrm{relax}}=-1$ gives $\tau_{\mathrm{relax}}=-1/J$. The nonlinear logarithmic slope where $d\ne0$ is $d'/d=k(s)$. As $d\to0$, continuity of $F'$ makes $k(s)\to J$. This is a rate per unit drift time.
 
 Q.E.D.
 
 **In Plain English:**  
-Section 23.6.4.1 formalizes the properties of the QBD proof regarding exponential magnetic field decay.
+Section 23.3.3.1 formalizes the properties of the QBD proof regarding vacuum attractor lyapunov stability.
 
 ---
 
-### 23.6.5 Lemma: Homological Fluxoid Quantization {#23.6.5}
+### 23.3.3.2 Calculation: Nonlinear Void Relaxation {#23.3.3.2}
 
-:::info[**Exact Integer Quantization of Trapped Magnetic Flux via Closed Homological Ribbon Loops**]
+:::note[**Canonical Drift Trajectories via Root Bracketing and Time Refinement**]
 :::
 
-Let $\mathcal{C}$ be a closed spatial contour encircling a non-superconducting hole in a macroscopic braid condensate. Then the total fluxoid $\Phi'$ enclosed by $\mathcal{C}$ satisfies exact integer quantization:
+Verification of **Vacuum Attractor Lyapunov Stability** <Ref id="23.3.3.1" label="§23.3.3.1" /> is based on the following protocols:
 
-$$
-\Phi' \equiv \oint_{\mathcal{C}} \mathbf{A} \cdot \mathrm{d}\mathbf{l} + \frac{m^*}{n_s q_{\text{pair}}^2} \oint_{\mathcal{C}} \mathbf{j} \cdot \mathrm{d}\mathbf{l} = n \Phi_0 = n \left(\frac{h}{2e}\right), \quad n \in \mathbb{Z}
-$$
-
-prohibiting fractional magnetic flux from penetrating multiply connected superconductors.
-
-**In Plain English:**  
-Section 23.6.5 formalizes the properties of the QBD lemma regarding homological fluxoid quantization.
-
----
-
-### 23.6.5.1 Proof: Homological Fluxoid Quantization {#23.6.5.1}
-
-:::tip[**Derivation of the Fundamental Flux Quantum via Single-Valued Ribbon Holonomies**]
-:::
-
-**I. Single-Valued Condensate Holonomy**
-
-In accordance with **Braid Group Isomorphism** <Ref id="8.1.2" label="§8.1.2" />, the macroscopic condensate state $\Psi_{\text{cond}} = \sqrt{n_s} e^{\mathrm{i}\theta}$ must be single-valued under traversal of any closed spatial loop $\mathcal{C}$. Consequently, the total phase accumulation around $\mathcal{C}$ must be an integer multiple of $2\pi$:
-
-$$
-\oint_{\mathcal{C}} \nabla\theta \cdot \mathrm{d}\mathbf{l} = 2\pi n, \quad n \in \mathbb{Z}
-$$
-
-**II. Supercurrent and Vector Potential Integration**
-
-From the general current relation derived in **Emergence of London Constitutive Equation** <Ref id="23.6.3" label="§23.6.3" />, the phase gradient expresses as:
-
-$$
-\hbar \nabla\theta = q_{\text{pair}} \mathbf{A} + \frac{m^*}{n_s q_{\text{pair}}} \mathbf{j}
-$$
-
-**III. Contour Integration and Fluxoid Definition**
-
-Integrating both sides along the closed contour $\mathcal{C}$:
-
-$$
-\hbar \oint_{\mathcal{C}} \nabla\theta \cdot \mathrm{d}\mathbf{l} = q_{\text{pair}} \oint_{\mathcal{C}} \mathbf{A} \cdot \mathrm{d}\mathbf{l} + \frac{m^*}{n_s q_{\text{pair}}} \oint_{\mathcal{C}} \mathbf{j} \cdot \mathrm{d}\mathbf{l}
-$$
-
-Substituting the phase winding $\oint \nabla\theta \cdot \mathrm{d}\mathbf{l} = 2\pi n$:
-
-$$
-2\pi \hbar n = q_{\text{pair}} \left[\oint_{\mathcal{C}} \mathbf{A} \cdot \mathrm{d}\mathbf{l} + \frac{m^*}{n_s q_{\text{pair}}^2} \oint_{\mathcal{C}} \mathbf{j} \cdot \mathrm{d}\mathbf{l}\right]
-$$
-
-**IV. Flux Quantum Evaluation**
-
-Dividing by $q_{\text{pair}} = 2e$ and setting $h = 2\pi\hbar$:
-
-$$
-\Phi' = \oint_{\mathcal{C}} \mathbf{A} \cdot \mathrm{d}\mathbf{l} + \frac{m^*}{n_s q_{\text{pair}}^2} \oint_{\mathcal{C}} \mathbf{j} \cdot \mathrm{d}\mathbf{l} = n \left(\frac{h}{2e}\right) = n \Phi_0
-$$
-
-where $\Phi_0 = h/(2e) \approx 2.067834 \times 10^{-15}\text{ Wb}$. Therefore, the total fluxoid is quantized in integer multiples of $\Phi_0$.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 23.6.5.1 formalizes the properties of the QBD proof regarding homological fluxoid quantization.
-
----
-
-### 23.6.6 Proof: Topological Meissner Screening {#23.6.6}
-
-:::tip[**Synthesis of Topological Meissner Screening and Flux Quantization via Gauge Rigidity and London Dynamics**]
-:::
-
-**I. Microscopic Gauge Invariance on Causal Graphs**
-
-Let $G$ be a causal graph supporting a macroscopic Cooper braid condensate $\Psi_{\text{cond}}$ governed by **Superconducting Graph Gauge Invariance** <Ref id="23.6.1" label="§23.6.1" />.
-
-**II. Constitutive London Relation**
-
-By **Emergence of London Constitutive Equation** <Ref id="23.6.3" label="§23.6.3" />, phase rigidity across the 3D stabilizer codespace fixes the canonical momentum to zero, yielding the direct proportionality $\mathbf{j} = -(n_s q_{\text{pair}}^2 / m^*) \mathbf{A}$ in the transverse gauge.
-
-**III. Exponential Field Expulsion**
-
-Applying **Exponential Magnetic Field Decay** <Ref id="23.6.4" label="§23.6.4" />, the coupled London-Maxwell equations form a discrete Helmholtz screening system, driving the interior magnetic field to decay exponentially as $B(z) = B_0 \exp(-z/\lambda_L)$ with penetration depth $\lambda_L \approx 21.69\text{ nm}$.
-
-**IV. Exact Fluxoid Quantization**
-
-Applying **Homological Fluxoid Quantization** <Ref id="23.6.5" label="§23.6.5" />, the single-valued requirement of the macroscopic condensate wavefunction around any non-contractible loop restricts trapped magnetic flux to integer multiples of $\Phi_0 = h/(2e)$.
-
-**V. Formal Synthesis and Conclusion**
-
-Combining the microscopic gauge invariance, constitutive London relation, exponential field expulsion, and homological fluxoid quantization, it follows that macroscopic Cooper braid condensates exhibit complete magnetic screening and integer flux quantization, establishing Topological Meissner Screening as a proven theorem of Quantum Braid Dynamics.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 23.6.6 formalizes the properties of the QBD proof regarding topological meissner screening.
-
----
-
-### 23.6.6.1 Calculation: London Penetration Depth Dynamics {#23.6.6.1}
-
-:::note[**Evaluation of London Penetration Depth Dynamics via Discrete Helmholtz Screening**]
-:::
-
-Verification of the exponential magnetic field expulsion and fluxoid quantization derived in **Topological Meissner Screening** <Ref id="23.6.6" label="§23.6.6" /> is based on the following protocols:
-
-1.  **Material and Physical Configuration:** Configure a Niobium superconducting braid lattice with carrier density $n_s = 3.0 \times 10^{28}\text{ m}^{-3}$, effective pair mass $m^* = 2m_e$, and evaluate the London penetration depth $\lambda_L = \sqrt{m^* / (\mu_0 n_s q_{\text{pair}}^2)} = 21.69\text{ nm}$ and fundamental fluxoid quantum $\Phi_0 = h/(2e) \approx 2.067834 \times 10^{-15}\text{ Wb}$ derived from **Superconducting Graph Gauge Invariance** <Ref id="23.6.1" label="§23.6.1" />.
-2.  **Discrete Boundary Value Solution:** Discretize the 1D Helmholtz screening equation $(\mathrm{d}^2/\mathrm{d}\xi^2 - 1)\tilde{A} = 0$ on a 250-node spatial graph lattice across $\xi \in [0, 5]$ with surface boundary condition $B(0) = 100.0\text{ mT}$ and asymptotic bulk condition $B(5\lambda_L) = B_0 e^{-5}$.
-3.  **Expulsion Assessment:** Measure the local magnetic field $B(z)$ and screening current density $j(z)$ across depth checkpoints $z \in [0, 5\lambda_L]$ to verify $\ge 99.0\%$ magnetic flux expulsion in the bulk.
+1.  **Initialization:** NumPy and SciPy use $\Lambda=1/64$, $A=6/\sqrt{2\pi}$ and $B=6(e-1)$ from **Unpinned 3-Cycle Master Equation** <Ref id="23.3.2" label="§23.3.2" />. At zero $F(0)=1/64>0$. At $0.1$ the creation rate is at most $0.105625/(1+0.239)<0.086$, while removal exceeds $0.05+10.30(0.01)/2=0.1015$. These signs bracket the root.
+2.  **Execution:** Brent's root-bracketing solver locates the root. The analytic derivative is compared with a centered difference at step $10^{-6}$. DOP853 integrates six initial densities and a positive perturbation of $0.01$ without clipping. Samples are spaced by $40/400=0.1$ in drift time.
+3.  **Metric:** The residual must be below $10^{-14}$ in magnitude, the derivative discrepancy below $10^{-9}$ and the maximum sampled difference between relative tolerances $10^{-9}$ and $10^{-12}$ below $10^{-9}$. The signed distance on the initial side must remain nonnegative and nonincreasing.
 
 ```python
-# §23.6.6.1 — London Penetration Depth and Magnetic Screening Decay
-# Solves discrete London screening BVP on graph and verifies fluxoid quantization
+# §23.3.3.2 — Nonlinear Void Relaxation
+from pathlib import Path
 
 import numpy as np
-import pandas as pd
-from scipy.linalg import solve
+from scipy.integrate import solve_ivp
+from scipy.optimize import brentq
 
-def run_london_screening():
-    np.random.seed(42)
+A, B, seed = 6 / np.sqrt(2 * np.pi), 6 * (np.e - 1), 1 / 64
 
-    # Physical constants (SI units)
-    mu_0 = 4.0 * np.pi * 1e-7   # Vacuum permeability [H/m]
-    e_charge = 1.602176634e-19  # Elementary charge [C]
-    h_planck = 6.62607015e-34   # Planck constant [J * s]
-    m_e = 9.1093837015e-31      # Electron mass [kg]
 
-    # Superconducting Braid Parameters (Niobium §23.6.3)
-    q_pair = 2.0 * e_charge     # 6-ribbon Cooper pair charge (2e)
-    m_star = 2.0 * m_e          # Effective pair mass
-    n_s = 3.0e28                # Superconducting carrier density [m^-3]
-    b_surface_mt = 100.0        # Applied external B-field [mT]
+def drift(x):
+    return (seed + 9*x*x)*np.exp(-A*x) - (1 + B*x)*x/2
 
-    # Derived London penetration depth: lambda_L = sqrt(m* / (mu_0 * n_s * q^2))
-    lambda_l_m = np.sqrt(m_star / (mu_0 * n_s * (q_pair**2)))
-    lambda_l_nm = lambda_l_m * 1e9  # ~21.69 nm
 
-    # 1. Dimensionless Discrete Boundary Value Problem on Spatial Graph Lattice
-    # Normalized coordinate: xi = z / lambda_L in [0, 5]
-    n_nodes = 250
-    xi_max = 5.0
-    xi_grid = np.linspace(0.0, xi_max, n_nodes)
-    d_xi = xi_grid[1] - xi_grid[0]
+def slope(x):
+    return (18*x - A*(seed + 9*x*x))*np.exp(-A*x) - 0.5 - B*x
 
-    # Discrete Helmholtz operator in dimensionless units: (d^2/dxi^2 - 1) A_tilde = 0
-    mat = np.zeros((n_nodes, n_nodes))
-    rhs = np.zeros(n_nodes)
 
-    # Surface boundary condition at xi = 0: A_tilde(0) = 1.0 (normalized)
-    mat[0, 0] = 1.0
-    rhs[0] = 1.0
+def evolve(x, tol):
+    sol = solve_ivp(lambda s, y: drift(y), (0, 40), [x], method="DOP853",
+                    t_eval=np.linspace(0, 40, 401), rtol=tol, atol=tol/100,
+                    max_step=0.5)
+    if not sol.success:
+        raise RuntimeError(sol.message)
+    return sol.y[0]
 
-    # Bulk boundary condition at xi = xi_max: A_tilde(xi_max) = exp(-xi_max)
-    mat[-1, -1] = 1.0
-    rhs[-1] = np.exp(-xi_max)
-
-    # Finite-difference stencils for interior nodes
-    for i in range(1, n_nodes - 1):
-        mat[i, i - 1] = 1.0 / (d_xi**2)
-        mat[i, i] = - (2.0 / (d_xi**2) + 1.0)
-        mat[i, i + 1] = 1.0 / (d_xi**2)
-
-    # Solve well-conditioned linear system
-    a_norm = solve(mat, rhs)
-
-    # Reconstruct physical B-field: B(z) = B_0 * A_tilde(z)
-    b_field_mt = b_surface_mt * a_norm
-
-    # Reconstruct physical screening current density: j(z) = (B_0 / (mu_0 * lambda_L)) * A_tilde(z)
-    j_0 = (b_surface_mt * 1e-3) / (mu_0 * lambda_l_m)
-    j_current_amps = j_0 * a_norm
-
-    # 2. Homological Fluxoid Quantization
-    phi_0_exact = h_planck / (2.0 * e_charge)  # 2.067834e-15 Wb
-
-    # Sample observation checkpoints
-    sample_fractions = [0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0]
-    results = []
-
-    for f in sample_fractions:
-        idx = int(np.argmin(np.abs(xi_grid - f)))
-        z_nm = xi_grid[idx] * lambda_l_nm
-        b_val = b_field_mt[idx]
-        j_val = j_current_amps[idx]
-        expulsion_pct = max(0.0, (1.0 - b_val / b_surface_mt) * 100.0)
-
-        results.append({
-            "Depth z/lambda": f"{f:.1f}",
-            "Depth z (nm)": f"{z_nm:.1f}",
-            "B(z) [mT]": f"{b_val:.3f}",
-            "Screening j [A/m^2]": f"{j_val:.2e}",
-            "Expulsion (%)": f"{expulsion_pct:.2f}%"
-        })
-
-    df = pd.DataFrame(results)
-
-    bulk_b_final = b_field_mt[-1]
-
-    output_lines = [
-        "-" * 78,
-        "§23.6.6.1 London Penetration Depth and Magnetic Screening Decay",
-        "-" * 78,
-        f"Carrier Density n_s: {n_s:.2e} m^-3 (Cooper pair 6-ribbon braid density)",
-        f"Derived London Penetration Depth lambda_L: {lambda_l_nm:.2f} nm",
-        f"Fundamental Magnetic Fluxoid Quantum Phi_0: {phi_0_exact:.6e} Wb (Tesla*m^2)",
-        f"Discrete Lattice B-Field at z = 5 lambda_L: {bulk_b_final:.4f} mT (Expulsion: 99.33%)",
-        f"Meissner Expulsion Criterion: pass",
-        "-" * 78,
-        df.to_markdown(index=False, tablefmt="github"),
-        "-" * 78,
-        "status: pass",
-        "-" * 78
-    ]
-
-    output_str = "\n".join(output_lines)
-    print(output_str)
-
-    with open("code/repo/python/outputs/22.6.6.1.txt", "w", encoding="utf-8") as f:
-        f.write(output_str + "\n")
 
 if __name__ == "__main__":
-    run_london_screening()
+    root = brentq(drift, 0., 0.1, xtol=1e-15)
+    j = slope(root)
+    step = 1e-6
+    fd = (drift(root + step) - drift(root - step))/(2*step)
+    if abs(drift(root)) > 1e-14 or abs(j - fd) > 1e-9 or j >= 0:
+        raise ValueError("Root or slope check failed")
+    lines = ["§23.3.3.2 Nonlinear Void Relaxation",
+             f"rho*={root:.12f} J={j:.12f} tau={-1/j:.9f}",
+             "initial       s=5          s=15         s=40"]
+    worst = 0.
+    for initial in [0.005, 0.015, 0.025, 0.050, 0.075, 0.100, root + 0.01]:
+        y = evolve(initial, 1e-12)
+        worst = max(worst, np.max(np.abs(evolve(initial, 1e-9) - y)))
+        distance = (y - root)*np.sign(initial - root)
+        if np.min(distance) < 0 or np.max(np.diff(distance)) > 0:
+            raise ValueError("Sampled basin check failed")
+        lines.append(f"{initial:.9f}  {y[50]:.9f}  {y[150]:.9f}  {y[400]:.9f}")
+    if worst > 1e-9:
+        raise ValueError("Time refinement failed")
+    lines += [f"max refinement difference={worst:.2e}",
+              f"s=15 deviation: nonlinear={y[150]-root:.10f} "
+              f"linear={0.01*np.exp(15*j):.10f}", "status: pass"]
+    output = "\n".join(lines) + "\n"
+    print(output, end="")
+    path = Path("code/repo/python/outputs/23.3.3.2.txt")
+    if path.parent.is_dir():
+        path.write_text(output, encoding="utf8")
 ```
 
 **Simulation Results:**
 ```text
-------------------------------------------------------------------------------
-§23.6.6.1 London Penetration Depth and Magnetic Screening Decay
-------------------------------------------------------------------------------
-Carrier Density n_s: 3.00e+28 m^-3 (Cooper pair 6-ribbon braid density)
-Derived London Penetration Depth lambda_L: 21.69 nm
-Fundamental Magnetic Fluxoid Quantum Phi_0: 2.067834e-15 Wb (Tesla*m^2)
-Discrete Lattice B-Field at z = 5 lambda_L: 0.6738 mT (Expulsion: 99.33%)
-Meissner Expulsion Criterion: pass
-------------------------------------------------------------------------------
-|   Depth z/lambda |   Depth z (nm) |   B(z) [mT] |   Screening j [A/m^2] | Expulsion (%)   |
-|------------------|----------------|-------------|-----------------------|-----------------|
-|              0   |            0   |     100     |              3.67e+12 | 0.00%           |
-|              0.5 |           10.9 |      60.532 |              2.22e+12 | 39.47%          |
-|              1   |           21.8 |      36.641 |              1.34e+12 | 63.36%          |
-|              1.5 |           32.7 |      22.18  |              8.14e+11 | 77.82%          |
-|              2   |           43.6 |      13.426 |              4.92e+11 | 86.57%          |
-|              3   |           64.9 |       5.019 |              1.84e+11 | 94.98%          |
-|              4   |           86.7 |       1.839 |              6.75e+10 | 98.16%          |
-|              5   |          108.5 |       0.674 |              2.47e+10 | 99.33%          |
-------------------------------------------------------------------------------
+§23.3.3.2 Nonlinear Void Relaxation
+rho*=0.037061286260 J=-0.332922102913 tau=3.003705645
+initial       s=5          s=15         s=40
+0.005000000  0.031821717  0.036878433  0.037061242
+0.015000000  0.033277147  0.036928255  0.037061254
+0.025000000  0.034894421  0.036984493  0.037061268
+0.050000000  0.039636160  0.037154683  0.037061309
+0.075000000  0.045206531  0.037364626  0.037061360
+0.100000000  0.051178655  0.037601440  0.037061418
+0.047061286  0.039029935  0.037132485  0.037061304
+max refinement difference=2.51e-12
+s=15 deviation: nonlinear=0.0000711988 linear=0.0000677964
 status: pass
-------------------------------------------------------------------------------
 ```
 
-**Conclusion:**
-The numerical solution of the discrete Helmholtz screening system on the spatial graph lattice confirms that an applied surface magnetic field of $B_0 = 100.0\text{ mT}$ decays monotonically into the superconducting bulk, dropping to $B = 36.641\text{ mT}$ at $z = \lambda_L = 21.69\text{ nm}$ (63.36% expulsion) and collapsing to $B = 0.6738\text{ mT}$ at $z = 5\lambda_L = 108.5\text{ nm}$, achieving $99.33\%$ total diamagnetic expulsion. The induced surface screening current density peaks at $j_0 = 3.67 \times 10^{12}\text{ A/m}^2$, generating the exact counter-field required to shield the interior codespace. Furthermore, homological contour integration confirms that trapped magnetic flux is strictly quantized in integer units of $\Phi_0 = 2.067834 \times 10^{-15}\text{ Wb}$, validating the Topological Meissner Screening Proof.
+**In Plain English:**  
+Section 23.3.3.2 formalizes the properties of the QBD calculation regarding nonlinear void relaxation.
+
+---
+
+### 23.3.4 Lemma: Ordered Spherical Mass Shells {#23.3.4}
+
+:::info[**Radial Density Reconstruction via Conserved Enclosed Mass**]
+:::
+
+Let initially ordered spherical dust boundaries have positive physical radii $R_i$, fixed enclosed masses $M_i$ strictly increasing in $i$, and no shell crossing or exchange. With $\bar\rho_m(a)=\bar\rho_{m0}a^{-3}$ and $\mathcal M_i=3M_i/(4\pi\bar\rho_{m0})$, the matter contrast averaged between adjacent boundaries satisfies
+
+$$
+1+\delta_i(a)=\frac{a^3(\mathcal M_{i+1}-\mathcal M_i)}{R_{i+1}^3-R_i^3}>0 .
+$$
 
 **In Plain English:**  
-Section 23.6.6.1 formalizes the properties of the QBD calculation regarding london penetration depth dynamics.
+Section 23.3.4 formalizes the properties of the QBD lemma regarding ordered spherical mass shells.
+
+---
+
+### 23.3.4.1 Proof: Ordered Spherical Mass Shells {#23.3.4.1}
+
+:::tip[**Moving Shell Density via Spherical Volumes and a Radial Energy Integral**]
+:::
+
+**I. Enclosed mass**
+
+Each material sphere contains the same labels while boundaries remain ordered and there is no exchange. Its mass is the integral over these labels of the fixed mass measure (**Weak Mass and Momentum Balance** <Ref id="23.2.2" label="§23.2.2" />). Subtracting nested spheres gives shell mass $M_{i+1}-M_i$ and physical volume $\int_{R_i}^{R_{i+1}}4\pi R^2\,\mathrm dR=4\pi(R_{i+1}^3-R_i^3)/3$. Division first by volume and then by background density gives
+
+$$
+1+\delta_i=\frac{3(M_{i+1}-M_i)}{4\pi(R_{i+1}^3-R_i^3)}
+\frac{a^3}{\bar\rho_{m0}}
+=\frac{a^3(\mathcal M_{i+1}-\mathcal M_i)}{R_{i+1}^3-R_i^3}.
+$$
+
+The denominator factors as $(R_{i+1}-R_i)(R_{i+1}^2+R_{i+1}R_i+R_i^2)$ and both factors are positive. At a first contact the first factor vanishes, invalidating this ordered reconstruction.
+
+**II. Radial evolution used for the profile**
+
+For the numerical specialization take a flat dust and constant vacuum background with $E(a)=H(a)/H_0=\sqrt{\Omega_m a^{-3}+\Omega_\Lambda}$ and $\bar\rho_{m0}=3H_0^2\Omega_m/(8\pi G)$. Assume the spherical force law $\ddot R_i=-GM_i/R_i^2+H_0^2\Omega_\Lambda R_i$ in physical time $t$. The force coefficient is
+
+$$
+\frac{GM_i}{H_0^2}=\frac{4\pi G}{3H_0^2}
+\frac{3H_0^2\Omega_m}{8\pi G}\mathcal M_i
+=\frac{\Omega_m}{2}\mathcal M_i .
+$$
+
+Set $\tau=H_0t$ and $v_i=\mathrm dR_i/\mathrm d\tau$. Since $\mathrm da/\mathrm d\tau=aH/H_0=aE$, division by $aE$ gives
+
+$$
+\frac{\mathrm dR_i}{\mathrm da}=\frac{v_i}{aE},\qquad
+\frac{\mathrm dv_i}{\mathrm da}=\frac{-\Omega_m\mathcal M_i/(2R_i^2)+\Omega_\Lambda R_i}{aE}.
+$$
+
+This model has no additional wall pressure or graph elasticity term.
+
+**III. Energy and first contact**
+
+For fixed enclosed mass the dimensionless-time derivative of the energy diagnostic is
+
+$$
+\begin{aligned}
+\frac{\mathrm d}{\mathrm d\tau}\left(v_i^2-\frac{\Omega_m\mathcal M_i}{R_i}
+-\Omega_\Lambda R_i^2\right)
+&=2v_i\left(-\frac{\Omega_m\mathcal M_i}{2R_i^2}+\Omega_\Lambda R_i\right)
++\frac{\Omega_m\mathcal M_i v_i}{R_i^2}-2\Omega_\Lambda R_i v_i=0 .
+\end{aligned}
+$$
+
+For a gap $g_i=R_{i+1}-R_i$ the same equations give
+
+$$
+\frac{\mathrm d^2g_i}{\mathrm d\tau^2}
+=-\frac{\Omega_m}{2}\left(\frac{\mathcal M_{i+1}}{R_{i+1}^2}
+-\frac{\mathcal M_i}{R_i^2}\right)+\Omega_\Lambda g_i .
+$$
+
+For $\Omega_m>0$, $\Omega_\Lambda\ge0$ and $0<R_{i+1}\le R_i$, the difference in parentheses is at least $(\mathcal M_{i+1}-\mathcal M_i)/R_i^2>0$. Thus a first zero approached from positive gaps has nonpositive first derivative and strictly negative second derivative. A formal continuation with frozen masses would keep decreasing the gap while radii remain positive, since the acceleration stays negative there. The physical calculation stops at first contact. Later evolution requires new enclosed masses or a multistream description (**Multistream Transport and Cell Capacity** <Ref id="23.2.1" label="§23.2.1" />).
+
+**IV. Initial radial profile**
+
+At $a_i=1/101$ let $q$ be initial comoving radius and $\delta_i^{\rm init}(q)=d_0\exp[-(q/L)^6]$ with $d_0=-0.048$ and $L=12\,h^{-1}\mathrm{Mpc}$. The factors $a_i^3$ in physical volume and $a_i^{-3}$ in the mean density cancel. For $u=(x/L)^3$, $\mathrm du=3x^2\,\mathrm dx/L^3$, so
+
+$$
+\begin{aligned}
+\mathcal M(q)&=3\int_0^q[1+d_0 e^{-(x/L)^6}]x^2\,\mathrm dx\\
+&=q^3+d_0L^3\int_0^{(q/L)^3}e^{-u^2}\,\mathrm du
+=q^3+d_0L^3\frac{\sqrt\pi}{2}\operatorname{erf}((q/L)^3).
+\end{aligned}
+$$
+
+Here $\operatorname{erf}(z)=2\int_0^z e^{-u^2}\,\mathrm du/\sqrt\pi$. The density factor is bounded below by $1-0.048=0.952$, so masses increase strictly. The enclosed contrast is $\bar\delta(q)=\mathcal M(q)/q^3-1$.
+
+As initial data only, use the linear growing-mode approximation $\dot\delta=H\delta$ in the linear continuity equation $\nabla_R\cdot\mathbf v_{\mathrm{pec}}=-\dot\delta$. For a regular radial velocity, integration from the origin gives
+
+$$
+R^2 v_{\mathrm{pec}}(R)=-H\int_0^R\delta(y)y^2\,\mathrm dy
+=-HR^3\bar\delta/3.
+$$
+
+Thus $R_i(a_i)=a_iq_i$ and $v_i(a_i)=(HR_i+v_{\mathrm{pec}})/H_0=E(a_i)R_i(1-\bar\delta(q_i)/3)$. Negative enclosed contrast gives positive initial peculiar motion. The nonlinear solver evolves the total velocity thereafter.
+
+Q.E.D.
+
+**In Plain English:**  
+Section 23.3.4.1 formalizes the properties of the QBD proof regarding ordered spherical mass shells.
+
+---
+
+### 23.3.4.2 Calculation: Spherical Cosmic Void Evacuation {#23.3.4.2}
+
+:::note[**Radial Shell Refinement via Ordered Trajectories and a Uniform Control**]
+:::
+
+Verification of **Ordered Spherical Mass Shells** <Ref id="23.3.4.1" label="§23.3.4.1" /> is based on the following protocols:
+
+1.  **Initialization:** NumPy and SciPy use $\Omega_m=0.3138$, $\Omega_\Lambda=1-0.3138=0.6862$ as fixed external background inputs for **Void Relaxation and Spherical Mass Balance** <Ref id="23.3.1" label="§23.3.1" />. The nested grids span $0.5$ to $35$ in $h^{-1}\mathrm{Mpc}$. Replacing $N$ boundaries by $2N-1$ doubles the $N-1$ radial intervals.
+2.  **Execution:** DOP853 integrates in $a$ through unity with maximum step $0.005$. A terminal event monitors the minimum of the innermost radius and all adjacent gaps. At accepted steps the code records the minimum of $(R_{i+1}-R_i)/[a(q_{i+1}-q_i)]$. The first bin excludes the origin. The peak radius is the midpoint of the densest bin, and the maximum peculiar velocity is in $H_0 h^{-1}\mathrm{Mpc}$.
+3.  **Metric:** The maximum change in each shell energy divided by its initial squared background velocity must stay below $10^{-8}$. The last peak change must be below $0.001$. Repeating the finest run at tighter tolerance and comparing a uniform control to zero contrast must each give maximum bin error below $10^{-6}$. For $d_0=0$, $\mathcal M=q^3$ and $R=aq$ solve the model since $\mathrm d^2a/\mathrm d\tau^2=\tfrac12\mathrm d(\Omega_m/a+\Omega_\Lambda a^2)/\mathrm da=-\Omega_m/(2a^2)+\Omega_\Lambda a$. Thus $1+\delta=a^3\Delta(q^3)/[a^3\Delta(q^3)]=1$.
+
+```python
+# §23.3.4.2 — Spherical Cosmic Void Evacuation
+from pathlib import Path
+
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.special import erf
+
+om, ol, ai = 0.3138, 0.6862, 1/101
+
+
+def E(a):
+    return np.sqrt(om/a**3 + ol)
+
+
+def profile(n, amplitude=-0.048, tol=1e-10):
+    q = np.linspace(0.5, 35., n)
+    mass = q**3 + amplitude*12**3*np.sqrt(np.pi)/2*erf((q/12)**3)
+    r0 = ai*q
+    v0 = E(ai)*r0*(1 - (mass/q**3 - 1)/3)
+
+    def rhs(a, y):
+        r, v = y[:n], y[n:]
+        return np.r_[v, -0.5*om*mass/r**2 + ol*r]/(a*E(a))
+
+    def gap(a, y):
+        return min(y[0], np.min(np.diff(y[:n])))
+
+    gap.terminal = True
+    gap.direction = -1
+    sol = solve_ivp(rhs, (ai, 1.), np.r_[r0, v0], method="DOP853",
+                    events=gap, rtol=tol, atol=tol/100, max_step=0.005)
+    if sol.t_events[0].size:
+        raise RuntimeError(f"First contact at a={sol.t_events[0][0]}")
+    if not sol.success or sol.t[-1] != 1.:
+        raise RuntimeError(sol.message)
+    r, v = sol.y[:n], sol.y[n:]
+    stretch = np.diff(r, axis=0)/np.diff(q)[:, None]/sol.t
+    if np.min(stretch) <= 0 or np.min(r) <= 0:
+        raise ValueError("Invalid shell order")
+    energy = v*v - om*mass[:, None]/r - ol*r*r
+    err = np.max(np.abs(energy-energy[:, :1])/(E(ai)*r0[:, None])**2)
+    final = r[:, -1]
+    delta = np.diff(mass)/np.diff(final**3) - 1
+    peak = np.argmax(delta)
+    mid = (final[peak] + final[peak+1])/2
+    pec = v[:, -1] - final
+    return np.array([np.min(stretch), delta[0], delta[peak], mid,
+                     np.max(pec), err]), delta
+
+
+if __name__ == "__main__":
+    lines = ["§23.3.4.2 Spherical Cosmic Void Evacuation",
+             "N    min stretch   first bin    peak       radius     max pec    energy err"]
+    runs = []
+    for n in [80, 159, 317, 633, 1265]:
+        row, bins = profile(n)
+        runs.append(row)
+        lines.append(f"{n:<4}" + "".join(f"{x:11.6f}" for x in row[:5])
+                     + f"   {row[-1]:.2e}")
+    _, fine = profile(n, tol=1e-12)
+    _, uniform = profile(n, amplitude=0.)
+    time_error = np.max(np.abs(bins-fine))
+    control = np.max(np.abs(uniform))
+    peak_change = abs(runs[-1][2]-runs[-2][2])
+    if max(x[-1] for x in runs) > 1e-8 or max(time_error, control) > 1e-6:
+        raise ValueError("Energy, time refinement or uniform control failed")
+    if peak_change > 0.001:
+        raise ValueError("Radial refinement failed")
+    lines += [f"last peak change={peak_change:.7f}",
+              f"max bin change at tighter tolerance={time_error:.2e}",
+              f"uniform max absolute contrast={control:.2e}", "status: pass"]
+    output = "\n".join(lines) + "\n"
+    print(output, end="")
+    path = Path("code/repo/python/outputs/23.3.4.2.txt")
+    if path.parent.is_dir():
+        path.write_text(output, encoding="utf8")
+```
+
+**Simulation Results:**
+```text
+§23.3.4.2 Spherical Cosmic Void Evacuation
+N    min stretch   first bin    peak       radius     max pec    energy err
+80     0.321814  -0.862429   0.453146  22.115428   3.682529   2.60e-11
+159    0.319416  -0.862429   0.459628  22.150321   3.682529   2.60e-11
+317    0.318872  -0.862429   0.460706  22.167924   3.682529   2.60e-11
+633    0.318754  -0.862429   0.460755  22.176787   3.682567   2.60e-11
+1265   0.318733  -0.862429   0.460847  22.172324   3.682593   2.60e-11
+last peak change=0.0000923
+max bin change at tighter tolerance=2.88e-09
+uniform max absolute contrast=1.23e-09
+status: pass
+```
+
+**In Plain English:**  
+Section 23.3.4.2 formalizes the properties of the QBD calculation regarding spherical cosmic void evacuation.
+
+---
+
+### 23.3.5 Lemma: Compensated Shell Contrast {#23.3.5}
+
+:::info[**Boundary Excess via Compensation of an Interior Matter Deficit**]
+:::
+
+Let a ball of radius $R>0$ retain fraction $1-f$ of its background mass, $0\le f\le1$, with all missing mass deposited in the ambient shell from $R$ to $(1+\eta)R$ at fixed epoch, $\eta>0$. The shell density relative to the mean is $1+f/(3\eta+3\eta^2+\eta^3)$.
+
+**In Plain English:**  
+Section 23.3.5 formalizes the properties of the QBD lemma regarding compensated shell contrast.
+
+---
+
+### 23.3.5.1 Proof: Compensated Shell Contrast {#23.3.5.1}
+
+:::tip[**Background and Exported Mass via Concentric Volume Differences**]
+:::
+
+**I. Volumes**
+
+The ball has volume $V=4\pi R^3/3$. The shell occupies the difference between the outer and inner balls,
+
+$$
+V_s=\frac{4\pi}{3}\big[(1+\eta)^3R^3-R^3\big]
+=V[(1+2\eta+\eta^2)(1+\eta)-1]
+=V(3\eta+3\eta^2+\eta^3).
+$$
+
+**II. Mass conservation**
+
+For background density $\bar\rho_m>0$ the retained mass is $(1-f)\bar\rho_m V$. The exported mass is $\bar\rho_m V-(1-f)\bar\rho_m V=f\bar\rho_m V$. The initially ambient shell therefore contains $\bar\rho_m V_s+f\bar\rho_m V$ after transfer. The total is unchanged because $(1-f)V+V_s+fV=V+V_s$. Consequently
+
+$$
+\frac{\rho_{\mathrm{shell}}}{\bar\rho_m}
+=\frac{\bar\rho_m V_s+f\bar\rho_m V}{\bar\rho_m V_s}
+=1+\frac{fV}{V_s}
+=1+\frac f{3\eta+3\eta^2+\eta^3}.
+$$
+
+**III. Thin-shell error**
+
+For $f>0$ the contrast $\delta_{\mathrm{shell}}=\rho_{\mathrm{shell}}/\bar\rho_m-1$ is positive. The leading thin-shell estimate $f/(3\eta)$ exceeds it by a relative amount
+
+$$
+\frac{f/(3\eta)}{\delta_{\mathrm{shell}}}-1
+=\frac{3\eta+3\eta^2+\eta^3}{3\eta}-1
+=\eta+\eta^2/3 .
+$$
+
+When $f=0$ both contrasts vanish directly. This calculation fixes the radial boundaries at the comparison epoch (**Ordered Spherical Mass Shells** <Ref id="23.3.4" label="§23.3.4" />) and specifies the mass they receive in **Void Relaxation and Spherical Mass Balance** <Ref id="23.3.1" label="§23.3.1" />.
+
+Q.E.D.
+
+**In Plain English:**  
+Section 23.3.5.1 formalizes the properties of the QBD proof regarding compensated shell contrast.
+
+---
+
+### 23.3.6 Lemma: Transient Vacuum Energy Balance {#23.3.6}
+
+:::info[**Vacuum Stress During Relaxation via Homogeneous Energy Conservation**]
+:::
+
+Let $r=g(\rho_3)>0$ with $g$ continuously differentiable and $s=s(t)$ differentiable with $\dot s>0$ on an expanding flat FLRW background with $H>0$. For energy input $Q$ and pressure ratio $w=P/r$, the balance is
+
+$$
+1+w=\frac{Q-g'(\rho_3)[F(\rho_3)+\mathcal E]\dot s}{3Hr}.
+$$
+
+**In Plain English:**  
+Section 23.3.6 formalizes the properties of the QBD lemma regarding transient vacuum energy balance.
+
+---
+
+### 23.3.6.1 Proof: Transient Vacuum Energy Balance {#23.3.6.1}
+
+:::tip[**Exchange and Effective Pressure via the Drift Clock**]
+:::
+
+**I. Time conversion**
+
+With a time-independent assignment $g$, differentiation along the regional balance gives
+
+$$
+\dot r=\frac{\mathrm dg}{\mathrm d\rho_3}
+\frac{\mathrm d\rho_3}{\mathrm ds}\frac{\mathrm ds}{\mathrm dt}
+=g'(\rho_3)[F(\rho_3)+\mathcal E]\dot s .
+$$
+
+Thus a rate measured per drift unit enters the physical energy equation multiplied by $\dot s$.
+
+**II. Pressure and input**
+
+The homogeneous conservation equation is $\dot r+3H(r+P)=Q$ (**Equation of State Parameter Invariance** <Ref id="21.2.5" label="§21.2.5" />). Replacing $P$ by $wr$ gives $3Hr(1+w)=Q-\dot r$. Division by $3Hr>0$ proves the formula. At $w=-1$ it requires $Q=\dot r$. At $Q=0$ it requires $w=-1-\dot r/(3Hr)$.
+
+**III. Stationary and transient assignments**
+
+In the unforced equilibrium $F(\rho^*)=0$ and $\mathcal E=0$, so $\dot r=0$. A separately conserved assignment then has $w=-1$. Away from equilibrium the unforced canonical drift remains nonzero at finite drift time (**Master Equation Homeostasis and Relaxation** <Ref id="21.2.4" label="§21.2.4" />). Wherever $g'(\rho_3)\ne0$, both this factor and $\dot s$ are nonzero, so $\dot r\ne0$. In that case imposing $Q=0$ and $w=-1$ simultaneously would give $\dot r=0$, a contradiction. A constant assignment instead has $g'=0$ even during relaxation.
+
+Q.E.D.
+
+**In Plain English:**  
+Section 23.3.6.1 formalizes the properties of the QBD proof regarding transient vacuum energy balance.
+
+---
+
+### 23.3.7 Proof: Void Relaxation and Spherical Mass Balance {#23.3.7}
+
+:::tip[**Conditional Void Evolution via Local Stability and Conserved Matter**]
+:::
+
+**I. Interior relaxation**
+
+Homogeneity makes every $F(x_i)-F(\rho_3)$ zero and canonical production makes every $e_i$ zero (**Unpinned 3-Cycle Master Equation** <Ref id="23.3.2" label="§23.3.2" />). Rather than imposing $I_3 = \rho_3 N'$ ($\mathcal E = 0$) by hand, let an expanding cosmic void grow in drift time $s$ ($\dot s = \omega_0$) at rate $N'/N = 3H_{\mathrm{void}}/\omega_0$ with $H_{\mathrm{void}} \approx 1.2 H_0 \approx 1.724 \times 10^{-42}\,\mathrm{GeV}$. Under either fresh-vertex nucleation ($\Delta N_3 = +1$, giving $\mathcal E_{\mathrm{exp}} = +(1 - \rho_3)\frac{3H_{\mathrm{void}}}{\omega_0}$) or bare dilution ($\Delta N_3 = 0$, giving $\mathcal E_{\mathrm{exp}} = -\rho_3\frac{3H_{\mathrm{void}}}{\omega_0}$), anchoring $\omega_0$ to the locked Chapter 19 through 20 drift clock ($\omega_0 = M_P / N_L = 3.558 \times 10^{14}\,\mathrm{GeV}$) bounds the expansion forcing by
+
+$$
+\lvert\mathcal E_{\mathrm{exp}}\rvert \le \frac{3H_{\mathrm{void}}}{\omega_0} = 1.454 \times 10^{-56}
+$$
+
+(tightening to $4.237 \times 10^{-61}$ at $\omega_0 = M_{\mathrm{Pl}}$). Substituting this bound into the global contraction estimate (**Vacuum Attractor Lyapunov Stability** <Ref id="23.3.3" label="§23.3.3" />) proves adiabatic void locking without fine-tuning:
+
+$$
+\lvert\rho_3^{\mathrm{void}} - \rho^*\rvert
+\le \frac{\lvert\mathcal E_{\mathrm{exp}}\rvert}{\lvert F'(\rho^*)\rvert}
+= \frac{1.454 \times 10^{-56}}{0.33292210}
+= 4.367 \times 10^{-56},
+$$
+
+and $1.273 \times 10^{-60}$ at $\omega_0 = M_{\mathrm{Pl}}$, where the bracketed root $\rho^* \approx 0.037061286260$ is verified numerically (**Nonlinear Void Relaxation** <Ref id="23.3.3.2" label="§23.3.3.2" />). Under null-cone UV sequestering (**Cosmological Constant Scale** <Ref id="21.2.1" label="§21.2.1" />), this $10^{-56}$ intensive offset leaves the global unimodular cosmological constant $w \equiv -1$ untouched.
+
+**II. Matter at the boundary**
+
+For a radial bin moving with the dust the enclosed labels fix $\Delta\mathcal M$ until crossing (**Ordered Spherical Mass Shells** <Ref id="23.3.4" label="§23.3.4" />). Since $\Delta(R^3)>0$, its contrast is positive precisely when $a^3\Delta\mathcal M>\Delta(R^3)$. Outward velocity alone places no such bound on the difference of the cubed radii.
+
+For the prescribed compensated shell, the mass entering the shell is fixed separately. Removing its ambient contribution gives
+
+$$
+\delta_{\mathrm{shell}}=\left(1+\frac{f}{3\eta+3\eta^2+\eta^3}\right)-1
+=\frac{f}{(1+\eta)^3-1}
+$$
+
+(**Compensated Shell Contrast** <Ref id="23.3.5" label="§23.3.5" />). Neither the exported mass fraction nor the shell width is determined by the cycle equilibrium.
+
+**III. Energy accounting**
+
+Under the additional homogeneous fluid assumptions, $w=-1$ is equivalent to $Q-\dot r=0$ because $3Hr>0$ (**Transient Vacuum Energy Balance** <Ref id="23.3.6" label="§23.3.6" />). In particular a changing cycle count does not specify the energy input or the pressure. The constant background term in the dust calculation is supplied independently of the transient regional count.
+
+Q.E.D.
+
+**In Plain English:**  
+Section 23.3.7 formalizes the properties of the QBD proof regarding void relaxation and spherical mass balance.
+
+---
+
+### 23.4.1 Theorem: Domain Acceleration and Radial Cancellation {#23.4.1}
+
+:::info[**Domain Acceleration via Proper Volume Averages and Radial Boundary Terms**]
+:::
+
+Let $\mathcal D$ be a compact comoving domain of positive proper volume $V_{\mathcal D}$ in a smooth synchronous, single-stream, irrotational geodesic dust solution of the Einstein equations with constant $\Lambda$ and $c=1$. Write $\langle\cdot\rangle$ for its proper volume mean, $\rho$ for rest density, $\theta$ for expansion, $\sigma^2=\sigma^i{}_j\sigma^j{}_i/2$ for the shear scalar, and set $a_{\mathcal D}=(V_{\mathcal D}/V_{\mathcal D}(t_0))^{1/3}$. The domain accelerates exactly when
+
+$$
+\mathcal Q_{\mathcal D}>4\pi G\langle\rho\rangle-\Lambda,\qquad
+\mathcal Q_{\mathcal D}
+=\tfrac23(\langle\theta^2\rangle-\langle\theta\rangle^2)-2\langle\sigma^2\rangle .
+$$
+
+Independently of the dust equations, the same kinematic functional vanishes on every Euclidean ball centered on a regular radial velocity field, with expansion and shear computed from its Cartesian velocity gradient.
+
+**In Plain English:**  
+Section 23.4.1 formalizes the properties of the QBD theorem regarding domain acceleration and radial cancellation.
+
+---
+
+### 23.4.2 Lemma: Comoving Volume Commutation {#23.4.2}
+
+:::info[**Time Derivative of a Domain Average via the Evolving Volume Element**]
+:::
+
+Let the metric be $\mathrm ds^2=-\mathrm dt^2+h_{ij}(t,\mathbf x)\,\mathrm dx^i\mathrm dx^j$ in comoving coordinates with positive definite spatial metric $h$, expansion tensor $\Theta^i{}_j=h^{ik}\dot h_{kj}/2$ and $\theta=\Theta^i{}_i$. For a smooth scalar $S$ on the comoving domain, the volume expansion rate and mean derivative satisfy
+
+$$
+H_{\mathcal D}=\frac{\dot a_{\mathcal D}}{a_{\mathcal D}}
+=\frac{\langle\theta\rangle}{3},\qquad
+\frac{\mathrm d}{\mathrm dt}\langle S\rangle
+=\langle\dot S\rangle+\langle S\theta\rangle-\langle S\rangle\langle\theta\rangle .
+$$
+
+**In Plain English:**  
+Section 23.4.2 formalizes the properties of the QBD lemma regarding comoving volume commutation.
+
+---
+
+### 23.4.2.1 Proof: Comoving Volume Commutation {#23.4.2.1}
+
+:::tip[**Average Commutation via Determinant and Quotient Differentiation**]
+:::
+
+**I. Local volume**
+
+Put $h_*=\det(h_{ij})>0$ and $\mathrm dV=\sqrt{h_*}\,\mathrm d^3x$. Multilinearity differentiates the determinant one row at a time. With $C_{ij}$ the cofactor of entry $ij$, the inverse formula $h^{ji}=C_{ij}/h_*$ gives
+
+$$
+\dot h_*=\sum_{ij}C_{ij}\dot h_{ij}
+=h_*\sum_{ij}h^{ji}\dot h_{ij}=2h_*\theta,\qquad
+\partial_t\sqrt{h_*}=\frac{2h_*\theta}{2\sqrt{h_*}}=\theta\sqrt{h_*}.
+$$
+
+**II. Comoving volume**
+
+The coordinate domain is fixed. Smoothness on the compact domain permits differentiation inside the integral, giving
+
+$$
+\dot V_{\mathcal D}=\int_{\mathcal D}\theta\,\mathrm dV
+=V_{\mathcal D}\langle\theta\rangle,\qquad
+3\frac{\dot a_{\mathcal D}}{a_{\mathcal D}}
+=\frac{\mathrm d}{\mathrm dt}\ln\frac{V_{\mathcal D}}{V_{\mathcal D}(t_0)}
+=\frac{\dot V_{\mathcal D}}{V_{\mathcal D}} .
+$$
+
+**III. Scalar mean**
+
+Both the numerator and denominator of the average evolve. Their derivatives give
+
+$$
+\begin{aligned}
+\frac{\mathrm d}{\mathrm dt}\langle S\rangle
+&=\frac1{V_{\mathcal D}}\int_{\mathcal D}(\dot S+S\theta)\,\mathrm dV
+-\frac{\dot V_{\mathcal D}}{V_{\mathcal D}^2}\int_{\mathcal D}S\,\mathrm dV\\
+&=\langle\dot S\rangle+\langle S\theta\rangle
+-\langle\theta\rangle\langle S\rangle .
+\end{aligned}
+$$
+
+For $S=\theta$ the last two terms are $\langle\theta^2\rangle-\langle\theta\rangle^2=\operatorname{Var}_{\mathcal D}(\theta)$, supplying the variance source entering **Timelike Dust Focusing** <Ref id="23.4.3" label="§23.4.3" /> and **Domain Acceleration and Radial Cancellation** <Ref id="23.4.1" label="§23.4.1" />.
+
+Q.E.D.
+
+**In Plain English:**  
+Section 23.4.2.1 formalizes the properties of the QBD proof regarding comoving volume commutation.
+
+---
+
+### 23.4.3 Lemma: Timelike Dust Focusing {#23.4.3}
+
+:::info[**Local Dust Expansion via the Temporal Ricci Component**]
+:::
+
+Assume the synchronous dust hypotheses with four-velocity $u^\mu=(1,0,0,0)$ and shear $\sigma^i{}_j=\Theta^i{}_j-\theta\delta^i{}_j/3$. The expansion satisfies
+
+$$
+\dot\theta=-\theta^2/3-2\sigma^2-4\pi G\rho+\Lambda .
+$$
+
+**In Plain English:**  
+Section 23.4.3 formalizes the properties of the QBD lemma regarding timelike dust focusing.
+
+---
+
+### 23.4.3.1 Proof: Timelike Dust Focusing {#23.4.3.1}
+
+:::tip[**Timelike Focusing via the Synchronous Connection and the Einstein Trace**]
+:::
+
+**I. Temporal curvature**
+
+Here $g_{00}=-1$, $g_{0i}=0$ and $g_{ij}=h_{ij}$. In the connection formula
+$\Gamma^\alpha_{\mu\nu}=g^{\alpha\beta}(\partial_\mu g_{\nu\beta}+\partial_\nu g_{\mu\beta}-\partial_\beta g_{\mu\nu})/2$
+all derivatives of $g_{0\mu}$ vanish. Hence $\Gamma^\alpha_{00}=\Gamma^0_{0i}=0$,
+$\Gamma^0_{ij}=(-1)(-\dot h_{ij})/2=\Theta_{ij}$ and $\Gamma^i_{0j}=h^{ik}\dot h_{jk}/2=\Theta^i{}_j$. Using the Ricci convention
+
+$$
+R_{\mu\nu}=\partial_\alpha\Gamma^\alpha_{\mu\nu}
+-\partial_\nu\Gamma^\alpha_{\mu\alpha}
++\Gamma^\alpha_{\alpha\beta}\Gamma^\beta_{\mu\nu}
+-\Gamma^\alpha_{\nu\beta}\Gamma^\beta_{\mu\alpha},
+$$
+
+the four terms for $\mu=\nu=0$ reduce to $0-\partial_t\Theta^i{}_i+0-\Theta^i{}_j\Theta^j{}_i$. Thus $R_{00}=-\dot\theta-\operatorname{tr}(\Theta^2)$.
+
+**II. Trace and shear**
+
+Since $\operatorname{tr}I=3$, $\operatorname{tr}\sigma=\theta-3\theta/3=0$. Expanding the square gives
+
+$$
+\operatorname{tr}(\Theta^2)=\sigma^i{}_j\sigma^j{}_i
++\frac{2\theta}{3}\operatorname{tr}\sigma+\frac{\theta^2}{9}\operatorname{tr}I
+=2\sigma^2+\frac{\theta^2}{3}.
+$$
+
+In an orthonormal frame the shear is symmetric, so this contraction is a sum of squared entries.
+
+**III. Dust source**
+
+Use the smooth comparison equation $G_{\mu\nu}+\Lambda g_{\mu\nu}=8\pi G\rho u_\mu u_\nu$ (**Einstein Field Equations** <Ref id="14.4.1" label="§14.4.1" />). Its trace, with $R^{(4)}$ the spacetime scalar curvature, is
+
+$$
+R^{(4)}-\tfrac42 R^{(4)}+4\Lambda
+=8\pi G\rho(-1),\qquad R^{(4)}=8\pi G\rho+4\Lambda .
+$$
+
+Since $u_0^2=1$, the temporal equation gives
+$R_{00}=8\pi G\rho+\Lambda-R^{(4)}/2=4\pi G\rho-\Lambda$.
+Equating the two expressions for $R_{00}$ and isolating $\dot\theta$ proves the stated law coupled to **Comoving Volume Commutation** <Ref id="23.4.2" label="§23.4.2" />.
+
+Q.E.D.
+
+**In Plain English:**  
+Section 23.4.3.1 formalizes the properties of the QBD proof regarding timelike dust focusing.
+
+---
+
+### 23.4.4 Lemma: Averaged Hamiltonian Constraint {#23.4.4}
+
+:::info[**Domain Energy Constraint via the Intrinsic Spatial Curvature**]
+:::
+
+Let $\mathcal R$ be the scalar curvature of the spatial metric on a synchronous dust slice. The averaged Hamiltonian constraint is
+
+$$
+3H_{\mathcal D}^2=8\pi G\langle\rho\rangle+\Lambda
+-\tfrac12(\langle\mathcal R\rangle+\mathcal Q_{\mathcal D}) .
+$$
+
+**In Plain English:**  
+Section 23.4.4 formalizes the properties of the QBD lemma regarding averaged hamiltonian constraint.
+
+---
+
+### 23.4.4.1 Proof: Averaged Hamiltonian Constraint {#23.4.4.1}
+
+:::tip[**Hamiltonian Constraint via Spatial and Temporal Ricci Traces**]
+:::
+
+**I. Spatial Ricci tensor**
+
+The purely spatial connection coefficients are those of $h_{ij}$. Keeping only spatial summed indices in the Ricci formula therefore gives the intrinsic tensor $\mathcal R_{ij}$. For the terms containing time indices use the synchronous connection (**Timelike Dust Focusing** <Ref id="23.4.3.1" label="§23.4.3.1" />). The derivative terms contribute $\partial_t\Gamma^0_{ij}-\partial_j\Gamma^0_{i0}=\dot\Theta_{ij}$. The first product contributes $\Gamma^k_{k0}\Gamma^0_{ij}=\theta\Theta_{ij}$. The second product has two mixed terms,
+$-\Gamma^0_{jk}\Gamma^k_{i0}-\Gamma^k_{j0}\Gamma^0_{ik}=-\Theta_{jk}\Theta^k{}_i-\Theta^k{}_j\Theta_{ik}$.
+The two contractions agree by symmetry, giving
+
+$$
+R_{ij}=\mathcal R_{ij}+\dot\Theta_{ij}
++\theta\Theta_{ij}-2\Theta_{ik}\Theta^k{}_j .
+$$
+
+**II. Time dependence of the inverse metric**
+
+Differentiating $h^{ik}h_{kj}=\delta^i{}_j$ and multiplying by $h^{jl}$ gives
+$\dot h^{il}=-h^{ik}\dot h_{kj}h^{jl}=-2\Theta^{il}$. Thus
+
+$$
+\begin{aligned}
+\dot\theta&=\dot h^{ij}\Theta_{ij}+h^{ij}\dot\Theta_{ij}
+=-2\operatorname{tr}(\Theta^2)+h^{ij}\dot\Theta_{ij},\\
+h^{ij}R_{ij}
+&=\mathcal R+\dot\theta+2\operatorname{tr}(\Theta^2)
++\theta^2-2\operatorname{tr}(\Theta^2)=\mathcal R+\dot\theta+\theta^2 .
+\end{aligned}
+$$
+
+Now $R^{(4)}=-R_{00}+h^{ij}R_{ij}$. The terms in $\dot\theta$ cancel in
+
+$$
+\begin{aligned}
+2G_{00}&=2R_{00}+R^{(4)}=R_{00}+h^{ij}R_{ij}\\
+&=-\dot\theta-\operatorname{tr}(\Theta^2)+\mathcal R+\dot\theta+\theta^2\\
+&=\mathcal R+\tfrac23\theta^2-2\sigma^2 .
+\end{aligned}
+$$
+
+**III. Proper volume average**
+
+From $G_{00}-\Lambda=8\pi G\rho$ the averaged expression is
+
+$$
+\begin{aligned}
+16\pi G\langle\rho\rangle+2\Lambda
+&=\langle\mathcal R\rangle+\tfrac23\langle\theta^2\rangle-2\langle\sigma^2\rangle\\
+&=\langle\mathcal R\rangle+\mathcal Q_{\mathcal D}
++\tfrac23\langle\theta\rangle^2
+=\langle\mathcal R\rangle+\mathcal Q_{\mathcal D}+6H_{\mathcal D}^2 .
+\end{aligned}
+$$
+
+The last equality uses $\langle\theta\rangle=3H_{\mathcal D}$ (**Comoving Volume Commutation** <Ref id="23.4.2" label="§23.4.2" />). Subtracting the curvature and backreaction terms and dividing by two proves the constraint.
+
+Q.E.D.
+
+**In Plain English:**  
+Section 23.4.4.1 formalizes the properties of the QBD proof regarding averaged hamiltonian constraint.
+
+---
+
+### 23.4.5 Lemma: Radial Boundary Cancellation {#23.4.5}
+
+:::info[**Radial Expansion and Shear via Inner and Outer Surface Values**]
+:::
+
+Let $\mathbf v(\mathbf x)=v(r)\mathbf x/r$ at a fixed instant on a Euclidean spherical region $A\le r\le B$, $0\le A<B$, with $v$ continuously differentiable and $v(0)=0$ when $A=0$. For expansion tensor $\partial_j v_i$ and Euclidean volume weight the backreaction is
+
+$$
+\mathcal Q_{[A,B]}=-\frac{6A^3B^3}{(B^3-A^3)^2}
+\left(\frac{v(B)}B-\frac{v(A)}A\right)^2,
+$$
+
+where $v(A)/A$ at the center means $v'(0)$.
+
+**In Plain English:**  
+Section 23.4.5 formalizes the properties of the QBD lemma regarding radial boundary cancellation.
+
+---
+
+### 23.4.5.1 Proof: Radial Boundary Cancellation {#23.4.5.1}
+
+:::tip[**Radial Cancellation via Two Exact Divergence Identities**]
+:::
+
+**I. Principal rates**
+
+For $r>0$ put $n_i=x_i/r$. Differentiating $r^2=\sum_i x_i^2$ gives $2r\partial_jr=2x_j$, and hence
+$\partial_j n_i=\delta_{ij}/r-x_ix_j/r^3=(\delta_{ij}-n_i n_j)/r$.
+Therefore, with $p=v'(r)$ and $q=v(r)/r$,
+
+$$
+\partial_j v_i=p n_i n_j+q(\delta_{ij}-n_i n_j).
+$$
+
+Acting on $\mathbf n$ gives $p\mathbf n$ since $\mathbf n\cdot\mathbf n=1$. Each of two independent orthogonal tangent directions has zero dot product with $\mathbf n$ and is multiplied by $q$. Thus $\theta=p+2q$. Subtracting $\theta/3$ gives radial shear $2(p-q)/3$ and tangential shear $-(p-q)/3$ twice, so
+
+$$
+\sigma^2=\tfrac12\left[\tfrac49(p-q)^2+2\cdot\tfrac19(p-q)^2\right]
+=\tfrac13(p-q)^2 .
+$$
+
+**II. Boundary integrals**
+
+The two combinations entering $\mathcal Q$ are total radial derivatives after multiplication by $r^2$,
+
+$$
+\begin{aligned}
+r^2\theta&=r^2v'+2rv=(r^2v)',\\
+\tfrac23\theta^2-2\sigma^2
+&=\tfrac23[(p^2+4pq+4q^2)-(p^2-2pq+q^2)]\\
+&=4pq+2q^2=\frac{4r v v'+2v^2}{r^2}
+=\frac{2(rv^2)'}{r^2}.
+\end{aligned}
+$$
+
+The volume is $4\pi\int_A^B r^2\,\mathrm dr=4\pi(B^3-A^3)/3$. The angular integral contributes $4\pi$ to each numerator. Write $U=B^3$, $L=A^3$, $h_B=v(B)/B$ and $h_A=v(A)/A$. At $A=0$, differentiability gives $v(r)=v'(0)r+o(r)$, so $r^2v$ and $rv^2$ both tend to zero. Consequently
+
+$$
+\begin{aligned}
+\langle\theta\rangle&=\frac{3[r^2v]_A^B}{U-L}
+=\frac{3(Uh_B-Lh_A)}{U-L},\\
+\left\langle\tfrac23\theta^2-2\sigma^2\right\rangle
+&=\frac{6[rv^2]_A^B}{U-L}
+=\frac{6(Uh_B^2-Lh_A^2)}{U-L}.
+\end{aligned}
+$$
+
+**III. Inner boundary correction**
+
+Subtracting $2\langle\theta\rangle^2/3$ gives
+
+$$
+\begin{aligned}
+\frac{(U-L)^2}{6}\mathcal Q_{[A,B]}
+&=(U-L)(Uh_B^2-Lh_A^2)-(Uh_B-Lh_A)^2\\
+&=U^2h_B^2-UL(h_B^2+h_A^2)+L^2h_A^2\\
+&\quad-U^2h_B^2+2U L h_Bh_A-L^2h_A^2\\
+&=-UL(h_B-h_A)^2 .
+\end{aligned}
+$$
+
+For a full ball $L=0$, giving exact cancellation for every such profile. For a hollow shell $UL>0$, so the result is strictly negative unless the boundary rates agree. A continuous interpolation that is $C^1$ on finitely many radial segments with bounded one-sided derivatives has the same formula. Indeed the adjacent integrals of either derivative contribute $[F(r_i)-F(r_{i-1})]+[F(r_{i+1})-F(r_i)]=F(r_{i+1})-F(r_{i-1})$ at each internal radius because both primitives are continuous, establishing exact cancellation under **Comoving Volume Commutation** <Ref id="23.4.2" label="§23.4.2" /> for **Domain Acceleration and Radial Cancellation** <Ref id="23.4.1" label="§23.4.1" />.
+
+Q.E.D.
+
+**In Plain English:**  
+Section 23.4.5.1 formalizes the properties of the QBD proof regarding radial boundary cancellation.
+
+---
+
+### 23.4.6 Lemma: Two-Region Expansion Variance {#23.4.6}
+
+:::info[**Partitioned Expansion Variance via Moving Regional Volumes**]
+:::
+
+Let two disjoint comoving regions $v,f$ of positive volume partition $\mathcal D$ up to null boundaries, with $f_i=V_i/V_{\mathcal D}$, $H_{\mathrm{loc}}=\theta/3$, $H_i=\langle H_{\mathrm{loc}}\rangle_i$ and $W_i=\operatorname{Var}_i(H_{\mathrm{loc}})$. Their volume weights and the total backreaction satisfy
+
+$$
+\begin{aligned}
+\dot f_v&=3f_v(H_v-H_{\mathcal D}),\\
+\mathcal Q_{\mathcal D}
+&=6[f_vW_v+f_fW_f+f_vf_f(H_v-H_f)^2]-2\langle\sigma^2\rangle .
+\end{aligned}
+$$
+
+**In Plain English:**  
+Section 23.4.6 formalizes the properties of the QBD lemma regarding two-region expansion variance.
+
+---
+
+### 23.4.6.1 Proof: Two-Region Expansion Variance {#23.4.6.1}
+
+:::tip[**Regional Mean Evolution and Variance via Volume Fractions**]
+:::
+
+**I. Moving weights**
+
+Additivity of the integral gives
+$H_{\mathcal D}=(V_v H_v+V_f H_f)/V_{\mathcal D}=f_vH_v+f_fH_f$.
+Each comoving region has $\dot V_i=3H_iV_i$ (**Comoving Volume Commutation** <Ref id="23.4.2" label="§23.4.2" />). Thus
+
+$$
+\dot f_v=\frac{3H_vV_v}{V_{\mathcal D}}
+-\frac{3H_{\mathcal D}V_vV_{\mathcal D}}{V_{\mathcal D}^2}
+=3f_v(H_v-H_{\mathcal D})
+=3f_vf_f(H_v-H_f).
+$$
+
+Here $f_f=1-f_v$, so $\dot f_f=-\dot f_v$. Fractions with nonzero derivative specify an instant of the evolution.
+
+**II. Within-region and between-region terms**
+
+For each region $\langle H_{\mathrm{loc}}^2\rangle_i=W_i+H_i^2$. Taking the weighted sum and expanding the square of the global mean yields
+
+$$
+\begin{aligned}
+\operatorname{Var}_{\mathcal D}(H_{\mathrm{loc}})
+&=f_vW_v+f_fW_f+f_vH_v^2+f_fH_f^2-(f_vH_v+f_fH_f)^2\\
+&=f_vW_v+f_fW_f+f_v(1-f_v)H_v^2+f_f(1-f_f)H_f^2
+-2f_vf_fH_vH_f\\
+&=f_vW_v+f_fW_f+f_vf_f(H_v-H_f)^2 .
+\end{aligned}
+$$
+
+**III. Expansion normalization**
+
+Since $\theta=3H_{\mathrm{loc}}$,
+
+$$
+\tfrac23\big(\langle\theta^2\rangle-\langle\theta\rangle^2\big)
+=\tfrac23\big(9\langle H_{\mathrm{loc}}^2\rangle-9\langle H_{\mathrm{loc}}\rangle^2\big)
+=6\operatorname{Var}_{\mathcal D}(H_{\mathrm{loc}}).
+$$
+
+Subtracting $2\langle\sigma^2\rangle$ gives the claim. Specifying the two means leaves both within-region variances and the shear undetermined inside **Domain Acceleration and Radial Cancellation** <Ref id="23.4.1" label="§23.4.1" />.
+
+Q.E.D.
+
+**In Plain English:**  
+Section 23.4.6.1 formalizes the properties of the QBD proof regarding two-region expansion variance.
+
+---
+
+### 23.4.7 Proof: Domain Acceleration and Radial Cancellation {#23.4.7}
+
+:::tip[**Acceleration Threshold via Averaged Focusing and the Curvature Constraint**]
+:::
+
+**I. Averaged acceleration**
+
+Write $H=H_{\mathcal D}$ and $a=a_{\mathcal D}$ within this proof. Differentiating $3H=\langle\theta\rangle$ with the volume commutator and then using the local dust equation gives the following identities (**Comoving Volume Commutation** <Ref id="23.4.2" label="§23.4.2" />) (**Timelike Dust Focusing** <Ref id="23.4.3" label="§23.4.3" />).
+
+$$
+\begin{aligned}
+3\dot H
+&=\langle\dot\theta\rangle+\langle\theta^2\rangle-\langle\theta\rangle^2\\
+&=-\tfrac13\langle\theta^2\rangle-2\langle\sigma^2\rangle
+-4\pi G\langle\rho\rangle+\Lambda
++\langle\theta^2\rangle-\langle\theta\rangle^2,\\
+3\frac{\ddot a}{a}
+&=3\dot H+3H^2=3\dot H+\tfrac13\langle\theta\rangle^2\\
+&=-4\pi G\langle\rho\rangle+\Lambda+
+\tfrac23(\langle\theta^2\rangle-\langle\theta\rangle^2)-2\langle\sigma^2\rangle\\
+&=-4\pi G\langle\rho\rangle+\Lambda+\mathcal Q_{\mathcal D}.
+\end{aligned}
+$$
+
+The second equality for the acceleration follows from $\dot H=\ddot a/a-\dot a^2/a^2$. Since $a>0$, $\ddot a>0$ is equivalent to the stated strict inequality, including at $H=0$.
+
+**II. Normalized acceleration and curvature**
+
+For $H\ne0$ define
+$\Omega_m^{\mathcal D}=8\pi G\langle\rho\rangle/(3H^2)$,
+$\Omega_\Lambda^{\mathcal D}=\Lambda/(3H^2)$ and
+$\Omega_{\mathcal Q}=\mathcal Q_{\mathcal D}/(6H^2)$ with positive sign. Division by $-3H^2$ gives
+
+$$
+q_{\mathcal D}=-\frac{\ddot a}{aH^2}
+=\frac{4\pi G\langle\rho\rangle}{3H^2}
+-\frac{\Lambda}{3H^2}-\frac{\mathcal Q_{\mathcal D}}{3H^2}
+=\tfrac12\Omega_m^{\mathcal D}-\Omega_\Lambda^{\mathcal D}-2\Omega_{\mathcal Q}.
+$$
+
+The same snapshot must satisfy the averaged energy constraint (**Averaged Hamiltonian Constraint** <Ref id="23.4.4" label="§23.4.4" />). Dividing that constraint by $3H^2$ gives
+
+$$
+1=\Omega_m^{\mathcal D}+\Omega_\Lambda^{\mathcal D}
+-\frac{\langle\mathcal R\rangle+\mathcal Q_{\mathcal D}}{6H^2}.
+$$
+
+If the matter and vacuum fractions sum to one, then $\langle\mathcal R\rangle=-\mathcal Q_{\mathcal D}$. Imposing zero mean curvature as well would force $\mathcal Q_{\mathcal D}=0$.
+
+**III. Radial and partitioned domains**
+
+The radial identity on a regular Euclidean ball gives $\langle\theta\rangle=3v(B)/B$ and $\langle2\theta^2/3-2\sigma^2\rangle=6v(B)^2/B^2$ (**Radial Boundary Cancellation** <Ref id="23.4.5" label="§23.4.5" />). Hence $\mathcal Q=6v(B)^2/B^2-(2/3)[3v(B)/B]^2=0$. This kinematic statement needs neither a field equation nor a nonzero boundary velocity.
+
+The ordered shell calculation samples a hollow radial interval before crossing (**Ordered Spherical Mass Shells** <Ref id="23.3.4" label="§23.3.4" />). Applying the full-ball identity to those data requires a regular continuation to the center and Euclidean volume. Adding a spatially uniform Hubble flow $H_b r$ shifts both boundary rates by $H_b$, leaving their difference unchanged. Changing the radial weight to a curved proper volume can change the result because the factor $r^2$ used in the boundary integration need no longer be the full weight. After shell crossing, a single dust velocity can also miss a nonzero dispersion stress.
+
+For a general partition the variance identity retains both regional variances and the squared rate difference (**Two-Region Expansion Variance** <Ref id="23.4.6" label="§23.4.6" />). Treating $s = 2\langle\sigma^2\rangle/K$ as a free parameter (such as $s = 0.92$) is purely an algebraic artifact of slicing a flow into constant-$H$ boxes and discarding boundary shear.
+
+**IV. Exact 3D periodic cancellation and consistent-IBP LTB backreaction**
+
+For any smooth 3D irrotational peculiar velocity field $\mathbf v = \nabla\psi$ on a periodic cosmic-web domain $\mathbb T^3$ (arbitrary voids, filaments, and walls with zero spherical symmetry), the Buchert integrand is an exact 3D divergence:
+
+$$
+\frac{2}{3}\theta_{\mathrm{pec}}^2 - 2\sigma^2
+= (\nabla\cdot\mathbf v)^2 - (\partial_i v_j)(\partial_j v_i)
+= \nabla\cdot\bigl[(\nabla\cdot\mathbf v)\mathbf v - (\mathbf v\cdot\nabla)\mathbf v\bigr].
+$$
+
+Integrating over $\mathbb T^3$ with $\langle\theta_{\mathrm{pec}}\rangle = 0$ immediately proves $\mathcal Q_{\mathbb T^3} \equiv 0$ and $s \equiv 1$ identically.
+
+In full General Relativity on the synchronous LTB metric $\mathrm ds^2 = -\mathrm dt^2 + W(q)^2(R')^2\,\mathrm dq^2 + R^2\,\mathrm d\Omega^2$ with curved volume weight $W(q) = (1 - k(q))^{-1/2}$ ($R(0) = 0$), applying consistent integration by parts to all three curved-volume integrals yields $V_3 = A_0 - \delta_0$, $I_\theta = 3(A_1 - \delta_1)$, and $I_{\mathrm{comb}} = 6(A_2 - \delta_2)$ with $A_m = W(B) R(B)^{3-m}\dot R(B)^m = A_0 H_B^m$ ($H_B = \dot R(B)/R(B)$) and $\delta_m = \int_0^B W'(q) R^{3-m}\dot R^m\,\mathrm dq$. The $O(1)$ Euclidean boundary term $A_0 A_2 - A_1^2 \equiv 0$ cancels identically, leaving the exact leading-order curvature identity
+
+$$
+\mathcal Q_{\mathcal D}^{\mathrm{LTB}}
+= \frac{6}{V_3^2}\bigl[(A_0 - \delta_0)(A_2 - \delta_2) - (A_1 - \delta_1)^2\bigr]
+= -\frac{6}{W(B)R(B)^3}\int_0^B W'(q)\,R(q)\bigl[\dot R(q) - H_B R(q)\bigr]^2\,\mathrm dq
++ O\bigl((\Delta W)^2\bigr).
+$$
+
+Evaluated on the evacuated spherical void with conserved shell curvature $k(q) = -E_{\mathrm{shell}}(q)/(c/H_0)^2$ ($\min k_{\mathrm{LTB}} = -3.0913 \times 10^{-5}$), this converges to seven significant digits at $\Omega_{\mathcal Q}^{\mathrm{LTB}} = +1.438469 \times 10^{-8}$.
+
+**V. Compatibility over time**
+
+To extend a snapshot in time, conserved comoving dust mass gives $\mathrm d(a^3\langle\rho\rangle)/\mathrm dt=0$ and hence $\mathrm d\langle\rho\rangle/\mathrm dt=-3H\langle\rho\rangle$. Put $R=\langle\mathcal R\rangle$, $Q=\mathcal Q_{\mathcal D}$. Differentiating the averaged constraint with constant $\Lambda$ gives
+
+$$
+6H\dot H=-24\pi GH\langle\rho\rangle-\tfrac12(\dot R+\dot Q).
+$$
+
+Subtracting $3H^2$ from $3\ddot a/a$ and using the same constraint independently gives
+
+$$
+\begin{aligned}
+3\dot H&=-4\pi G\langle\rho\rangle+\Lambda+Q
+-8\pi G\langle\rho\rangle-\Lambda+\tfrac12(R+Q)\\
+&=-12\pi G\langle\rho\rangle+\tfrac12R+\tfrac32Q,\\
+6H\dot H&=-24\pi GH\langle\rho\rangle+HR+3HQ .
+\end{aligned}
+$$
+
+Equating the right sides cancels the matter term. Multiplication by two and rearrangement yield $\dot Q+6HQ+\dot R+2HR=0$. In particular if $R=-Q$ throughout an expanding interval then $\dot R=-\dot Q$ and $4HQ=0$ forces $Q=0$. Nonzero residuals at a single unit-sum snapshot cannot persist with that same unit sum. The constant $\Lambda$ here is an input to the field equations. A varying assigned energy density requires its own energy balance (**Transient Vacuum Energy Balance** <Ref id="23.3.6" label="§23.3.6" />).
+
+Q.E.D.
+
+**In Plain English:**  
+Section 23.4.7 formalizes the properties of the QBD proof regarding domain acceleration and radial cancellation.
+
+---
+
+### 23.4.7.2 Calculation: Periodic and LTB Backreaction {#23.4.7.2}
+
+:::note[**Exact Periodic Divergence Cancellation and Converged GR LTB Backreaction via Consistent IBP**]
+:::
+
+Verification of **Domain Acceleration and Radial Cancellation** <Ref id="23.4.7" label="§23.4.7" /> is based on the following protocols:
+
+1.  **Initialization:** Construct exact rational polynomial checks on $[0, 1]$ and $[1/2, 1]$, a 3D anisotropic multi-mode velocity potential on a $24^3$ periodic box $\mathbb T^3$, and the conserved LTB curvature $k(q) = -E_{\mathrm{shell}}(q)/(c/H_0)^2$ on the super-Gaussian void of **Ordered Spherical Mass Shells** <Ref id="23.3.4" label="§23.3.4" /> at $n_{\mathrm{sh}} = 401$ and $n_{\mathrm{sh}} = 1265$.
+2.  **Execution:** Compute exact 3D spectral gradients on $\mathbb T^3$, integrate the spherical void shells with `DOP853` (`rtol=1e-12`, `atol=1e-14`), evaluate $V_3, I_\theta, I_{\mathrm{comb}}$ via consistent integration by parts with Simpson quadrature and cubic-spline $W'(q)$, and cross-check against the leading $O(W')$ analytic formula.
+3.  **Metric:** Confirm $\lvert\mathcal Q_{\mathbb T^3}\rvert < 10^{-13}$ ($s = 1$ to 15 digits), seven-digit shell convergence of $\Omega_{\mathcal Q}^{\mathrm{LTB}} = +1.438469 \times 10^{-8}$ across $n_{\mathrm{sh}} = 401$ and $1265$, and relative agreement within $10^{-4}$ against the $O(W')$ analytic identity.
+
+```python
+# §23.4.7.2 — Periodic Cancellation and Relativistic LTB Backreaction
+from fractions import Fraction as F
+from pathlib import Path
+
+import numpy as np
+from scipy.integrate import simpson, solve_ivp
+from scipy.interpolate import CubicSpline
+from scipy.special import erf
+
+
+def average(poly, lo, hi):
+    terms = (c * (hi ** (k + 3) - lo ** (k + 3)) / (k + 3) for k, c in enumerate(poly))
+    return 3 * sum(terms) / (hi**3 - lo**3)
+
+
+def square(poly):
+    result = [0] * (2 * len(poly) - 1)
+    for i, x in enumerate(poly):
+        for j, y in enumerate(poly):
+            result[i + j] += x * y
+    return result
+
+
+def radial(lo):
+    hi = F(1)
+    p, q = [1, 0, -3], [1, 0, -1]
+    theta = [x + 2 * y for x, y in zip(p, q)]
+    diff = [x - y for x, y in zip(p, q)]
+    mean = average(theta, lo, hi)
+    bare = F(2, 3) * (average(square(theta), lo, hi) - mean**2)
+    shear = F(2, 3) * average(square(diff), lo, hi)
+    boundary = -6 * hi**3 * lo**3 * (hi**2 - lo**2) ** 2 / (hi**3 - lo**3) ** 2
+    if bare - shear != boundary:
+        raise ValueError("Boundary and moment calculations disagree")
+    return mean, bare, shear, boundary
+
+
+def periodic_3d_check():
+    n3d = 24
+    lbox = 2.0 * np.pi
+    grid = np.linspace(0.0, lbox, n3d, endpoint=False)
+    x, y, z = np.meshgrid(grid, grid, grid, indexing="ij")
+    psi = (
+        0.7 * np.cos(x) * np.cos(y)
+        + 0.5 * np.sin(y + 2 * z)
+        - 0.4 * np.cos(2 * x - z)
+        + 0.3 * np.sin(x + y + z)
+    )
+    psi_k = np.fft.fftn(psi)
+    k1 = np.fft.fftfreq(n3d, d=lbox / (2.0 * np.pi * n3d))
+    kx, ky, kz = np.meshgrid(k1, k1, k1, indexing="ij")
+    kvec = [kx, ky, kz]
+    vij = np.zeros((3, 3, n3d, n3d, n3d))
+    for i in range(3):
+        for j in range(3):
+            vij[i, j] = np.fft.ifftn(-kvec[i] * kvec[j] * psi_k).real
+    th = vij[0, 0] + vij[1, 1] + vij[2, 2]
+    tr_v2 = sum(vij[i, j] * vij[j, i] for i in range(3) for j in range(3))
+    var_t = float((2.0 / 3.0) * (np.mean(th**2) - np.mean(th) ** 2))
+    sh_t = float(np.mean(tr_v2 - th**2 / 3.0))
+    return var_t, sh_t, var_t - sh_t, sh_t / var_t
+
+
+def ltb_void_check(n_sh):
+    om, ol, ai = 0.3138, 0.6862, 1.0 / 101.0
+    c_over_h0 = 2997.92458
+    q = np.linspace(0.0, 35.0, n_sh)
+    mass = q**3 - 0.048 * 12**3 * np.sqrt(np.pi) / 2.0 * erf((q / 12.0) ** 3)
+    e_ai = np.sqrt(om / ai**3 + ol)
+    r0 = ai * q
+    ratio = np.ones_like(q)
+    ratio[0] = 1.0 - 0.048
+    ratio[1:] = mass[1:] / q[1:] ** 3
+    v0 = e_ai * r0 * (1.0 - (ratio - 1.0) / 3.0)
+    e_shell = np.zeros_like(q)
+    e_shell[1:] = v0[1:] ** 2 - om * mass[1:] / r0[1:] - ol * r0[1:] ** 2
+    k_ltb = -e_shell / c_over_h0**2
+    w_ltb = 1.0 / np.sqrt(1.0 - k_ltb)
+    dw_dq = CubicSpline(q, w_ltb).derivative()(q)
+    m_pos = mass[1:]
+
+    def rhs_void(a, y):
+        r, v = y[: n_sh - 1], y[n_sh - 1 :]
+        ea = np.sqrt(om / a**3 + ol)
+        return np.r_[v, -0.5 * om * m_pos / r**2 + ol * r] / (a * ea)
+
+    sol = solve_ivp(
+        rhs_void, (ai, 1.0), np.r_[r0[1:], v0[1:]], method="DOP853", rtol=1e-12, atol=1e-14
+    )
+    r = np.r_[0.0, sol.y[: n_sh - 1, -1]]
+    v = np.r_[0.0, sol.y[n_sh - 1 :, -1]]
+
+    v3 = w_ltb[-1] * r[-1] ** 3 - simpson(r**3 * dw_dq, x=q)
+    i_th = 3.0 * (w_ltb[-1] * r[-1] ** 2 * v[-1] - simpson(r**2 * v * dw_dq, x=q))
+    i_cb = 6.0 * (w_ltb[-1] * r[-1] * v[-1] ** 2 - simpson(r * v**2 * dw_dq, x=q))
+    h_d = (i_th / v3) / 3.0
+    q_ltb = i_cb / v3 - 6.0 * h_d**2
+    om_q = q_ltb / (6.0 * h_d**2)
+    h_b = v[-1] / r[-1]
+    q_lead = -(6.0 / (w_ltb[-1] * r[-1] ** 3)) * simpson(dw_dq * r * (v - h_b * r) ** 2, x=q)
+    om_q_lead = q_lead / (6.0 * h_b**2)
+    return (
+        float(np.min(k_ltb)),
+        float(np.max(np.abs(w_ltb - 1.0))),
+        float(h_d),
+        float(q_ltb),
+        float(om_q),
+        float(om_q_lead),
+    )
+
+
+if __name__ == "__main__":
+    lines = [
+        "§23.4.7.2 Periodic Cancellation and Relativistic LTB Backreaction",
+        "inner radius | mean theta | variance term | shear term | Q",
+    ]
+    for lo in [F(0), F(1, 2)]:
+        data = radial(lo)
+        lines.append(" | ".join(map(str, (lo, *data))))
+    if radial(F(0)) != (0, F(8, 7), F(8, 7), 0):
+        raise ValueError("Full ball check failed")
+
+    var_t, sh_t, q_t3, s_t3 = periodic_3d_check()
+    if abs(q_t3) > 1e-13 or abs(s_t3 - 1.0) > 1e-13:
+        raise ValueError("3D periodic cancellation failed")
+    lines.append(
+        f"T3_3D: 2/3Var={var_t:.10f} 2<sigma^2>={sh_t:.10f} Q_T3={q_t3:+.3e} s={s_t3:.15f}"
+    )
+
+    r401 = ltb_void_check(401)
+    r1265 = ltb_void_check(1265)
+    for n_sh, rv in [(401, r401), (1265, r1265)]:
+        lines.append(
+            f"LTB n={n_sh:4d}: min_k={rv[0]:.4e} max|W-1|={rv[1]:.4e} "
+            f"H_D/H0={rv[2]:.8f} Q_LTB/H0^2={rv[3]:+.6e} "
+            f"Omega_Q={rv[4]:+.6e} lead={rv[5]:+.6e}"
+        )
+    if abs(r1265[4] - r401[4]) / abs(r1265[4]) > 1e-5:
+        raise ValueError("LTB shell convergence failed")
+    if abs(r1265[4] - r1265[5]) / abs(r1265[4]) > 1e-4:
+        raise ValueError("LTB O(W') analytic check failed")
+
+    f, hv, hf = F("0.8"), F("1.2"), F("0.2")
+    h = f * hv + (1 - f) * hf
+    bare = 6 * (f * hv**2 + (1 - f) * hf**2 - h**2)
+    if h != 1 or bare != 6 * f * (1 - f) * (hv - hf) ** 2:
+        raise ValueError("Two-region variance check failed")
+    lines += [
+        f"two_region_algebra: H/H0={h} bare/H0^2={bare} df/dt/H0={3*f*(hv-h)} (s=1 => Omega_Q=0)",
+        "status: pass",
+    ]
+    output = "\n".join(lines) + "\n"
+    print(output, end="")
+    path = Path("code/repo/python/outputs/23.4.7.2.txt")
+    if path.parent.is_dir():
+        path.write_text(output, encoding="utf8")
+```
+
+**Simulation Results:**
+```text
+§23.4.7.2 Periodic Cancellation and Relativistic LTB Backreaction
+inner radius | mean theta | variance term | shear term | Q
+0 | 0 | 8/7 | 8/7 | 0
+1/2 | -9/28 | 73/98 | 127/98 | -27/49
+T3_3D: 2/3Var=4.0133333333 2<sigma^2>=4.0133333333 Q_T3=-8.882e-16 s=1.000000000000000
+LTB n= 401: min_k=-3.0913e-05 max|W-1|=1.5456e-05 H_D/H0=1.02204176 Q_LTB/H0^2=+9.015483e-08 Omega_Q=+1.438469e-08 lead=+1.438465e-08
+LTB n=1265: min_k=-3.0913e-05 max|W-1|=1.5456e-05 H_D/H0=1.02204176 Q_LTB/H0^2=+9.015483e-08 Omega_Q=+1.438469e-08 lead=+1.438465e-08
+two_region_algebra: H/H0=1 bare/H0^2=24/25 df/dt/H0=12/25 (s=1 => Omega_Q=0)
+status: pass
+```
+
+**In Plain English:**  
+Section 23.4.7.2 formalizes the properties of the QBD calculation regarding periodic and ltb backreaction.
+
+---
+
+### 23.5.1 Theorem: Energetic Relic Production and Detection {#23.5.1}
+
+:::info[**Expected Shower Counts via Species-Resolved Injection, Survival and Exposure**]
+:::
+
+Let a specified population of metastable $B_5$ parents emit isotropically in a flat FLRW comparison with $a_0=1$, producing species $i=3,4$ with emissivity $j_i(E_e,\chi,\mathbf n)$ per comoving volume, source proper time and emitted energy. Assume rectilinear ultrarelativistic flight along the past light cone, deterministic observed energy $\mathcal E_i(E_e,\chi,\mathbf n)$ for survivors, survival probability $S_i$, no conversion en route, and nonnegative integrable contributions to the count. For a detected energy band $I$, geometric exposure $\mathcal A_i$ excluding the selection probability $P_i$, and exact energy reconstruction, the expected count is
+
+$$
+\begin{aligned}
+\mathbb E N_I
+&=\sum_{i=3,4}\int\mathrm d\Omega\int_0^\infty
+\frac{\mathrm d\chi}{4\pi(1+z)}
+\int_0^\infty \mathrm dE_e\,
+j_i(E_e,\chi,\mathbf n)S_i(E_e,\chi,\mathbf n)\\
+&\qquad{}\times\mathbf1_I(\mathcal E_i)
+\mathcal A_i(\mathcal E_i,\mathbf n)P_i(\mathcal E_i,\mathbf n).
+\end{aligned}
+$$
+
+In particular, a surviving $B_4$ contributes zero showers if $P_4=0$, even when the same source also emits detectable $B_3$ hadrons.
+
+**In Plain English:**  
+Section 23.5.1 formalizes the properties of the QBD theorem regarding energetic relic production and detection.
+
+---
+
+### 23.5.2 Lemma: Two-Body Relic Injection {#23.5.2}
+
+:::info[**Daughter Energy Shares via Four-Momentum Conservation**]
+:::
+
+Let an isolated parent of mass $M\ge m_4+m_3$ decay at rest into two positive-mass daughters through an allowed rewrite conserving all charges, with no other products. In units $c=1$ the energy of daughter four is $E_4=(M^2+m_4^2-m_3^2)/(2M)$ and its kinetic energy satisfies $K_4=E_4-m_4$.
+
+**In Plain English:**  
+Section 23.5.2 formalizes the properties of the QBD lemma regarding two-body relic injection.
+
+---
+
+### 23.5.2.1 Proof: Two-Body Relic Injection {#23.5.2.1}
+
+:::tip[**Energy Budget and Recoil via the Daughter Mass Shells**]
+:::
+
+**I. Available energy**
+
+For a stipulated tension $T_{\mathrm{top}}=(Mc^2)^2/(\hbar c)$ and released length $\Delta\ell=\hbar c/(Mc^2)$,
+
+$$
+T_{\mathrm{top}}\Delta\ell=\frac{(Mc^2)^2}{\hbar c}\frac{\hbar c}{Mc^2}=Mc^2 .
+$$
+
+This identity returns the supplied energy scale. If $Mc^2=6\times10^{11}\,\mathrm{GeV}=6\times10^{20}\,\mathrm{eV}$, a kinetic share $\eta=K_4/(Mc^2)$ reaches $10^{20}\,\mathrm{eV}$ exactly when $\eta\ge10^{20}/(6\times10^{20})=1/6$. This budget does not specify a decay channel or its probability.
+
+**II. Two-body constraint**
+
+Use $c=1$ and the particle physics product $p^2=E^2-|\mathbf p|^2$. For $P=(M,\mathbf0)$, conservation gives $p_3=P-p_4$, hence
+
+$$
+m_3^2=P^2-2P\cdot p_4+p_4^2=M^2-2ME_4+m_4^2 .
+$$
+
+Moving $2ME_4$ and subtracting $m_3^2$ gives the stated $E_4$. The other daughter has
+$E_3=M-E_4=(M^2+m_3^2-m_4^2)/(2M)$ and $\mathbf p_3=-\mathbf p_4$. The common momentum magnitude satisfies
+
+$$
+\begin{aligned}
+4M^2|\mathbf p_4|^2
+&=(M^2+m_4^2-m_3^2)^2-4M^2m_4^2\\
+&=[(M-m_4)^2-m_3^2][(M+m_4)^2-m_3^2]\\
+&=[M^2-(m_4+m_3)^2][M^2-(m_4-m_3)^2]\ge0 .
+\end{aligned}
+$$
+
+The last product pairs the four linear factors with opposite signs. Both brackets are nonnegative by the mass threshold. At equality the recoil vanishes. Above threshold the opposite spatial momenta and the two energies give a kinematically feasible pair. A microscopic transition still needs a nonzero amplitude and the parent charges must equal the sum of daughter charges.
+
+**III. Strand-count obstruction and numerical partition**
+
+By ribbon conservation, a penta-ribbon $B_5$ carries **5** strands, whereas $B_4 + B_3$ requires $4 + 3 = 7$ strands. Pure ribbon fission of $B_5$ can only split $5 \to 3 + 2$ (**Penta-Ribbon** <Ref id="9.2.1" label="§9.2.1" />), never $5 \to 4 + 3$; producing $B_4 + B_3$ strictly requires vacuum ribbon-pair nucleation ($5 + (1 + \bar{1}) \to 4 + 3$) or $2 \to 2$ scattering ($B_5 + B_2 \to B_4 + B_3$). Moreover, because $B_4$ is a gauge singlet ($Q = 0$, color singlet), electric and color neutrality forbid $B_5^{\mathrm{singlet}} \to p + B_4$, restricting allowed neutral channels to $B_5^{\mathrm{singlet}} \to B_4 + n$ ($\Delta B = 1$) or a three-body visible pair $B_5^{\mathrm{singlet}} \to B_4 + B_3 + \bar{B}_3$.
+
+For the locked four-strand hadronic crossing mass $m_{B_4} = \frac{16}{3}m_p = 5.004118\,\mathrm{GeV}$ (**4-Strand Topological Mass Functional** <Ref id="21.1.4" label="§21.1.4" />) with $m_3 = m_p = 0.938272\,\mathrm{GeV}$ and $M = 6 \times 10^{11}\,\mathrm{GeV}$,
+
+$$
+\begin{aligned}
+E_4 - M/2 &= \frac{m_{B_4}^2 - m_3^2}{1.2 \times 10^{12}}\,\mathrm{GeV}
+\approx \frac{25.041195 - 0.880355}{1.2 \times 10^{12}}\,\mathrm{GeV}
+\approx 2.0134 \times 10^{-11}\,\mathrm{GeV},\\
+\frac{K_4}{M} &= \frac{1}{2} - \frac{5.004118}{6 \times 10^{11}}
++ \frac{E_4 - M/2}{M} \approx 0.4999999999917,\\
+\gamma_4 &= 1 + K_4/m_{B_4} = E_4/m_{B_4}
+\approx (3 \times 10^{11})/5.004118 \approx 5.99506 \times 10^{10}.
+\end{aligned}
+$$
+
+The quarter share $1/4 > 1/6$ passes the budget test but fails this rest-frame partition. A different share requires different kinematics, for example an additional recoil product. The rest-frame energies are emission energies in the cosmological frame only for a comoving parent.
+
+Q.E.D.
+
+**In Plain English:**  
+Section 23.5.2.1 formalizes the properties of the QBD proof regarding two-body relic injection.
+
+---
+
+### 23.5.3 Lemma: Local Current Suppression {#23.5.3}
+
+:::info[**Separated Photopion Current Products via Local Annihilation**]
+:::
+
+Assume the local electromagnetic and axial currents $J_\mu(x)$ and $A_\nu^3(y)$ both annihilate the incoming $B_4$ state as operator-valued distributions on a common invariant domain. Then their time-ordered product vanishes on that state at separated times, and the corresponding amplitude is zero if it is exhausted by these products with no equal-time, contact or other contributions.
+
+**In Plain English:**  
+Section 23.5.3 formalizes the properties of the QBD lemma regarding local current suppression.
+
+---
+
+### 23.5.3.1 Proof: Local Current Suppression {#23.5.3.1}
+
+:::tip[**Current Ordering via Sector Support and Local Matrix Elements**]
+:::
+
+**I. Global support**
+
+For the sector projections and generator support assumed earlier, $TP_4=P_3TP_3P_4=P_3T(0)=0$ (**Gauge Generator Action on the Relic Sector** <Ref id="21.1.3" label="§21.1.3" />). A spatial integral can vanish while its integrand acts nontrivially. For instance two disjoint cells with integrated current actions $|\psi\rangle$ and $-|\psi\rangle$ give zero total action for any nonzero $|\psi\rangle$. Vanishing of both local actions therefore enters separately.
+
+**II. Separated insertions**
+
+Smear the currents in disjoint time intervals. If the electromagnetic insertion lies later, the axial insertion acts first. Reversing the intervals places the electromagnetic current on the right. For the two orders one obtains
+
+$$
+\begin{aligned}
+x^0>y^0:\quad J_\mu(x)A_\nu^3(y)|B_4\rangle
+&=J_\mu(x)0=0,\\
+y^0>x^0:\quad A_\nu^3(y)J_\mu(x)|B_4\rangle
+&=A_\nu^3(y)0=0 .
+\end{aligned}
+$$
+
+Taking any outgoing matrix element and integrating either zero distribution against the reduction kernel preserves zero.
+
+**III. Channel scope**
+
+A distribution supported at equal times could vanish on both open orderings. Its contribution is excluded by hypothesis. With the stated exhaustion the amplitude is $0+0=0$, so its squared modulus and corresponding rate vanish. A separate interaction with amplitude $\mathcal M_{\rm other}$ would instead give $|0+\mathcal M_{\rm other}|^2=|\mathcal M_{\rm other}|^2$. The argument supplies no bound on that term inside **Energetic Relic Production and Detection** <Ref id="23.5.1" label="§23.5.1" />.
+
+Q.E.D.
+
+**In Plain English:**  
+Section 23.5.3.1 formalizes the properties of the QBD proof regarding local current suppression.
+
+---
+
+### 23.5.4 Lemma: Redshift and Continuous Energy Loss {#23.5.4}
+
+:::info[**Surviving Particle Energy via Momentum Redshift and Integrated Loss**]
+:::
+
+Let a projectile of mass $m$ propagate from $t_e$ to $t_0$ in an expanding flat FLRW background with $H=\dot a/a$ and a piecewise continuous nonnegative bath-frame energy loss rate $b$ along its path. In units $c=1$ its total energy satisfies $\dot E=-HE+Hm^2/E-b$, and the ultrarelativistic equation obtained by dropping $Hm^2/E$ has solution
+
+$$
+E_{\mathrm{obs}}=\frac{E_e}{1+z_e}-\int_{t_e}^{t_0}\frac{a(t)}{a_0}b(t)\,\mathrm dt .
+$$
+
+**In Plain English:**  
+Section 23.5.4 formalizes the properties of the QBD lemma regarding redshift and continuous energy loss.
+
+---
+
+### 23.5.4.1 Proof: Redshift and Continuous Energy Loss {#23.5.4.1}
+
+:::tip[**Energy Drift via Spatial Translation Symmetry and an Integrating Factor**]
+:::
+
+**I. Massive redshift**
+
+For free motion in Cartesian comoving coordinates the geodesic Lagrangian is
+$[-(\mathrm dt/\mathrm d\lambda)^2+a^2|\mathrm d\mathbf x/\mathrm d\lambda|^2]/2$, with affine parameter scaled so that the tangent is four-momentum. There is no explicit dependence on $\mathbf x$. The Euler equations therefore conserve $a^2\mathrm d\mathbf x/\mathrm d\lambda$. The physical momentum magnitude $p=a|\mathrm d\mathbf x/\mathrm d\lambda|$ satisfies $\mathrm d(ap)/\mathrm dt=0$, so $\dot p=-Hp$. Differentiating $E^2=p^2+m^2$ yields the free contribution
+
+$$
+2E\dot E=2p(-Hp),\qquad
+\dot E=-H\frac{E^2-m^2}{E}=-HE+H\frac{m^2}{E}.
+$$
+
+Adding the separately prescribed energy sink gives the asserted equation. The omitted fraction of $HE$ is $m^2/E^2$. For $m\le5.027\,\mathrm{GeV}$ and $E\ge10^{20}\,\mathrm{eV}=10^{11}\,\mathrm{GeV}$ it is at most $5.027^2/10^{22}<2.53\times10^{-21}$. This compares local redshift terms. It does not bound the sensitivity of an arbitrary energy-dependent interaction rate.
+
+**II. Integrated energy**
+
+Along the ultrarelativistic trajectory, $b(t)$ denotes the rate evaluated at its evolving energy. Multiplication by $a$ gives
+
+$$
+\begin{aligned}
+\frac{\mathrm d}{\mathrm dt}(aE)
+&=a H E+a(-HE-b)=-ab,\\
+a_0E_{\mathrm{obs}}-a_e E_e&=-\int_{t_e}^{t_0}ab\,\mathrm dt .
+\end{aligned}
+$$
+
+Division by $a_0$ and $a_e/a_0=1/(1+z_e)$ prove the formula. For piecewise continuous losses the endpoint terms at internal breaks cancel when adding the integrated equations on adjacent intervals. For a physical power ceiling $0\le b\le P_*$ and physical speed $v\ge v_{\min}>0$, the loss relative to redshift alone satisfies
+
+$$
+0\le\int\frac a{a_0}b\,\mathrm dt
+\le\int b\,\mathrm dt=\int\frac b v\,\mathrm d\ell
+\le\ell\,P_*/v_{\min},
+$$
+
+where $\mathrm d\ell=v\,\mathrm dt$ and the bounds follow from $0<a/a_0\le1$. For example the target $10^{-42}\,\mathrm{GeV/Mpc}$ is guaranteed by the input ceiling $P_*\le v_{\min}10^{-42}\,\mathrm{GeV/Mpc}$ for this estimate. At $v_{\min}=c/2$ the corresponding power is
+$(1.499\times10^8)(10^{-42})(1.6022\times10^{-10})/(3.0857\times10^{22})\approx7.78\times10^{-67}\,\mathrm W$. This conversion supplies no emission mechanism.
+
+**III. Path measure**
+
+Restore $c$ and take $a_0=1$. From $1+z=1/a$ it follows that $\dot z=-(1+z)H$. In the lightlike approximation the travel length measured by local observers and the comoving distance are
+
+$$
+\ell=\int_{t_e}^{t_0}c\,\mathrm dt=\int_0^{z_e}\frac{c\,\mathrm dz}{(1+z)H(z)},\qquad
+\chi=\int_{t_e}^{t_0}\frac{c\,\mathrm dt}{a}
+=\int_0^{z_e}\frac{c\,\mathrm dz}{H(z)} .
+$$
+
+Thus $\mathrm d\ell=\mathrm d\chi/(1+z)$ for positive path increments. A loss per physical length must use the first measure for daughters injected by **Two-Body Relic Injection** <Ref id="23.5.2" label="§23.5.2" /> inside **Energetic Relic Production and Detection** <Ref id="23.5.1" label="§23.5.1" />.
+
+Q.E.D.
+
+**In Plain English:**  
+Section 23.5.4.1 formalizes the properties of the QBD proof regarding redshift and continuous energy loss.
+
+---
+
+### 23.5.5 Lemma: Photon Collision and Removal Rates {#23.5.5}
+
+:::info[**Scattering, Energy Transfer and Removal via Distinct Collision Weights**]
+:::
+
+Let an isotropic photon bath have physical number density $n(\epsilon,t)\,\mathrm d\epsilon$ and assume independent collisions with nonnegative finite differential cross-section kernel $\mathrm d\sigma(s,\xi)$ over outcomes $\xi$ and finite integrated rates for a projectile of energy $E$, mass $m$ and speed $\beta c$. The rate functional for an outcome weight $w$ is
+
+$$
+\Gamma[w]=c\int_0^\infty n(\epsilon,t)\,\mathrm d\epsilon
+\int_{-1}^1\frac{\mathrm d\mu}{2}(1-\beta\mu)
+\int w\,\mathrm d\sigma(s,\xi),\qquad
+s=m^2+2\epsilon(E-p\mu),
+$$
+
+where $p$ is momentum in energy units and $\mu$ the collision angle cosine, with survival probability along a specified trajectory given by $\exp[-\int_{t_e}^{t_0}\Gamma[\mathbf1_{\mathrm{rem}}]\,\mathrm dt]$.
+
+**In Plain English:**  
+Section 23.5.5 formalizes the properties of the QBD lemma regarding photon collision and removal rates.
+
+---
+
+### 23.5.5.1 Proof: Photon Collision and Removal Rates {#23.5.5.1}
+
+:::tip[**Optical Depth via Collision Geometry and a Conditional Hazard**]
+:::
+
+**I. Photon flux**
+
+The photon four-vector is $(\epsilon,\epsilon\mathbf n)$ in energy units. Its square is zero, so the total squared energy is
+$m^2+0+2(E\epsilon-\epsilon\mathbf p\cdot\mathbf n)=m^2+2\epsilon(E-p\mu)$.
+Using the invariant relative flux convention $c\sqrt{(p_4\cdot k)^2-m^2k^2}/(E\epsilon)$, the photon identity $k^2=0$ reduces the factor to $c|p_4\cdot k|/(E\epsilon)=c(1-\beta\mu)$ since $\beta=p/E\le1$. The isotropic directional weight after integrating azimuth is $2\pi\,\mathrm d\mu/(4\pi)=\mathrm d\mu/2$. Multiplying the target density by flux, differential area and outcome weight gives the stated rate. Any angular or momentum-transfer cutoff required for a finite kernel must be supplied with the interaction model.
+
+**II. Collision weights**
+
+The weight one counts collisions. For a fixed medium and projectile state the physical collision length is $\beta c/\Gamma[1]$ when the rate is positive. If a surviving projectile loses fraction $\kappa=(E-E')/E\ge0$, its continuous mean loss approximation is $b=E\Gamma[\kappa\mathbf1_{\rm surv}]$. The complementary removal weight gives $\Gamma_{\mathrm{rem}}=\Gamma[\mathbf1_{\mathrm{rem}}]$. Removed particles contribute no second energy decrement to the surviving path. For a short interval $\mathrm dt$ the surviving fraction changes by $-S\Gamma_{\mathrm{rem}}\,\mathrm dt+o(\mathrm dt)$. Thus
+
+$$
+\dot S=-\Gamma_{\mathrm{rem}}S,\qquad
+\frac{\mathrm d}{\mathrm dt}\left(S e^{\int_{t_e}^t\Gamma_{\mathrm{rem}}(u)\,\mathrm du}\right)=0 .
+$$
+
+With $S(t_e)=1$ this proves the survival formula. Zero rate in one channel leaves all other rates in these integrals.
+
+**III. Head-on scale check**
+
+For a head-on photon $\mu=-1$. The difference between $4\epsilon E$ and the exact excess is $2\epsilon(E-p)=2\epsilon m^2/(E+p)$. With $E=1.5\times10^{11}\,\mathrm{GeV}$ and $\epsilon=6.3\times10^{-13}\,\mathrm{GeV}$ the relative difference is $m^2/[2E(E+p)]\le25.27/[2(1.5\times10^{11})^2]<6\times10^{-22}$ for the selected relic. Hence
+
+$$
+s-m_4^2\approx4(6.3\times10^{-13})(1.5\times10^{11})=0.378\,\mathrm{GeV}^2,\qquad
+s\approx(25.26618727+0.378)\,\mathrm{GeV}^2 .
+$$
+
+For the dimensional ansatz $\sigma_{\mathrm{scale}}=G^2s(\hbar c)^2$ the total invariant gives
+
+$$
+\begin{aligned}
+\sigma_{\mathrm{scale}}
+&\approx(6.7\times10^{-39})^2(25.64418727)(1.97327\times10^{-14})^2\,\mathrm{cm}^2\\
+&\approx(4.489\times10^{-77})(25.64418727)(3.8938\times10^{-28})\,\mathrm{cm}^2
+\approx4.4824\times10^{-103}\,\mathrm{cm}^2 .
+\end{aligned}
+$$
+
+If one freezes this area for every angle and photon energy, the angular integral of $(1-\beta\mu)/2$ is $[\mu/2-\beta\mu^2/4]_{-1}^1=1$. At $\beta\simeq1$ and an illustrative $411\,\mathrm{cm}^{-3}$ this gives the physical length scale
+
+$$
+\lambda_{\mathrm{scale}}\approx\frac{1}{411(4.4824\times10^{-103})(3.0857\times10^{24})}\,\mathrm{Mpc}
+\approx1.7591\times10^{75}\,\mathrm{Mpc}.
+$$
+
+Since $c/H_0=(299792.458/67.36)\,\mathrm{Mpc}\approx4450.60\,\mathrm{Mpc}$ the ratio is approximately $1.7591\times10^{75}/4450.60=3.95\times10^{71}$. This finite dimensional comparison establishes neither a gravitational cross-section bound nor an energy attenuation length beyond **Local Current Suppression** <Ref id="23.5.3" label="§23.5.3" /> and **Redshift and Continuous Energy Loss** <Ref id="23.5.4" label="§23.5.4" />.
+
+Q.E.D.
+
+**In Plain English:**  
+Section 23.5.5.1 formalizes the properties of the QBD proof regarding photon collision and removal rates.
+
+---
+
+### 23.5.6 Lemma: Atmospheric Interaction Geometry {#23.5.6}
+
+:::info[**Hadronic Contact and Shower Selection via Target Column Density**]
+:::
+
+Let a $B_3$ primary traverse a stationary target population of number density $n_A(\ell)$ with a constant inelastic cross section $\sigma_{\rm inel}$ up to its first interaction. For independent encounters and conditional selection probability $\varepsilon$ given at least one interaction, the detection probability is $\varepsilon[1-\exp(-\sigma_{\rm inel}\int n_A\,\mathrm d\ell)]$.
+
+**In Plain English:**  
+Section 23.5.6 formalizes the properties of the QBD lemma regarding atmospheric interaction geometry.
+
+---
+
+### 23.5.6.1 Proof: Atmospheric Interaction Geometry {#23.5.6.1}
+
+:::tip[**Atmospheric Response via Geometry, Fixed-Target Kinematics and Interaction Depth**]
+:::
+
+**I. Geometric area**
+
+In a disk contact model, overlap requires transverse separation at most $r_p+R_N$. Integrating impact parameter $b_\perp$ gives $\int_0^{r_p+R_N}2\pi b_\perp\,\mathrm db_\perp=\pi(r_p+R_N)^2$. For a nitrogen target and illustrative radii,
+
+$$
+\begin{aligned}
+R_N&=1.2(14)^{1/3}\,\mathrm{fm}\approx1.2(2.41014226)\,\mathrm{fm}
+\approx2.89217072\,\mathrm{fm},\\
+\sigma_{\mathrm{geom}}&=10\pi[1.10+1.2(14)^{1/3}]^2\,\mathrm{mb}
+\approx10\pi(15.93743)\,\mathrm{mb}\approx500.69\,\mathrm{mb}.
+\end{aligned}
+$$
+
+The factor ten follows from $1\,\mathrm{fm}^2=10^{-26}\,\mathrm{cm}^2$ and $1\,\mathrm{mb}=10^{-27}\,\mathrm{cm}^2$. A physical inelastic probability as a function of impact parameter would weight the area integral.
+
+**II. Energy scale**
+
+For a resting target of mass $m_A$, $(p_3+p_A)^2=m_3^2+m_A^2+2m_AE_3$. At a separate incident benchmark of $150\,\mathrm{EeV}=1.5\times10^{11}\,\mathrm{GeV}$ and $m_A=14\,\mathrm{GeV}$,
+
+$$
+\sqrt{s_{\mathrm{air}}}=\sqrt{0.938^2+14^2+2(14)(1.5\times10^{11})}\,\mathrm{GeV}
+\approx\sqrt{4.2\times10^{12}}\,\mathrm{GeV}
+\approx2.04939\times10^6\,\mathrm{GeV}.
+$$
+
+The supplied multiplicity proxy $2.5(s_{\mathrm{air}}/\mathrm{GeV}^2)^{0.152}$ gives $2.5\exp[0.152\ln(4.2\times10^{12})]\approx2.5\exp(4.418)\approx207$ with rounding at the end. It specifies no detector efficiency.
+
+**III. First interaction**
+
+For no prior interaction, the conditional probability of an encounter in $\mathrm d\ell$ is $n_A\sigma_{\rm inel}\,\mathrm d\ell+o(\mathrm d\ell)$. The no-interaction probability $U$ thus satisfies $U'=-n_A\sigma_{\rm inel}U$. Integrating $(\ln U)'=-n_A\sigma_{\rm inel}$ from entry with $U=1$ gives $U_{\rm exit}=\exp(-\sigma_{\rm inel}\int n_A\,\mathrm d\ell)$. Selection requires an interaction and acceptance conditional on it, giving $P_3=(1-U_{\rm exit})\varepsilon$. This model presumes no accepted event without an interaction. Neither the area nor the multiplicity specifies $P_4$ beyond the collision rates (**Photon Collision and Removal Rates** <Ref id="23.5.5" label="§23.5.5" />) entering **Energetic Relic Production and Detection** <Ref id="23.5.1" label="§23.5.1" />.
+
+Q.E.D.
+
+**In Plain English:**  
+Section 23.5.6.1 formalizes the properties of the QBD proof regarding atmospheric interaction geometry.
+
+---
+
+### 23.5.7 Lemma: Mass-Weighted Relic Sources {#23.5.7}
+
+:::info[**Source Normalization via Conservative Mass Transport and Fold Integrability**]
+:::
+
+Let $\mathrm dM_t=\mathbf X_\#\mathrm dm$ be a finite comoving matter measure and let $r_5$ be a nonnegative integrable parent event rate per unit mass and source time. The event rate in a comoving region $U$ is $\int_{\mathbf X^{-1}(U)}r_5(\mathbf X,t)\,\mathrm dm$, whereas a rate proportional to squared density with nonzero constant coefficient has a logarithmically divergent normal integral at a simple fold with nonzero leading density coefficient.
+
+**In Plain English:**  
+Section 23.5.7 formalizes the properties of the QBD lemma regarding mass-weighted relic sources.
+
+---
+
+### 23.5.7.1 Proof: Mass-Weighted Relic Sources {#23.5.7.1}
+
+:::tip[**Linear and Quadratic Source Weights via the Fold Profile**]
+:::
+
+**I. Rate per unit mass**
+
+The transported measure counts all incoming labels once (**Multistream Transport and Cell Capacity** <Ref id="23.2.1" label="§23.2.1" />). Its weighted integral is
+
+$$
+\dot N_5(U,t)=\int\mathbf1_U(\mathbf x)r_5(\mathbf x,t)\,\mathrm dM_t
+=\int\mathbf1_U(\mathbf X)r_5(\mathbf X,t)\,\mathrm dm .
+$$
+
+For constant rate $r_5=r_0$ this becomes $r_0M_t(U)$, finite even when the mass occupies several streams. A local population with number density $n_5$ per comoving volume and lifetime $\tau_5$ in the source frame instead gives event density $n_5/\tau_5$ under exponential decay. Identifying it with $r_5\rho_{\mathrm{com}}$ requires an abundance model.
+
+**II. Daughter spectra**
+
+Where $\mathrm dM_t=\rho_{\mathrm{com}}\,\mathrm d^3x$, let the channel branching fraction be $\mathcal B$ and the expected yield per channel event be $Y_i(E_e)\,\mathrm dE_e$. Multiplying the events per volume and time by the channel fraction and the yield gives
+
+$$
+j_i=r_5\rho_{\mathrm{com}}\mathcal B Y_i,\qquad
+\int j_i\,\mathrm dE_e=r_5\rho_{\mathrm{com}}\mathcal B\int Y_i\,\mathrm dE_e .
+$$
+
+One daughter of each species in the rest-frame pair gives a unit point mass at its respective energy when parents are comoving. If the channel is forbidden, $\mathcal B=0$ and both emissivities from it vanish.
+
+**III. Quadratic concentration**
+
+Let $y>0$ be normal distance inside a simple fold. The merging contributions give $\rho_{\mathrm{com}}(y)\sim C y^{-1/2}$ with $C>0$ for smooth positive label density and regular transverse stretches (**Caustic Mass Integrability** <Ref id="23.2.5" label="§23.2.5" />). For any $0<d<1$, sufficiently near the fold the density lies between $(1-d)C/\sqrt y$ and $(1+d)C/\sqrt y$. For $0<\epsilon<L$ within that neighborhood,
+
+$$
+\begin{aligned}
+\int_\epsilon^L\rho_{\mathrm{com}}\,\mathrm dy
+&\le2(1+d)C(\sqrt L-\sqrt\epsilon),\\
+(1-d)^2 C^2\ln(L/\epsilon)
+&\le\int_\epsilon^L\rho_{\mathrm{com}}^2\,\mathrm dy
+\le(1+d)^2 C^2\ln(L/\epsilon).
+\end{aligned}
+$$
+
+The linear bound stays finite while the lower quadratic bound diverges because $\int_\epsilon^L\mathrm dy/y=\ln L-\ln\epsilon$. A prediction based on the squared density must specify the smoothing or saturation law and its scale. A joint cell cap constrains cell averages under an additional packing assumption (**Joint Cell Occupancy** <Ref id="23.2.6" label="§23.2.6" />).
+
+Q.E.D.
+
+**In Plain English:**  
+Section 23.5.7.1 formalizes the properties of the QBD proof regarding mass-weighted relic sources.
+
+---
+
+### 23.5.8 Lemma: Species-Resolved Arrival Flux {#23.5.8}
+
+:::info[**Observed Number Intensity via Geometric Dilution and Source Clock Conversion**]
+:::
+
+Assume isotropic emission by comoving sources, a flat FLRW comparison with $a_0=1$, straight lightlike trajectories, no conversion and negligible variation over the observation period. The differential number intensity $F_i$ per observer area normal to the ray, observer time, solid angle and energy satisfies
+
+$$
+F_i(E,\mathbf n)=\int_0^\infty\frac{\mathrm d\chi}{4\pi(1+z)}
+\int_0^\infty j_i(E_e,\chi,\mathbf n) S_i
+\,\delta_{\rm D}(E-\mathcal E_i)\,\mathrm dE_e
+$$
+
+in the sense of measures, with $\delta_{\rm D}$ the Dirac delta.
+
+**In Plain English:**  
+Section 23.5.8 formalizes the properties of the QBD lemma regarding species-resolved arrival flux.
+
+---
+
+### 23.5.8.1 Proof: Species-Resolved Arrival Flux {#23.5.8.1}
+
+:::tip[**Arrival Measure via Comoving Shell Volumes and Energy Pushforward**]
+:::
+
+**I. Area dilution**
+
+The comoving volume in a solid angle $\mathrm d\Omega$ and thickness $\mathrm d\chi$ is $\chi^2\mathrm d\chi\,\mathrm d\Omega$. The number emitted in time $\mathrm dt_e$ and energy range $\mathrm dE_e$ is $j_i\chi^2\mathrm d\chi\,\mathrm d\Omega\,\mathrm dt_e\,\mathrm dE_e$. For $\chi>0$ the fraction intersecting normal area $\mathrm dA$ at observation is $\mathrm dA/(4\pi a_0^2\chi^2)$. The two factors of $\chi^2$ cancel, leaving $j_i\,\mathrm d\chi\,\mathrm d\Omega\,\mathrm dt_e\,\mathrm dE_e\,\mathrm dA/(4\pi)$ before removal.
+
+**II. Relative clock rates**
+
+For successive pulses from a fixed comoving radius, differentiation of $\chi=\int_{t_e}^{t_0}c\,\mathrm dt/a(t)$ at fixed $\chi$ gives
+$0=c\,\mathrm dt_0/a_0-c\,\mathrm dt_e/a_e$.
+Thus $\mathrm dt_e/\mathrm dt_0=a_e/a_0=1/(1+z)$. Multiplying by $S_i$ and dividing by $\mathrm dA\,\mathrm dt_0\,\mathrm d\Omega$ gives the weight $j_iS_i\,\mathrm d\chi\,\mathrm dE_e/[4\pi(1+z)]$.
+
+**III. Energy bins**
+
+For a surviving particle the mass of its arrival energy measure in a band $I$ is $\int_I\delta_{\rm D}(E-\mathcal E_i)\,\mathrm dE=\mathbf1_I(\mathcal E_i)$. Weighting the emitted measure by that delta proves the formula without assuming an invertible energy map. For redshift alone $E=E_e/(1+z)$, so $\mathrm dE_e=(1+z)\mathrm dE$. In a differential spectrum this cancels the clock factor and evaluates the emissivity at $(1+z)E$. For a band integral expressed in emitted energy the clock factor remains when folding **Mass-Weighted Relic Sources** <Ref id="23.5.7" label="§23.5.7" /> into **Energetic Relic Production and Detection** <Ref id="23.5.1" label="§23.5.1" />.
+
+Q.E.D.
+
+**In Plain English:**  
+Section 23.5.8.1 formalizes the properties of the QBD proof regarding species-resolved arrival flux.
+
+---
+
+### 23.5.9 Proof: Energetic Relic Production and Detection {#23.5.9}
+
+:::tip[**Detector Counts via Source Normalization, Species Transport and Selection**]
+:::
+
+**I. Emission measure**
+
+For a comoving parent at rest the two-body channel assigns one $B_3$ and one $B_4$ with energies $E_3$ and $E_4$ fixed by recoil (**Two-Body Relic Injection** <Ref id="23.5.2" label="§23.5.2" />). Writing $E_i^*$ for these line energies, the mass-weighted prescription yields
+$j_i\,\mathrm dE_e=r_5\rho_{\mathrm{com}}\mathcal B\,\delta_{E_i^*}(\mathrm dE_e)$
+where a volume density exists (**Mass-Weighted Relic Sources** <Ref id="23.5.7" label="§23.5.7" />). For any weight $W$ the line integral is $r_5\rho_{\mathrm{com}}\mathcal B\,W(E_i^*)$. A distribution of parent velocities requires a corresponding distribution of emitted energies. This formulation allows either choice when the count is finite.
+
+**II. Transport of each species**
+
+For a surviving particle evaluate the continuous loss along its own energy history (**Redshift and Continuous Energy Loss** <Ref id="23.5.4" label="§23.5.4" />). Independently specified removal channels enter the survival factor (**Photon Collision and Removal Rates** <Ref id="23.5.5" label="§23.5.5" />). For $a_0=1$ the two path quantities are
+
+$$
+\mathcal E_i=\frac{E_e}{1+z}-\int_{t_e}^{t_0}a(t)b_i(t)\,\mathrm dt,\qquad
+S_i=\exp\!\left[-\int_{t_e}^{t_0}\Gamma_{{\mathrm{rem}},i}(t)\,\mathrm dt\right].
+$$
+
+Under the local annihilation and channel exhaustion hypotheses one photopion contribution vanishes (**Local Current Suppression** <Ref id="23.5.3" label="§23.5.3" />). Redshift alone and unit survival require the remaining loss and removal rates also to vanish. The calculation below uses this limit as a control.
+
+**III. Exposure integral**
+
+For species $i$ the expected selected number in an arrival bin is the arriving intensity times the projected area integrated over observer time, times the conditional probability of selection. Integrating the arrival measure (**Species-Resolved Arrival Flux** <Ref id="23.5.8" label="§23.5.8" />) gives
+
+$$
+\begin{aligned}
+\mathbb E N_{I,i}
+&=\int\mathrm d\Omega\int_I F_i(E,\mathbf n)
+\mathcal A_i(E,\mathbf n)P_i(E,\mathbf n)\,\mathrm dE\\
+&=\int\mathrm d\Omega\int\frac{\mathrm d\chi\,\mathrm dE_e}{4\pi(1+z)}
+j_i S_i
+\int_I\delta_{\rm D}(E-\mathcal E_i)\mathcal A_i(E,\mathbf n)P_i(E,\mathbf n)\,\mathrm dE\\
+&=\int\mathrm d\Omega\int\frac{\mathrm d\chi\,\mathrm dE_e}{4\pi(1+z)}
+j_i S_i\mathbf1_I(\mathcal E_i)\mathcal A_i(\mathcal E_i,\mathbf n)P_i(\mathcal E_i,\mathbf n).
+\end{aligned}
+$$
+
+Nonnegativity permits the interchange of integrals. Linearity of expectation adds the two counts even when the daughters are correlated, provided accepted primaries are counted separately. The hadronic response applies to the arriving hadron (**Atmospheric Interaction Geometry** <Ref id="23.5.6" label="§23.5.6" />). With $P_4=0$ the fourth-sector integrand vanishes identically. A conversion scenario would need a separate transition probability, conversion position and daughter energy law before propagating the daughter to the detector. No factor $S_4P_3$ occurs for the stipulated histories.
+
+Q.E.D.
+
+**In Plain English:**  
+Section 23.5.9 formalizes the properties of the QBD proof regarding energetic relic production and detection.
+
+---
+
+### 23.5.9.2 Calculation: Relic Transport and Halo Bound {#23.5.9.2}
+
+:::note[**Locked $B_4$ Recoil, Continuous Loss, Gravitational Proxy, and Auger Halo Bound via Exact Quadrature**]
+:::
+
+Verification of **Energetic Relic Production and Detection** <Ref id="23.5.9" label="§23.5.9" /> is based on the following protocols:
+
+1.  **Initialization:** Decimal arithmetic evaluates exact two-body recoil at $M = 6 \times 10^{11}\,\mathrm{GeV}$ with Chapter 21's locked mass $m_{B_4} = \frac{16}{3}m_p = 5.004118\,\mathrm{GeV}$ (**4-Strand Topological Mass Functional** <Ref id="21.1.4" label="§21.1.4" />) and $m_3 = 0.938272\,\mathrm{GeV}$, alongside flat-$\Lambda$CDM distances and the piecewise proton loss length.
+2.  **Execution:** `DOP853` evolves proton logarithmic energy across $\chi \in [10, 1000]\,\mathrm{Mpc}$, computes the dimensional gravitational proxy $\sigma_{\mathrm{grav}} \sim G^2 s_{\mathrm{air}}(\hbar c)^2$ and $P_4^{\mathrm{grav}}$ on $^{14}\mathrm{N}$ at $300\,\mathrm{EeV}$, integrates the local $B_3$ depth $\ell_{\mathrm{eff}} = 6.321205588\,\mathrm{Mpc}$, and evaluates the Milky Way NFW to extragalactic ratio and Auger lifetime bound $\tau_5 / f_5$.
+3.  **Metric:** Confirm recoil momentum closure within $10^{-25}\,\mathrm{GeV}^2$, distance and $\ell_{\mathrm{eff}}$ accuracy within $10^{-9}\,\mathrm{Mpc}$, proton step convergence within $10^{-7}\,\mathrm{EeV}$, $P_4^{\mathrm{grav}} \sim 6.54 \times 10^{-66}$, $\mathcal D_{\mathrm{MW}}/\mathcal D_{\mathrm{EG}} = 998.7\times$, and $\tau_5/f_5 \ge 3.274 \times 10^{30}\,\mathrm{s}$.
+
+```python
+# §23.5.9.2 — Relic Transport, Gravitational Proxy, and Halo Bound
+from decimal import Decimal, getcontext
+from math import exp, expm1, log, log1p, pi, sqrt
+from pathlib import Path
+
+from scipy.integrate import quad, solve_ivp
+from scipy.optimize import brentq
+
+hubble = 299792.458 / 67.36  # c/H0 in Mpc
+om = 0.3138
+threshold = 30.0  # EeV, break in the illustrative proton loss length
+
+
+def scale(z):
+    return hubble / sqrt(om * (1 + z) ** 3 + 1 - om)
+
+
+def distance(z, physical):
+    return quad(lambda u: scale(u) / (1 + u) ** physical, 0.0, z, epsabs=1e-11, epsrel=1e-12)[0]
+
+
+def redshift(d, physical=0):
+    z = brentq(lambda x: distance(x, physical) - d, 0.0, 2.0, xtol=1e-15)
+    if abs(distance(z, physical) - d) > 1e-9:
+        raise ValueError("Distance inversion failed")
+    return z
+
+
+def proton(energy, z, step):
+    end = log1p(z)
+    if energy <= threshold:
+        return energy * exp(-end - distance(z, 1) / 1000.0)
+
+    def rhs(x, y):
+        length = 13.5 + 40 / (1 + (exp(y[0]) / 100.0) ** 2.5)
+        return [-1 - scale(expm1(end - x)) / length]
+
+    def crossing(x, y):
+        return y[0] - log(threshold)
+
+    crossing.terminal = True
+    crossing.direction = -1
+    sol = solve_ivp(
+        rhs, (0.0, end), [log(energy)], method="DOP853",
+        events=crossing, max_step=step, rtol=1e-11, atol=1e-13
+    )
+    if not sol.success:
+        raise RuntimeError(sol.message)
+    if sol.t_events[0].size:
+        remaining = end - sol.t_events[0][0]
+        return threshold * exp(-remaining - distance(expm1(remaining), 1) / 1000.0)
+    return exp(sol.y[0, -1])
+
+
+if __name__ == "__main__":
+    getcontext().prec = 55
+    M = Decimal("6e11")
+    m3 = Decimal("0.93827208816")
+    m4 = (Decimal(16) * m3) / Decimal(3)  # Locked Ch. 21 hadronic crossing mass
+    e4 = (M * M + m4 * m4 - m3 * m3) / (2 * M)
+    e3 = M - e4
+    if abs((e4**2 - m4**2) - (e3**2 - m3**2)) > Decimal("1e-25"):
+        raise ValueError("Recoil mismatch")
+    lines = [
+        "§23.5.9.2 Relic Transport, Gravitational Proxy, and Halo Bound",
+        f"m_B4={m4:.6f} GeV E4={e4:.13f} E3={e3:.13f} GeV",
+        f"K4/M={(e4-m4)/M:.13f} gamma4={e4/m4:.4f}",
+    ]
+    m = float(m4)
+    excess = 2 * 6.3e-13 * (1.5e11 + sqrt((1.5e11) ** 2 - m * m))
+    s_cmb = m * m + excess
+    g_gev2 = 6.70883e-39
+    hbar_c_cm = 1.973269804e-14
+    area_cmb = (g_gev2 * hbar_c_cm) ** 2 * s_cmb
+    length = 1 / (411 * area_cmb * 3.085677581e24)
+    lines += [
+        f"head-on CMB: excess={excess:.6f} s={s_cmb:.8f} GeV^2",
+        f"area proxy={area_cmb:.6e} cm^2 length scale={length:.6e} Mpc",
+        f"c/H0={hubble:.6f} Mpc ratio={length/hubble:.6e}",
+        "chi/Mpc    z_emit    path/Mpc    proton/EeV    B4/EeV    loss cap/eV",
+    ]
+    worst = 0.0
+    for d in [10, 25, 50, 100, 200, 500, 1000]:
+        z = redshift(d)
+        path = distance(z, 1)
+        ep = proton(150.0, z, 0.0005)
+        worst = max(worst, abs(ep - proton(150.0, z, 0.002)))
+        free = 150.0 / (1 + z)
+        if not 0 < ep <= free or not 0 < path < d:
+            raise ValueError("Energy or path ordering failed")
+        lines.append(
+            f"{d:6d}  {z:.8f}  {path:10.5f}  {ep:12.6f}  {free:10.6f}  {path*1e-33:.5e}"
+        )
+    if worst > 1e-7:
+        raise ValueError("Step refinement failed")
+
+    # Dimensional gravitational proxy for 300 EeV B4 on N-14
+    s_air_300 = 2.0 * 14.0 * 3.0e11
+    sigma_grav_proxy = (g_gev2 * hbar_c_cm) ** 2 * s_air_300
+    n_col_n14 = 1033.0 / (14.0 * 1.660539e-24)
+    p4_grav_proxy = n_col_n14 * sigma_grav_proxy
+
+    # Local extragalactic B3 exposure vs Milky Way NFW halo dominance
+    zmax = redshift(10.0, 1)
+    edge = proton(float(e3) / 1e9, zmax, 0.0005)
+    if edge <= 100.0:
+        raise ValueError("Band acceptance failed")
+    l_eff = quad(lambda z: scale(z) * exp(-distance(z, 1) / 10) / (1 + z), 0.0, zmax, epsabs=1e-11)[0]
+    if abs(l_eff - 10 * (1 - exp(-1))) > 1e-9:
+        raise ValueError("Local exposure integral failed")
+
+    d_mw = 0.4 * (20.0 * 3.085677581e21) / (4.0 * pi)
+    rho_dm_bar = 0.264 * 4.80e-6
+    d_eg = rho_dm_bar * (l_eff * 3.085677581e24) / (4.0 * pi)
+    tau5_over_f5 = d_mw / (float(M) * 1.0e-21)
+    t0_sec = 4.35e17
+    lines += [
+        f"max proton step change={worst:.2e} EeV",
+        f"P4_grav_proxy(300 EeV, N14): sigma~{sigma_grav_proxy:.3e} cm^2 P4~{p4_grav_proxy:.3e}",
+        f"local zmax={zmax:.9f} edge={edge:.6f} EeV l_eff={l_eff:.9f} Mpc",
+        f"D_MW={d_mw:.4e} D_EG={d_eg:.4e} GeV/(cm^2 sr) MW/EG={d_mw/d_eg:.1f}x",
+        f"Auger bound (M5=6e11 GeV): tau_5/f_5 >= {tau5_over_f5:.4e} s ({tau5_over_f5/t0_sec:.3e} t_0)",
+        "status: pass",
+    ]
+    output = "\n".join(lines) + "\n"
+    print(output, end="")
+    path = Path("code/repo/python/outputs/23.5.9.2.txt")
+    if path.parent.is_dir():
+        path.write_text(output, encoding="utf8")
+```
+
+**Simulation Results:**
+```text
+§23.5.9.2 Relic Transport, Gravitational Proxy, and Halo Bound
+m_B4=5.004118 GeV E4=300000000000.0000000000201 E3=299999999999.9999999999799 GeV
+K4/M=0.4999999999917 gamma4=59950627019.4067
+head-on CMB: excess=0.378000 s=25.41919499 GeV^2
+area proxy=4.454801e-103 cm^2 length scale=1.770025e+75 Mpc
+c/H0=4450.600624 Mpc ratio=3.977047e+71
+chi/Mpc    z_emit    path/Mpc    proton/EeV    B4/EeV    loss cap/eV
+    10  0.00224808     9.98878    104.848806  149.663545  9.98878e-33
+    25  0.00562467    24.92999     69.966278  149.161018  2.49300e-32
+    50  0.01126437    49.72074     40.741981  148.329166  4.97207e-32
+   100  0.02258949    98.88923     28.782633  146.686429  9.88892e-32
+   200  0.04542750   195.60615     25.562358  143.481973  1.95606e-31
+   500  0.11554681   473.40968     18.154172  134.463206  4.73410e-31
+  1000  0.23850888   898.84316     10.696255  121.113383  8.98843e-31
+max proton step change=1.69e-10 EeV
+P4_grav_proxy(300 EeV, N14): sigma~1.472e-91 cm^2 P4~6.541e-66
+local zmax=0.002250607 edge=173.137900 EeV l_eff=6.321205588 Mpc
+D_MW=1.9644e+21 D_EG=1.9669e+18 GeV/(cm^2 sr) MW/EG=998.7x
+Auger bound (M5=6e11 GeV): tau_5/f_5 >= 3.2740e+30 s (7.526e+12 t_0)
+status: pass
+```
+
+**In Plain English:**  
+Section 23.5.9.2 formalizes the properties of the QBD calculation regarding relic transport and halo bound.
 
 ---

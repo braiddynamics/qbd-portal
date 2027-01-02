@@ -1,0 +1,7 @@
+§25.3.6.2 Projected Sheet Response and Barriers
+states 511   single 28.6280   repeated 28.6280   doubled 114.5120
+beta   variance rate    drift derivative   difference < 1e-10
+0.1    0.0214537689     0.0214537689       pass
+0.2    0.0233622592     0.0233622592       pass
+0.3    0.0060880972     0.0060880972       pass
+status: pass

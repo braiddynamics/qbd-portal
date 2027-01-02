@@ -884,8 +884,6 @@ From matter to motion, we now stand at the threshold where philosophical specula
 
 ---
 
----
-
 # The Foundational Principles
 
 :::info[**Rules**]
@@ -925,12 +923,12 @@ In Part 1, The Foundational Principles begins the construction of the physical u
 
 Standard physics typically grants itself a pre-existing stage: a manifold of space and time where particles interact and fields propagate. Yet we find that this assumption obscures the very origin of the structure we wish to understand. To derive the architecture of the universe, our shared inquiry cannot start by assuming the building already exists. It becomes necessary to descend to a level more primitive than geometry, seeking a substrate that possesses neither location nor duration until those properties are constructed. We must ask how a universe can exist before there is a "where" for it to exist in, or a "when" for it to happen.
 
-Discarding the continuum, with its implication of infinite information density within every volume, reveals itself as a logical necessity if we are to respect the limits of computation and the finiteness of information. A domain of pure relation remains for us to analyze. We must strip away the comfortable illusions of smooth space to find the discrete gears operating beneath the fabric. If we do not, we trap ourselves in the paradoxes of the infinite before we have even begun to describe the finite.
+Discarding the continuum, with its implication of infinite information density within every volume, reveals itself as a logical necessity if we are to respect the limits of computation and the finiteness of information. A domain of pure relation remains for us to analyze. Setting aside the assumption of a smooth background manifold exposes the discrete relational structure underneath. If we do not, we trap ourselves in the paradoxes of the infinite before we have even begun to describe the finite.
 
 The task at hand involves understanding how independent, dimensionless events can weave themselves into a sequence that mimics the flow of time and a network that mimics the extension of space. We must determine how a collection of dimensionless points can develop the properties of adjacency, distance, and direction without referencing an external coordinate system. This chapter on Ontology establishes the epistemological rules that permit us to build such a model, defines the discrete nature of the temporal iterator that drives it, and constructs the relational graph that serves as the absolute floor of our reality.
 
 :::tip[Preconditions and Goals]
-* Establish unprovability of axioms to justify a coherentist epistemological approach.
+* Establish a coherentist epistemological framework (**Constrained Axiomatic Pluralism**) for foundational axioms.
 * Define dual-time architecture separating logical iteration from emergent physical time.
 * Construct the causal graph as the fundamental substrate of existence.
 * Establish conditional temporal finitude bounds from finite-state history encodings and discrete minimum steps.
@@ -941,31 +939,27 @@ The task at hand involves understanding how independent, dimensionless events ca
 
 ## 1.1 Epistemological Foundations {#1.1}
 
-Defining the absolute substrate of reality forces an immediate confrontation with the foundational crisis of formal logic: the Münchhausen trilemma. If we demand that our initial physical postulates be proven, we are compelled to provide a set of prior antecedents to construct that proof, triggering an infinite regress of justification. Conversely, if our premises rely upon their own deductive consequences, the system collapses into circular reasoning. Demanding that foundational assumptions serve as self-evident truths merely disguises dogmatism behind intuitive familiarity. A physical theory cannot claim logical rigor if its foundational premises remain suspended without a coherent epistemological framework. We must therefore locate a starting point that requires no prior antecedent while avoiding the traps of circularity and unexamined dogma.
+Defining the absolute substrate of reality forces an immediate confrontation with the foundational problem of deductive justification: the **Münchhausen trilemma**. If we demand that our initial physical postulates be proven from prior antecedents, justification regresses indefinitely; if they rely on their own deductive consequences, reasoning collapses into circularity; and if we appeal to intuitive self-evidence, dogmatism hides behind familiarity. Classical physical reductionism often masks this hazard by granting itself pre-existing geometric arenas, smooth continuum manifolds, or unexamined empirical primitives. Because internal syntactic derivation supplies no independent warrant for adopting an axiom, and Gödelian incompleteness rules out internal self-certification for sufficiently expressive formal theories, the rational justification of foundational premises requires a meta-systemic account.
 
-Classical physical reductionism frequently disguises this epistemological hazard by granting itself pre-existing geometric arenas, smooth continuum manifolds, or unexamined empirical primitives. However, Gödelian incompleteness demonstrates that no sufficiently powerful formal system can syntactically demonstrate its own consistency from within its own axiomatic boundaries. Searching for a pre-written, self-justifying scroll of physical truth traps theoretical physics in a state of paralysis, conflating syntactic provability with systemic validity. When background-dependent assumptions are stripped away, the illusion of self-evident physical primitives vanishes, leaving unconstrained continuous models vulnerable to severe logical and physical paradoxes.
+To ground QBD's discrete ontology in an auditable engineering framework, we separate three tiers of axiomatic warrant (formal legitimacy, methodological adoption, and epistemic warrant for truth) and develop a fallibilist, domain-sensitive **methodological coherentism**. Rather than claiming infallible self-evidence for starting postulates, we evaluate them comparatively by rational evidence of consistency (or non-triviality), conceptual parsimony, deductive fertility, and (for physical theories) empirical adequacy. A second-order reticulated account explains how those evaluative criteria and methodological objectives themselves earn rational warrant.
 
-We resolve this impasse by adopting a coherentist epistemological framework that shifts the criterion of validity from isolated self-evidence to collective systemic utility and internal consistency. Rather than claiming absolute, uncaused truth for our starting assumptions, we evaluate postulates by their parsimony, computational tractability, and the fertility of the physical universe they construct. We operationalize this framework by defining a formal deductive system as a tripartite architecture $\mathfrak{D} = (\mathcal{L}, \mathcal{A}_{\mathrm{ax}}, \mathcal{I})$, comprising an explicit formal language, a finite axiomatic basis, and computable rules of inference. Establishing unprovability as a structural feature of axiomatic logic frees the substrate from dogmatic claims, grounding our ontology in an auditable engineering framework.
+This framework culminates in **Constrained Axiomatic Pluralism ($\mathrm{CAP}$)**, whose organizing principle is that *rational justification need not entail uniqueness*. Foundational frameworks, whether in pure mathematics or in discrete fundamental physics, can earn positive, comparative, and revisable methodological warrant without requiring self-evident bedrock or unique rational selection. We operationalize this stance by formalizing a deductive system as a tripartite architecture $\mathfrak{D} = (\mathcal{L}, \mathcal{A}_{\mathrm{ax}}, \mathcal{I})$, establishing the formal and epistemological rules under which QBD's axioms are constructed and audited.
 
 ---
 
-### 1.1.1 Unprovability of Axioms {#1.1.1}
+### 1.1.1 Unprovability and Linear Justification {#1.1.1}
 
-:::info[**Inherent Unprovability of Axiomatic Foundations arising from the Structure of Deductive Systems**]
+:::info[**The Münchhausen Trilemma and the Three Tiers of Axiomatic Warrant**]
 :::
 
-It is established as a structural necessity of deductive logic that within any finite formal system $\mathfrak{S}$, the chain of justification for any proposition $p$ must terminate in a set of foundational propositions, designated as the **Axiomatic Basis** ($\mathcal{A}_{\mathrm{ax}}$), for which no antecedent justification exists within $\mathfrak{S}$. The truth value of any element $a \in \mathcal{A}_{\mathrm{ax}}$ is determined by postulate, not by syntactic derivation from a prior theorem. Consequently, the concept of proving an axiom within the system it generates constitutes a logical contradiction, as any such proof would require the axiom to serve as its own premise or derive from a circular chain, both of which invalidate the proof structure.
+The enterprise of deductive reasoning, which forms the structural backbone of mathematics, formal logic, and theoretical science, confronts a foundational challenge at its outset. Any attempt to secure ultimate certainty exclusively through linear chains of proof encounters what Hans Albert termed the *Münchhausen trilemma* <Cite id="A.6" label="(Albert, 1985)" />: the chain of justification for any proposition must either regress indefinitely without a terminus, loop back upon itself in a circle, or stop at propositions accepted without antecedent proof. Within a formal deductive system, *axioms* function as stipulated starting premises of derivation, although their role as syntactic starting points does not by itself determine their epistemological status.
 
-The enterprise of deductive reasoning, the bedrock of mathematics and logic, is built upon a foundational paradox. Any attempt to establish an ultimate truth through proof must contend with the Münchhausen trilemma: the chain of justification must either regress infinitely, loop back upon itself in a circle, or terminate in a set of propositions that are accepted without proof. In the architecture of formal deductive systems, these terminal propositions are known as axioms. Historically, they were considered self-evident truths, but modern logic has recast them as foundational assumptions. A distinction is made between a syntactic process of derivation from accepted premises and a justification, which is the meta-systemic, philosophical, and pragmatic argument for adopting those premises in the first place.
-
-A foundational axiomatic structure is a coherent set of postulates whose justification rests not on derivational dependency or claims of self-evidence, but on the systemic utility and coherence of the entire theoretical edifice it supports. The selection of axioms is a rational process motivated by criteria such as parsimony, consistency, and the richness of the deductive consequences that can be derived from them. This perspective on selection is, therefore, a conclusion forced by the evolution of mathematics itself. The historical journey from a classical view of axioms as immutable truths to a modern, formalist view of axioms as definitional starting points reflects a profound epistemological shift. This transition, catalyzed by the discovery of non-Euclidean geometries, revealed that the "truth" of an axiom lies not in its correspondence to a singular, external reality, but in its role in defining a consistent and fruitful logical system.
-
-To build this argument, the formal definitions that govern deductive systems are first established, then the logical necessity of unprovable truths is explored through the lens of Gödel's incompleteness theorems. Subsequently, two pivotal case studies from the history of mathematics are analyzed: the centuries-long debate over Euclid's parallel postulate and the more recent controversy surrounding the Axiom of Choice. These examples are framed within a coherentist epistemology, distinguishing this holistic mode of justification from fallacious circular reasoning. Finally, an analogy is drawn to the foundational postulates of Relational Quantum Mechanics to demonstrate the broad applicability of this justificatory framework across the formal and physical sciences.
+Historically, classical infallibilist foundationalism sought to escape the charge of arbitrary dogmatism by characterizing axioms as immutable, self-evident truths grasped directly through rational intuition. Although contemporary modest or fallibilist forms of foundationalism relax the demand for infallibility by allowing basic commitments to be defeasible and non-inferentially justified <Cite id="A.79" label="(Haack, 1993)" />, appeals to self-evidence remain ill-equipped to arbitrate foundational choice whenever mathematicians or physicists confront rival, mutually incompatible axiom sets.
 
 ```text
       ┌────────────────────────────────────────────────────────┐
       │              THE MÜNCHHAUSEN TRILEMMA                  │
-      │     (The Three Failures of Absolute Justification)     │
+      │  (The Three Structural Endpoints of Linear Warrant)    │
       └────────────────────────────────────────────────────────┘
 
               1. INFINITE REGRESS (Ad Infinitum)
@@ -978,255 +972,309 @@ To build this argument, the formal definitions that govern deductive systems are
          │      A ← justified by B ← justified by A │
          └──────────────────────────────────────────┘
 
-              3. AXIOMATIC STOPPING (Dogmatism)
+              3. AXIOMATIC STOPPING (Foundational Cut)
          ┌──────────────────────────────────────────┐
-         │      A ← justified by "Self-Evidence"    │
-         │      (The "Foundational Cut")            │
+         │  A (accepted without antecedent proof)   │
          └──────────────────────────────────────────┘
 ```
+
+Clarifying the epistemic standing of axioms requires separating internal syntactic derivation from meta-systemic justification, and further distinguishing three tiers of axiomatic warrant:
+
+1. **Formal legitimacy (Tier 1):** whether an axiom set defines a consistent (or, in non-classical settings, non-trivial), formally well-defined theory.
+2. **Methodological justification (Tier 2):** whether adopting it is rationally warranted for organizing, unifying, or advancing inquiry.
+3. **Epistemic justification (Tier 3):** whether we have sufficient grounds to believe its axioms are true under an intended interpretation.
+
+Although every stipulated axiom is trivially derivable within the formal system it generates, that single-step derivability supplies no independent warrant for adopting it. Drawing on established traditions of epistemic holism and extrinsic justification <Cite id="A.150" label="(Quine, 1951)" /> <Cite id="A.71" label="(Gödel, 1964)" /> <Cite id="A.120" label="(Maddy, 1988a)" /> <Cite id="A.122" label="(Maddy, 1997)" />, the sections that follow formalize effectively axiomatized deductive systems, examine Gödelian limits and historical case studies, articulate methodological coherentism and $\mathrm{CAP}$ with explicit discriminatory standards and second-order justification, and test the framework's portability in fundamental physics.
 
 ---
 
 ### 1.1.2 Deductive System Components {#1.1.2}
 
-:::tip[**Definition of Formal Deductive Systems as a Tripartite Framework of Language, Axioms, and Inference**]
+:::info[**Architecture of Effectively Axiomatized Formal Deductive Systems**]
 :::
 
-A **Formal Deductive System** is defined as the tripartite structure $\mathfrak{D} = (\mathcal{L}, \mathcal{A}_{\mathrm{ax}}, \mathcal{I})$, comprising the following immutable components:
+Understanding why internal proof cannot supply independent warrant for adopting an axiom requires specifying the formal environment in which derivations occur. The analysis that follows focuses on standard effectively axiomatized first-order deductive systems over a fixed underlying logical calculus.
 
-1.  $\mathcal{L}$, the **Formal Language**, consisting of a finite alphabet and a recursive grammar that defines the set of all possible Well-Formed Formulas (WFFs).
-2.  $\mathcal{A}_{\mathrm{ax}}$, the **Axiomatic Basis**, a distinct, finite subset of formulas accepted as premises without internal proof.
-3.  $\mathcal{I}$, the set of **Rules of Inference**, defining computable transformations that map a finite set of premises to a valid conclusion.
+:::tip[**Definition: Formal Deductive System and Derivation**]
 
-A **Proof** is strictly defined as a finite sequence of formulas wherein each member is either an element of $\mathcal{A}_{\mathrm{ax}}$ or derived directly from preceding members via the application of $\mathcal{I}$.
+A *formal deductive system* (within the class of effectively axiomatized theories considered here) is a tripartite structure $\mathfrak{D} = (\mathcal{L}, \mathcal{A}_{\mathrm{ax}}, \mathcal{I})$, consisting of:
 
-To comprehend the distinction between proof and justification, the precise structure of the environment in which proofs exist must first be understood. A formal, or deductive, system is an abstract framework composed of three essential components: a formal language; a set of axioms; a set of rules of inference.
+1. $\mathcal{L}$, a **formal language**, defined by a finite or countable alphabet of symbols and a recursive grammar specifying the set $\mathrm{WFF}(\mathcal{L})$ of all *well-formed formulas* (WFFs);
+2. $\mathcal{A}_{\mathrm{ax}} \subseteq \mathrm{WFF}(\mathcal{L})$, a **non-logical axiomatic basis**, stipulated as the substantive starting premises of the theory, whose membership is effectively decidable so that proof checking is mechanically verifiable (more generally, any theory with a computably enumerable set of axioms admits a logically equivalent effectively decidable axiomatization via Craig's trick); and
+3. $\mathcal{I}$, a fixed underlying **logical calculus**, comprising standard logical axioms and computable rules of inference mapping finite sets of premises to valid conclusions.
 
-The formal language consists of an alphabet of symbols and a grammar that specifies how to construct well-formed formulas (WFFs), which are the legitimate statements of the system. The axioms and rules of inference constitute the "rules of the game," defining how these statements can be manipulated.
+Given a set of additional hypotheses $\Gamma \subseteq \mathrm{WFF}(\mathcal{L})$, a *formal derivation* of a formula $\theta \in \mathrm{WFF}(\mathcal{L})$ from $\Gamma$ in $\mathfrak{D}$ (written $\Gamma \vdash_{\mathfrak{D}} \theta$, or equivalently $\mathcal{A}_{\mathrm{ax}} \cup \Gamma \vdash \theta$ relative to $\mathcal{I}$) is a finite sequence of formulas $S_1, S_2, \dots, S_n$ with $S_n = \theta$ such that each $S_i$ is an element of $\mathcal{A}_{\mathrm{ax}}$, a logical axiom of $\mathcal{I}$, an element of $\Gamma$, or obtained from earlier formulas in the sequence by applying a rule of inference in $\mathcal{I}$. When $\Gamma = \emptyset$, the derivation is a *formal proof* in $\mathfrak{D}$ and its terminal formula $S_n$ is a *theorem* of $\mathfrak{D}$, written $\vdash_{\mathfrak{D}} S_n$ (or $\mathcal{A}_{\mathrm{ax}} \vdash S_n$).
 
-**Axioms: Logical vs. Non-Logical**
+:::
 
-Axioms themselves are divided into two categories:
+Restricting $\mathcal{A}_{\mathrm{ax}}$ to effectively axiomatized sets accommodates both finitely axiomatized theories (such as group theory) and theories employing infinite axiom schemata (such as Peano arithmetic and Zermelo-Fraenkel set theory), while preserving effective proof verification.
 
-  * **Logical axioms**: Statements that are considered universally true within the framework of logic itself, often taking the form of tautologies. An example is the schema $ (A \land B) \to A $, which holds regardless of the specific content of propositions $A$ and $B$. These axioms are foundational to reasoning in any domain.
+**Logical Calculus versus Non-Logical Postulates**
 
-  * **Non-logical axioms** (also known as postulates or proper axioms): Substantive assertions that define a particular theory or domain of inquiry, such as geometry or set theory. The statement $a + 0 = a$ is a non-logical axiom defining a property of integer arithmetic.
+Fixing the underlying logical calculus $\mathcal{I}$ separates two foundational roles within $\mathfrak{D}$:
 
-**The Nature of Formal Proof**
+* **Logical axioms** (housed in $\mathcal{I}$): schemata such as $(A \land B) \to A$ regarded as valid independently of domain-specific content.
+* **Non-logical axioms** (constituting $\mathcal{A}_{\mathrm{ax}}$): substantive postulates defining a specific theory, such as the identity axiom $\forall a\,(a + 0 = a)$ in Peano arithmetic, the postulates of geometry, or the axioms of set theory.
 
-Within this defined system, a formal proof is a finite sequence of WFFs where each statement in the sequence is either:
+Holding $\mathcal{I}$ fixed allows $\mathcal{A}_{\mathrm{ax}}$ to refer unambiguously to the substantive postulates whose adoption is at issue.
 
-  * an axiom;
-  * a pre-stated assumption; or
-  * derived from preceding statements in the sequence by applying a rule of inference.
+**Trivial Derivability versus Logical Independence**
 
-The final statement in the sequence is called a theorem. This definition is critical because it structurally separates axioms from theorems. Axioms are, by definition, the statements that begin a deductive chain; they cannot, therefore, be the conclusion of one <Cite id="A.43" label="(Enderton, 2001)" />. The very structure of a formal system thus makes the concept of "proving an axiom" an internal contradiction.
+A subtle logical clarification is required regarding whether axioms are "provable." Under the definition above, every axiom $a \in \mathcal{A}_{\mathrm{ax}}$ is *trivially derivable* within the system in which it is stipulated: the single-line sequence $(a)$ satisfies the definition of a formal proof, yielding
 
-A proof is a sequence $S_1, S_2, \dots, S_n$, where $S_n$ constitutes the terminal derived proposition. Each $S_i$ must be an axiom or follow from previous sentences via an inference rule. If an axiom $A$ were to be proven, it would have to be the final sentence in such a sequence. But that sequence must start from other axioms. If it does, then $A$ is not an axiom but a theorem derived from those other axioms. If the proof of $A$ requires $A$ itself as a premise, the reasoning is circular and thus not a valid proof. Consequently, within any non-circular, deductive system, axioms are definitionally unprovable.
+$$
+a \in \mathcal{A}_{\mathrm{ax}} \implies \mathcal{A}_{\mathrm{ax}} \vdash a.
+$$
 
-**Truth, Validity, Soundness, and Completeness**
+Axioms and theorems are therefore not mutually exclusive syntactic categories; every axiom is trivially a theorem of the theory it axiomatizes, though not every theorem is an axiom <Cite id="A.55" label="(Enderton, 2001)" />.
 
-This syntactic process of derivation must be distinguished from the semantic concept of truth. Logicians differentiate between:
+The epistemological issue at stake is not whether an axiom can appear at the end of a trivial derivation, but whether it exhibits *logical independence* (non-derivability from the remaining axiomatic basis):
 
-  * Syntactic derivability
-    * denoted by $\vdash$
-  * Semantic entailment or truth
-    * denoted by $\models$
-  
-An argument is valid if, in every possible interpretation or "world" where its premises are true, its conclusion is also true.
+$$
+\mathcal{A}_{\mathrm{ax}} \setminus \{a\} \nvdash a.
+$$
 
-A deductive system is said to be:
+By contrast, independent derivability ($\mathcal{A}_{\mathrm{ax}} \setminus \{a\} \vdash a$) indicates that $a$ is logically redundant and already supported by the remaining postulates. Whenever $a$ is logically independent of $\mathcal{A}_{\mathrm{ax}} \setminus \{a\}$, no formal proof within $\mathfrak{D}$ can supply independent epistemic warrant for adopting $a$; its justification must be established meta-systemically.
 
-  * **Sound** if it only proves valid arguments; if a statement is derivable from a set of axioms, it is also semantically entailed by them.
-    * If $\Gamma \vdash \theta$, then $\Gamma \models \theta$
-  * **Complete** if it can prove every valid argument.
-    * If $\Gamma \models \theta$, then $\Gamma \vdash \theta$
+**Syntax, Semantics, Soundness, and Completeness**
 
-This distinction is paramount: axioms are the starting points for the syntactic game of proof. Their justification, however, is a meta-systemic and semantic consideration, concerning what kind of "world" or "model" the syntactic system describes, and whether that model is consistent, coherent, and useful.
+Formal logic separates the syntactic relation of derivability from the semantic relation of logical consequence <Cite id="A.125" label="(Marker, 2002)" />:
+
+* **Syntactic derivability** ($\mathcal{A}_{\mathrm{ax}} \cup \Gamma \vdash \theta$): there exists a finite formal derivation of $\theta$ from $\mathcal{A}_{\mathrm{ax}} \cup \Gamma$ via $\mathcal{I}$.
+* **Semantic entailment** ($\mathcal{A}_{\mathrm{ax}} \cup \Gamma \models \theta$): in every model in which all formulas in $\mathcal{A}_{\mathrm{ax}} \cup \Gamma$ are true, $\theta$ is also true.
+
+Relative to $\mathcal{I}$, the calculus is *sound* if $\mathcal{A}_{\mathrm{ax}} \cup \Gamma \vdash \theta$ implies $\mathcal{A}_{\mathrm{ax}} \cup \Gamma \models \theta$, and *semantically complete* if $\mathcal{A}_{\mathrm{ax}} \cup \Gamma \models \theta$ implies $\mathcal{A}_{\mathrm{ax}} \cup \Gamma \vdash \theta$. By Gödel's Completeness Theorem <Cite id="A.68" label="(Gödel, 1930)" />, standard classical first-order calculi are both sound and semantically complete. As emphasized in the following discussion of Gödelian incompleteness, semantic completeness of the underlying *logical calculus* must be kept distinct from syntactic (negation) completeness of a specific *axiomatic theory*.
 
 ---
 
-### 1.1.3 Gödelian Incompleteness {#1.1.3}
+### 1.1.3 Gödelian Incompleteness and Meta-Systemic Limits {#1.1.3}
 
-:::info[**Limits of Provability and Consistency imposed by Sufficiently Powerful Formal Systems**]
+:::info[**Gödel-Rosser Incompleteness Theorems and Meta-Systemic Limits**]
 :::
 
-By the Gödel-Rosser theorem, for any consistent, effectively axiomatized first-order theory $\mathfrak{F}$ extending Robinson arithmetic, there exists a sentence $\sigma$ such that $\mathfrak{F} \nvdash \sigma$ and $\mathfrak{F} \nvdash \neg \sigma$. If $\mathfrak{F}$ also extends Peano arithmetic, Gödel's Second Incompleteness Theorem gives $\mathfrak{F} \nvdash Con(\mathfrak{F})$, where $Con(\mathfrak{F})$ is the standard arithmetized statement of its consistency. Therefore, the validity of the axiomatic foundation $\mathcal{A}_{\mathrm{ax}}$ cannot be established by the deductive machinery it enables; justification must be sought through meta-systemic criteria.
+At the turn of the twentieth century, major foundational programs pursued different routes to mathematical certainty: the logicism of Gottlob Frege and Bertrand Russell sought to reduce mathematics to purely logical axioms, whereas David Hilbert's proof-theoretic program aimed to secure formalized classical mathematics by establishing its consistency through finitistic metamathematical proofs (rather than by having each theory prove its own consistency internally). Kurt Gödel's incompleteness theorems <Cite id="A.69" label="(Gödel, 1931)" />, together with J. Barkley Rosser's strengthening <Cite id="A.156" label="(Rosser, 1936)" />, demonstrated severe formal limits on both complete axiomatization and (assuming finitistic reasoning is formalizable within Peano arithmetic) finitistic consistency proofs for sufficiently expressive theories.
 
-The unprovability of axioms, while definitionally true, was elevated from a structural feature to a fundamental law of logic by the work of Kurt Gödel. Before Gödel, one could still harbor the ambition, as exemplified by the logicist program of Gottlob Frege and Bertrand Russell, of reducing the vast edifice of mathematics to a minimal set of purely logical axioms. The goal was to show that mathematical truths were simply complex tautologies. Gödel's incompleteness theorems demonstrated that this foundationalist dream was, for any sufficiently powerful system, mathematically impossible.
+:::tip[**Theorem: Gödel-Rosser Incompleteness Theorems**]
 
-**Gödel's Incompleteness Theorems**
+Let $\mathfrak{D} = (\mathcal{L}, \mathcal{A}_{\mathrm{ax}}, \mathcal{I})$ be a consistent, effectively axiomatized first-order theory.
 
-In 1931, Gödel published his two incompleteness theorems, which irrevocably altered the philosophy of mathematics. <Cite id="A.55" label="(Gödel, 1931)" />
+1. **First Incompleteness Theorem (Gödel-Rosser):** If $\mathfrak{D}$ extends Robinson arithmetic ($Q$), then there exists a sentence $\sigma \in \mathrm{WFF}(\mathcal{L})$ such that $\mathfrak{D} \nvdash \sigma$ and $\mathfrak{D} \nvdash \neg\sigma$.
+2. **Second Incompleteness Theorem (Gödel):** If $\mathfrak{D}$ extends Peano arithmetic ($\mathrm{PA}$), or a sufficiently strong subsystem in which the standard provability predicate satisfies the Hilbert-Bernays-Löb derivability conditions, then $\mathfrak{D} \nvdash \mathrm{Con}(\mathfrak{D})$, where $\mathrm{Con}(\mathfrak{D})$ is the standard arithmetized sentence expressing the consistency of $\mathfrak{D}$.
 
-  * **The First Incompleteness Theorem** states that for any consistent, effectively axiomatized formal system $F$ that is powerful enough to express the basic arithmetic of natural numbers, there will always be statements in the language of $F$ that are true in the standard model of arithmetic yet unprovable within $F$ (and, by Rosser's strengthening, syntactically undecidable assuming consistency alone). Gödel's proof was constructive: he showed how to create such a statement, often called the Gödel sentence $\mathcal{G}_{\mathrm{G\ddot{o}del}}$, which can be informally interpreted as, "This statement is not provable in system $F$. If $F$ is consistent, then $\mathcal{G}_{\mathrm{G\ddot{o}del}}$ must be true, yet unprovable within $F$."
+:::
 
-  * **The Second Incompleteness Theorem** is a corollary of the first. It states that such a system $F$ cannot prove its own consistency. When $F$ is consistent, the arithmetized statement of consistency, $Con(F)$, is another example of a statement that is true in the standard model yet unprovable within $F$.
+**Syntactic Incompleteness and Internal Consistency**
 
-**Implications for Axioms**
+Gödel-Rosser incompleteness does not conflict with Gödel's 1930 Completeness Theorem <Cite id="A.68" label="(Gödel, 1930)" />. The 1930 theorem establishes *semantic completeness* of first-order logic: any sentence true in *every* model of $\mathcal{A}_{\mathrm{ax}}$ is provable from $\mathcal{A}_{\mathrm{ax}}$. By contrast, the 1931 theorems concern *syntactic (negation) completeness* of a theory $\mathfrak{D}$: the requirement that for every sentence $\sigma \in \mathrm{WFF}(\mathcal{L})$, either $\mathfrak{D} \vdash \sigma$ or $\mathfrak{D} \vdash \neg\sigma$. A consistent, effectively axiomatized theory extending $Q$ admits non-isomorphic models that disagree on undecidable sentences, so no such sentence holds in every model of $\mathfrak{D}$.
 
-Gödel's incompleteness results have profound implications for the nature of axioms. They show that the set of "true" arithmetical statements is larger than the set of "provable" statements for any given axiomatic system. This means that no consistent, effectively axiomatized set of axioms extending basic arithmetic can ever be complete; there will always be arithmetical truths that lie beyond its deductive reach. The selection of an axiom set is therefore not a matter of discovering the "one true" foundation, but rather a choice to explore the consequences of a particular set of assumptions, with the full knowledge that these assumptions will be inherently incomplete.
+In proving the First Incompleteness Theorem, Gödel arithmetized syntax via Gödel numbering and used a diagonal fixed-point construction to produce a sentence $\mathcal{G}_{\mathfrak{D}}$ satisfying
 
-Furthermore, the Second Incompleteness Theorem shows that our confidence in the consistency of a foundational system like Zermelo-Fraenkel set theory (ZFC) cannot come from a proof within ZFC itself. This belief must be grounded in meta-systemic reasoning (such as the fact that no contradictions have been found after decades of intense scrutiny, or the construction of models in other theoretical frameworks). This is a form of justification, not a formal proof.
+$$
+\mathfrak{D} \vdash \mathcal{G}_{\mathfrak{D}} \leftrightarrow \neg\mathrm{Prov}_{\mathfrak{D}}(\ulcorner \mathcal{G}_{\mathfrak{D}} \urcorner),
+$$
 
-Gödel's work transformed the status of axioms from potentially self-evident truths into necessary epistemic leaps. It proved that incompleteness is not a flaw to be fixed but a fundamental property of formal reasoning. This realization forces the justification of axioms away from the foundationalist hope of a complete, self-verifying system and toward a pragmatic, coherentist framework where axioms are judged by their power and consistency, not their claim to absolute, provable truth.
+where $\mathrm{Prov}_{\mathfrak{D}}(x)$ is the standard $\Sigma_1$ provability predicate for $\mathfrak{D}$ and $\ulcorner \mathcal{G}_{\mathfrak{D}} \urcorner$ denotes the numeral for the Gödel number of $\mathcal{G}_{\mathfrak{D}}$. If $\mathfrak{D}$ is consistent, then $\mathcal{G}_{\mathfrak{D}}$ cannot be provable in $\mathfrak{D}$: if $\mathfrak{D} \vdash \mathcal{G}_{\mathfrak{D}}$, then by the $\Sigma_1$-completeness of theories extending $Q$ (the representability of formal provability), $\mathfrak{D}$ would prove $\mathrm{Prov}_{\mathfrak{D}}(\ulcorner \mathcal{G}_{\mathfrak{D}} \urcorner)$, while the fixed-point equivalence would simultaneously yield $\mathfrak{D} \vdash \neg\mathrm{Prov}_{\mathfrak{D}}(\ulcorner \mathcal{G}_{\mathfrak{D}} \urcorner)$, contradicting consistency. In Gödel's original 1931 proof, ruling out $\mathfrak{D} \vdash \neg\mathcal{G}_{\mathfrak{D}}$ required $\omega$-consistency; Rosser <Cite id="A.156" label="(Rosser, 1936)" /> eliminated this requirement by constructing a modified sentence undecidable under simple consistency alone.
+
+The Second Incompleteness Theorem follows by formalizing the proof of the first theorem inside $\mathfrak{D}$ (which, under the Hilbert-Bernays-Löb derivability conditions, yields $\mathfrak{D} \vdash \mathrm{Con}(\mathfrak{D}) \to \mathcal{G}_{\mathfrak{D}}$). If $\mathfrak{D}$ could prove $\mathrm{Con}(\mathfrak{D})$, it would immediately derive $\mathcal{G}_{\mathfrak{D}}$, contradicting the first theorem.
+
+**Mathematical Results versus Philosophical Inference**
+
+Care is required in moving from the incompleteness theorems to epistemological conclusions. Mathematically, they establish two precise boundaries subject to their stated formal conditions:
+
+* No consistent, *effectively axiomatized* theory extending $Q$ captures every first-order arithmetical truth. (By contrast, the complete theory of the standard natural numbers, $\operatorname{Th}(\mathbb{N})$, is consistent because all of its sentences hold in the standard model and syntactically complete because every first-order arithmetical sentence is either true or false in that model; consequently, by Gödel's First Incompleteness Theorem, it cannot be effectively axiomatized.)
+* No consistent, effectively axiomatized theory satisfying the conditions of the Second Incompleteness Theorem can prove its own standard consistency statement internally.
+
+Philosophically, however, Gödel's theorems do not deductively entail epistemological coherentism. A modest foundationalist can accept both incompleteness theorems while holding that certain basic axioms possess defeasible, non-inferential rational warrant. Likewise, Gödel himself combined his incompleteness results with a Platonist conception of mathematical truth, arguing that undecidable propositions call for new axioms supported by both intrinsic conceptual plausibility and extrinsic mathematical success <Cite id="A.71" label="(Gödel, 1964)" />.
+
+What these incompleteness results *do* challenge is the classical ambition of securing sufficiently expressive, effectively axiomatized mathematics upon a single complete, internally self-certifying formal system. Because our confidence in the consistency of foundational theories such as $\mathrm{PA}$ or Zermelo-Fraenkel set theory ($\mathrm{ZFC}$) cannot rest on internal formal proof under standard conditions, it must rely on meta-systemic considerations: relative consistency proofs, model constructions, proof-theoretic analyses, and sustained contradiction-free mathematical use. Incompleteness therefore does not force coherentism as a logical necessity, yet it exposes structural limits on self-verifying foundational systems and motivates a fallible, comparative, meta-systemic account of axiomatic warrant.
 
 ---
 
-### 1.1.4 Euclidean Geometry {#1.1.4}
+### 1.1.4 Historical Case Study I: Euclidean Geometry {#1.1.4}
 
-:::info[**Shift from Self-Evidence to Consistency through the History of the Parallel Postulate**]
+:::info[**Shift from Self-Evidence to Relative Consistency through the History of the Parallel Postulate**]
 :::
 
-The history of Euclid's fifth postulate provides the quintessential example of the evolution in how axioms are justified. It marks the transition from a foundationalist appeal to self-evidence and correspondence with physical reality to a modern, coherentist justification based on internal consistency and systemic definition.
+The history of Euclid's fifth postulate illustrates how mathematical standards of axiomatic warrant shifted from appeals to intuitive self-evidence toward meta-systemic demonstrations of relative consistency and structural coherence.
 
-**Euclid's Elements and the Ambiguous Fifth Postulate**
+**Euclid's Fifth Postulate and Two Millennia of Failed Proofs**
 
-In his Elements, Euclid established a system of geometry based on five postulates. The first four are simple, constructive, and intuitively appealing:
+In his *Elements* (c. 300 BCE), Euclid organized plane geometry around five postulates. The first four are concise and constructively intuitive: joining any two points by a straight line segment, extending any segment indefinitely, drawing a circle with any center and radius, and equating all right angles. (As Hilbert <Cite id="A.86" label="(Hilbert, 1899)" /> later showed, Euclid's original first four postulates do not by themselves form a complete modern axiomatization of neutral geometry; rigorous derivations also require implicit assumptions governing incidence, order, congruence, and continuity.)
 
-  * A straight line can be drawn between any two points.
-  * A line segment can be extended indefinitely.
-  * A circle can be drawn with any center and radius.
-  * All right angles are equal.
+The fifth postulate stood out immediately for its complexity, asserting that if a line intersecting two lines makes interior angles on one side summing to less than two right angles, those lines meet on that side if extended far enough. Logically equivalent over neutral geometry to Playfair's axiom (that through a point not on a given line, there passes exactly one parallel line), the fifth postulate appeared less like a self-evident truth and more like a theorem awaiting derivation. For over two millennia, geometers from Ptolemy, Ibn al-Haytham, and Omar Khayyam to Girolamo Saccheri and Johann Heinrich Lambert tried to prove it from the remaining foundations. Every attempt failed for the same structural reason: each smuggled in an unstated assumption logically equivalent to the parallel postulate itself, such as the proposition that triangle angle sums equal $180^\circ$ or the existence of non-congruent similar triangles. In retrospect, these repeated failures supplied accumulating evidence for the postulate's logical independence.
 
-The fifth postulate, however, is notably more complex. In its original form, it states that if two lines are intersected by a third in such a way that the sum of the inner angles on one side is less than two right angles, then the two lines must intersect on that side if extended far enough. This statement, which is logically equivalent to the more familiar Playfair's axiom ("through a point not on a given line, there is exactly one line parallel to the given line"), felt less like a self-evident truth and more like a theorem in need of proof. Euclid's own apparent reluctance to use it until the 29th proposition of his work suggests he may have shared this view.
+**The Non-Euclidean Revolution and Relative Consistency**
 
-**The Quest for a Proof (c. 300 BCE to 1800 CE)**
+In the early nineteenth century, Carl Friedrich Gauss, János Bolyai, and Nikolai Lobachevsky broke the impasse by investigating the deductive consequences of negating the fifth postulate. Assuming that infinitely many parallel lines pass through an external point yielded *hyperbolic geometry*, where triangle angle sums are less than $180^\circ$; assuming no parallel lines exist yielded *elliptic geometry*, where triangle angle sums exceed $180^\circ$ (accompanied by corresponding modifications to the remaining postulates, notably relaxing Postulate 2 on indefinite extension and, in spherical models, Postulate 1 on the uniqueness of lines through antipodal points).
 
-For over two millennia, mathematicians attempted to prove the fifth postulate from the first four. Figures from Ptolemy in antiquity to Arab mathematicians like Ibn al-Haytham and Omar Khayyam, and later European scholars like Girolamo Saccheri, dedicated themselves to this task. Each attempt ultimately failed. The invariable error was to unknowingly assume a hidden proposition that was itself logically equivalent to the parallel postulate. For instance, proofs would implicitly assume that the sum of the angles in a triangle is always $180^\circ$, or that similar triangles of different sizes exist: both of which are consequences of the fifth postulate, not the first four alone. These repeated failures were, in retrospect, powerful evidence for the postulate's independence from the others.
-
-**The Non-Euclidean Revolution**
-
-The decisive breakthrough came in the early 19th century with the work of Carl Friedrich Gauss, János Bolyai, and Nikolai Lobachevsky. Instead of trying to derive the fifth postulate, they boldly explored the consequences of negating it. By assuming that through a point not on a line there could be infinitely many parallel lines, they developed a completely new, logically consistent system: hyperbolic geometry. Similarly, the assumption that there are no parallel lines gives rise to elliptic geometry. These non-Euclidean geometries contained bizarre and counterintuitive theorems, such as triangles whose angles sum to less than $180^\circ$ (hyperbolic) or more than $180^\circ$ (elliptic), yet they were internally free of contradiction.
-
-**Justification Through Consistency: The Beltrami-Klein Model**
-
-The existence of these formal systems was not enough; their legitimacy required a demonstration of their consistency. This was definitively achieved by Eugenio Beltrami in the 1860s. Beltrami constructed a model of the hyperbolic plane within Euclidean space. In what is now known as the Beltrami-Klein model:
-
-  * the "plane" is the interior of a Euclidean disk;
-  * "points" are Euclidean points within that disk; and
-  * "lines" are the Euclidean chords of the disk.
-
-Within this model, it is possible to demonstrate that all the axioms of hyperbolic geometry, including the negation of the parallel postulate, hold true. For any "line" (chord) and any "point" (internal point) not on it, one can draw infinitely many other "lines" (chords) through that point that do not intersect the first.
-
-This model established the relative consistency of hyperbolic geometry: if Euclidean geometry is free from contradiction, then hyperbolic geometry must be as well. Any contradiction found in hyperbolic geometry could be translated, via the model, into a contradiction within Euclidean geometry. The justification for the axioms of hyperbolic geometry was therefore not an appeal to their "truth" about physical space, but a rigorous demonstration that they cohered into a consistent logical structure. This event fundamentally altered the understanding of axioms, shifting their role from describing a single reality to defining the rules for a multiplicity of possible, consistent worlds.
+Establishing the mathematical legitimacy of these systems required proving their consistency. Eugenio Beltrami <Cite id="A.22" label="(Beltrami, 1868)" /> achieved this by constructing an explicit model of the hyperbolic plane inside the *two-dimensional* Euclidean disk (distinct from his local pseudosphere surface in $\mathbb{R}^3$, avoiding any conflict with Hilbert's later theorem that no complete isometric embedding of the hyperbolic plane exists in $\mathbb{R}^3$). In the Beltrami-Klein disk model, the "plane" is the open interior of a Euclidean disk, "points" are interior Euclidean points, and "lines" are open Euclidean chords. Because every axiom of hyperbolic geometry holds under this interpretation, Beltrami established *relative consistency*: if Euclidean geometry is consistent, then hyperbolic geometry is consistent as well, since any hyperbolic contradiction would translate directly into a Euclidean contradiction. Together with Hilbert <Cite id="A.86" label="(Hilbert, 1899)" />, who treated geometric axioms as implicit definitions of abstract relational structures rather than self-evident assertions about physical space, the non-Euclidean revolution established that the formal legitimacy of a geometric system rests on consistency and structural coherence rather than conformity to a single spatial intuition.
 
 ---
 
-### 1.1.5 Axiom of Choice {#1.1.5}
+### 1.1.5 Historical Case Study II: The Axiom of Choice {#1.1.5}
 
-:::info[**Acceptance of Non-Constructive Principles based on Systemic Fertility**]
+:::info[**Intrinsic Plausibility, Extrinsic Fertility, and Relative Consistency of Non-Constructive Principles**]
 :::
 
-If the debate over the parallel postulate marked the birth of a new view on axioms, the controversy surrounding the Axiom of Choice represents its full maturation. Here, the justification for adopting a foundational principle is almost entirely divorced from physical intuition or self-evidence, resting instead on the internal coherence and sheer utility of the mathematical system it enables.
+If non-Euclidean geometry initiated the move away from infallible self-evidence, the twentieth-century debate over the Axiom of Choice ($\mathrm{AC}$) clarified the modern interplay between intrinsic conceptual plausibility, extrinsic mathematical fertility, and relative consistency. Formally, $\mathrm{AC}$ asserts that for every collection of non-empty sets, there exists a choice function selecting exactly one element from each set. While provable in Zermelo-Fraenkel set theory ($\mathrm{ZF}$) for finite collections, $\mathrm{AC}$ becomes a substantive non-constructive postulate for infinite collections: as Bertrand Russell illustrated, an infinite collection of pairs of shoes admits an explicit rule ("choose the left shoe"), whereas an infinite collection of pairs of indistinguishable socks admits no defining rule, yet $\mathrm{AC}$ asserts that a choice function exists.
 
-**Introducing the Axiom of Choice**
+### 1.1.5.1 Commentary: Constructivist Objections and Paradoxes {#1.1.5.1}
 
-First formulated by Ernst Zermelo in 1904, the Axiom of Choice states that for any collection of non-empty sets, there exists a function (a "choice function") that selects exactly one element from each set. For a finite collection, this is provable from more basic axioms. The power and controversy of AC arise when dealing with infinite collections. Bertrand Russell's famous analogy clarifies its nature:
+:::info[**Commentary**]
+:::
 
-  * Given an infinite collection of pairs of shoes, one can define a choice function ("for each pair, choose the left shoe").
-  * But for an infinite collection of pairs of socks, where the two members of a pair are indistinguishable, no such defining rule exists.
+Formulated explicitly by Ernst Zermelo in 1904 to prove the Well-Ordering Theorem <Cite id="A.196" label="(Zermelo, 1904)" />, $\mathrm{AC}$ drew sustained objections from intuitionist and constructivist mathematicians, who adopt stricter, though varied, standards of constructive mathematical existence. Moreover, $\mathrm{AC}$ yields counterintuitive geometric results. Most famously, Banach and Tarski <Cite id="A.17" label="(Banach & Tarski, 1924)" /> proved using $\mathrm{AC}$ that a solid three-dimensional ball can be partitioned into finitely many disjoint subsets and reassembled via rigid Euclidean motions into two solid balls identical in size to the original. Although mathematically consistent (the subsets involved are non-measurable and lack well-defined Lebesgue volume), the Banach-Tarski paradox shows that $\mathrm{AC}$ cannot be defended by naive geometric intuition.
 
-AC asserts that a choice function nevertheless exists, even if it cannot be constructed or explicitly defined.
+It is also important to distinguish full $\mathrm{AC}$ from weaker choice principles such as Countable Choice ($\mathrm{AC}_{\omega}$) and Dependent Choice ($\mathrm{DC}$), as well as constructive foundations that dispense with full $\mathrm{AC}$. Rejecting full $\mathrm{AC}$ does not destroy all of analysis, as much of classical real analysis survives under $\mathrm{DC}$ alone; nevertheless, full $\mathrm{AC}$ plays a uniquely unifying role across classical mathematics.
 
-**Controversy and Counterintuitive Consequences**
+### 1.1.5.2 Commentary: Intrinsic Plausibility and Extrinsic Fertility {#1.1.5.2}
 
-This non-constructive character is the primary source of objection to AC, particularly from mathematicians of the constructivist and intuitionist schools, for whom "to exist" means "to be constructible". The axiom's acceptance leads to a number of deeply counterintuitive results that challenge physical understanding. The most famous of these is the Banach-Tarski paradox, which demonstrates that a solid sphere can be decomposed into a finite number of non-overlapping pieces, which can then be reassembled by rigid motions to form two solid spheres, each identical in size to the original. This result appears to violate the conservation of volume, but the paradox is resolved by noting that the "pieces" involved are so complex that they are non-measurable, as they cannot be assigned a well-defined volume.
+:::info[**Commentary**]
+:::
 
-**Justification through Systemic Utility and Equivalence**
+Despite its counterintuitive consequences, $\mathrm{AC}$ is widely adopted as the "$\mathrm{C}$" in $\mathrm{ZFC}$. Its adoption is not purely pragmatic: many set theorists also regard $\mathrm{AC}$ as possessing genuine intrinsic plausibility under the iterative conception of arbitrary subsets <Cite id="A.120" label="(Maddy, 1988a)" />. Equally decisive, however, is its extraordinary extrinsic fertility. Over $\mathrm{ZF}$, $\mathrm{AC}$ is logically equivalent to major structural principles, including:
 
-Despite these paradoxes, the Axiom of Choice is a standard and indispensable component of modern mathematics, forming the C in ZFC (Zermelo-Fraenkel set theory with Choice), the most common foundation for the field. Its justification is almost entirely pragmatic, stemming from its immense power and the elegance of the theories it facilitates. Within the context of the other ZF axioms, AC is logically equivalent to several other powerful and widely used principles, most notably:
+* **Zorn's Lemma:** every non-empty partially ordered set in which every totally ordered subset (chain) has an upper bound contains at least one maximal element.
+* **The Well-Ordering Principle:** every set admits a well-ordering, meaning a total order in which every non-empty subset possesses a least element.
 
-  * Zorn's Lemma: This principle states that a partially ordered set in which every chain (totally ordered subset) has an upper bound must contain at least one maximal element.
-  * The Well-Ordering Principle: This principle asserts that any set can be "well-ordered," meaning its elements can be arranged in an order such that every non-empty subset has a least element.
-    These equivalent forms, particularly Zorn's Lemma, are essential tools in numerous branches of mathematics. Their use is critical in proving fundamental theorems such as:
-  * Every vector space has a basis.
-  * Every commutative ring with a unit element contains a maximal ideal (Krull's Theorem).
-  * The product of any collection of compact topological spaces is compact (Tychonoff's Theorem).
+These equivalent principles, particularly Zorn's Lemma, underpin unifying theorems across algebra, functional analysis, and general topology:
 
-The mathematical community has largely accepted AC because rejecting it would mean abandoning these and countless other foundational results, effectively crippling vast areas of modern algebra, analysis, and topology. The justification is not its intuitive plausibility, but its mathematical fertility. The matter was settled formally when Kurt Gödel (1938) and Paul Cohen (1963) proved that AC is independent of the other axioms of ZF set theory; it can be neither proved nor disproved from them. Its inclusion is a genuine choice, and that choice has been made in favor of systemic power over intuitive comfort.
+* Every vector space admits a (Hamel) basis.
+* Every non-trivial commutative ring with a multiplicative identity contains a maximal ideal (Krull's Theorem).
+* The product of any arbitrary collection of compact topological spaces is compact (Tychonoff's Theorem, itself equivalent to $\mathrm{AC}$ over $\mathrm{ZF}$).
+
+Rejecting $\mathrm{AC}$ outright would require abandoning or heavily restricting these unifying results. The logical independence of $\mathrm{AC}$ from $\mathrm{ZF}$ was settled through two landmark relative consistency results mirroring Euclid's parallel postulate: Gödel <Cite id="A.70" label="(Gödel, 1938)" /> constructed the constructible universe $L$ to show $\mathrm{Con}(\mathrm{ZF}) \implies \mathrm{Con}(\mathrm{ZFC})$, and Cohen <Cite id="A.41" label="(Cohen, 1963)" /> <Cite id="A.42" label="(Cohen, 1964)" /> used forcing and symmetric submodels of forcing extensions (since ordinary forcing extensions of $\mathrm{ZFC}$ preserve $\mathrm{AC}$) to show $\mathrm{Con}(\mathrm{ZF}) \implies \mathrm{Con}(\mathrm{ZF} + \neg\mathrm{AC})$. Adopting $\mathrm{AC}$ is therefore a genuine methodological choice backed heavily by its unifying consequences, while highlighting that showing an axiom is methodologically indispensable does not by itself settle whether it is true in a unique Platonic universe of sets.
 
 ---
 
-### 1.1.6 Principle: Coherentist Justification {#1.1.6}
+### 1.1.6 Principle: Constrained Axiomatic Pluralism {#1.1.6}
 
-:::info[**Justification of Unprovable Postulates by Coherentist Criteria**]
+:::info[**Constrained Axiomatic Pluralism ($\mathrm{CAP}$) and the Criteria of Methodological Warrant**]
 :::
 
-The historical evolution of axiomatic justification, epitomized by the independence of Euclid's parallel postulate and the pragmatic acceptance of the Axiom of Choice, demonstrates that when foundational postulates cannot be syntactically derived or intuitively verified as "self-evident," their legitimacy rests upon **Coherentist Justification**. Rather than seeking validation from an impossible chain of antecedent proofs, the axiomatic basis $\mathcal{A}_{\mathrm{ax}}$ of a formal deductive system $\mathfrak{D} = (\mathcal{L}, \mathcal{A}_{\mathrm{ax}}, \mathcal{I})$ is justified holistically by the emergent properties of the global structure it generates.
+The coherentism defended here is primarily an account of **Tier 2 warrant** (*methodological justification*) rather than a general theory of mathematical truth. It does not claim that systemic coherence alone establishes the metaphysical truth of axioms under a single interpretation. Rather, coherence supplies comparative, defeasible warrant for adopting formal frameworks and may contribute to Tier 3 epistemic justification when supplemented by domain-appropriate constraints (such as empirical adequacy in physics).
 
-The adoption of an Axiomatic Basis $\mathcal{A}_{\mathrm{ax}}$ is governed exclusively by the satisfaction of four **Coherence Criteria**:
+**Criteria, Desiderata, and Domain Constraints**
 
-1. **Consistency:** The absence of a derivation of contradiction from the axiomatic basis, expressed by $\mathcal{A}_{\mathrm{ax}} \nvdash \perp$.
-2. **Independence:** The minimality of the basis, such that for every $a \in \mathcal{A}_{\mathrm{ax}}$, $\mathcal{A}_{\mathrm{ax}} \setminus \{a\} \nvdash a$, ensuring no redundant assumptions are codified as axioms.
-3. **Parsimony:** The minimization of the cardinality $|\mathcal{A}_{\mathrm{ax}}|$ and structural complexity of postulates relative to the explanatory scope of the system (Occam's razor).
-4. **Fertility (Systemic Utility):** The capacity of $(\mathcal{L}, \mathcal{A}_{\mathrm{ax}}, \mathcal{I})$ to generate a rich, non-trivial body of theorems ($\mathcal{A}_{\mathrm{ax}} \vdash \theta$) that unifies disparate structures, resolves foundational paradoxes, and, in the construction of a physical theory, maps isomorphically to observable phenomena.
+Within $\mathfrak{D} = (\mathcal{L}, \mathcal{A}_{\mathrm{ax}}, \mathcal{I})$, comparative evaluation of a candidate axiomatic basis $\mathcal{A}_{\mathrm{ax}}$ is structured by three primary methodological criteria, two supporting considerations, and an independent external constraint for empirical domains:
 
-**Holistic Support vs. Linear Circularity**
+1. **Rational Evidence of Consistency or Non-Triviality (Primary Threshold Criterion):** For classical deductive systems, consistency ($\mathcal{A}_{\mathrm{ax}} \nvdash \bot$) is an indispensable threshold condition, since an inconsistent classical theory proves every formula and collapses into triviality. Because Gödel's Second Incompleteness Theorem rules out internal consistency proofs for sufficiently strong effectively axiomatized theories, this threshold must be formulated epistemically as *rational confidence in consistency*, supported meta-systemically by relative consistency proofs, model constructions, proof-theoretic reductions, and sustained contradiction-free use. Extending the framework to non-classical and paraconsistent logics (where inconsistency need not entail explosion) naturally generalizes this threshold to *non-triviality* ($\exists \phi \in \mathrm{WFF}(\mathcal{L}),\, \mathcal{A}_{\mathrm{ax}} \nvdash \phi$) and appropriate inferential discipline.
+2. **Conceptual Parsimony (Primary Comparative Criterion):** Simplicity cannot be measured by counting axioms, since logically equivalent bases such as $\{P, Q, R\}$ and $\{P \land Q \land R\}$ differ in cardinality without differing in deductive content. Parsimony instead tracks *conceptual economy*: minimizing primitive notions, ontological commitments, and structural complexity relative to explanatory and unifying scope.
+3. **Deductive Fertility (Primary Comparative Criterion):** Fertility must be sharply distinguished from mere *deductive strength*. Adding axioms to a classical theory cannot diminish its deductive closure ($\operatorname{Cn}(T) \subseteq \operatorname{Cn}(T \cup \{a\})$), and adding any previously non-derivable axiom strictly enlarges it, yet increased deductive strength need not constitute increased mathematical fertility. Deductive fertility specifically tracks *significant* consequences: unifying disparate mathematical structures, generalizing established theorems cleanly, resolving independently formulated open problems, and opening productive lines of investigation (as illustrated by $\mathrm{AC}$).
+4. **Architectural Independence (Methodological Desideratum):** An axiomatic basis is logically independent when $\mathcal{A}_{\mathrm{ax}} \setminus \{a\} \nvdash a$ for every $a \in \mathcal{A}_{\mathrm{ax}}$. Because $\{P, Q\}$ and $\{P, Q, P \land Q\}$ generate identical theories, and standard presentations of $\mathrm{ZFC}$ routinely list Pairing and Empty Set despite their derivability from other axioms, independence is a property of an axiomatic presentation rather than a necessary condition of theoretical legitimacy. It serves as a desirable architectural virtue aligned with clarity and parsimony.
+5. **Intrinsic Conceptual Plausibility (Defeasible Coherence Constraint):** Candidate axioms are often evaluated by their fit with antecedently grasped mathematical concepts, such as the iterative conception of sets. Within methodological coherentism, intrinsic plausibility is neither dismissed nor treated as an independent foundational source of non-inferential warrant; rather, it functions *within* the holistic web as a defeasible coherence check measuring alignment with an evolving conceptual network, open to revision when overarching systemic considerations outweigh intuitive comfort.
+6. **Empirical Adequacy (Independent Domain-Specific Constraint):** When an axiomatic framework is proposed as a physical theory, internal coherence and deductive fertility are insufficient. Empirical science imposes an independent external constraint encompassing observational fit, experimental testability, and predictive success. Separating empirical adequacy from deductive fertility acknowledges that a theory can be mathematically fertile while empirically inadequate, or empirically accurate without generating an expansive pure-mathematical research program.
 
-Coherentist justification replaces the classical foundationalist model, which envisions knowledge as a hierarchical tower resting upon "self-evident" bedrock, with a relational model (analogous to Otto Neurath's ship), wherein foundational postulates and derived theorems exist in a web of mutual support.
+:::tip[**Definition: Constrained Axiomatic Pluralism ($\mathrm{CAP}$)**]
 
-Crucially, this mode of justification does not commit the fallacy of circular reasoning (*petitio principii*). A circular argument operates linearly ($P \vdash P$), providing no new explanatory content. Coherentist validation operates non-linearly: the axiomatic basis $\mathcal{A}_{\mathrm{ax}}$ is not proved by its consequences, but rather justified by the global stability, parsimony, and mathematical and empirical fertility of the complete deductive edifice.
+Let $W(T \mid D, G, E)$ denote the proposition that a candidate axiomatic theory $T$ possesses positive, defeasible *methodological warrant* for adoption relative to a domain of inquiry $D$, a set of methodological objectives $G$, and available justificatory evidence $E$ (covering evidence of consistency or non-triviality, comparative virtues, and domain-specific constraints). **Constrained axiomatic pluralism** is the normative thesis that:
+
+1. $W(T \mid D, G, E)$ holds only if $T$ satisfies the relevant mandatory domain threshold constraints (rational evidence of consistency or non-triviality, plus empirical adequacy when $D$ is an empirical science) together with a sufficiently favorable overall balance of comparative methodological virtues (conceptual parsimony, deductive fertility, and conceptual coherence) relative to $G$, where no individual comparative virtue need be maximized and deficiencies in one virtue may be outweighed by substantive advantages in another; and
+2. There exist domains $D$, shared overarching objectives $G$, and evidence states $E$ admitting two or more axiomatic frameworks $T_1, T_2$ such that both $W(T_1 \mid D, G, E)$ and $W(T_2 \mid D, G, E)$ hold even when, formulated in a shared language and relative to a shared classical calculus $\mathcal{I}$,
+
+$$
+T_1 \cup T_2 \vdash \bot.
+$$
+
+(Across non-classical or paraconsistent settings where $\bot$ need not trivialize a theory, incompatibility is generalized semantically as $\operatorname{Mod}_{\mathcal{S}}(T_1) \cap \operatorname{Mod}_{\mathcal{S}}(T_2) = \emptyset$ over admissible non-trivial models relative to a shared semantics $\mathcal{S}$.)
+
+Such simultaneous methodological warrant neither entails that $T_1$ and $T_2$ are jointly true under a single interpretation nor implies that all formally legitimate (Tier 1) theories possess equal methodological standing.
+
+:::
+
+### 1.1.6.1 Commentary: Philosophical Lineage and Pluralist Practice {#1.1.6.1}
+
+:::info[**Commentary**]
+:::
+
+Methodological coherentism and $\mathrm{CAP}$ synthesize a substantial philosophical lineage responding to the limits of infallibilist foundationalism: Bertrand Russell's "regressive method" <Cite id="A.159" label="(Russell, 1907)" />, Otto Neurath's anti-foundationalist boat metaphor <Cite id="A.134" label="(Neurath, 1932)" />, Rudolf Carnap's pragmatic account of framework adoption <Cite id="A.39" label="(Carnap, 1950)" />, W. V. O. Quine's epistemic holism <Cite id="A.150" label="(Quine, 1951)" />, Nelson Goodman's mutual adjustment of principles and judgments <Cite id="A.72" label="(Goodman, 1955)" />, Kurt Gödel's extrinsic criteria for set-theoretic axioms <Cite id="A.71" label="(Gödel, 1964)" />, Laurence BonJour's coherentism in empirical justification <Cite id="A.29" label="(BonJour, 1985)" />, and Penelope Maddy's distinction between intrinsic and extrinsic justification <Cite id="A.120" label="(Maddy, 1988a)" /> <Cite id="A.122" label="(Maddy, 1997)" />. Although the formal exposition above holds a classical calculus $\mathcal{I}$ fixed, the same comparative, fallibilist methodology naturally extends to the choice of background logic itself, consistent with contemporary logical pluralism and anti-exceptionalism about logic <Cite id="A.167" label="(Shapiro, 2014)" /> <Cite id="A.87" label="(Hjortland, 2017)" />.
+
+Because the evaluative criteria above can pull in competing directions, comparative evaluation is context-sensitive and non-algorithmic. Moreover, multiple mutually incompatible formal systems can each satisfy rigorous threshold and comparative standards. In set theory, assuming $\mathrm{ZFC}$ is consistent, both $\mathrm{ZFC} + \mathrm{CH}$ and $\mathrm{ZFC} + \neg\mathrm{CH}$ are relatively consistent and mathematically fertile <Cite id="A.70" label="(Gödel, 1938)" /> <Cite id="A.41" label="(Cohen, 1963)" />. Similarly, $\mathrm{ZFC}$ competes with $\mathrm{ZF} + \mathrm{AD}$ (the Axiom of Determinacy, which contradicts full $\mathrm{AC}$ yet yields highly regular descriptive set-theoretic properties for sets of real numbers <Cite id="A.121" label="(Maddy, 1988b)" />). Unlike $\mathrm{ZFC} \pm \mathrm{CH}$, $\mathrm{ZF} + \mathrm{AD}$ has substantially greater consistency strength than $\mathrm{ZFC}$, closely connected to large-cardinal hypotheses <Cite id="A.98" label="(Kanamori, 2003)" /> <Cite id="A.121" label="(Maddy, 1988b)" />, showing that rival frameworks need not share equal consistency strength to merit rational investigation. Likewise, Gödel's Axiom of Constructibility ($V = L$), though compatible with weaker large cardinals such as inaccessible cardinals, competes with stronger large-cardinal hypotheses (such as measurable cardinals) and forcing axioms.
+
+Here $W(T \mid D, G, E)$ is a schematic normative relation rather than a numerical scoring algorithm. Two clarifications sharpen its scope. First, *methodological adoption* must be distinguished from mere permissibility of formal investigation: within Tier 2, a theory may warrant *exploratory* investigation as a metamathematical object, or *instrumental* use for a specialized problem, without thereby warranting *foundational* adoption as the governing framework of its intended domain. Second, holding $(D, G, E)$ fixed across $T_1$ and $T_2$ ensures that $\mathrm{CAP}$ defends *rational pluralism under shared methodological conditions*, rather than trivial goal-relativity. For example, under fixed set-theoretic foundations ($D$), the shared objective of systematizing infinite sets ($G$), and the Gödel-Cohen independence evidence ($E$), $T_1 = \mathrm{ZFC} + \mathrm{CH}$ earns positive warrant through conceptual economy and sharp combinatorial determinacy, while $T_2 = \mathrm{ZFC} + \neg\mathrm{CH}$ earns positive warrant through set-theoretic maximality and unifying consequences across analysis and topology.
+
+### 1.1.6.2 Commentary: Relationship to Rival Frameworks {#1.1.6.2}
+
+:::info[**Commentary**]
+:::
+
+Crucially, $\mathrm{CAP}$ is a *positive* pluralism rather than mere suspension of judgment or unrestricted conventionalism. Suspension of judgment withholds endorsement when rivals tie; unrestricted conventionalism treats adoption as arbitrary stipulation. By contrast, $\mathrm{CAP}$ maintains that competing frameworks earn positive methodological warrant through their respective unifying merits, while domain-specific constraints (such as empirical measurements in physics) sharply narrow admissible frameworks in empirical science. Situating $\mathrm{CAP}$ alongside Carnapian tolerance, Maddy's naturalism, and ontologically committed pluralisms clarifies its normative contribution:
+
+* **Relationship to Carnap's Principle of Tolerance:** Carnap <Cite id="A.38" label="(Carnap, 1937)" /> <Cite id="A.39" label="(Carnap, 1950)" /> distinguished internal questions (settled within a linguistic framework) from external questions (pragmatic decisions to adopt a framework). $\mathrm{CAP}$ builds upon Carnap's rejection of metaphysical dogmatism while departing from his deflationary semantics, embedding pragmatic evaluation within an explicit three-tier warrant architecture with discriminatory standards.
+* **Relationship to Maddy's Mathematical Naturalism:** Maddy <Cite id="A.122" label="(Maddy, 1997)" /> <Cite id="A.123" label="(Maddy, 2011)" /> analyzes set-theoretic axiom choice naturalistically through mathematics' internal goals ("unify" and "maximize"). $\mathrm{CAP}$ incorporates her account of extrinsic justification while extending it across both mathematics and empirical science and pairing it with a second-order account of how evaluative criteria and objectives earn rational warrant.
+* **Ontological Neutrality:** Unlike Joel David Hamkins's set-theoretic multiverse realism <Cite id="A.81" label="(Hamkins, 2012)" /> or Stewart Shapiro's *ante rem* structuralism <Cite id="A.166" label="(Shapiro, 1997)" />, $\mathrm{CAP}$ is a methodological thesis governing Tier 2 warrant rather than a metaphysical theory of mathematical objects. It remains compatible with Carnapian internal truth <Cite id="A.39" label="(Carnap, 1950)" />, Maddy's thin realism or arealism <Cite id="A.123" label="(Maddy, 2011)" />, Shapiro's structuralism <Cite id="A.166" label="(Shapiro, 1997)" />, Hamkins's multiverse realism <Cite id="A.81" label="(Hamkins, 2012)" />, and fallibilist Platonism.
+
+By separating Tier 2 methodological adoption from both Carnapian semantic deflationism and heavy metaphysical commitments, $\mathrm{CAP}$ provides a portable normative standard for foundational inquiry. Investigators operating under different philosophical ontologies can nevertheless share the same comparative criteria when evaluating whether a formal framework earns rational adoption for a given domain and objective.
+
+---
+
+### 1.1.7 Objections and Second-Order Justification {#1.1.7}
+
+:::info[**Discriminatory Power, Reticulated Second-Order Warrant, and Rival Epistemologies**]
+:::
+
+A normative account of axiomatic justification succeeds only if it can distinguish rationally adoptable frameworks from merely consistent ones, explain what justifies its own evaluative standards, and answer objections from circularity and competing epistemologies.
+
+**Discriminatory Power and Negative Failure Cases**
+
+Demonstrating genuine discriminatory power requires *negative failure cases*: theories that pass Tier 1 (formal legitimacy) yet fail Tier 2 (foundational methodological justification).
+
+1. **The theory $T_{\neg\mathrm{Con}} = \mathrm{PA} + \neg\mathrm{Con}(\mathrm{PA})$:** Assuming $\mathrm{PA}$ is consistent, Gödel's Second Incompleteness Theorem guarantees that $T_{\neg\mathrm{Con}}$ is also consistent; if it were inconsistent, classical deduction would yield $\mathrm{PA} \vdash \neg\neg\mathrm{Con}(\mathrm{PA})$ and hence $\mathrm{PA} \vdash \mathrm{Con}(\mathrm{PA})$, a contradiction. It is therefore formally legitimate at Tier 1 (and genuinely useful for exploratory model theory). Yet relative to standard arithmetical inquiry, $T_{\neg\mathrm{Con}}$ fails foundational Tier 2 warrant. Adoption is *pragmatically self-undermining relative to Criterion 1*: because our Tier 2 adoption of $\mathrm{PA}$ relies on meta-systemic confidence in $\mathrm{Con}(\mathrm{PA})$, appending $\neg\mathrm{Con}(\mathrm{PA})$ places the adopted theory in tension with the warrant legitimizing its base. Moreover, $T_{\neg\mathrm{Con}}$ is $\omega$-inconsistent (it proves $\exists x\,\mathrm{Proof}_{\mathrm{PA}}(x, \ulcorner 0=1 \urcorner)$ while refuting $\mathrm{Proof}_{\mathrm{PA}}(\overline{n}, \ulcorner 0=1 \urcorner)$ for every standard numeral $\overline{n}$), excludes the standard model $\mathbb{N}$, and offers no compensating unifying fertility.
+2. **Ad hoc consistent extensions ($T_{\mathrm{adhoc}}$):** Appending an unmotivated, syntactically complex postulate (such as a contrived restriction on an isolated mathematical object) preserves relative consistency and increases deductive strength, yet reduces conceptual parsimony while demonstrating no independent unifying, explanatory, or problem-solving fertility given available evidence $E$. Consistent with fallibilism, unexpected future unifying consequences could warrant reassessment under updated evidence $E'$, but under $E$ both $T_{\neg\mathrm{Con}}$ and $T_{\mathrm{adhoc}}$ fail foundational $W(T \mid D, G, E)$.
+
+**Second-Order Justification of Criteria and Objectives**
+
+A deeper objection reformulates the Münchhausen trilemma at the methodological level: what justifies the evaluative criteria and their relative weighting? Methodological coherentism answers through a *second-order, reticulated account* drawing on Laudan <Cite id="A.111" label="(Laudan, 1984)" />, Lakatos <Cite id="A.107" label="(Lakatos, 1976)" />, and Kuhn <Cite id="A.105" label="(Kuhn, 1977)" />:
+
+* **Instrumental and Historical Warrant (Laudan and Lakatos):** Theories, methodological norms, and cognitive aims stand in a reticulated web of mutual adjustment rather than a one-way hierarchy <Cite id="A.111" label="(Laudan, 1984)" />. Criteria such as non-triviality, parsimony, and unifying fertility are defeasible norms justified instrumentally and historically by their demonstrated capacity to advance inquiry; even standards of rigor undergo fallible revision in light of mathematical practice <Cite id="A.107" label="(Lakatos, 1976)" />. In classical logic, consistency is required because contradiction destroys inferential discrimination; parsimony guards against ad hoc overfitting; and deductive fertility tracks genuine explanatory organization.
+* **Shared Virtues and Rational Disagreement (Kuhn):** Shared evaluative virtues function as guiding values rather than rigid algorithms <Cite id="A.105" label="(Kuhn, 1977)" />. Two fully rational investigators can endorse the same criteria while assigning different weights to conceptual parsimony versus deductive fertility, arriving at different yet individually rational framework choices. This structured divergence under shared criteria is precisely what makes $\mathrm{CAP}$ rational.
+
+This second-order scrutiny extends equally to the methodological objectives $G$ themselves. An arbitrary objective $G_{\mathrm{adhoc}}$ contrived solely to rescue $T_{\mathrm{adhoc}}$, without independent motivation from established problems and broader aims of inquiry, cannot confer substantive warrant.
+
+**Reflective Equilibrium, Circularity, and Rival Views**
+
+Methodological coherentism replaces the classical pyramid of infallible bedrock with a relational web of mutual support, captured by Otto Neurath's metaphor of sailors repairing a ship at sea <Cite id="A.134" label="(Neurath, 1932)" />.
 
 :::note[**Summary Table: Epistemological Approaches**]
 :::
 
-| Dimension | Foundationalist View (Classical) | Coherentist View (Formalist / Constructive) |
+| Dimension | Classical Foundationalism (Infallibilist) | Methodological Coherentism (Holistic / Pragmatic) |
 | :--- | :--- | :--- |
-| **Nature of Axioms** | Self-evident truths; direct descriptions of an absolute, pre-existing reality. | Foundational assumptions; formal rules defining a generative system. |
-| **Source of Justification** | Direct intuition, self-evidence, or linear antecedent derivation. | Systemic properties: consistency ($\nvdash \perp$), parsimony ($\lvert\mathcal{A}_{\mathrm{ax}}\rvert$), and generative fertility. |
-| **Structure of Knowledge** | Hierarchical pyramid resting on basic, unshakeable beliefs. | Holistic web of mutual logical and structural coherence. |
-| **Status of Alternatives** | Categorically false if non-corresponding to intuitive reality. | Valid alternative formal systems; selection is adjudicated pragmatically by systemic fertility and coherence. |
+| **Nature of Axioms** | Foundational propositions regarded as possessing infallible non-inferential warrant. | Stipulated foundational assumptions; formal rules defining a generative deductive system. |
+| **Source of Justification** | Infallible non-inferential warrant at the foundational level, with derivative justification elsewhere. | Comparative systemic properties: evidence of consistency ($\nvdash \bot$) or non-triviality, conceptual parsimony, deductive fertility, and domain constraints. |
+| **Structure of Knowledge** | Hierarchical pyramid resting on basic, unshakeable, non-inferential beliefs. | Holistic web of mutual logical, conceptual, and structural coherence (Neurath's ship). |
+| **Status of Alternatives** | Incompatible alternatives may be rejected when they conflict with propositions regarded as infallibly warranted. | Multiple incompatible formal systems may be methodologically warranted under constrained axiomatic pluralism ($\mathrm{CAP}$). |
+
+Against the charge of *epistemological circularity*, we distinguish historical, logical, methodological, and strict epistemic independence. While empirical observation supplies a genuinely external anchor in physics, judgments in pure mathematics that Tychonoff's or Krull's Theorem are desirable are internal to the broader mathematical web. Rather than claiming total epistemic independence for every mathematical benchmark, methodological coherentism invokes *wide reflective equilibrium*, drawing on Goodman <Cite id="A.72" label="(Goodman, 1955)" />, Rawls <Cite id="A.152" label="(Rawls, 1971)" />, and Daniels <Cite id="A.45" label="(Daniels, 1979)" />. Whereas narrow linear circularity ($P \vdash P$) adds no constraining structure, broad mutual adjustment across multiple mathematical domains, historical problem traditions, second-order norms, and empirical constraints is non-trivial and continuously open to revision.
+
+Compared with contemporary rivals (modest fallibilist foundationalism, mathematical intuitionism/rationalism <Cite id="A.142" label="(Parsons, 2008)" />, and Susan Haack's *foundherentism* <Cite id="A.79" label="(Haack, 1993)" />), the substantive divergence lies in the *justificatory necessity* and *autonomy* of non-inferential warrant. In pure mathematics, methodological coherentism denies that any axiom must possess antecedent non-inferential warrant to be rationally adopted, and treats intrinsic conceptual plausibility as a revisable coherence check rather than an autonomous foundation. In empirical science, introducing Criterion 6 (empirical adequacy) supplies an external observational constraint, yielding a deliberate, domain-sensitive convergence with foundherentist structure.
 
 ---
 
-### 1.1.7 RQM Analogy {#1.1.7}
+### 1.1.8 Application: Relational Quantum Mechanics {#1.1.8}
 
-:::info[**Relational Interpretation of Quantum Mechanics as an Epistemological Precedent**]
+:::info[**Testing $\mathrm{CAP}$'s Portability in Fundamental Physics**]
 :::
 
-The model of coherentist justification for foundational postulates is not confined to pure mathematics. It finds a powerful parallel in the interpretation of fundamental physics, particularly in Carlo Rovelli's Relational Quantum Mechanics (RQM). This interpretation offers a compelling case study of how choosing a new set of postulates, justified by their systemic coherence, can resolve long-standing conceptual problems.
+To test $\mathrm{CAP}$'s cross-disciplinary portability beyond pure mathematics, we turn to an exploratory application in fundamental physics: Carlo Rovelli's Relational Quantum Mechanics ($\mathrm{RQM}$). Importantly, mathematical axioms and physical interpretive principles play different epistemic roles: pure mathematical frameworks need not assert a unique description of physical reality, whereas physical interpretations seek an intelligible ontology for a shared empirical domain. The parallel with non-Euclidean geometry is therefore *methodological* rather than proof-theoretic, demonstrating how $\mathrm{CAP}$'s criteria operate when empirical evidence underdetermines theoretical interpretation.
 
-**Introduction to Relational Quantum Mechanics (RQM)**
+**Postulates, Interpretive Ontology, and Extensions**
 
-Proposed by Rovelli in 1996, RQM is an interpretation of quantum mechanics that challenges the notion of an absolute, observer-independent quantum state <Cite id="A.114" label="(Rovelli, 1996)" />. The core tenet of RQM is that the properties of a physical system are relational; they are only meaningful with respect to another physical system (the "observer"). As Rovelli states, "different observers can give different accounts of the same set of events."
+Proposed by Rovelli <Cite id="A.157" label="(Rovelli, 1996)" />, $\mathrm{RQM}$ abandons the assumption of an absolute, observer-independent quantum state, maintaining instead that physical properties are realized strictly relative to interacting physical systems (where an "observer" is any interacting physical system, not necessarily a conscious agent). Analytically, $\mathrm{RQM}$ comprises three distinct layers:
 
-Crucially, an "observer" in this context is not necessarily a conscious being but can be any physical system that interacts with another. A particle's spin, for example, does not have an absolute value but only a value relative to the measuring apparatus that interacts with it.
+1. **Reconstructive postulates (programmatic):** Rovelli's 1996 paper advanced two information-theoretic principles (*Finiteness* of extractable relevant information and *Novelty* of new information), though these proved insufficient by themselves to uniquely derive the full Hilbert-space formalism without supplementary reconstruction assumptions.
+2. **Core interpretive ontology:** *Relative Facts* (events occur relative to interacting systems) and *No Hidden Variables* (the standard formalism is complete).
+3. **Proposed extension:** To address intersubjective agreement across distinct observers, Adlam and Rovelli <Cite id="A.5" label="(Adlam & Rovelli, 2023)" /> later proposed a *cross-perspective link* postulate specifying conditions under which preserved measurement records accessed by a second observer must align with the first observer's outcome; its implications for relational ontology remain actively debated.
 
-**The Foundational Postulates of RQM**
+**Comparative Evaluation and Live Justificatory Trade-Offs**
 
-Rovelli's original formulation was motivated by information theory and based on two primary postulates:
+Because standard formulations of $\mathrm{RQM}$, Bohmian mechanics (assuming quantum equilibrium), and Everettian Many-Worlds reproduce the experimental predictions of standard quantum mechanics across their shared empirical regime, Tier 2 selection among them is underdetermined by empirical adequacy alone. Applying $\mathrm{CAP}$'s comparative criteria clarifies how these rival interpretations involve contested trade-offs:
 
-1.  There is a maximum amount of relevant information that can be extracted from a system (finiteness).
-2.  It is always possible to acquire new information about a system (novelty).
-    More recent codifications of RQM list a set of principles, including:
+* **Bohmian mechanics** preserves definite particle configurations and an observer-independent ontology, at the contested cost of explicit non-local guiding dynamics and additional ontological structure.
+* **Everettian Many-Worlds** maximizes dynamical parsimony by retaining uniform unitary evolution without collapse postulates, at the contested cost of an emergent branching multiplicity and ongoing debates over probability.
+* **Relational Quantum Mechanics** seeks an economical relational ontology without hidden variables or branching universes (treating wavefunction "collapse" as the manifestation of a relative physical event accompanied by information updating relative to an interaction), at the contested cost of abandoning observer-independent facts and facing sharp pressures regarding intersubjective determinacy.
 
-  * Relative Facts: Events or facts occur relative to interacting physical systems.
-  * No Hidden Variables: Standard quantum mechanics is complete.
-  * Internally Consistent Descriptions: The descriptions from different observer perspectives, while different, must cohere in a predictable way when one observer measures another.
-
-**Justification of RQM's Postulates**
-
-These postulates are not justified because they are directly observable or self-evident. We cannot "see" the relational nature of a quantum state in an absolute sense. Instead, their justification is entirely coherentist and pragmatic. By adopting this relational framework, RQM addresses the measurement problem (the "collapse of the wavefunction") and the Schrödinger's cat paradox in terms of outcomes relative to physical interactions, without needing to invoke more radical physics, such as hidden variables (as in Bohmian mechanics) or a multiplicity of universes (as in the Many-Worlds Interpretation).
-
-In RQM, the "collapse" is not a physical process happening in an absolute sense; it is simply the updating of an observer's information about a system relative to their interaction. For a different observer who has not interacted with the system-observer pair, the pair remains in a superposition. The justification for RQM's postulates is their explanatory power and their ability to create an internally consistent and coherent ontology for the quantum world, using only the existing mathematical formalism of the theory. Adlam and Rovelli propose a cross-perspective link postulate for agreement when one observer reads another's preserved measurement record <Cite id="A.5" label="(Adlam & Rovelli, 2023)" />.
-
-This process mirrors the justification of non-Euclidean geometry. The measurement problem in quantum mechanics played a role analogous to the problematic parallel postulate in geometry, an element that seemed at odds with the philosophical underpinnings of the rest of the theory. The solution was not to prove the old assumption (absolute state) but to replace it with a new one (relational states) and examine how the relational postulates address the initial tension. In both mathematics and physics, the justification for a foundational leap lies in the coherence and problem-solving power of the new intellectual world it constructs.
-
----
-
-### 1.1.8 Limits of Self-Validation {#1.1.8}
-
-:::tip[**Formal Argument of Self-Validation Failure from the Structural Separation of Axioms and Theorems**]
-:::
-
-This analysis has traced the distinction between the proof of a theorem and the justification of an axiom, arguing that the latter is a rational process grounded in systemic coherence and utility. The very definition of a formal deductive system renders its axioms unprovable from within; they are the starting points from which all proofs begin. Gödel’s incompleteness theorems elevate this definitional truth to a fundamental proof, a limitation of logic, demonstrating that any sufficiently powerful axiomatic system is necessarily incomplete and cannot prove its own consistency. This mathematical reality precludes the foundationalist dream of a complete and self-verifying basis for all knowledge, forcing the acceptance of axioms to be an act of justified, meta-systemic choice.
-
-The historical case studies of **Euclidean geometry** (detailed in the chapter **Epistemological Foundations** <Ref id="1.1" label="§1.1" />) and the **Axiom of Choice** <Ref id="1.1.5" label="§1.1.5" /> serve as powerful illustrations of this principle in action. The centuries-long effort to prove the parallel postulate gave way to the realization that it was an independent choice, defining one of several possible consistent geometries. Its justification shifted from an appeal to physical intuition to a demonstration of its role within a coherent system. The Axiom of Choice presents an even more modern case, where a physically counterintuitive and non-constructive principle is widely accepted based almost entirely on its mathematical fertility (the immense power and elegance of the mathematical structures and proofs it enables).
-
-This mode of justification is best understood through the epistemological framework of coherentism, where beliefs (or in this case, axioms) are validated by their mutual support within a larger system. This holistic process is distinct from fallacious circular reasoning. It is a rational, highly constrained procedure guided by the principles of consistency, parsimony, and systemic utility. The analogy with Rovelli's Relational Quantum Mechanics underscores that this is not a feature unique to mathematics but a fundamental aspect of theory-building in the face of foundational questions.
-
-Ultimately, foundational axioms are not the bedrock of truth in the sense of being immutable, provable facts. They are, rather, the architectural blueprints for vast and intricate systems of thought. An axiom is justified not because it is a self-evident point of departure, but because it is the cornerstone of a powerful, elegant, and coherent intellectual world. The act of justification is the demonstration that such a world can be built without collapsing into contradiction, and that the world so built is worth exploring.
+Critics have pressed serious objections regarding the determinacy of relative facts <Cite id="A.32" label="(Brown, 2009)" />, extended Wigner's friend scenarios testing intersubjective consistency across observers <Cite id="A.33" label="(Brukner, 2018)" /> <Cite id="A.59" label="(Frauchiger & Renner, 2018)" />, and five targeted no-go quandaries alleging tensions between radical relationalism, objectivity, and epistemic solipsism <Cite id="A.147" label="(Pienaar, 2021)" />. Introducing the cross-perspective link postulate <Cite id="A.5" label="(Adlam & Rovelli, 2023)" /> illustrates a classic $\mathrm{CAP}$ trade-off: it adds a new theoretical commitment (creating potential tension with conceptual parsimony) in order to strengthen inter-perspective explanatory coherence. Relative to the shared objective $G$ of providing an intelligible ontology for non-relativistic quantum mechanics under current empirical evidence $E$, $\mathrm{CAP}$ explains why all three interpretations retain defeasible, comparative Tier 2 warrant while physicists weight dynamical parsimony, ontological economy, and intersubjective determinacy differently. QBD adopts this same comparative methodology at the pre-geometric level: replacing unexamined continuum manifolds with discrete relational graph primitives whose warrant rests on consistency, parsimony, deductive fertility, and empirical adequacy.
 
 ---
 
@@ -1235,11 +1283,11 @@ Ultimately, foundational axioms are not the bedrock of truth in the sense of bei
 :::note[**Epistemological Foundations**]
 :::
 
-Foundational postulates gain warrant from the physical architecture they generate rather than from antecedent deduction (**Coherentist Justification** <Ref id="1.1.6" label="§1.1.6" />). Abandoning linear foundationalist regress clears the way for a computable axiomatic system characterized by internal consistency, minimality, and generative scope. Rather than positing pre-existing arenas, continuum manifolds, or unexplained empirical laws as self-evident truths, this ontological stance treats every axiom as an auditable rule tested collectively by structural coherence.
+Foundational axioms are neither self-certifying dogmas nor arbitrary conventions. They function as revisable architectural blueprints for formal and scientific inquiry. An axiomatic framework earns rational warrant not through the infallible self-evidence of its starting points, but through its demonstrated capacity to sustain non-trivial, conceptually coherent, and intellectually productive inquiry under rationally defensible methodological constraints (**Constrained Axiomatic Pluralism** <Ref id="1.1.6" label="§1.1.6" />).
 
-Because no sufficiently expressive formal system proves its own consistency from inside (**Epistemological Foundations** <Ref id="1.1" label="§1.1" />), physical law shifts from passive discovery of pre-written absolutes to explicit architectural construction. Structural stability and inferential fertility jointly bear epistemic weight across the entire deductive web (**Coherentist Justification** <Ref id="1.1.6" label="§1.1.6" /> <Cite id="A.91" label="(Marker, 2002)" />). Consequently, constraints such as finiteness, bounded expressibility, and discrete computability function as strict ontological preconditions rather than optional heuristic preferences.
+Because no sufficiently expressive, effectively axiomatized formal system proves its own consistency from inside (**Epistemological Foundations** <Ref id="1.1" label="§1.1" />), physical law in QBD shifts from a passive appeal to unexamined continuum primitives to an explicit, auditable construction. Every postulate proposed in this monograph is evaluated collectively under $\mathrm{CAP}$'s three-tier architecture: formal legitimacy (consistency and mechanical verifiability), methodological warrant (conceptual parsimony, deductive fertility, and second-order coherence), and, critically for a physical theory, empirical adequacy (Criterion 6).
 
-Finiteness in the deductive framework demands an equally finite relational substrate free of uncomputable continuum infinities or undefined origins. Every spatial and temporal distinction must therefore be built from discrete connectivity primitives realizable within a **Directed Acyclic Graph** <Ref id="1.2.1" label="§1.2.1" />. Defining the structural vocabulary of open paths and closed loops supplies the exact geometric alphabet required before dynamics or temporal order can be formulated. We turn now to these discrete graph-theoretic shapes.
+In keeping with conceptual parsimony and computational auditability, QBD demands a finite relational substrate free of uncomputable continuum infinities or undefined origins. Every spatial and temporal distinction must therefore be built from discrete connectivity primitives realizable within a **Directed Acyclic Graph** <Ref id="1.2.1" label="§1.2.1" />. Defining the structural vocabulary of open paths and closed loops supplies the exact geometric alphabet required before dynamics or temporal order can be formulated. We turn now to these discrete graph-theoretic shapes.
 
 ---
 
@@ -1273,9 +1321,9 @@ def DiGraph.DAG {V : Type u} (G : DiGraph V) : Prop :=
 :::info[**Epistemological Significance of Acyclic Connectivity in Spacetime Construction**]
 :::
 
-A directed acyclic graph represents a universe endowed with an absolute causal asymmetry, where it is topologically impossible for any event to act as its own historical cause or for causal influence to circulate in closed loops <Cite id="A.39" label="(Diestel, 2017)" />. By forbidding closed directed paths, the graph topology guarantees the existence of a strict partial order on the set of events. This poset structure establishes the non-negotiable temporal progression of the network, ensuring that influence flows irreversibly from ancestral causes to descendant effects without relying on a pre-existing background time parameter.
+A directed acyclic graph provides the canonical combinatorial representation of absolute causal asymmetry, where it is topologically impossible for any element to act as its own historical cause or for causal influence to circulate in closed loops <Cite id="A.51" label="(Diestel, 2017)" />. Within any causal relation modeled as a DAG, forbidding closed directed paths guarantees the existence of a strict partial order on its elements. This poset structure establishes an irreversible progression from ancestral causes to descendant effects without relying on a pre-existing background time parameter.
 
-Unlike continuum spacetimes where causal structures are imposed via metric signatures on smooth manifolds, the acyclic graph establishes causal order purely through discrete topological connectivity. Every path through the graph defines a valid historical sequence, whereas the absence of directed cycles eliminates retroactive influence and grandfather-type paradoxes at the foundational level. The resulting poset provides the structural skeleton upon which emergent physical duration and relational coordinates are subsequently constructed.
+Unlike continuum spacetimes where causal structures are imposed via metric signatures on smooth manifolds, an acyclic graph establishes causal order purely through discrete topological connectivity. Every directed path through a DAG defines a valid historical sequence, whereas the absence of directed cycles eliminates retroactive influence and grandfather-type paradoxes at the structural level. The resulting poset provides the abstract order-theoretic skeleton upon which emergent physical duration and relational coordinates can be constructed.
 
 ---
 
@@ -1314,7 +1362,7 @@ def DiGraph.Bipartite {V : Type u} (G : DiGraph V) : Prop :=
 
 The absence of directed edges between vertices residing within the same partition ensures a strict topological separation of relational states across the bipartite structure. By forbidding intra-partition connectivity, the bipartite graph enforces a staggered interaction pattern where every causal step must bridge across the two disjoint vertex sets. This structural partition prevents instantaneous self-interaction within any single partition, establishing an alternating relational framework that serves as the kinematic foundation for discrete state updates.
 
-In the broader context of Quantum Braid Dynamics, this bipartite division mirrors the operational duality between observation operators and state transformation steps. The topological separation guarantees that discrete state transitions proceed through well-defined intermediate configurations without ambiguous internal short-circuits. Consequently, the bipartite structure provides the necessary combinatorial scaffolding to distinguish distinct classes of relational configurations, ensuring that physical processes evolve through structured, non-trivial relational steps.
+In the broader context of Quantum Braid Dynamics, this bipartite division enters directly in Chapter 3 (**Depth-Parity Bipartition** <Ref id="3.1.10" label="§3.1.10" />), where partitioning the initial vacuum state into alternating depth-parity layers topologically excludes all odd-length cycles and therefore prevents 3-cycle geometric quanta from appearing before symmetry breaking. The topological separation guarantees that discrete state transitions proceed through well-defined intermediate configurations without ambiguous internal short-circuits. Consequently, the bipartite structure provides the necessary combinatorial scaffolding to distinguish distinct classes of relational configurations, ensuring that physical processes evolve through structured, non-trivial relational steps.
 
 ---
 
@@ -1411,9 +1459,9 @@ abbrev TwoPath {V : Type u} (G : DiGraph V) (a b c : V) := G.TwoPath a b c
 :::info[**Precondition for Local Geometry and Edge Rewrite Rules**]
 :::
 
-The open 2-path $(v, w, u)$ constitutes the minimal unit of transitive mediation <Cite id="A.24" label="(Bondy & Murty, 2008)" /> necessary for the local rewrite rules to identify candidate sites for geometric accretion. In this configuration, the intermediate vertex $w$ acts as a common causal bridge connecting $v$ to $u$. By recognizing this shared mediator, the dynamical update rules possess the local information required to evaluate whether a direct link should form between $v$ and $u$, transforming indirect correlation into a direct relational bond.
+The open 2-path $(v, w, u)$ constitutes the minimal unit of transitive mediation <Cite id="A.28" label="(Bondy & Murty, 2008)" /> necessary for the local rewrite rules to identify candidate sites for geometric accretion. In this configuration, the intermediate vertex $w$ acts as a common causal bridge connecting $v$ to $u$. By recognizing this shared mediator, the dynamical update rules possess the local information required to evaluate whether a direct link should form between $v$ and $u$, transforming indirect correlation into a direct relational bond.
 
-This process of transitive mediation provides the mechanism through which pre-geometric topology generates emergent spatial locality. Quantum Graphity offers a related example of locality emerging in a dynamical network <Cite id="A.77" label="(Konopka et al., 2006)" />. Rather than assuming that $v$ and $u$ inhabit a pre-existing metric space where distance is known, the system uses the 2-path as a purely topological indicator of proximity. When local rewrite rules act upon open 2-paths, they close relational gaps, establishing the foundational triangles that synthesize spatial volume and area from raw causal connectivity.
+This process of transitive mediation provides the mechanism through which pre-geometric topology generates emergent spatial locality. Quantum Graphity offers a related example of locality emerging in a dynamical network <Cite id="A.104" label="(Konopka et al., 2006)" />. Rather than assuming that $v$ and $u$ inhabit a pre-existing metric space where distance is known, the system uses the 2-path as a purely topological indicator of proximity. When local rewrite rules act upon open 2-paths, they close relational gaps, establishing the foundational triangles that synthesize spatial volume and area from raw causal connectivity.
 
 ---
 
@@ -1438,7 +1486,7 @@ abbrev Cycle {V : Type u} {G : DiGraph V} {a : V} (path : DirectedPath G a a) :=
 
 A directed cycle represents a closed loop of causal connections wherein a sequence of directed edges leads back to its originating event vertex. In a causal network, such loops introduce self-reference and non-trivial feedback, creating topological paths where an event acts as its own ancestral cause. This closed feedback topology fundamentally violates the strict partial ordering of events, destroying the well-defined temporal progression that characterizes a consistent physical poset.
 
-Consequently, general directed cycles are strictly forbidden within the 4D event history graph of Quantum Braid Dynamics. If causal loops were permitted in the event poset, the distinction between cause and effect would collapse into circular dependency, rendering the determination of global states and evolutionary updates ill-defined. Excluding directed cycles from the event history guarantees that physical time advances monotonically, preserving global causality across all updates.
+Consequently, general directed cycles are strictly forbidden within the 4D event history graph of Quantum Braid Dynamics. If causal loops were permitted in the event poset, the distinction between cause and effect would collapse into circular dependency, rendering the determination of global states and evolutionary updates ill-defined. Excluding directed cycles from the event history guarantees that physical time advances monotonically, preserving global causality across all updates; by contrast, active spatial snapshots permit directed 3-cycles as elementary area motifs while keeping the creation-occurrence history strictly acyclic (**3-Cycle** <Ref id="1.2.8" label="§1.2.8" />).
 
 ---
 
@@ -1469,7 +1517,7 @@ abbrev TwoCycle {V : Type u} (G : DiGraph V) (a b : V) := G.TwoCycle a b
 
 ### 1.2.7.2 Commentary: Reciprocal Causality {#1.2.7.2}
 
-:::tip[**Topological Instability and Instantiation Rules**]
+:::info[**Topological Instability and Instantiation Rules**]
 :::
 
 A 2-cycle represents an immediate reciprocal feedback loop between two distinct event vertices, $u$ and $v$, formed by the simultaneous existence of directed edges $(u, v)$ and $(v, u)$. This configuration encodes an instantaneous mutual causation where each event acts directly as both cause and effect of the other. Such immediate reciprocity violates the foundational requirement of asymmetric causal ordering, creating a degenerate temporal loop that precludes a consistent historical sequence.
@@ -1519,7 +1567,7 @@ Status: Transitive Flow               Status: Self-Reference / Closure
 :::info[**Emergence of Geometric Area from Topological Closure**]
 :::
 
-The closed 3-cycle constitutes the minimal topological motif capable of enclosing an elementary spatial area, functioning as the fundamental Geometric Quantum of the theory. In close conceptual analogy to the triangular 2-simplices that form the building blocks of spatial geometry in Causal Dynamical Triangulations <Cite id="A.7" label="(Ambjørn et al., 2005)" />, the 3-cycle provides the discrete quantum of area. While an open 2-path represents unclosed transitive flow without spatial extent, the formation of a 3-cycle establishes a localized topological boundary, converting pure relational connectivity into an irreducible spatial unit.
+The closed 3-cycle constitutes the minimal topological motif capable of enclosing an elementary spatial area, functioning as the fundamental Geometric Quantum of the theory. In close conceptual analogy to the triangular 2-simplices that form the building blocks of spatial geometry in Causal Dynamical Triangulations <Cite id="A.8" label="(Ambjørn et al., 2005)" />, the 3-cycle provides the discrete quantum of area. While an open 2-path represents unclosed transitive flow without spatial extent, the formation of a 3-cycle establishes a localized topological boundary, converting pure relational connectivity into an irreducible spatial unit.
 
 Within the spatial state graph, these 3-cycles act as the elementary tiles that assemble emergent spatial hypersurfaces. By joining along shared edges, 3-cycles construct a discrete quantum mesh capable of supporting spatial curvature, flux retention, and topological features. This transformation from open causal flow to closed 3-cycle loops marks the precise transition where pre-geometric relational algebra gives rise to the physical geometry of space. As formalized in **Causal Graph Substrate** <Ref id="1.4.1" label="§1.4.1" />, these spatial 3-cycles coexist with causal acyclicity without contradiction because directed cycles are permitted in the active spatial edge set $E_t$, while strict acyclicity governs the append-only creation-occurrence ledger $\mathcal{E}_t$.
 
@@ -1542,7 +1590,7 @@ These structural motifs characterize individual graph configurations statically,
 
 Defining time in a universe that does not yet possess entropy or clocks presents a distinct challenge. While imagining a universal metronome ticking in the background is tempting, we know that in a background-independent theory, no such external reference exists. We must strip time down to its barest function. We must identify the mechanism that distinguishes one state from the next. Without this separation, there is no cause and effect. There is only a static singularity of information where everything happens at once. To rely on a pre-existing temporal coordinate would be to assume the very thing we are trying to derive. We must build time from the ground up as a process of change.
 
-Distinguishing between the logical sequence of updates that drives the system and the physical time eventually measured by observers within it becomes essential. We must separate the hand that moves the pieces from the experience of the pieces themselves. Ordering events requires a mechanism that operates independently of the geometry of spacetime because the assembly of spacetime has not yet occurred. We need a raw iterator. We need a counter that marks the progression of the computational process itself. This iterator acts as the heartbeat of the algorithm. It ensures that events occur in a definitive sequence even before the concept of duration exists.
+Distinguishing between the logical sequence of updates that drives the system and the physical time eventually measured by observers within it becomes essential. We must separate the hand that moves the pieces from the experience of the pieces themselves. Ordering events requires a mechanism that operates independently of the geometry of spacetime because the assembly of spacetime has not yet occurred. We need a raw iterator. We need a counter that marks the progression of the computational process itself. This iterator supplies the discrete clock of the process. It ensures that events occur in a definitive sequence even before the concept of duration exists.
 
 Logical time enumerates updates, while physical duration requires a separate interpretation. Finite information enters the temporal question when the present state is required to distinguish histories. The encoding and branching premises specify what this entails. A separate duration estimate describes a sequential execution in a physical interval. Together the results identify the conditions under which the number of logical steps can be bounded.
 
@@ -1562,7 +1610,7 @@ The temporal structure of the physical theory constitutes a **Dual Time Architec
 
 The foundational definition of this theory treats physical geometry as an emergent structure rather than a primary, self-subsistent arena, motivating a clean departure from single-parameter temporal formulations. In their place, the theory introduces a strict dual-time structure, wherein two distinct temporal parameters operate at orthogonal levels of ontological priority, each fulfilling precisely defined roles that preclude overlap or interchangeability.
 
-This distinction between $t_{phys}$ and $t_L$ constitutes an indispensable structural necessity. It represents the sole known resolution capable of simultaneously accommodating the following five critical requirements of a viable physical theory:
+This distinction between $t_{phys}$ and $t_L$ is central to the chapter's ontological architecture. It provides a structurally explicit resolution capable of simultaneously accommodating the following five requirements of the framework:
 
 1. Background independence, which demands that no fixed external arena preconditions the dynamics;
 2. Finite information content, which prohibits unbounded informational resources at any finite stage;
@@ -1570,7 +1618,7 @@ This distinction between $t_{phys}$ and $t_L$ constitutes an indispensable struc
 4. Constructive definability, which mandates that all entities and processes arise from finite specifications;
 5. The phenomenon of evolution, wherein states succeed one another and generate observable change.
 
-Any attempt to merge or conflate these two temporal parameters into a single hybrid coordinate would reintroduce the severe conceptual paradoxes afflicting prior formulations, most notably the timeless stasis of the Wheeler-DeWitt constraint <Cite id="A.8" label="(Anderson, 2012)" /> and the collapse of causal order.
+Any attempt to merge or conflate these two temporal parameters into a single hybrid coordinate would reintroduce the severe conceptual paradoxes afflicting prior formulations, most notably the timeless stasis of the Wheeler-DeWitt constraint <Cite id="A.9" label="(Anderson, 2012)" />; <Cite id="A.91" label="(Isham, 1992)" /> and the collapse of causal order.
 
 ---
 
@@ -1604,7 +1652,7 @@ def emergentPhysicalTime {V : Type u} {Duration : Type v} {a b : V}
 
 Physical proper time $t_{phys}$ emerges within the internal dynamics of the physical system as a purely relational quantity. Rather than referencing a global background clock, $t_{phys}$ derives its values from comparative path integrals across directed edges in the causal graph. This parameter exhibits a geometric character, aligning in the continuum limit with the proper time elapsed along observer worldlines in general relativity. Because it is computed along localized trajectories, physical time remains intrinsically local and relativistic, governing the rates of physical processes for internal observers.
 
-In contrast to the discrete global sequencer, physical proper time is measurable exclusively through internal physical clocks that are themselves subject to the network's dynamics. As discrete edge creation timestamps average out over macroscopic path lengths, the fine-grained quantum discreteness smooths into an effectively continuous proper time parameter. This relational construction guarantees that time dilation and gravitational redshifting arise naturally as variations in graph geodesic path lengths, embedding relativistic dynamics directly into the graph topology.
+In contrast to the discrete global sequencer, physical proper time is measurable exclusively through internal physical clocks that are themselves subject to the network's dynamics. As discrete edge creation timestamps average out over macroscopic path lengths, the fine-grained quantum discreteness smooths into an effectively continuous proper time parameter. This relational construction guarantees that time dilation and gravitational redshifting arise naturally as variations in graph geodesic path lengths, embedding relativistic dynamics directly into the graph topology. At the ontological level of Chapter 1, the scaling functional $f$ is intentionally left abstractly typed (with results such as **Supertask Impossibility** <Ref id="1.3.8" label="§1.3.8" /> imposing only conditional lower-bound interfaces like $\tau_0 > 0$) so that no continuum metric or dynamical clock law is presupposed prior to the emergence of geometry.
 
 ---
 
@@ -1629,21 +1677,6 @@ The indices have their usual strict total order, including when an idle step or 
 abbrev LogicalTime := Nat
 ```
 
-**Lean 4 (`QBD.Ch01.L1_3_6_BackwardAccumulation`):**
-
-```lean
-/-- An initial valid substrate and a policy choosing a legal edit or an idle observation. -/
-structure SubstrateTrajectory (N : Nat) where
-  initial : CausalGraphSubstrate N
-  initial_valid : initial.Valid
-  choose : (t : LogicalTime) → (G : CausalGraphSubstrate N) → Option (ElementaryTaskSpace G)
-
-/-- The observation index advances on idle steps as well as edits. -/
-def SubstrateTrajectory.state {N : Nat} (traj : SubstrateTrajectory N) : LogicalTime → CausalGraphSubstrate N
-  | 0 => traj.initial
-  | t + 1 => applyOptionalEdit (traj.choose t (traj.state t))
-```
-
 ### 1.3.3.1 Commentary: Ontological Status {#1.3.3.1}
 
 :::info[**Classification of the Sequencer Parameter as a Meta-Theoretical Operator**]
@@ -1651,41 +1684,41 @@ def SubstrateTrajectory.state {N : Nat} (traj : SubstrateTrajectory N) : Logical
 
 The Global Logical Time $t_L$ stands as the fundamental temporal scaffold upon which all physical emergence depends. It originates externally to the physical system, positioned at a meta-theoretical level that transcends the system's own dynamics. The parameter manifests as strictly discrete, advancing only in integer increments without intermediate fractional values. It enforces an absolute ordering across the entirety of the universe's state sequence, providing a universal "before" and "after" that admits no exceptions or relativizations. The parameter remains strictly unobservable from the vantage point of any internal state within the system, as no physical process can access or register its progression. It functions solely as the iteration counter within the universal computation, tallying each discrete application of the evolution operator without contributing to the observable content of the states themselves.
 
-The Wheeler-DeWitt constraint $\hat{H} \Psi = 0$ does not embody any intrinsic error in its formulation; rather, it stands as radically incomplete with respect to the full architecture of temporal dynamics. This equation accurately encodes the constraint that every valid state $U_{t_L}$ must satisfy, namely that $\hat{H}$ annihilates the wavefunction associated with that state, thereby enforcing the diffeomorphism invariance and constraint algebra inherent to background-independent theories. However, the equation remains entirely silent regarding the dynamical origin of the sequence itself, offering no mechanism to generate the progression from one constrained state to the next. The Global Sequencer rectifies this deficiency by supplying the missing dynamical rule: $\mathcal{U}$ acts to map any Wheeler-DeWitt-constrained state to another state that likewise satisfies the Wheeler-DeWitt constraint, ensuring that the constraint propagates invariantly across the entire sequence. As a direct consequence, the total wavefunction of the universe cannot be construed as a single, timeless entity $\Psi$ devoid of internal structure; instead, it manifests as an ordered history $\lbrace\Psi[U_{t_L}]\rbrace_{t_L=0}^\infty$, wherein the constraint $\hat{H} \Psi[U_{t_L}] = 0$ holds locally within logical time at every discrete step $t_L$, thereby reconciling the static constraint with the dynamical reality of succession.
+As a heuristic motivation from canonical quantum gravity, consider the Wheeler-DeWitt constraint $\hat{H} \Psi = 0$. (No Hamiltonian constraint operator $\hat{H}$ or physical Hilbert space is constructed at the ontological level of Chapter 1; the comparison here is strictly structural.) In that setting, the constraint encodes the condition that every admissible physical state must satisfy under diffeomorphism invariance, yet the equation itself provides no mechanism generating a succession from one constrained state to the next. By analogy, the Global Sequencer supplies an external iteration index for state updates: if an effective continuum description of the theory satisfies a constraint of the form $\hat{H} \Psi[U_{t_L}] = 0$ at each step, then $\mathcal{U}$ advances the discrete sequence $\lbrace U_{t_L}\rbrace_{t_L=0}^\infty$ without treating the universe as a single timeless block, reconciling constraint-preserving states with ordered succession.
 
-$t_L$ does not qualify as a physical observable, in the sense that no measurement protocol within the physical system can yield its value; no coordinate embedded within the spacetime manifold; no field propagating through the configuration space; no degree of freedom that varies independently within the dynamical variables of the theory; and no integral part of the substrate from which states are constructed. $t_L$ does not parametrize change within any state, instead, $t_L$ exists as a purely formal, meta-theoretical iteration counter, operating at a level of description that oversees and enumerates the computational steps without participating in their content or evolution. Its role invites comparison with the step number $n$ in a Conway’s Game of Life simulation, where $n$ merely indexes the generations of cellular updates without influencing the rules or states; or the renormalization scale $\mu$ in a holographic renormalization group flow, where $\mu$ parametrizes the coarse-graining hierarchy externally to the field theory itself; or the fictitious time $\tau$ employed in the Parisi-Wu stochastic quantization procedure, where $\tau$ drives the imaginary-time evolution as a non-physical auxiliary parameter; or the ontological time invoked in ’t Hooft’s Cellular Automaton Interpretation of quantum mechanics, where it discretely advances the hidden-variable substrate; or the unimodular time $\mathcal{T}$ introduced in the Henneaux-Teitelboim formulation of gravity, where $\mathcal{T}$ is a global canonical variable. Each of these frameworks uses a parameter to describe succession, with its status determined by the framework.
+$t_L$ does not qualify as a physical observable, in the sense that no measurement protocol within the physical system can yield its value; no coordinate embedded within the spacetime manifold; no field propagating through the configuration space; no degree of freedom that varies independently within the dynamical variables of the theory; and no integral part of the substrate from which states are constructed. $t_L$ does not parametrize change within any state, instead, $t_L$ exists as a purely formal, meta-theoretical iteration counter, operating at a level of description that oversees and enumerates the computational steps without participating in their content or evolution. Its role invites comparison with the step number $n$ in a Conway’s Game of Life simulation, where $n$ merely indexes the generations of cellular updates without influencing the rules or states; or the renormalization scale $\mu$ in a holographic renormalization group flow, where $\mu$ parametrizes the coarse-graining hierarchy externally to the field theory itself; or the fictitious time $\tau$ employed in the Parisi-Wu stochastic quantization procedure, where $\tau$ drives the imaginary-time evolution as a non-physical auxiliary parameter; or the ontological time invoked in ’t Hooft’s Cellular Automaton Interpretation of quantum mechanics, where it discretely advances the hidden-variable substrate; or the unimodular time $\mathcal{T}_{\mathrm{UMG}}$ introduced in the Henneaux-Teitelboim formulation of gravity, where $\mathcal{T}_{\mathrm{UMG}}$ is a global canonical variable. Each of these frameworks uses a parameter to describe succession, with its status determined by the framework. These analogies remain strictly structural: continuous auxiliary parameters such as the holographic renormalization scale $\mu$ or Parisi-Wu fictitious time $\tau$ parametrize coarse-graining flows or stochastic relaxation in continuum field theories, whereas $t_L$ is a strictly discrete, non-dynamical iteration counter.
 
 ### 1.3.3.2 Commentary: Computational Cosmology {#1.3.3.2}
 
 :::info[**Algorithmic Origins of Physical Law derived from Computational Universes**]
 :::
 
-The operational nature of the Global Sequencer attains its most concrete and mechanistically detailed realization within the domain of discrete computational physics, particularly through the frameworks established by the Wolfram Physics Project <Cite id="A.147" label="(Wolfram, 2002)" />; <Cite id="A.148" label="(Wolfram, 2020)" /> and Gerard 't Hooft’s Cellular Automaton Interpretation (CAI) of Quantum Mechanics. These frameworks furnish the essential conceptual and mathematical machinery required to effect a profound transition in the conceptualization of time: from a passive geometric coordinate subordinated to the metric tensor, to an active algorithmic process that orchestrates the discrete unfolding of relational structures.
+The operational nature of the Global Sequencer attains its most concrete and mechanistically detailed realization within the domain of discrete computational physics, particularly through the frameworks established by the Wolfram Physics Project <Cite id="A.193" label="(Wolfram, 2002)" />; <Cite id="A.194" label="(Wolfram, 2020)" /> and Gerard 't Hooft’s Cellular Automaton Interpretation (CAI) of Quantum Mechanics. These frameworks furnish the essential conceptual and mathematical machinery required to effect a profound transition in the conceptualization of time: from a passive geometric coordinate subordinated to the metric tensor, to an active algorithmic process that orchestrates the discrete unfolding of relational structures.
 
-Within the Wolfram model, the instantaneous state of the universe deviates fundamentally from the paradigm of a continuous differentiable manifold; instead, it materializes as a spatial hypergraph (a vast, dynamically evolving network comprising abstract relations among a multitude of nodes, where edges encode the primitive causal or adjacency connections). In this representational scheme, the "laws of physics" transcend the rigidity of static partial differential equations imposed on continuous fields; they instead embody a set of dynamic Rewriting Rules, which prescribe transformations on local substructures of the hypergraph. The evolution of the universe proceeds precisely as the algorithmic process of exhaustively scanning the hypergraph for occurrences of predefined target sub-patterns (for instance, a pairwise relation denoted as $\{A, B\}$ conjoined with $\{B, C\}$) and systematically replacing each such occurrence with a prescribed updated pattern, such as $\{A, C\}$ augmented by $\{A, B\}$. This rewriting operation, when applied in parallel across all eligible sites, generates the progression of states.
+Within the Wolfram model, the instantaneous state of the universe deviates fundamentally from the paradigm of a continuous differentiable manifold; instead, it materializes as a spatial hypergraph (a vast, dynamically evolving network comprising abstract relations among a multitude of nodes, where edges encode the primitive causal or adjacency connections). In this representational scheme, the "laws of physics" transcend the rigidity of static partial differential equations imposed on continuous fields; they instead embody a set of dynamic Rewriting Rules, which prescribe transformations on local substructures of the hypergraph. The evolution of the universe proceeds as the algorithmic process of scanning the hypergraph for occurrences of predefined target sub-patterns (for instance, a pairwise relation denoted as $\{A, B\}$ conjoined with $\{B, C\}$) and replacing matched occurrences with a prescribed updated pattern, such as $\{A, C\}$ augmented by $\{A, B\}$. Applying these local rewrites under an update order (whether one at a time or in non-overlapping batches) generates the progression of states.
 
-In this context, the Global Sequencer discharges the function of the Updater, coordinating the synchronous execution of all applicable rewrites within a given iteration. Each complete cycle of pattern identification and substitution delineates an "Elementary Interval" of logical time, during which the hypergraph undergoes a unitary transformation under the collective rule set. Time, therefore, does not "flow" as a continuous fluid medium susceptible to infinitesimal variations; rather, it "ticks" forward through a series of discrete updating events, each demarcated by the completion of the rewrite phase. The cumulative history of these successive updates coalesces into the Causal Graph, a directed acyclic structure that traces the precedence relations among elementary events; from this graph, the familiar macroscopic structures of relativistic spacetime (such as Lorentzian metrics, light cones, and geodesic paths) eventually emerge as effective approximations in the thermodynamic limit of large node counts. The Sequencer itself operates analogously to the "CPU clock" in a computational architecture, imposing a rhythmic discipline on the rewrite process and thereby converting the latent potential encoded within the initial rule set into the manifest actuality of an unfolding state history, replete with emergent complexity and observable phenomena.
+In this context, the Global Sequencer discharges the function of the Updater, coordinating the execution of each rewrite step within a given iteration. Each cycle of pattern identification and substitution delineates an "Elementary Interval" of logical time, during which the hypergraph undergoes a discrete transformation under the rule set. Time, therefore, does not "flow" as a continuous fluid medium susceptible to infinitesimal variations; rather, it "ticks" forward through a series of discrete updating events, each demarcated by the completion of the rewrite phase. The cumulative history of these successive updates coalesces into the Causal Graph, a directed acyclic structure that traces the precedence relations among elementary events; from this graph, the familiar macroscopic structures of relativistic spacetime (such as Lorentzian metrics, light cones, and geodesic paths) eventually emerge as effective approximations in the thermodynamic limit of large node counts. The Sequencer itself operates analogously to the "CPU clock" in a computational architecture, imposing a rhythmic discipline on the rewrite process and thereby converting the latent potential encoded within the initial rule set into the manifest actuality of an unfolding state history, replete with emergent complexity and observable phenomena.
 
-In a parallel vein, 't Hooft advances the position that the apparent indeterminism permeating standard formulations of Quantum Mechanics arises not as an intrinsic feature of nature but as an epistemic artifact stemming from the misapplication of continuous probabilistic superpositions to what is fundamentally a deterministic, discrete underlying mechanism <Cite id="A.131" label="('t Hooft, 2014)" />. He delineates a sharp ontological distinction between the "Ontic State" (a precise, unambiguous configuration of binary bits (or analogous discrete elements) realized at each integer value of time $t$, constituting the bedrock reality inaccessible to direct measurement) and the "Quantum State," which serves merely as a statistical ensemble averaged over epistemic uncertainties, employed by observers whose instruments fail to resolve the granular updates of the ontic layer. Within this interpretive scheme, the universal evolution manifests as the action of a Permutation Operator $\hat{P}$, defined on the space of all possible ontic configurations and mapping this space onto itself in a bijective manner: $|\psi(t+1)\rangle = \hat{P} |\psi(t)\rangle$. This operator, by virtue of its discrete and exhaustive permutation of states, enacts precisely the role of the Global Sequencer: it constitutes the inexorable "cogwheel" mechanism that propels reality from one definite, ontically resolved configuration to the immediately succeeding one, thereby obviating any prospect of "timeless" stagnation or eternal superposition. The permutation ensures that succession occurs with absolute determinacy, aligning the discrete ticks of logical time with the emergence of quantum probabilities as mere shadows cast by incomplete observational access.
+In a parallel vein, 't Hooft advances the position that the apparent indeterminism permeating standard formulations of Quantum Mechanics arises not as an intrinsic feature of nature but as an epistemic artifact stemming from the misapplication of continuous probabilistic superpositions to what is fundamentally a deterministic, discrete underlying mechanism <Cite id="A.177" label="('t Hooft, 2014)" />. He delineates a sharp ontological distinction between the "Ontic State" (a precise, unambiguous configuration of binary bits (or analogous discrete elements) realized at each integer value of time $t$, constituting the bedrock reality inaccessible to direct measurement) and the "Quantum State," which serves merely as a statistical ensemble averaged over epistemic uncertainties, employed by observers whose instruments fail to resolve the granular updates of the ontic layer. Within this interpretive scheme, the universal evolution manifests as the action of a Permutation Operator $\hat{P}$, defined on the space of all possible ontic configurations and mapping this space onto itself in a bijective manner: $|\psi(t+1)\rangle = \hat{P} |\psi(t)\rangle$. This operator, by virtue of its discrete and exhaustive permutation of states, enacts precisely the role of the Global Sequencer: it constitutes the inexorable "cogwheel" mechanism that propels reality from one definite, ontically resolved configuration to the immediately succeeding one, thereby obviating any prospect of "timeless" stagnation or eternal superposition. The permutation ensures that succession occurs with absolute determinacy, aligning the discrete ticks of logical time with the emergence of quantum probabilities as mere shadows cast by incomplete observational access.
 
 ### 1.3.3.3 Commentary: Unimodular Gravity {#1.3.3.3}
 
 :::info[**Unimodular Time and the Cosmological Constant**]
 :::
 
-Although computational models delineate the precise mechanism underlying the Global Sequencer, the separation of the Sequencer parameter ($t_L$) from emergent geometric time ($t_{phys}$) has an analogue in the theory of **Unimodular Gravity (UMG)**, with particular emphasis on the canonical quantization framework developed by Henneaux and Teitelboim <Cite id="A.66" label="(Henneaux & Teitelboim, 1989)" />. This theoretical edifice extracts the concept of a global time parameter from the paralyzing "frozen formalism" endemic to standard General Relativity, wherein the diffeomorphism constraints render time evolution illusory.
+Although computational models delineate the precise mechanism underlying the Global Sequencer, the separation of the Sequencer parameter ($t_L$) from emergent geometric time ($t_{phys}$) has an analogue in the theory of **Unimodular Gravity (UMG)**, with particular emphasis on the canonical quantization framework developed by Henneaux and Teitelboim <Cite id="A.85" label="(Henneaux & Teitelboim, 1989)" />. This theoretical edifice extracts the concept of a global time parameter from the paralyzing "frozen formalism" endemic to standard General Relativity, wherein the diffeomorphism constraints render time evolution illusory.
 
-In the canonical formulation of standard General Relativity, the cosmological constant $\Lambda$ enters the action as an immutable, fixed parameter woven into the fabric of the Einstein field equations, dictating the global curvature scale without dynamical variability. In the Henneaux-Teitelboim formulation, $\Lambda$ can take different values in different solutions and remains constant on shell, $\partial_\mu\Lambda=0$. It is canonically conjugate to the global variable $\mathcal{T}$ associated with accumulated spacetime four-volume. This promotion establishes a canonical conjugate pair, $[\hat{\Lambda}, \hat{\mathcal{T}}] = i\hbar$, wherein the commutator encodes the quantum uncertainty inherent to non-commuting observables. Here, the Unimodular Time variable $\mathcal{T}$ assumes the role of the "position-like" coordinate, while $\Lambda$ functions as its "momentum-like" counterpart; given that $\Lambda$ governs the vacuum energy density permeating empty spacetime, its conjugate $\mathcal{T}$ correspondingly tracks the cumulative accumulation of 4-volume across the expanse of the cosmos, thereby furnishing a global, objective metric for the universe's elapsed "run-time" that transcends local gauge choices.
+In the canonical formulation of standard General Relativity, the cosmological constant $\Lambda$ enters the action as an immutable, fixed parameter woven into the fabric of the Einstein field equations, dictating the global curvature scale without dynamical variability. In the Henneaux-Teitelboim formulation, $\Lambda$ can take different values in different solutions and remains constant on shell, $\partial_\mu\Lambda=0$. Up to the gravitational coupling normalization $\rho_\Lambda = c^4\Lambda/(8\pi G)$ (or $\Lambda/(8\pi G)$ in $c = 1$ units), it is canonically conjugate to the global variable $\mathcal{T}_{\mathrm{UMG}}$ associated with accumulated spacetime four-volume. This promotion establishes a canonical conjugate pair, $[\hat{\rho}_\Lambda, \hat{\mathcal{T}}_{\mathrm{UMG}}] = i\hbar$, wherein the commutator encodes the quantum uncertainty inherent to non-commuting observables. Here, the Unimodular Time variable $\mathcal{T}_{\mathrm{UMG}}$ assumes the role of the "position-like" coordinate, while $\rho_\Lambda$ functions as its "momentum-like" counterpart; given that $\rho_\Lambda$ governs the vacuum energy density permeating empty spacetime, its conjugate $\mathcal{T}_{\mathrm{UMG}}$ correspondingly tracks the cumulative accumulation of 4-volume across the expanse of the cosmos, thereby furnishing a global, objective metric for the universe's elapsed "run-time" that transcends local gauge choices.
 
-This canonical structure achieves the restoration of unitarity to the formalism of quantum cosmology, which otherwise succumbs to the atemporal constraints of general covariance. In the conventional approach to quantum gravity, $\hat{H}$ imposes a primary constraint demanding $\hat{H}\Psi = 0$ on the physical state space, thereby projecting the dynamics onto a subspace where time evolution vanishes identically and yielding the infamous frozen 'Block Universe,' in which all configurations coexist in a static, changeless totality devoid of intrinsic becoming <Cite id="A.115" label="(Rovelli & Smolin, 1990)" />. By contrast, isolating the cosmological constant $\Lambda$ as the momentum conjugate to unimodular four-volume time $\mathcal{T}$ converts the global Hamiltonian constraint into a Schrödinger-like evolution equation parametrized by $\mathcal{T}$:
+This canonical structure achieves the restoration of unitarity to the formalism of quantum cosmology, which otherwise succumbs to the atemporal constraints of general covariance. In the conventional approach to quantum gravity, $\hat{H}$ imposes a primary constraint demanding $\hat{H}\Psi = 0$ on the physical state space, thereby projecting the dynamics onto a subspace where time evolution vanishes identically and yielding the infamous frozen 'Block Universe,' in which all configurations coexist in a static, changeless totality devoid of intrinsic becoming <Cite id="A.158" label="(Rovelli & Smolin, 1990)" />. By contrast, isolating the cosmological constant $\Lambda$ as the momentum conjugate to unimodular four-volume time $\mathcal{T}_{\mathrm{UMG}}$ converts the global Hamiltonian constraint into a Schrödinger-like evolution equation parametrized by $\mathcal{T}_{\mathrm{UMG}}$:
 
 $$
-i \hbar \frac{\partial \Psi}{\partial \mathcal{T}} = \hat{H}_{\mathrm{UMG}} \Psi
+i \hbar \frac{\partial \Psi}{\partial \mathcal{T}_{\mathrm{UMG}}} = \hat{H}_{\mathrm{UMG}} \Psi
 $$
 
-where $\hat{H}_{\mathrm{UMG}}$ denotes the effective unimodular Hamiltonian generator (corresponding on shell to the conjugate $\Lambda$ sector), distinct from the vanishing local Wheeler-DeWitt constraint $\hat{H}\Psi = 0$. This evolution equation governs a state vector $|\Psi(\mathcal{T})\rangle$ that advances unitarily with respect to the affine parameter $\mathcal{T}$, preserving probabilities and inner products across increments in $\mathcal{T}$ while permitting the coherent accumulation of phases and amplitudes. The parameter $\mathcal{T}$ organizes evolution in this de-parameterized gravitational description and provides an analogy for the sequencing role of $t_L$. Internal observers still use the relational time $t_{phys}$ obtained through light signals and rod-and-clock measurements.
+where $\hat{H}_{\mathrm{UMG}}$ denotes the effective unimodular Hamiltonian generator (corresponding on shell to the conjugate $\Lambda$ sector), distinct from the vanishing local Wheeler-DeWitt constraint $\hat{H}\Psi = 0$. This evolution equation governs a state vector $|\Psi(\mathcal{T}_{\mathrm{UMG}})\rangle$ that advances unitarily with respect to the affine parameter $\mathcal{T}_{\mathrm{UMG}}$, preserving probabilities and inner products across increments in $\mathcal{T}_{\mathrm{UMG}}$ while permitting the coherent accumulation of phases and amplitudes. The parameter $\mathcal{T}_{\mathrm{UMG}}$ organizes evolution in this de-parameterized gravitational description and provides an analogy for the sequencing role of $t_L$. Internal observers still use the relational time $t_{phys}$ obtained through light signals and rod-and-clock measurements.
 
-This separation of temporal scales aligns seamlessly with the principles of Lee Smolin’s Temporal Naturalism <Cite id="A.124" label="(Smolin, 2013)" />, which systematically critiques the Block Universe ontology (characterized by the eternal, simultaneous existence of past, present, and future) as profoundly incompatible with the empirical reality of quantum evolution, wherein unitary transformations manifest genuine change and contingency. Smolin contends that time must occupy a fundamental ontological status, irreducible to an emergent illusion, and that the laws of physics themselves may undergo evolution across cosmological epochs, thereby demanding a dynamical framework capable of accommodating such variability. The Global Sequencer ($t_L$) gives the succession of states an explicit order. Identifying that order with unimodular time requires a correspondence between graph histories and spacetime regions, together with a calibration relating tick counts to their four-volume.
+This separation of temporal scales aligns closely with Lee Smolin’s Temporal Naturalism <Cite id="A.170" label="(Smolin, 2013)" />, which critiques the Block Universe ontology (characterized by the eternal, simultaneous existence of past, present, and future) as incompatible with genuine dynamical becoming and contingency, and with Causal Set Theory's Classical Sequential Growth (CSG) dynamics <Cite id="A.154" label="(Rideout & Sorkin, 1999)" />; <Cite id="A.171" label="(Sorkin, 2005)" />, which likewise models discrete step-by-step accretion of new elements onto an emergent causal poset while imposing discrete general covariance so that the unobservable birth ordering does not privilege an external foliation. The Global Sequencer ($t_L$) gives the succession of states an explicit order. Identifying that order with unimodular time requires a correspondence between graph histories and spacetime regions, together with a calibration relating tick counts to their four-volume.
 
 ### 1.3.3.4 Commentary: Background Independence {#1.3.3.4}
 
@@ -1707,13 +1740,13 @@ The canonical Page-Wootters mechanism, which posits the total wavefunction of th
 2.  **Multiple-choice problem:** The partitioning of the total Hilbert space into a "clock" subsystem and a "system" subsystem admits a proliferation of inequivalent choices, each yielding distinct conditional evolution operators; these operators fail to commute or align, generating observer-dependent descriptions that lack universality and invite inconsistencies across different experimental contexts.
 3.  **Absence of genuine becoming:** The total state persists as an eternal, unchanging block configuration encompassing the entire history in superposition; what masquerades as "evolution" reduces to the computation of conditional probabilities within this preordained totality, precluding any ontological transition from potentiality to actuality and rendering change illusory.
 
-$t_L$ obviates all three challenges in a unified stroke, restoring a robust ontology of temporal becoming:
+By separating the sequencing index from internal physical clocks, $t_L$ addresses these three challenges structurally:
 
   * The operative "clock" resides at the meta-theoretical level and thus achieves perfection by constructive fiat, immune to decoherence, entanglement, or operational failure.
   * Uniqueness inheres in the Sequencer by design; no multiplicity of alternatives exists, as it constitutes the singular, canonical iterator governing the universal state sequence.
   * The update process effected by the Sequencer qualifies as an objective physical transition, wherein uncomputed potential configurations crystallize into definite, actualized states through the deterministic application of $\mathcal{U}$, thereby instantiating genuine novelty and diachronic identity.
 
-Internal observers, operating within the emergent physical time $t_{phys}$, reconstruct the Page-Wootters conditional probabilities as an effective, approximate description valid in the regime of weak entanglement and coarse-grained measurements; however, the foundational ontology embeds authentic evolution, wherein each tick of $t_L$ marks an irrevocable advance from one ontically distinct reality to the next <Cite id="A.104" label="(Page & Wootters, 1983)" />; <Cite id="A.51" label="(Gambini, Porto, Torterolo, & Pullin, 2009)" />.
+Internal observers, operating within the emergent physical time $t_{phys}$, reconstruct the Page-Wootters conditional probabilities as an effective, approximate description valid in the regime of weak entanglement and coarse-grained measurements. Although contemporary perspective-neutral and quantum-reference-frame extensions of the Page-Wootters formalism <Cite id="A.88" label="(Höhn, Smith, & Lock, 2021)" /> substantially mitigate the ideal-clock and multiple-choice objections by relating inequivalent clock decompositions via quantum frame transformations, they remain within a timeless block-state ontology devoid of fundamental becoming. By contrast, the dual-time ontology embeds authentic evolution, wherein each tick of $t_L$ marks an irrevocable advance from one ontically distinct reality to the next <Cite id="A.140" label="(Page & Wootters, 1983)" />; <Cite id="A.64" label="(Gambini, Porto, Torterolo, & Pullin, 2009)" />.
 
 ---
 
@@ -1876,7 +1909,11 @@ Type-theoretic certification of the discrete counting and quadratic horizon boun
 3.  **Scope Boundary:** Uniform degree bounds and at-most-linear vertex growth are supplied as discrete hypotheses. Real-valued Shannon entropy bounds and the entropy chain rule are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="1.3.5.3" label="§1.3.5.3" />.
 
 ```lean
-import QBD.Ch01.Defs
+module
+
+public import QBD.Ch01.Defs
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -2218,12 +2255,18 @@ The machine-checked proofs establish the frozen-snapshot support product bound a
 
 Type-theoretic certification of the real-valued Shannon entropy bounds and chain rule established in **Finite Information Substrate** <Ref id="1.3.5" label="§1.3.5" /> proceeds via the following verification strategy:
 
-1.  **Model:** Finite real probability distributions, binary-logarithm Shannon entropy functionals, and conditional fiber entropies represent finite-support information content.
-2.  **Certified Claims:** The module certifies nonnegativity and the support-size upper bound for real Shannon entropy in bits, bijection invariance, the exact chain rule with zero-mass fiber vanishing, and subadditivity in **Finite Information Substrate** <Ref id="1.3.5.1" label="§1.3.5.1" />.
-3.  **Scope Boundary:** Finite probability weights and conditional fiber distributions are supplied as discrete real inputs. Differential entropy on continuous state spaces remains outside this finite-support certificate.
+1.  **Model:** Finite real probability distributions, binary-logarithm Shannon entropy functionals, deterministic pushforward laws, and kernel-generated finite-horizon trajectory laws represent finite-support information content across discrete ticks.
+2.  **Certified Claims:** The module certifies nonnegativity and the support-size upper bound for real Shannon entropy in bits, bijection invariance, the exact chain rule with zero-mass fiber vanishing, subadditivity, deterministic projection monotonicity ($H_S(f(X)) \le H_S(X)$), the multi-step $T$-horizon chain-rule bound, and the unified Core-to-Mathlib quadratic $O(T^2)$ bound directly from Core graph trial counts (`shannon_bits_substrate_trajectory_bound`) in **Finite Information Substrate** <Ref id="1.3.5.1" label="§1.3.5.1" />.
+3.  **Scope Boundary:** Finite probability weights, per-tick transition kernels, and the per-step conditional entropy bounds are supplied as discrete real inputs. Differential entropy on continuous state spaces remains outside this finite-support certificate.
 
 ```lean
-import QBDMathlib.Core.Entropy
+module
+
+public import QBD.Ch01.L1_3_5_FiniteInformationSubstrate
+public import QBDMathlib.Core.Entropy
+public import Mathlib.Algebra.BigOperators.Field
+
+@[expose] public section
 
 namespace QBDMathlib.Ch01
 
@@ -2323,7 +2366,7 @@ theorem shannon_bits_chain_rule (p : FiniteLaw (X × Y)) :
     have := p.total
     rw [Fintype.sum_prod_type] at this
     simp at this
-  letI : Nonempty Y := someY
+  let : Nonempty Y := someY
   let K (x : X) : FiniteLaw Y :=
     if hx : a.weight x = 0 then
       ⟨fun _ => (Fintype.card Y : ℝ)⁻¹, fun _ => by positivity,
@@ -2337,7 +2380,7 @@ theorem shannon_bits_chain_rule (p : FiniteLaw (X × Y)) :
       change p.weight (x,y) ≤ a.weight x at px
       have alsoZero := le_antisymm (px.trans_eq zero) (p.nonneg _)
       simp [zero, alsoZero]
-    · simp only [K, dif_neg zero]
+    · simp only [K, dite_eq_right zero]
       rw [mul_div_left_comm, div_self zero, mul_one]
   have chain := trajectory_entropy_chain_rule a K
   rw [joint] at chain
@@ -2397,6 +2440,229 @@ theorem shannon_bits_subadditive (p : FiniteLaw (X × Y)) :
   exact (by linarith : -(∑ x, p.weight x * Real.log (p.weight x)) ≤
     -(∑ x, a.weight x * Real.log (a.weight x)) + -(∑ x, b.weight x * Real.log (b.weight x)))
 
+theorem conditional_shannon_bits_nonnegative (p : FiniteLaw (X × Y)) :
+    0 ≤ conditionalShannonBits p := by
+  classical
+  unfold conditionalShannonBits
+  apply Finset.sum_nonneg
+  intro x _
+  by_cases zero : (marginalLeft p).weight x = 0
+  · simp [zero]
+  · have pos : 0 < (marginalLeft p).weight x :=
+      lt_of_le_of_ne ((marginalLeft p).nonneg x) (Ne.symm zero)
+    let fiber : FiniteLaw Y :=
+      ⟨fun y => p.weight (x, y) / (marginalLeft p).weight x,
+        fun y => div_nonneg (p.nonneg _) pos.le,
+        by rw [← Finset.sum_div]; exact div_self zero⟩
+    exact mul_nonneg pos.le (shannon_bits_nonnegative fiber)
+
+/-- Pushforward of a finite probability law along a deterministic function. -/
+def pushforwardLaw [DecidableEq Y] (p : FiniteLaw X) (f : X → Y) : FiniteLaw Y where
+  weight y := ∑ x ∈ Finset.univ.filter (fun x => f x = y), p.weight x
+  nonneg y := Finset.sum_nonneg fun x _ => p.nonneg x
+  total := by
+    rw [Finset.sum_fiberwise_of_maps_to (fun x _ => Finset.mem_univ (f x))]
+    exact p.total
+
+/-- Deterministic projection cannot increase Shannon entropy: `H_S(f(X)) ≤ H_S(X)`. -/
+theorem shannon_bits_pushforward_le [DecidableEq Y] (p : FiniteLaw X) (f : X → Y) :
+    shannonBits (pushforwardLaw p f).weight ≤ shannonBits p.weight := by
+  classical
+  let joint : FiniteLaw (X × Y) :=
+    ⟨fun xy => if f xy.1 = xy.2 then p.weight xy.1 else 0,
+      fun xy => by split <;> [exact p.nonneg _; exact le_rfl],
+      by
+        rw [Fintype.sum_prod_type]
+        simp [p.total]⟩
+  have leftEq : (marginalLeft joint).weight = p.weight := by
+    funext x
+    change (∑ y : Y, if f x = y then p.weight x else 0) = p.weight x
+    simp
+  have condZero : conditionalShannonBits joint = 0 := by
+    unfold conditionalShannonBits
+    apply Finset.sum_eq_zero
+    intro x _
+    rw [leftEq]
+    by_cases zero : p.weight x = 0
+    · simp [zero]
+    · have inner : shannonBits (fun y => joint.weight (x, y) / p.weight x) = 0 := by
+        unfold shannonBits shannonEntropy
+        apply div_eq_zero_iff.mpr
+        left
+        apply Finset.sum_eq_zero
+        intro y _
+        by_cases hy : f x = y
+        · simp [joint, hy, div_self zero]
+        · simp [joint, hy]
+      rw [inner, mul_zero]
+  have jointEq : shannonBits joint.weight = shannonBits p.weight := by
+    rw [shannon_bits_chain_rule joint, leftEq, condZero, add_zero]
+  let swapped : FiniteLaw (Y × X) :=
+    ⟨joint.weight ∘ Equiv.prodComm Y X,
+      fun yx => joint.nonneg _,
+      (Equiv.sum_comp (Equiv.prodComm Y X) joint.weight).trans joint.total⟩
+  have swapLeft : (marginalLeft swapped).weight = (pushforwardLaw p f).weight := by
+    funext y
+    change (∑ x : X, if f x = y then p.weight x else 0) =
+      ∑ x ∈ Finset.univ.filter (fun x => f x = y), p.weight x
+    rw [Finset.sum_filter]
+  have swapEq : shannonBits swapped.weight = shannonBits p.weight := by
+    rw [← jointEq]
+    exact shannon_bits_bijection (Equiv.prodComm Y X) joint.weight
+  have chain := shannon_bits_chain_rule swapped
+  rw [swapEq, swapLeft] at chain
+  linarith [conditional_shannon_bits_nonnegative swapped]
+
+/-- Split a `(T + 1)`-step history into its `T`-step prefix and final step. -/
+def splitLastEquiv (Step : Type*) (T : ℕ) : (Fin (T + 1) → Step) ≃ (Fin T → Step) × Step where
+  toFun h := (Fin.init h, h (Fin.last T))
+  invFun p := Fin.snoc p.1 p.2
+  left_inv h := Fin.snoc_init_self h
+  right_inv p := by
+    rcases p with ⟨h, x⟩
+    simp [Fin.init_snoc, Fin.snoc_last]
+
+/-- Joint law of a `T`-step stochastic choice sequence generated by history-dependent kernels. -/
+def trajectoryLaw {Step : Type*} [Fintype Step]
+    (kernel : (t : ℕ) → (Fin t → Step) → FiniteLaw Step) :
+    (T : ℕ) → FiniteLaw (Fin T → Step)
+  | 0 =>
+    ⟨fun _ => 1, fun _ => by norm_num, by simp [Finset.sum_const]⟩
+  | T + 1 =>
+    let prev := trajectoryLaw kernel T
+    let pairWeight : (Fin T → Step) × Step → ℝ :=
+      fun p => prev.weight p.1 * (kernel T p.1).weight p.2
+    { weight := fun h => pairWeight (splitLastEquiv Step T h)
+      nonneg := fun h => mul_nonneg (prev.nonneg _) ((kernel T _).nonneg _)
+      total := by
+        rw [Equiv.sum_comp (splitLastEquiv Step T) pairWeight, Fintype.sum_prod_type]
+        simp_rw [pairWeight, ← Finset.mul_sum, (kernel T _).total, mul_one]
+        exact prev.total }
+
+/-- One-step chain rule for a kernel-generated stochastic trajectory. -/
+theorem shannon_bits_trajectory_step {Step : Type*} [Fintype Step]
+    (kernel : (t : ℕ) → (Fin t → Step) → FiniteLaw Step) (T : ℕ) :
+    shannonBits (trajectoryLaw kernel (T + 1)).weight =
+      shannonBits (trajectoryLaw kernel T).weight +
+        ∑ hist, (trajectoryLaw kernel T).weight hist * shannonBits (kernel T hist).weight := by
+  let prev := trajectoryLaw kernel T
+  let pairWeight : (Fin T → Step) × Step → ℝ :=
+    fun p => prev.weight p.1 * (kernel T p.1).weight p.2
+  have bij : shannonBits (trajectoryLaw kernel (T + 1)).weight = shannonBits pairWeight :=
+    shannon_bits_bijection (splitLastEquiv Step T) pairWeight
+  rw [bij]
+  unfold shannonBits
+  rw [trajectory_entropy_chain_rule prev (kernel T), add_div, Finset.sum_div]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro hist _
+  rw [mul_div_assoc]
+
+/-- Multi-step `T`-horizon chain rule bounding total choice entropy by per-tick bounds. -/
+theorem shannon_bits_horizon_bound {Step : Type*} [Fintype Step]
+    (kernel : (t : ℕ) → (Fin t → Step) → FiniteLaw Step) (B : ℕ → ℝ) (T : ℕ)
+    (stepBound : ∀ t, t < T → ∀ hist, shannonBits (kernel t hist).weight ≤ B t) :
+    shannonBits (trajectoryLaw kernel T).weight ≤ ∑ t ∈ Finset.range T, B t := by
+  induction T with
+  | zero =>
+    unfold shannonBits shannonEntropy trajectoryLaw
+    simp
+  | succ T ih =>
+    rw [shannon_bits_trajectory_step, Finset.sum_range_succ]
+    have prevBound := ih (fun t ht => stepBound t (Nat.lt_succ_of_lt ht))
+    have stepSum :
+        ∑ hist, (trajectoryLaw kernel T).weight hist * shannonBits (kernel T hist).weight ≤
+          B T := by
+      calc
+        _ ≤ ∑ hist, (trajectoryLaw kernel T).weight hist * B T :=
+          Finset.sum_le_sum fun hist _ =>
+            mul_le_mul_of_nonneg_left (stepBound T (Nat.lt_succ_self T) hist)
+              ((trajectoryLaw kernel T).nonneg hist)
+        _ = (∑ hist, (trajectoryLaw kernel T).weight hist) * B T := (Finset.sum_mul ..).symm
+        _ = B T := by rw [(trajectoryLaw kernel T).total, one_mul]
+    linarith
+
+/-- Quadratic horizon entropy bound for both choice sequences and deterministic graph trajectories. -/
+theorem shannon_bits_quadratic_trajectory_bound {Step Traj : Type*}
+    [Fintype Step] [Fintype Traj] [DecidableEq Traj]
+    (kernel : (t : ℕ) → (Fin t → Step) → FiniteLaw Step)
+    (proj : (Fin T → Step) → Traj) (Δ a b : ℕ)
+    (stepBound : ∀ t, t < T → ∀ hist,
+      shannonBits (kernel t hist).weight ≤ 3 * (Δ : ℝ) ^ 2 * ((a : ℝ) + (b : ℝ) * t)) :
+    shannonBits (trajectoryLaw kernel T).weight ≤
+        3 * (Δ : ℝ) ^ 2 * ((a : ℝ) * T + (b : ℝ) * T * ((T : ℝ) - 1) / 2) ∧
+      shannonBits (pushforwardLaw (trajectoryLaw kernel T) proj).weight ≤
+        3 * (Δ : ℝ) ^ 2 * ((a : ℝ) * T + (b : ℝ) * T * ((T : ℝ) - 1) / 2) := by
+  have arithSum : ∀ n : ℕ,
+      (∑ t ∈ Finset.range n, (3 * (Δ : ℝ) ^ 2 * ((a : ℝ) + (b : ℝ) * t))) =
+        3 * (Δ : ℝ) ^ 2 * ((a : ℝ) * n + (b : ℝ) * n * ((n : ℝ) - 1) / 2) := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [Finset.sum_range_succ, ih]
+      push_cast
+      ring
+  have choiceBound :
+      shannonBits (trajectoryLaw kernel T).weight ≤
+        3 * (Δ : ℝ) ^ 2 * ((a : ℝ) * T + (b : ℝ) * T * ((T : ℝ) - 1) / 2) :=
+    (shannon_bits_horizon_bound kernel
+      (fun t => 3 * (Δ : ℝ) ^ 2 * ((a : ℝ) + (b : ℝ) * t)) T stepBound).trans_eq (arithSum T)
+  exact ⟨choiceBound, (shannon_bits_pushforward_le (trajectoryLaw kernel T) proj).trans choiceBound⟩
+
+/-- Unified Core-to-Mathlib quadratic entropy bound connecting concrete graph trial counts
+    directly to real-valued Shannon entropy for choice sequences and projected trajectories. -/
+theorem shannon_bits_substrate_trajectory_bound {Step Traj : Type*}
+    [Fintype Step] [Fintype Traj] [DecidableEq Traj]
+    (N : ℕ → ℕ) (graphAt : (t : ℕ) → (Fin t → Step) → QBD.FinDiGraph (N t))
+    (kernel : (t : ℕ) → (Fin t → Step) → FiniteLaw Step)
+    (proj : (Fin T → Step) → Traj) (Δ a b : ℕ)
+    (degreeBound : ∀ t, t < T → ∀ hist w,
+      QBD.d_in (graphAt t hist) w ≤ Δ ∧ QBD.d_out (graphAt t hist) w ≤ Δ)
+    (growth : ∀ t, t < T → N t ≤ a + b * t)
+    (supportCard : ∀ t, t < T → ∀ hist,
+      (Finset.univ.filter (fun s => 0 < (kernel t hist).weight s)).card ≤
+        2 ^ (QBD.Ch01.candidateChordCount (graphAt t hist) +
+          2 * QBD.Ch01.directedTriangleCount (graphAt t hist))) :
+    shannonBits (trajectoryLaw kernel T).weight ≤
+        3 * (Δ : ℝ) ^ 2 * ((a : ℝ) * T + (b : ℝ) * T * ((T : ℝ) - 1) / 2) ∧
+      shannonBits (pushforwardLaw (trajectoryLaw kernel T) proj).weight ≤
+        3 * (Δ : ℝ) ^ 2 * ((a : ℝ) * T + (b : ℝ) * T * ((T : ℝ) - 1) / 2) := by
+  classical
+  refine shannon_bits_quadratic_trajectory_bound kernel proj Δ a b fun t ht hist => ?_
+  let G := graphAt t hist
+  let exp := QBD.Ch01.candidateChordCount G + 2 * QBD.Ch01.directedTriangleCount G
+  have coreExp : exp ≤ 3 * Δ ^ 2 * (a + b * t) :=
+    Nat.le_trans (QBD.Ch01.graph_trial_exponent_bound G Δ (degreeBound t ht hist))
+      (Nat.mul_le_mul_left _ (growth t ht))
+  have cardPos :
+      (0 : ℝ) < ((Finset.univ.filter (fun s => 0 < (kernel t hist).weight s)).card : ℝ) := by
+    by_contra! no
+    have empty : Finset.univ.filter (fun s => 0 < (kernel t hist).weight s) = ∅ :=
+      Finset.card_eq_zero.mp (by exact_mod_cast le_antisymm no (Nat.cast_nonneg _))
+    have allZero : ∀ s, (kernel t hist).weight s = 0 := by
+      intro s
+      apply le_antisymm _ ((kernel t hist).nonneg s)
+      by_contra! h
+      have mem : s ∈ Finset.univ.filter (fun s => 0 < (kernel t hist).weight s) :=
+        Finset.mem_filter.mpr ⟨Finset.mem_univ s, h⟩
+      simp [empty] at mem
+    simpa [allZero] using (kernel t hist).total
+  have logBound :
+      Real.logb 2 ((Finset.univ.filter (fun s => 0 < (kernel t hist).weight s)).card : ℝ) ≤
+        (exp : ℝ) := by
+    have hcard :
+        ((Finset.univ.filter (fun s => 0 < (kernel t hist).weight s)).card : ℝ) ≤
+          (2 : ℝ) ^ exp := by
+      exact_mod_cast supportCard t ht hist
+    calc
+      Real.logb 2 _ ≤ Real.logb 2 ((2 : ℝ) ^ exp) :=
+        Real.logb_le_logb_of_le (by norm_num) cardPos hcard
+      _ = (exp : ℝ) := by rw [Real.logb_pow, Real.logb_self_eq_one (by norm_num), mul_one]
+  have realExp : (exp : ℝ) ≤ 3 * (Δ : ℝ) ^ 2 * ((a : ℝ) + (b : ℝ) * t) := by
+    exact_mod_cast coreExp
+  exact (shannon_bits_support_bound (kernel t hist)).trans (logBound.trans realExp)
+
 end
 
 end QBDMathlib.Ch01
@@ -2405,11 +2671,15 @@ end QBDMathlib.Ch01
 #print axioms QBDMathlib.Ch01.shannon_bits_support_bound
 #print axioms QBDMathlib.Ch01.shannon_bits_chain_rule
 #print axioms QBDMathlib.Ch01.shannon_bits_subadditive
+#print axioms QBDMathlib.Ch01.shannon_bits_pushforward_le
+#print axioms QBDMathlib.Ch01.shannon_bits_horizon_bound
+#print axioms QBDMathlib.Ch01.shannon_bits_quadratic_trajectory_bound
+#print axioms QBDMathlib.Ch01.shannon_bits_substrate_trajectory_bound
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs establish nonnegativity, the binary-logarithm support bound, bijection invariance, the exact chain rule, and subadditivity for finite-support real Shannon entropy in bits. Continuous differential entropy and infinite-alphabet coding limits remain outside this finite-distribution formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the information-theoretic claims of **Finite Information Substrate** <Ref id="1.3.5" label="§1.3.5" />.
+The machine-checked proofs establish nonnegativity, the binary-logarithm support bound, bijection invariance, the exact chain rule, subadditivity, deterministic pushforward monotonicity, and the multi-step $T$-horizon quadratic bound for both choice sequences and projected graph trajectories in bits. Continuous differential entropy and infinite-alphabet coding limits remain outside this finite-distribution formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the information-theoretic claims of **Finite Information Substrate** <Ref id="1.3.5" label="§1.3.5" />.
 
 ### 1.3.5.4 Commentary: Information Density {#1.3.5.4}
 
@@ -2418,7 +2688,7 @@ The machine-checked proofs establish nonnegativity, the binary-logarithm support
 
 A tick can involve several elementary choices even though its visible output is a single graph. The choice list distinguishes events such as a proposal being rejected before merge and a selected proposal being suppressed by a reciprocal partner. Those events can have the same visible output. Counting the possible lists gives an upper bound for the entropy of the realized choices and, by deterministic mapping, for the entropy of the trajectory they produce. For a fixed past, the same count bounds the number of distinct one-tick extensions because each list determines a successor.
 
-The growth estimate uses the number of candidate paths and triangles in each snapshot. Its quadratic dependence on the horizon comes from summing a linear bound on those counts. A state observed at the end of the run can carry less information than the trajectory leading to it. Recoverability from that state is a separate requirement that depends on which histories are meant to remain distinguishable.
+The growth estimate uses the number of candidate paths and triangles in each snapshot as self-contained conditional premises: the bound holds for any discrete graph-rewrite process whose per-tick updates consist of binary addition trials on simple 2-path return chords and bounded-outcome deletion trials on existing triangles. These update motifs enter here purely as conditional counting premises and receive their axiomatic derivation in Chapter 2 (**Axiom 2 Geometric Constructibility** <Ref id="2.3.1" label="§2.3.1" />). Its quadratic dependence on the horizon comes from summing the linear vertex-growth bound $N_t \le a + bt$, which naturally subsumes fixed-vertex substrates as the constant specialization $b = 0$. A state observed at the end of the run can carry less information than the trajectory leading to it, and recoverability from that state is a separate requirement that depends on which histories are meant to remain distinguishable.
 
 ---
 
@@ -2486,18 +2756,21 @@ Q.E.D.
 
 ### 1.3.6.2 Type-Theoretic Validation via Lean 4 Core {#1.3.6.2}
 
-:::note[**Lean 4 Encoding of Backward Accumulation via Append-Only Ledgers and Substrate Trajectories**]
+:::note[**Lean 4 Encoding of Backward Accumulation via Append-Only Ledgers and Edit-History Balance**]
 :::
 
-Type-theoretic certification of the occurrence accumulation, edge-count balance, and concrete substrate-trajectory bounds established in **Backward Accumulation** <Ref id="1.3.6" label="§1.3.6" /> proceeds via the following verification strategy:
+Type-theoretic certification of the occurrence accumulation and edge-count balance bounds established in **Backward Accumulation** <Ref id="1.3.6" label="§1.3.6" /> proceeds via the following verification strategy:
 
-1.  **Model:** Duplicate-free append-only occurrence ledgers, fixed-vertex asymmetric loop-free edit histories, concrete causal-graph substrate trajectories, and half-open window sums represent cumulative historical accumulation and edge balance.
-2.  **Certified Claims:** The module certifies pairwise disjointness of per-tick increments, monotonic ledger inclusion, occurrence growth lower bounds, exact unit edge-count updates under adjacency addition and deletion, direct lifting of concrete substrate trajectories into temporal edit histories, and the uniform observation-ledger bound on active ticks in **Backward Accumulation** <Ref id="1.3.6.1" label="§1.3.6.1" />.
-3.  **Scope Boundary:** The active-tick bound is instantiated directly on concrete finite causal-graph substrate trajectories. Real-valued conditional Shannon entropy summation remains outside this combinatorial Core certificate.
+1.  **Model:** Duplicate-free append-only occurrence ledgers, fixed-vertex asymmetric loop-free edit histories, and half-open window sums represent cumulative historical accumulation and edge balance.
+2.  **Certified Claims:** The module certifies pairwise disjointness of per-tick increments, monotonic ledger inclusion, occurrence growth lower bounds, edge-count telescoping, and the uniform observation-ledger bound on active ticks in **Backward Accumulation** <Ref id="1.3.6.1" label="§1.3.6.1" />.
+3.  **Scope Boundary:** The active-tick bound is certified for arbitrary fixed-vertex asymmetric edit histories. Concrete lifting of legal causal-graph substrate trajectories is certified in **Substrate Trajectory Realization** <Ref id="1.5.8" label="§1.5.8" />, and real-valued conditional Shannon entropy summation remains outside this combinatorial Core certificate.
 
 ```lean
-import QBD.Ch01.T1_5_4_VacuumRepertoire
-import QBD.Ch01.Defs
+module
+
+public import QBD.Ch01.Defs
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -2683,200 +2956,24 @@ theorem observation_active_tick_bound {Ω : Type u} {N : Nat} (history : Tempora
   have edges := (asymmetric_adjacency_edge_bound _ (history.asymmetric a)).2
   omega
 
-/-- Read a Boolean adjacency at its off-diagonal coordinates. -/
-def offDiagonalAdjacency {N : Nat} (G : FinDiGraph N) : LoopFreeAdjacency N :=
-  fun e => G (e.source, e.target)
-
-private theorem edgeCount_update {N : Nat} (G : FinDiGraph N) (u v : Fin N)
-    (different : u ≠ v) (value : Bool) :
-    edgeCount (offDiagonalAdjacency (updateAt G (u, v) value)) + (G (u, v)).toNat =
-      edgeCount (offDiagonalAdjacency G) + value.toNat := by
-  let coords := List.ofFn (fun i : Fin (N * (N - 1)) => offDiagonalAt i)
-  let edited : OffDiagonal N := ⟨u, v, different.symm⟩
-  have distinct : coords.Nodup := by
-    apply List.nodup_iff_eq_of_getElem_eq.2
-    intro i j hi hj eq
-    simp only [coords, List.getElem_ofFn] at eq
-    have indices := congrArg offDiagonalIndex eq
-    rw [offDiagonal_index_at, offDiagonal_index_at] at indices
-    exact congrArg Fin.val indices
-  have member : edited ∈ coords :=
-    List.mem_ofFn.2 ⟨offDiagonalIndex edited, offDiagonal_at_index edited⟩
-  obtain ⟨before, after, split, _⟩ := List.eq_append_cons_of_mem member
-  rw [split, List.nodup_append] at distinct
-  have unchanged (x : OffDiagonal N) (other : x ≠ edited) :
-      offDiagonalAdjacency (updateAt G (u, v) value) x = offDiagonalAdjacency G x := by
-    have differentPair : (x.source, x.target) ≠ (u, v) := by
-      intro same
-      apply other
-      cases x
-      simp only [Prod.mk.injEq] at same
-      obtain ⟨rfl, rfl⟩ := same
-      rfl
-    simp [offDiagonalAdjacency, updateAt, differentPair]
-  have beforeCount : before.countP (offDiagonalAdjacency (updateAt G (u, v) value)) =
-      before.countP (offDiagonalAdjacency G) :=
-    List.countP_congr fun x hx => by
-      rw [unchanged x (fun eq => distinct.2.2 x hx edited (by simp) eq)]
-  have afterCount : after.countP (offDiagonalAdjacency (updateAt G (u, v) value)) =
-      after.countP (offDiagonalAdjacency G) :=
-    List.countP_congr fun x hx => by
-      rw [unchanged x (fun eq => (List.nodup_cons.1 distinct.2.1).1 (eq ▸ hx))]
-  have indicator (b : Bool) : (if b then (1 : Nat) else 0) = b.toNat := by
-    cases b <;> rfl
-  have countCons (p : OffDiagonal N → Bool) :
-      (edited :: after).countP p = after.countP p + (p edited).toNat := by
-    rw [List.countP_cons, indicator]
-  have newValue : offDiagonalAdjacency (updateAt G (u, v) value) edited = value := by
-    simp [offDiagonalAdjacency, edited, updateAt]
-  change (coords.filter _).length + _ = (coords.filter _).length + _
-  rw [← List.countP_eq_length_filter, ← List.countP_eq_length_filter, split,
-    List.countP_append, List.countP_append, countCons, countCons, beforeCount, afterCount, newValue]
-  change before.countP (offDiagonalAdjacency G) +
-      (after.countP (offDiagonalAdjacency G) + value.toNat) + (G (u, v)).toNat =
-    before.countP (offDiagonalAdjacency G) +
-      (after.countP (offDiagonalAdjacency G) + (G (u, v)).toNat) + value.toNat
-  omega
-
-theorem edgeCount_addAdjacency {N : Nat} (G : FinDiGraph N) (u v : Fin N)
-    (different : u ≠ v) (absent : G (u, v) = false) :
-    edgeCount (offDiagonalAdjacency (addAdjacency u v G)) =
-      edgeCount (offDiagonalAdjacency G) + 1 := by
-  simpa [addAdjacency, absent] using edgeCount_update G u v different true
-
-theorem edgeCount_delAdjacency {N : Nat} (G : FinDiGraph N) (u v : Fin N)
-    (different : u ≠ v) (present : G (u, v) = true) :
-    edgeCount (offDiagonalAdjacency (delAdjacency u v G)) + 1 =
-      edgeCount (offDiagonalAdjacency G) := by
-  simpa [delAdjacency, present] using edgeCount_update G u v different false
-
-/-- An initial valid substrate and a policy choosing a legal edit or an idle observation. -/
-structure SubstrateTrajectory (N : Nat) where
-  initial : CausalGraphSubstrate N
-  initial_valid : initial.Valid
-  choose : (t : LogicalTime) → (G : CausalGraphSubstrate N) → Option (ElementaryTaskSpace G)
-
-private def applyOptionalEdit {N : Nat} {G : CausalGraphSubstrate N}
-    (task : Option (ElementaryTaskSpace G)) : CausalGraphSubstrate N :=
-  match task with
-  | none => G
-  | some edit => edit.apply
-
-/-- The observation index advances on idle steps as well as edits. -/
-def SubstrateTrajectory.state {N : Nat} (traj : SubstrateTrajectory N) : LogicalTime → CausalGraphSubstrate N
-  | 0 => traj.initial
-  | t + 1 => applyOptionalEdit (traj.choose t (traj.state t))
-
-theorem SubstrateTrajectory.state_valid {N : Nat} (traj : SubstrateTrajectory N) (t : Nat) :
-    (traj.state t).Valid := by
-  induction t with
-  | zero => exact traj.initial_valid
-  | succ t ih =>
-    change (applyOptionalEdit (traj.choose t (traj.state t))).Valid
-    cases traj.choose t (traj.state t) with
-    | none => exact ih
-    | some task => exact task.apply_valid ih
-
-private def editRecords {N : Nat} {G : CausalGraphSubstrate N} :
-    Option (ElementaryTaskSpace G) → List (CreationOccurrence N)
-  | some ⟨.add u v, _⟩ => [⟨(u, v), G.tick + 1, newCreationHeight G.snapshot u⟩]
-  | _ => []
-
-private def editInsertions {N : Nat} {G : CausalGraphSubstrate N} :
-    Option (ElementaryTaskSpace G) → Nat
-  | some ⟨.add _ _, _⟩ => 1
-  | _ => 0
-
-private def editDeletions {N : Nat} {G : CausalGraphSubstrate N} :
-    Option (ElementaryTaskSpace G) → Nat
-  | some ⟨.del _ _, _⟩ => 1
-  | _ => 0
-
-private theorem nodup_of_key_nodup {α β : Type} (key : α → β) {xs : List α}
-    (unique : (xs.map key).Nodup) : xs.Nodup := by
-  induction xs with
-  | nil => simp
-  | cons x xs ih =>
-    obtain ⟨fresh, rest⟩ := List.nodup_cons.1 unique
-    exact List.nodup_cons.2 ⟨fun member => fresh (List.mem_map_of_mem member), ih rest⟩
-
-/-- Extract the active adjacency, edit counts and retained records from the legal run. -/
-def SubstrateTrajectory.toTemporalEditHistory {N : Nat} (traj : SubstrateTrajectory N) :
-    TemporalEditHistory (CreationOccurrence N) N where
-  ledger :=
-    { occurrences := fun t => (traj.state t).ledger
-      increments := fun t => editRecords (traj.choose t (traj.state t))
-      nodup := fun t => nodup_of_key_nodup _ (traj.state_valid t).2.2.2.1
-      append_tick := by
-        intro t
-        change (applyOptionalEdit (traj.choose t (traj.state t))).ledger = _
-        cases traj.choose t (traj.state t) with
-        | none => simp [applyOptionalEdit, editRecords]
-        | some task =>
-          rcases task with ⟨⟨u, v⟩ | ⟨u, v⟩, legal⟩
-          · rfl
-          · simp [applyOptionalEdit, ElementaryTaskSpace.apply, edgeDeletionTask, editRecords] }
-  adjacency := fun t => offDiagonalAdjacency (traj.state t).snapshot.E
-  asymmetric := fun t e => (traj.state_valid t).1.2 e.source e.target
-  insertions := fun t => editInsertions (traj.choose t (traj.state t))
-  deletions := fun t => editDeletions (traj.choose t (traj.state t))
-  records_per_insertion := by
-    intro t
-    change editInsertions (traj.choose t (traj.state t)) = (editRecords (traj.choose t (traj.state t))).length
-    cases traj.choose t (traj.state t) with
-    | none => rfl
-    | some task =>
-      rcases task with ⟨⟨u, v⟩ | ⟨u, v⟩, legal⟩ <;> rfl
-  balance := by
-    intro t
-    change edgeCount (offDiagonalAdjacency
-      (applyOptionalEdit (traj.choose t (traj.state t))).snapshot.E) + _ = _
-    cases traj.choose t (traj.state t) with
-    | none => rfl
-    | some task =>
-      rcases task with ⟨⟨u, v⟩ | ⟨u, v⟩, legal⟩
-      · exact edgeCount_addAdjacency _ u v legal.1 legal.2.1
-      · exact edgeCount_delAdjacency _ u v legal.1 legal.2
-
-/-- Every increment is the record of an actual insertion at this observation. -/
-theorem SubstrateTrajectory.increment_spec {N : Nat} (traj : SubstrateTrajectory N)
-    {t : Nat} {ω : CreationOccurrence N}
-    (member : ω ∈ traj.toTemporalEditHistory.ledger.increments t) :
-    ω.birth = (traj.state t).tick + 1 ∧
-      ω.height = newCreationHeight (traj.state t).snapshot ω.edge.1 := by
-  change ω ∈ editRecords (traj.choose t (traj.state t)) at member
-  cases chosen : traj.choose t (traj.state t) with
-  | none => simp [chosen, editRecords] at member
-  | some task =>
-    rcases task with ⟨⟨u, v⟩ | ⟨u, v⟩, legal⟩
-    · obtain rfl := List.mem_singleton.1 (by simpa [chosen, editRecords] using member)
-      exact ⟨rfl, rfl⟩
-    · simp [chosen, editRecords] at member
-
-theorem substrate_observation_active_tick_bound {N : Nat} (traj : SubstrateTrajectory N)
-    {a b B : Nat} (ordered : a ≤ b) (observationSize : (traj.state b).ledger.length = B) :
-    activeTickCount traj.toTemporalEditHistory a b ≤ N * (N - 1) / 2 + 2 * B :=
-  observation_active_tick_bound traj.toTemporalEditHistory ordered observationSize
-
 end QBD.Ch01
 
-#print axioms QBD.Ch01.edgeCount_addAdjacency
-#print axioms QBD.Ch01.edgeCount_delAdjacency
-#print axioms QBD.Ch01.substrate_observation_active_tick_bound
-#print axioms QBD.Ch01.SubstrateTrajectory.state_valid
-#print axioms QBD.Ch01.SubstrateTrajectory.increment_spec
+#print axioms QBD.Ch01.ledger_increment_fresh
+#print axioms QBD.Ch01.ledger_monotone
+#print axioms QBD.Ch01.active_tick_bound
+#print axioms QBD.Ch01.observation_active_tick_bound
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs establish append-only ledger disjointness, linear occurrence growth, exact edge-count updates for adjacency edits, and concrete causal-graph substrate instantiation of the uniform observation-ledger bound on active ticks. Conditional Shannon entropy lower bounds on stochastic trajectories remain outside this combinatorial formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the ledger and substrate edit-balance claims of **Backward Accumulation** <Ref id="1.3.6" label="§1.3.6" />.
+The machine-checked proofs establish append-only ledger disjointness, linear occurrence growth, edge-count telescoping, and the uniform observation-ledger bound on active ticks for fixed-vertex asymmetric edit histories. Concrete instantiation on causal-graph substrate trajectories is certified in **Substrate Trajectory Realization** <Ref id="1.5.8" label="§1.5.8" />, and conditional Shannon entropy lower bounds on stochastic trajectories remain outside this combinatorial formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the ledger and edit-balance claims of **Backward Accumulation** <Ref id="1.3.6" label="§1.3.6" />.
 
 ### 1.3.6.3 Commentary: History Accumulation {#1.3.6.3}
 
 :::info[**Records and Shannon Entropy**]
 :::
 
-One permanent entry in the occurrence record can be added by a deterministic step. In that case the record gets larger, while the conditional Shannon entropy of the step is zero because its outcome is known from the trajectory prefix. This example separates a combinatorial fact about the record from a probabilistic property of the law on trajectories.
+One permanent entry in the occurrence record can be added by a deterministic step. In that case the record gets larger, while the conditional Shannon entropy of the step is zero because its outcome is known from the trajectory prefix. This example separates a combinatorial fact about the record from a probabilistic property of the law on trajectories, while the fixed-vertex edit balance specializes the linear vertex-growth setting of **Finite Information Substrate** <Ref id="1.3.5" label="§1.3.5" /> to a constant ambient vertex set ($N_t = N$).
 
 For stochastic updates, the lower bound concerns the conditional entropy given the full preceding trajectory. The premise requires a positive bound on the specified steps even after conditioning on that information. A local count of alternative rewrites may help identify where such uncertainty could arise, but the probabilities of the alternatives determine the actual entropy contribution. An occurrence ledger and an entropy estimate therefore answer different questions about history.
 
@@ -2969,7 +3066,11 @@ Type-theoretic certification of the adjacency recurrence and ledger separation c
 3.  **Scope Boundary:** The vertex set cardinality is held fixed and recurrence applies strictly to the asymmetric loop-free adjacency projection. Dynamical transition probabilities and variable-vertex state spaces remain outside this finite combinatorial certificate.
 
 ```lean
-import QBD.Ch01.L1_3_6_BackwardAccumulation
+module
+
+public import QBD.Ch01.L1_3_6_BackwardAccumulation
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -3152,7 +3253,11 @@ Type-theoretic certification of the sequential step bound and exclusion of unbou
 3.  **Scope Boundary:** Step endpoints and minimum durations are modeled in discrete natural-number duration units with a stipulated positive lower bound. Real-valued ordered step intervals and Archimedean infinite-supertask exclusion are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="1.3.8.3" label="§1.3.8.3" />.
 
 ```lean
-import QBD.Ch01.Defs
+module
+
+public import QBD.Ch01.Defs
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -3232,9 +3337,13 @@ Type-theoretic certification of the real-valued step-interval bound, Archimedean
 3.  **Scope Boundary:** The positive real duration floor per step is supplied as an explicit hypothesis. Relativistic coordinate transformations and continuous-field proper-time metrics remain outside this real-interval certificate.
 
 ```lean
-import QBD.Ch01.Defs
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import QBD.Ch01.Defs
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 namespace QBDMathlib.Ch01
 
@@ -3384,7 +3493,11 @@ Type-theoretic certification of the comb and binary-tree capacity bounds establi
 3.  **Scope Boundary:** Injectivity of the present-state encoding and retention of the specified comb or binary branch alternatives are supplied as explicit premises. Relating branch depth to elapsed logical ticks requires separate dynamical assumptions outside this combinatorial certificate.
 
 ```lean
-import QBD.Ch01.Defs
+module
+
+public import QBD.Ch01.Defs
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -3627,14 +3740,19 @@ Q.E.D.
 
 Type-theoretic certification of the zero-probability departure result established in **Departure After an Infinite Hold** <Ref id="1.3.10" label="§1.3.10" /> proceeds via the following verification strategy:
 
-1.  **Model:** A probability space with a two-sided integer-indexed process on a countable state space, holding-event intersections, a time-homogeneous holding recurrence, and countable unions over states and ticks represent infinite holds and departures.
-2.  **Certified Claims:** The module certifies the geometric holding law, the finite-hold departure probability bound, fixed-state and fixed-tick nullity, and countable-union nullity of departure from any infinite hold in **Departure After an Infinite Hold** <Ref id="1.3.10.1" label="§1.3.10.1" />.
-3.  **Scope Boundary:** The probability proof starts from the stated time-homogeneous holding recurrence on a countable state space. External schedule changes that violate time homogeneity remain outside this measure-theoretic certificate.
+1.  **Model:** A probability space with a two-sided integer-indexed process on a countable state space, the past $\sigma$-algebra filtration $\mathcal{F}_{\le t} = \bigsqcup_{u \le t} \sigma(X_u)$, a time-homogeneous Markov transition law, holding-event intersections, and countable unions over states and ticks represent infinite holds and departures.
+2.  **Certified Claims:** The module derives the geometric holding recurrence directly from the time-homogeneous Markov transition law on $\mathcal{F}_{\le t}$, certifies countable-union nullity of departure from any infinite hold, and unifies the finite-ledger active-tick bound with countable `SnapshotState N` Markov dynamics (`finite_ledger_nonempty_active_past_null`) in **Departure After an Infinite Hold** <Ref id="1.3.10.1" label="§1.3.10.1" />.
+3.  **Scope Boundary:** The probability proof starts from the time-homogeneous Markov property on a countable state space. External schedule changes that violate time homogeneity remain outside this measure-theoretic certificate.
 
 ```lean
-import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import QBD.Ch01.L1_3_6_BackwardAccumulation
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 open MeasureTheory Filter Set
 open scoped ENNReal Topology
@@ -3746,17 +3864,218 @@ theorem departure_after_infinite_hold [Countable S] (μ : Measure Ω) [IsProbabi
   exact measure_iUnion_null fun ⟨x, s⟩ =>
     infinite_hold_departure_at_null μ measurableX law x s (pBounds x).1 (pBounds x).2
 
+/-- The past σ-algebra generated by all observations `X u` with `u ≤ t`. -/
+@[instance_reducible] def pastSigmaAlgebra (X : ℤ → Ω → S) (t : ℤ) : MeasurableSpace Ω :=
+  ⨆ u : {u : ℤ // u ≤ t}, MeasurableSpace.comap (X u.1) ‹MeasurableSpace S›
+
+/-- Two-sided time-homogeneous Markov transition law on the past σ-algebra filtration. -/
+def IsTimeHomogeneousMarkov (μ : Measure Ω) (X : ℤ → Ω → S) (P : S → S → ℝ) : Prop :=
+  (∀ x y, 0 ≤ P x y) ∧
+  (∀ x y, P x y ≤ 1) ∧
+  ∀ t x y A, MeasurableSet[pastSigmaAlgebra X t] A →
+    μ ({ω | X (t + 1) ω = y} ∩ ({ω | X t ω = x} ∩ A)) =
+      ENNReal.ofReal (P x y) * μ ({ω | X t ω = x} ∩ A)
+
+/-- The geometric holding recurrence follows directly from the time-homogeneous Markov law. -/
+theorem IsTimeHomogeneousMarkov.holdingRecurrence {μ : Measure Ω} {X : ℤ → Ω → S} {P : S → S → ℝ}
+    (markov : IsTimeHomogeneousMarkov μ X P) :
+    HoldingRecurrence μ X (fun x => P x x) := by
+  intro x s m j _
+  let t : ℤ := s - (m : ℤ) + (j : ℤ)
+  have pastMeas : MeasurableSet[pastSigmaAlgebra X t] (holdPrefix X x s m j) := by
+    refine MeasurableSet.iInter fun i => ?_
+    have leT : s - (m : ℤ) + (i.val : ℤ) ≤ t := by
+      have hi := i.isLt
+      omega
+    have comp : MeasurableSet[MeasurableSpace.comap (X (s - (m : ℤ) + (i.val : ℤ)))
+        ‹MeasurableSpace S›] {ω | X (s - (m : ℤ) + (i.val : ℤ)) ω = x} :=
+      ⟨{x}, measurableSet_singleton x, rfl⟩
+    exact le_iSup (fun u : {u : ℤ // u ≤ t} =>
+      MeasurableSpace.comap (X u.1) ‹MeasurableSpace S›) ⟨_, leT⟩ _ comp
+  have prefixInter : {ω | X t ω = x} ∩ holdPrefix X x s m j = holdPrefix X x s m j := by
+    ext ω
+    constructor
+    · exact fun h => h.2
+    · intro h
+      refine ⟨?_, h⟩
+      simpa [t] using Set.mem_iInter.mp h (Fin.last j)
+  have nextInter :
+      {ω | X (t + 1) ω = x} ∩ ({ω | X t ω = x} ∩ holdPrefix X x s m j) =
+        holdPrefix X x s m (j + 1) := by
+    rw [prefixInter]
+    ext ω
+    constructor
+    · rintro ⟨next, prev⟩
+      refine Set.mem_iInter.mpr fun i => ?_
+      refine Fin.lastCases ?_ ?_ i
+      · have tick : s - (m : ℤ) + ((j : ℤ) + 1) = t + 1 := by omega
+        simpa [tick] using next
+      · intro k
+        simpa using Set.mem_iInter.mp prev k
+    · intro h
+      refine ⟨?_, holdPrefix_succ_subset X x s m j h⟩
+      have last := Set.mem_iInter.mp h (Fin.last (j + 1))
+      have tick : s - (m : ℤ) + ((j : ℤ) + 1) = t + 1 := by omega
+      simpa [tick] using last
+  have step := markov.2.2 t x x (holdPrefix X x s m j) pastMeas
+  rwa [nextInter, prefixInter] at step
+
+/-- Departure after an infinite past hold has probability zero for any countable-state
+    two-sided time-homogeneous Markov chain. -/
+theorem markov_departure_after_infinite_hold [Countable S] (μ : Measure Ω)
+    [IsProbabilityMeasure μ] {X : ℤ → Ω → S} (measurableX : ∀ t, Measurable (X t))
+    {P : S → S → ℝ} (markov : IsTimeHomogeneousMarkov μ X P) :
+    μ (someInfiniteHoldDeparture X) = 0 :=
+  departure_after_infinite_hold μ measurableX markov.holdingRecurrence
+    (fun x => ⟨markov.1 x x, markov.2.1 x x⟩)
+
+/-- Fixed-vertex asymmetric snapshots paired with natural-number edge heights. -/
+abbrev SnapshotState (N : ℕ) :=
+  { adj : QBD.LoopFreeAdjacency N // QBD.AsymmetricAdjacency adj } ×
+    (Fin N × Fin N → ℕ)
+
+private instance finite_offDiagonal (N : ℕ) : Finite (QBD.OffDiagonal N) :=
+  Finite.of_injective (fun e : QBD.OffDiagonal N => (e.source, e.target)) fun a b h => by
+    cases a; cases b
+    simp only [Prod.mk.injEq] at h
+    obtain ⟨rfl, rfl⟩ := h
+    rfl
+
+/-- Sample paths with a nonempty past activity set bounded by at most `M` active ticks
+    in every finite window ending at `sObs`. -/
+def boundedNonemptyActivePast (X : ℤ → Ω → S) (sObs : ℤ) (M : ℕ) : Set Ω :=
+  {ω | (∃ t < sObs, X (t + 1) ω ≠ X t ω) ∧
+    ∀ a : ℤ, a ≤ sObs →
+      ∃ T : Finset ℤ, T.card ≤ M ∧
+        ∀ t : ℤ, a ≤ t → t < sObs → X (t + 1) ω ≠ X t ω → t ∈ T}
+
+omit [MeasurableSpace Ω] [MeasurableSpace S] [MeasurableSingletonClass S] in
+private theorem bounded_active_past_subset_departure (X : ℤ → Ω → S) (sObs : ℤ) (M : ℕ) :
+    boundedNonemptyActivePast X sObs M ⊆ someInfiniteHoldDeparture X := by
+  classical
+  rintro ω ⟨⟨t0, ht0, hact0⟩, hbound⟩
+  have hlower : ∃ a : ℤ, ∀ t < a, X (t + 1) ω = X t ω := by
+    by_contra! hno
+    have build : ∀ k : ℕ, ∃ f : Fin k → ℤ,
+        StrictAnti f ∧ ∀ i, f i < sObs ∧ X (f i + 1) ω ≠ X (f i) ω := by
+      intro k
+      induction k with
+      | zero => exact ⟨Fin.elim0, fun i => i.elim0, fun i => i.elim0⟩
+      | succ k ih =>
+        obtain ⟨f, hanti, hmem⟩ := ih
+        let bnd : ℤ := match k with
+          | 0 => sObs
+          | k' + 1 => f (Fin.last k')
+        obtain ⟨t, ht, hne⟩ := hno bnd
+        have ht_obs : t < sObs := by
+          cases k with
+          | zero => exact ht
+          | succ k' => exact lt_trans ht (hmem (Fin.last k')).1
+        refine ⟨Fin.snoc f t, ?_, ?_⟩
+        · intro i j hij
+          revert hij
+          refine Fin.lastCases ?_ ?_ j
+          · refine Fin.lastCases (fun h => (lt_irrefl _ h).elim) ?_ i
+            intro i' _
+            simp only [Fin.snoc_castSucc, Fin.snoc_last]
+            cases k with
+            | zero => exact i'.elim0
+            | succ k' =>
+              have hle : f (Fin.last k') ≤ f i' := by
+                rcases eq_or_lt_of_le (Fin.le_last i') with rfl | hlt
+                · exact le_rfl
+                · exact (hanti hlt).le
+              exact lt_of_lt_of_le ht hle
+          · intro j'
+            refine Fin.lastCases (fun h => (not_lt_of_ge (Fin.le_last _) h).elim) ?_ i
+            intro i' hij''
+            simp only [Fin.snoc_castSucc]
+            exact hanti (Fin.castSucc_lt_castSucc_iff.mp hij'')
+        · intro i
+          refine Fin.lastCases ?_ ?_ i
+          · simpa only [Fin.snoc_last] using ⟨ht_obs, hne⟩
+          · intro i'
+            simpa only [Fin.snoc_castSucc] using hmem i'
+    obtain ⟨f, hanti, hmem⟩ := build (M + 1)
+    let a := f (Fin.last M)
+    have ha : a ≤ sObs := (hmem (Fin.last M)).1.le
+    obtain ⟨T, hTcard, hTmem⟩ := hbound a ha
+    have hinj : Function.Injective f := hanti.injective
+    have hsub : Finset.univ.image f ⊆ T := by
+      intro x hx
+      obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hx
+      have hge : a ≤ f i := by
+        rcases eq_or_lt_of_le (Fin.le_last i) with rfl | hlt
+        · exact le_rfl
+        · exact (hanti hlt).le
+      exact hTmem (f i) hge (hmem i).1 (hmem i).2
+    have hcard : M + 1 ≤ T.card := by
+      calc
+        M + 1 = (Finset.univ.image f).card := by
+          rw [Finset.card_image_of_injective _ hinj, Finset.card_univ, Fintype.card_fin]
+        _ ≤ T.card := Finset.card_le_card hsub
+    omega
+  obtain ⟨a, hbelow⟩ := hlower
+  let S_act := (Finset.Ico a sObs).filter (fun t => X (t + 1) ω ≠ X t ω)
+  have hne : S_act.Nonempty := by
+    refine ⟨t0, Finset.mem_filter.mpr ⟨Finset.mem_Ico.mpr ⟨?_, ht0⟩, hact0⟩⟩
+    by_contra! hlt
+    exact hact0 (hbelow t0 hlt)
+  let s := S_act.min' hne
+  have hs_mem := Finset.mem_filter.mp (Finset.min'_mem S_act hne)
+  have hs_act : X (s + 1) ω ≠ X s ω := hs_mem.2
+  have hs_min : ∀ t < s, X (t + 1) ω = X t ω := by
+    intro t ht
+    by_contra hdiff
+    have ht_ge : a ≤ t := by
+      by_contra! hlt
+      exact hdiff (hbelow t hlt)
+    have ht_lt : t < sObs := lt_trans ht (Finset.mem_Ico.mp hs_mem.1).2
+    have ht_in : t ∈ S_act := Finset.mem_filter.mpr ⟨Finset.mem_Ico.mpr ⟨ht_ge, ht_lt⟩, hdiff⟩
+    exact not_le_of_gt ht (Finset.min'_le S_act t ht_in)
+  have hhold : ∀ t ≤ s, X t ω = X s ω := by
+    intro t ht
+    have hsteps : ∀ n : ℕ, X (s - (n : ℤ)) ω = X s ω := by
+      intro n
+      induction n with
+      | zero => simp
+      | succ n ih =>
+        have hlt : s - ((n + 1 : ℕ) : ℤ) < s := by omega
+        have hstep := hs_min (s - ((n + 1 : ℕ) : ℤ)) hlt
+        have hidx : s - ((n + 1 : ℕ) : ℤ) + 1 = s - (n : ℤ) := by omega
+        rw [hidx] at hstep
+        exact hstep.symm.trans ih
+    have hsub : s - ((s - t).toNat : ℤ) = t := by omega
+    have h := hsteps (s - t).toNat
+    rwa [hsub] at h
+  exact ⟨X s ω, s, hhold, hs_act⟩
+
+/-- Unified §1.3.11 Part II bridge: for any two-sided time-homogeneous Markov chain of fixed-vertex
+    asymmetric snapshots, a nonempty past activity set capped by the finite-ledger active-tick
+    bound `N * (N - 1) / 2 + 2 * B` has probability zero. -/
+theorem finite_ledger_nonempty_active_past_null (N : ℕ) (μ : Measure Ω) [IsProbabilityMeasure μ]
+    [MeasurableSpace (SnapshotState N)] [MeasurableSingletonClass (SnapshotState N)]
+    {X : ℤ → Ω → SnapshotState N} (measurableX : ∀ t, Measurable (X t))
+    {P : SnapshotState N → SnapshotState N → ℝ} (markov : IsTimeHomogeneousMarkov μ X P)
+    (sObs : ℤ) (B : ℕ) :
+    μ (boundedNonemptyActivePast X sObs (N * (N - 1) / 2 + 2 * B)) = 0 :=
+  measure_mono_null (bounded_active_past_subset_departure X sObs _)
+    (markov_departure_after_infinite_hold μ measurableX markov)
+
 end QBDMathlib.Ch01
 
 #print axioms QBDMathlib.Ch01.holdPrefix_measure
 #print axioms QBDMathlib.Ch01.finite_hold_departure_measure_le
 #print axioms QBDMathlib.Ch01.infinite_hold_departure_at_null
 #print axioms QBDMathlib.Ch01.departure_after_infinite_hold
+#print axioms QBDMathlib.Ch01.IsTimeHomogeneousMarkov.holdingRecurrence
+#print axioms QBDMathlib.Ch01.markov_departure_after_infinite_hold
+#print axioms QBDMathlib.Ch01.finite_ledger_nonempty_active_past_null
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs establish the geometric holding recurrence, prove that finite-hold departure probabilities vanish asymptotically for every state and tick, and apply countable subadditivity to certify measure zero for departure after any infinite hold. Time-inhomogeneous transition laws remain outside this formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the measure-theoretic claims of **Departure After an Infinite Hold** <Ref id="1.3.10" label="§1.3.10" />.
+The machine-checked proofs derive the geometric holding recurrence from the two-sided time-homogeneous Markov law on the past $\sigma$-algebra filtration, prove that finite-hold departure probabilities vanish asymptotically for every state and tick, and apply countable subadditivity to certify measure zero for departure after any infinite hold. Time-inhomogeneous transition laws remain outside this formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the measure-theoretic claims of **Departure After an Infinite Hold** <Ref id="1.3.10" label="§1.3.10" />.
 
 ### 1.3.10.3 Commentary: Autonomous Activity and Idle Time {#1.3.10.3}
 
@@ -3840,12 +4159,12 @@ Q.E.D.
 
 ### 1.3.11.1 Example: Grim Reaper Paradox {#1.3.11.1}
 
-:::info[**Accumulating Execution Times in the Grim Reaper Example**]
+:::tip[**Accumulating Execution Times in the Grim Reaper Example**]
 :::
 
 **I. The Schedule**
 
-The Grim Reaper setup adapts Benardete's paradoxes of infinity <Cite id="A.19" label="(Benardete, 1964)" />. Fred is alive at noon. Reaper $R_n$ is assigned the time $t_n=2^{1-n}$ hours after noon and acts exactly when Fred is alive immediately before that time. Once Fred dies he stays dead. The first two assignments are $t_1=1$ and $t_2=1/2$. Consecutive assignments obey
+The Grim Reaper setup adapts Benardete's paradoxes of infinity <Cite id="A.23" label="(Benardete, 1964)" />. Fred is alive at noon. Reaper $R_n$ is assigned the time $t_n=2^{1-n}$ hours after noon and acts exactly when Fred is alive immediately before that time. Once Fred dies he stays dead. The first two assignments are $t_1=1$ and $t_2=1/2$. Consecutive assignments obey
 
 $$
 t_{n+1}=\tfrac12t_n,\qquad
@@ -3870,7 +4189,11 @@ K_n=1
 \end{aligned}
 $$
 
-This contradicts $K_{n+1}=0$. The two cases exhaust the possible histories. The diagnosis concerns the incompatibility of this accumulation schedule with the specified causal action rule. The intervals $t_n-t_{n+1}=2^{-n}$ tend to zero, illustrating the role of a positive minimum duration in **Supertask Impossibility** <Ref id="1.3.8" label="§1.3.8" />.
+This contradicts $K_{n+1}=0$. The two cases exhaust the possible histories.
+
+**III. Positive Minimum-Duration Contrast**
+
+The diagnosis concerns the incompatibility of this accumulation schedule with the specified causal action rule. Because the inter-step intervals $t_n-t_{n+1}=2^{-n}$ tend to zero, the schedule violates the positive minimum-duration hypothesis $\tau_0 > 0$ of **Supertask Impossibility** <Ref id="1.3.8" label="§1.3.8" />; imposing any fixed $\tau_0 > 0$ caps the number of reapers in $[0, 1]$ at $\lfloor 1/\tau_0 \rfloor$, restoring a well-defined earliest reaper.
 
 ### 1.3.11.2 Type-Theoretic Validation via Lean 4 Core {#1.3.11.2}
 
@@ -3879,16 +4202,20 @@ This contradicts $K_{n+1}=0$. The two cases exhaust the possible histories. The 
 
 Type-theoretic certification of the complete finitary assembly and schedule contradiction established in **Temporal Finitude** <Ref id="1.3.4" label="§1.3.4" /> proceeds via the following verification strategy:
 
-1.  **Model:** The assembly module imports all five certified Chapter 1 finiteness, backward-accumulation, recurrence, supertask, and branching-capacity modules alongside a zero-indexed consistency structure for the accumulating Grim Reaper schedule.
-2.  **Certified Claims:** The module assembles the complete temporal-finitude synthesis combining substrate horizon bounds, backward accumulation, finite state recurrence, supertask exclusion, and finite-capacity comb and binary prefix-tree bounds in **Temporal Finitude** <Ref id="1.3.4" label="§1.3.4" />, and certifies the logical unsatisfiability of the Grim Reaper schedule in **Temporal Finitude** <Ref id="1.3.11" label="§1.3.11" />.
-3.  **Scope Boundary:** Present-state encoding injectivity and schedule consistency premises are supplied as discrete hypotheses. Real-valued Shannon entropy, real Archimedean supertask exclusion, and the two-sided Markov departure result are certified separately in their companion Mathlib validations.
+1.  **Model:** The assembly module imports the certified Chapter 1 finiteness, backward-accumulation, recurrence, supertask, and branching-capacity modules alongside a zero-indexed consistency structure for the accumulating Grim Reaper schedule.
+2.  **Certified Claims:** The module assembles the finite-capacity history encoding bounds (arbitrary histories, comb depth, and binary prefix-tree depth) in **Temporal Finitude** <Ref id="1.3.4" label="§1.3.4" /> and certifies the logical unsatisfiability of the Grim Reaper schedule in **Temporal Finitude** <Ref id="1.3.11" label="§1.3.11" />.
+3.  **Scope Boundary:** Present-state encoding injectivity and schedule consistency premises are supplied as discrete hypotheses. Concrete instantiation on legal causal-graph substrate trajectories is certified in **Substrate Trajectory Realization** <Ref id="1.5.8" label="§1.5.8" />, while real-valued Shannon entropy, real Archimedean supertask exclusion, and the two-sided Markov departure result are certified separately in their companion Mathlib validations.
 
 ```lean
-import QBD.Ch01.L1_3_5_FiniteInformationSubstrate
-import QBD.Ch01.L1_3_6_BackwardAccumulation
-import QBD.Ch01.L1_3_7_FiniteStateRecurrence
-import QBD.Ch01.L1_3_8_SupertaskImpossibility
-import QBD.Ch01.L1_3_9_FiniteHistoryCapacity
+module
+
+public import QBD.Ch01.L1_3_5_FiniteInformationSubstrate
+public import QBD.Ch01.L1_3_6_BackwardAccumulation
+public import QBD.Ch01.L1_3_7_FiniteStateRecurrence
+public import QBD.Ch01.L1_3_8_SupertaskImpossibility
+public import QBD.Ch01.L1_3_9_FiniteHistoryCapacity
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -3931,45 +4258,15 @@ theorem grim_reaper_unsatisfiable : ¬ ∃ acts : Nat → Bool, GrimReaperConsis
   rw [none 0] at forced
   contradiction
 
-/-- Capacity, recurrence and duration bounds for a concrete legal substrate trajectory. -/
-structure TemporalFinitudeComplete {N : Nat} (traj : SubstrateTrajectory N) (M : Nat) : Prop where
-  substrate_capacity : ∀ Δ a b T : Nat,
-    (∀ t, t < T → ∀ w, d_in (traj.state t).snapshot.E w ≤ Δ ∧
-      d_out (traj.state t).snapshot.E w ≤ Δ) →
-    (∀ t, t < T → N ≤ a + b * t) →
-    tickSum (fun t => candidateChordCount (traj.state t).snapshot.E +
-      2 * directedTriangleCount (traj.state t).snapshot.E) T ≤
-      3 * Δ ^ 2 * (a * T + b * T * (T - 1) / 2)
-  active_ticks : ∀ {a b B : Nat}, a ≤ b → (traj.state b).ledger.length = B →
-    activeTickCount traj.toTemporalEditHistory a b ≤ N * (N - 1) / 2 + 2 * B
-  recurrence : ∀ observe : Fin (3 ^ (N * (N - 1) / 2) + 1) → Nat,
-    ∃ i j, i < j ∧ traj.toTemporalEditHistory.adjacency (observe i) =
-      traj.toTemporalEditHistory.adjacency (observe j)
-  supertask : ∀ {A B τ : Nat}, A ≤ B → 0 < τ →
-    OrderedStepIntervals A B τ ((B - A) / τ + 1) → False
-  histories : TemporalFinitude M
-
-theorem temporal_finitude_complete {N : Nat} (traj : SubstrateTrajectory N) (M : Nat) :
-    TemporalFinitudeComplete traj M where
-  substrate_capacity := graph_trial_exponent_horizon_bound (fun _ => N)
-    (fun t => (traj.state t).snapshot.E)
-  active_ticks := substrate_observation_active_tick_bound traj
-  recurrence := fun observe => finite_state_recurrence N
-    (fun k => traj.toTemporalEditHistory.adjacency (observe k))
-    (fun k => traj.toTemporalEditHistory.asymmetric (observe k))
-  supertask := supertask_impossibility
-  histories := temporal_finitude M
-
 end QBD.Ch01
 
 #print axioms QBD.Ch01.temporal_finitude
 #print axioms QBD.Ch01.grim_reaper_unsatisfiable
-#print axioms QBD.Ch01.temporal_finitude_complete
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs assemble the complete finitary chain across substrate horizon bounds, ledger accumulation, recurrence, supertasks, and history-encoding capacity while certifying unsatisfiability of the Grim Reaper schedule. Real-analytic entropy, real-interval supertasks, and two-sided Markov departure are certified in their companion Mathlib modules. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the assembled finitary claims of **Temporal Finitude** <Ref id="1.3.11" label="§1.3.11" />.
+The machine-checked proofs assemble the finite-capacity history-encoding bounds and certify unsatisfiability of the Grim Reaper schedule. Concrete instantiation on legal causal-graph substrate trajectories is certified in **Substrate Trajectory Realization** <Ref id="1.5.8" label="§1.5.8" />, and real-analytic entropy, real-interval supertasks, and two-sided Markov departure are certified in their companion Mathlib modules. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the assembled finitary claims of **Temporal Finitude** <Ref id="1.3.11" label="§1.3.11" />.
 
 ### 1.3.11.3 Diagram: Grim Reaper Paradox {#1.3.11.3}
 
@@ -3991,7 +4288,7 @@ The machine-checked proofs assemble the complete finitary chain across substrate
    Location: |.......|.......|...........|.......................|
              ^       ^       ^           ^                       ^
              |       |       |           |                       |
-   Trigger:  (...)  12:07   12:15       12:30                   1:00
+   Trigger:  (...) 12:07:30 12:15       12:30                   1:00
 
    THE LOGICAL CRASH:
    1. If no reaper acts, Fred is alive when R(1) is due, so R(1) acts.
@@ -4114,7 +4411,7 @@ abbrev CausalRelation {N : Nat} (G : CausalGraphSubstrate N) :=
 :::info[**Sparsity and Irreducibility of Causal Edge Connections**]
 :::
 
-A primitive edge links its endpoints directly. A path through intermediate vertices represents a sequence of links. Chronological precedence orders creation occurrences. Asymmetry excludes reciprocal edges in the same snapshot, and the subset relation $E \subseteq V \times V$ permits sparsity <Cite id="A.23" label="(Bombelli et al., 1987)" />; <Cite id="A.125" label="(Sorkin, 2005)" />, reflecting the vacuum's low density where most potential pairs remain unrealized until relational necessity demands them.
+A primitive edge links its endpoints directly. A path through intermediate vertices represents a sequence of links. Chronological precedence orders creation occurrences. Asymmetry excludes reciprocal edges in the same snapshot, and the subset relation $E \subseteq V \times V$ permits sparsity <Cite id="A.27" label="(Bombelli et al., 1987)" />; <Cite id="A.171" label="(Sorkin, 2005)" />, reflecting the vacuum's low density where most potential pairs remain unrealized until relational necessity demands them.
 
 This unmediated edge structure highlights a key distinction between QBD and traditional Causal Set Theory (CST). While CST models spacetime as a continuum Poisson-sprinkled poset under complete transitive closure, QBD maintains explicit, unmediated primitive edges in the active graph and records their creation separately. Within the active graph, physical distance is not an extrinsic coordinate metric, but a relational cost function defined by the minimal path length or rewrite cost required to transfer influence across the network. Geodesic distance thus measures the operational cost of causal propagation, providing a natural bridge between discrete graph topology and emergent metric geometry.
 
@@ -4216,7 +4513,8 @@ The proof proceeds by induction, demonstrating that self-loops admit no stable t
 │   └── 1.4.8.3 Commentary: Causal Height and Scheduler Delay
 │
 └── 1.4.9 Proof: Monotonicity of History
-    └── 1.4.9.1 Validation: Lean 4 Core
+    ├── 1.4.9.1 Example: Spatial 3-Cycle with Acyclic Creation Ledger
+    └── 1.4.9.2 Validation: Lean 4 Core
 ```
 
 ### 1.4.5.2 Diagram: Causal Cone {#1.4.5.2}
@@ -4339,7 +4637,11 @@ Type-theoretic certification of the self-loop fixed-point obstruction, timestamp
 3.  **Scope Boundary:** Self-loop exclusion is certified both algebraically and directly for timestamped graphs obeying causal birth rules. Concrete constructor proposal filtering is verified separately in Chapter 2.
 
 ```lean
-import QBD.Ch01.Defs
+module
+
+public import QBD.Ch01.Defs
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -4522,7 +4824,11 @@ Type-theoretic certification of the sequential chain bounds and transitive heigh
 3.  **Scope Boundary:** Direct predecessor membership in each creation snapshot and the source-maximum recurrence are supplied as structural premises. Spatial walks whose edges were created out of chronological sequence lie outside this dependency-order certificate.
 
 ```lean
-import QBD.Ch01.Defs
+module
+
+public import QBD.Ch01.Defs
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -4642,7 +4948,7 @@ The machine-checked proofs confirm that heights along any sequentially instantia
 
 Sequential causality and spatial adjacency carry different information. A later incoming edge can meet an older outgoing edge at the same spatial vertex without making the latter a causal successor. Its immutable height is not recomputed. In a closed spatial triangle this timestamp drop blocks continuation around the perimeter as a strictly increasing chronological chain. The spatial cycle and the acyclic dependency order can consequently coexist without identifying their vertex domains or requiring the active graph to be a directed acyclic graph.
 
-The chain hypothesis records both succession and predecessor presence at the instant of creation. It is this snapshot membership that justifies the maximum inequality in the proof. A spatial walk assembled from edges created in another order has no such implication. Heights increase along recorded dependencies, following the ordering condition for Lamport's logical clocks <Cite id="A.79" label="(Lamport, 1978)" />. Scheduler birth ticks distinguish repeated creations and identify the parallel update index. These two coordinates together permit a precise account of causal ancestry without changing old outgoing heights whenever the spatial incidence pattern is modified.
+The chain hypothesis records both succession and predecessor presence at the instant of creation. It is this snapshot membership that justifies the maximum inequality in the proof. A spatial walk assembled from edges created in another order has no such implication. Heights increase along recorded dependencies, following the ordering condition for Lamport's logical clocks <Cite id="A.108" label="(Lamport, 1978)" />. Scheduler birth ticks distinguish repeated creations and identify the parallel update index. These two coordinates together permit a precise account of causal ancestry without changing old outgoing heights whenever the spatial incidence pattern is modified.
 
 ---
 
@@ -4764,7 +5070,11 @@ Type-theoretic certification of the pointwise minimality and uniqueness claims e
 3.  **Scope Boundary:** Strict birth-tick precedence across direct dependencies and the source-maximum recurrence are supplied as explicit premises. Rescheduling protocols that alter snapshot membership lie outside this order-theoretic certificate.
 
 ```lean
-import QBD.Ch01.Defs
+module
+
+public import QBD.Ch01.Defs
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -4891,22 +5201,56 @@ A reversed dependency chain $\omega_{j+1}D^+\omega_j$ satisfies $h(\omega_{j+1})
 
 Q.E.D.
 
-### 1.4.9.1 Type-Theoretic Validation via Lean 4 Core {#1.4.9.1}
+### 1.4.9.1 Example: Spatial 3-Cycle with Acyclic Creation Ledger {#1.4.9.1}
 
-:::note[**Lean 4 Encoding of History Monotonicity via Order Assembly and Concrete Substrate Instantiation**]
+:::tip[**Spatial Cycle Coexistence via Strictly Increasing Creation Heights**]
 :::
 
-Type-theoretic certification of the causal order synthesis and concrete substrate ledger instantiation established in **Monotonicity of History** <Ref id="1.4.5" label="§1.4.5" /> proceeds via the following verification strategy:
+**I. Concrete Three-Vertex Setup**
 
-1.  **Model:** The assembly module imports the certified Chapter 1 timestamp-irreflexivity, transitive-monotonicity, and least-admissible-height modules and instantiates them directly on concrete causal-graph substrate ledgers.
-2.  **Certified Claims:** The module certifies strict monotonicity, irreflexivity, asymmetry, transitivity, well-foundedness of the transitive dependency relation, unique pointwise minimality of the source-maximum height, and the concrete instantiation of causal birth rules, source-maximum height, and history monotonicity on causal-graph substrate ledgers in **Monotonicity of History** <Ref id="1.4.9" label="§1.4.9" />.
-3.  **Scope Boundary:** Both abstract occurrence posets and concrete causal-graph substrate ledgers are certified. Spatial cycle dynamics under concurrent chord batches are formalized separately in Chapter 2.
+Fix the finite vertex set $V = \{A, B, C\}$ with an initial snapshot $G_0 = (V, E_0, H_0)$ at logical tick $t_L = 0$ containing a single active edge $E_0 = \{(A, B)\}$ with initial height $H_0(A, B) = 0$ and initial ledger record $\omega_0 = (A, B, b = 0, h = 0)$. Each subsequent edge insertion computes its height from the active incoming edges at its source vertex via $h_{\mathrm{new}}(u, v) = 1 + \max(\{H_t(x, u) : (x, u) \in E_t\} \cup \{0\})$ (**Creation Timestamp** <Ref id="1.4.4" label="§1.4.4" />).
+
+**II. Accretion of a Spatial 3-Cycle and Acyclic Dependency Order**
+
+Inserting $(B, C)$ at tick $t_L = 1$ inspects the sole incoming edge $(A, B)$ at $B$ (height $0$), producing $\omega_1 = (B, C, 1, 1)$ with direct dependence $\omega_0 \mathrel{D} \omega_1$. Inserting $(C, A)$ at tick $t_L = 2$ inspects the sole incoming edge $(B, C)$ at $C$ (height $1$), producing $\omega_2 = (C, A, 2, 2)$ with direct dependence $\omega_1 \mathrel{D} \omega_2$:
+
+| Tick $t_L$ | Inserted Edge | Incoming Source Set | Assigned Record $\omega = (u, v, b, h)$ | Active Edge Set $E_{t_L}$ |
+| :--- | :--- | :--- | :--- | :--- |
+| $0$ | $(A, B)$ (initial) | $\varnothing$ | $\omega_0 = (A, B, 0, 0)$ | $\{(A, B)\}$ |
+| $1$ | $(B, C)$ | $\{(A, B)\}$ ($h=0$) | $\omega_1 = (B, C, 1, 1)$ | $\{(A, B), (B, C)\}$ |
+| $2$ | $(C, A)$ | $\{(B, C)\}$ ($h=1$) | $\omega_2 = (C, A, 2, 2)$ | $\{(A, B), (B, C), (C, A)\}$ |
+
+At $t_L = 2$, the active spatial graph $E_2$ contains the closed directed 3-cycle $A \to B \to C \to A$, yet the occurrence order $D^+$ forms the strict linear chain $\omega_0 \prec \omega_1 \prec \omega_2$ with heights $0 < 1 < 2$ (**Monotonicity of History** <Ref id="1.4.5" label="§1.4.5" />).
+
+**III. Scheduler-Delay Invariance and Self-Loop Failure Contrast**
+
+Inserting an idle tick at $t_L = 2$ before creating $(C, A)$ at $t_L = 3$ shifts the birth tick to $\omega_2' = (C, A, 3, 2)$ while leaving the causal height fixed at $h = 2$ (**Least Admissible Causal Height** <Ref id="1.4.8" label="§1.4.8" />). By contrast, violating irreflexivity by proposing a self-loop $(A, A)$ when incoming maximum $m_0 = H_2(C, A) = 2$ demands a fixed point
+
+$$
+h = 1 + \max\{2, h\},
+$$
+
+which admits no finite solution in $\mathbb{N}_0$ and diverges linearly under re-evaluation as $h_j = 3 + j$ (**Irreflexivity of Timestamps** <Ref id="1.4.6" label="§1.4.6" />). This three-vertex trace illustrates order separation and self-loop failure on a minimal cycle; it does not determine which spatial triangles survive under dynamical selection rules.
+
+### 1.4.9.2 Type-Theoretic Validation via Lean 4 Core {#1.4.9.2}
+
+:::note[**Lean 4 Encoding of History Monotonicity via Order Assembly and Pointwise Least Height**]
+:::
+
+Type-theoretic certification of the causal order synthesis established in **Monotonicity of History** <Ref id="1.4.5" label="§1.4.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** The assembly module imports the certified Chapter 1 timestamp-irreflexivity, transitive-monotonicity, and least-admissible-height modules on abstract occurrence posets with causal birth rules and source-maximum heights.
+2.  **Certified Claims:** The module certifies strict monotonicity along dependency chains and transitive closures, irreflexivity, asymmetry, transitivity, well-foundedness of the transitive dependency relation, and unique pointwise minimality of the source-maximum height in **Monotonicity of History** <Ref id="1.4.9" label="§1.4.9" />.
+3.  **Scope Boundary:** Abstract occurrence posets satisfying causal birth rules and source-maximum height are certified here. Concrete instantiation on legal causal-graph substrate ledgers is certified in **Substrate Trajectory Realization** <Ref id="1.5.8" label="§1.5.8" />, and spatial cycle dynamics under concurrent chord batches are formalized separately in Chapter 2.
 
 ```lean
-import QBD.Ch01.L1_3_6_BackwardAccumulation
-import QBD.Ch01.L1_4_6_TimestampIrreflexivity
-import QBD.Ch01.L1_4_7_TransitiveCausalMonotonicity
-import QBD.Ch01.L1_4_8_LeastAdmissibleHeight
+module
+
+public import QBD.Ch01.L1_4_6_TimestampIrreflexivity
+public import QBD.Ch01.L1_4_7_TransitiveCausalMonotonicity
+public import QBD.Ch01.L1_4_8_LeastAdmissibleHeight
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -4947,107 +5291,14 @@ theorem monotonicity_of_history {birth : Ω → Nat} {D : Ω → Ω → Prop} {h
   · intro c candidate η
     exact Nat.le_antisymm (least.2 c candidate.1 η) (candidate.2 h admissible η)
 
-/-- The dependent was inserted before the observation, and the predecessor was active
-    and incoming to its source immediately before that insertion. -/
-def SubstrateDep {N : Nat} (traj : SubstrateTrajectory N) (observation : Nat)
-    (ω η : CreationOccurrence N) : Prop :=
-  ∃ t, t < observation ∧ η ∈ traj.toTemporalEditHistory.ledger.increments t ∧
-    ∃ e : CausalRelation (traj.state t),
-      e.val.2 = η.edge.1 ∧ (traj.state t).activeOccurrence e = ω
-
-/-- Occurrences retained at a given observation, including deleted occurrences. -/
-abbrev SubstrateTrajectory.LedgerAt {N : Nat} (traj : SubstrateTrajectory N) (observation : Nat) :=
-  {ω : CreationOccurrence N // ω ∈ (traj.state observation).ledger}
-
-theorem substrate_causal_birth_rules {N : Nat} (traj : SubstrateTrajectory N) (observation : Nat) :
-    CausalBirthRules (fun ω : traj.LedgerAt observation => ω.val.birth)
-      (fun ω η => SubstrateDep traj observation ω.val η.val) := by
-  have earlier (ω η : traj.LedgerAt observation)
-      (dependency : SubstrateDep traj observation ω.val η.val) : ω.val.birth < η.val.birth := by
-    obtain ⟨t, _, created, e, _, rflEq⟩ := dependency
-    have listed := (traj.state_valid t).2.2.1 e
-    have past := (traj.state_valid t).2.2.2.2.1 _ listed
-    rw [rflEq] at past
-    rw [(traj.increment_spec created).1]
-    exact Nat.lt_succ_of_le past
-  exact ⟨fun η zero ω dependency => Nat.not_lt_zero _ (zero ▸ earlier ω η dependency),
-    fun {_ _} dependency => earlier _ _ dependency⟩
-
-private theorem positive_birth_has_increment {N : Nat} (traj : SubstrateTrajectory N)
-    (fromZero : traj.initial.tick = 0) {ω : CreationOccurrence N} (positive : 0 < ω.birth)
-    {observation : Nat} (member : ω ∈ (traj.state observation).ledger) :
-    ∃ t, t < observation ∧ ω ∈ traj.toTemporalEditHistory.ledger.increments t := by
-  let ledger := traj.toTemporalEditHistory.ledger
-  change ω ∈ ledger.occurrences observation at member
-  induction observation with
-  | zero =>
-    have past : ω.birth ≤ traj.initial.tick := traj.initial_valid.2.2.2.2.1 _ member
-    rw [fromZero] at past
-    exact False.elim (Nat.not_lt_zero _ (Nat.lt_of_lt_of_le positive past))
-  | succ observation ih =>
-    rw [ledger.append_tick] at member
-    rcases List.mem_append.1 member with old | new
-    · obtain ⟨t, earlier, increment⟩ := ih old
-      exact ⟨t, Nat.lt_trans earlier (Nat.lt_succ_self _), increment⟩
-    · exact ⟨observation, Nat.lt_succ_self _, new⟩
-
-/-- A run initialized at tick zero assigns the shifted incoming maximum to each later birth. -/
-theorem substrate_source_maximum_height {N : Nat} (traj : SubstrateTrajectory N)
-    (fromZero : traj.initial.tick = 0) (observation : Nat) :
-    SourceMaximumHeight (fun ω : traj.LedgerAt observation => ω.val.birth)
-      (fun ω η => SubstrateDep traj observation ω.val η.val) (fun ω => ω.val.height) := by
-  constructor
-  · intro η zero
-    exact (traj.state_valid observation).2.2.2.2.2 _ η.property zero
-  · intro η positive
-    obtain ⟨t, beforeObservation, created⟩ := positive_birth_has_increment traj fromZero positive η.property
-    let ledger := traj.toTemporalEditHistory.ledger
-    let snapshot := (traj.state t).snapshot
-    have maximumSpec := snapshot.incomingMaximum_spec η.val.edge.1
-    apply (source_max_shifted_iff _ _ _).1
-    refine ⟨snapshot.incomingMaximum η.val.edge.1, ⟨?_, ?_⟩, (traj.increment_spec created).2⟩
-    · intro ω dependency
-      obtain ⟨s, _, alsoCreated, e, incoming, active⟩ := dependency
-      have same : s = t := by
-        rcases Nat.lt_trichotomy s t with earlier | equal | later
-        · exact False.elim (ledger_increments_disjoint ledger earlier alsoCreated created)
-        · exact equal
-        · exact False.elim (ledger_increments_disjoint ledger later created alsoCreated)
-      subst s
-      change ω.val.height ≤ snapshot.incomingMaximum η.val.edge.1
-      rw [← active]
-      obtain ⟨⟨u, v⟩, present⟩ := e
-      change v = η.val.edge.1 at incoming
-      change snapshot.H (u, v) ≤ snapshot.incomingMaximum η.val.edge.1
-      rw [incoming] at present ⊢
-      exact maximumSpec.1 u present
-    · rcases maximumSpec.2 with zero | ⟨u, present, attained⟩
-      · exact Or.inl zero
-      · let e : CausalRelation (traj.state t) := ⟨(u, η.val.edge.1), present⟩
-        have listed := (traj.state_valid t).2.2.1 e
-        let ω : traj.LedgerAt observation :=
-          ⟨(traj.state t).activeOccurrence e,
-            ledger_monotone ledger (Nat.le_of_lt beforeObservation) listed⟩
-        exact Or.inr ⟨ω, ⟨t, beforeObservation, created, e, rfl, rfl⟩, attained⟩
-
-theorem substrate_history_monotonicity {N : Nat} (traj : SubstrateTrajectory N)
-    (fromZero : traj.initial.tick = 0) (observation : Nat) :
-    HistoryMonotonicity (fun ω : traj.LedgerAt observation => ω.val.birth)
-      (fun ω η => SubstrateDep traj observation ω.val η.val) (fun ω => ω.val.height) :=
-  monotonicity_of_history (substrate_causal_birth_rules traj observation)
-    (substrate_source_maximum_height traj fromZero observation)
-
 end QBD.Ch01
 
 #print axioms QBD.Ch01.monotonicity_of_history
-#print axioms QBD.Ch01.substrate_causal_birth_rules
-#print axioms QBD.Ch01.substrate_source_maximum_height
-#print axioms QBD.Ch01.substrate_history_monotonicity
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs assemble the strict partial-order and least-height certificates and instantiate causal birth rules, source-maximum height, and history monotonicity directly on concrete causal-graph substrate ledgers. Concurrent spatial chord admission is verified separately in Chapter 2. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical synthesis of **Monotonicity of History** <Ref id="1.4.9" label="§1.4.9" />.
+The machine-checked proofs assemble the strict partial-order, well-foundedness, and unique pointwise least-height certificates for occurrence posets satisfying causal birth rules and source-maximum height. Concrete instantiation on legal causal-graph substrate ledgers is certified in **Substrate Trajectory Realization** <Ref id="1.5.8" label="§1.5.8" />, and concurrent spatial chord admission is verified separately in Chapter 2. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical synthesis of **Monotonicity of History** <Ref id="1.4.9" label="§1.4.9" />.
 
 ---
 
@@ -5068,7 +5319,7 @@ With vertices, directed links, and timestamp monotonicity formalized, the substr
 
 Operations on the graph cannot be arbitrary because they must be rigidly constrained by physical necessity. If the substrate were allowed to mutate without restriction, a universe with infinite degrees of freedom would result. This would lack the continuity required for the emergence of persistent physical laws. The absolute minimum set of operations capable of transforming one state into another while preserving the discrete integrity of the events themselves must therefore be identified. Nodes cannot simply appear or disappear at random. The transformation must be continuous and conservative to maintain the coherence of physical objects over time.
 
-The fundamental symmetry between the act of forging a connection and the act of severing it is explored. A balance is sought that permits the universe to breathe by expanding and contracting its relational web without requiring an external architect to direct every change. A mechanism must be found that allows complexity to arise from simplicity. Only local operations that do not require knowledge of the global state must be used. This constraint ensures that physics remains local and causal. It prevents "spooky action at a distance" from being baked into the fundamental rules. The mechanism must be blind to the whole, acting only on the immediate neighborhood.
+The fundamental symmetry between the act of forging a connection and the act of severing it is explored. A balance is sought that lets the relational web expand and contract locally without requiring an external architect to direct every change. A mechanism must be found that allows complexity to arise from simplicity. Only local operations that do not require knowledge of the global state must be used. This constraint ensures that physics remains local and causal. It prevents "spooky action at a distance" from being baked into the fundamental rules. The mechanism must be blind to the whole, acting only on the immediate neighborhood.
 
 Admissible transformations are restricted to a Task Space containing only those moves that are kinematically possible. A vast repertoire of complex actions is unnecessary because a minimal set of primitive operations suffices to describe all possible evolutions. The additive process, which increases the relational density, is distinguished from the subtractive process, which prunes it. These operations stand as inverses to one another. This ensures that the fundamental dynamics remain reversible in principle, even if the statistical behavior of the system eventually renders them irreversible in practice.
 
@@ -5096,11 +5347,11 @@ abbrev ElementaryTaskSpace {N : Nat} (G : CausalGraphSubstrate N) :=
 :::info[**Separation of Kinematic Feasibility from Dynamical Weighting**]
 :::
 
-A defining virtue of this task-theoretic formulation resides in its kinematic purity: membership in $\mathfrak{T}$ invokes no oracle of probability, no calculus of free energy, nor any measure of dynamical preferability. The space enumerates merely the structural feasibility of flux, remaining agnostic to enactment frequency or energetic toll <Cite id="A.38" label="(Deutsch & Marletto, 2015)" />. An addition $\mathfrak{T}_{add}(u,v)$ checks both orientations against the input snapshot, while a deletion checks that the edge to be removed is present. In a sequence of tasks, each edit checks these conditions against its own input. A change in free energy $\Delta F$ concerns the thermodynamic selection of an edit from this space.
+A defining virtue of this task-theoretic formulation resides in its kinematic purity: membership in $\mathfrak{T}$ invokes no oracle of probability, no calculus of free energy, nor any measure of dynamical preferability. The space enumerates merely the structural feasibility of flux, remaining agnostic to enactment frequency or energetic toll <Cite id="A.50" label="(Deutsch & Marletto, 2015)" />. An addition $\mathfrak{T}_{add}(u,v)$ checks both orientations against the input snapshot, while a deletion checks that the edge to be removed is present. In a sequence of tasks, each edit checks these conditions against its own input. A change in free energy $\Delta F$ concerns the thermodynamic selection of an edit from this space.
  
-Within this space, transformations exclude infinite structural jumps, retroactive alteration of historical birth ticks, and the self-loops ruled out by the **Causal Graph Substrate** <Ref id="1.4.1" label="§1.4.1" />. Every elementary transition holds the finite vertex set fixed ($V' = V$). Each creation assigns a height strictly above those of its incoming predecessors and retains their records, preserving **Monotonicity of History** <Ref id="1.4.5" label="§1.4.5" />. Independent of probabilistic weighting or energetic viability, $\mathfrak{T}$ enumerates exhaustively "what can be built" from discrete relations, serving as the kinematic substrate upon which dynamical laws impose selection <Cite id="A.105" label="(Palmigiano & Sadrzadeh, 2023)" />.
+Within this space, transformations exclude infinite structural jumps, retroactive alteration of historical birth ticks, and the self-loops ruled out by the **Causal Graph Substrate** <Ref id="1.4.1" label="§1.4.1" />. Every elementary transition holds the finite vertex set fixed ($V' = V$). Each creation assigns a height strictly above those of its incoming predecessors and retains their records, preserving **Monotonicity of History** <Ref id="1.4.5" label="§1.4.5" />. Independent of probabilistic weighting or energetic viability, $\mathfrak{T}$ enumerates exhaustively "what can be built" from discrete relations, paralleling process-theoretic and structural approaches to logic and quantum systems in which admissible transformations are typed prior to dynamical selection <Cite id="A.141" label="(Palmigiano & Sadrzadeh, 2023)" />.
  
-This stratification upholds **Coherentist Justification**. Ontology affords the task space, while the axioms govern which edits receive physical admission. The dynamics select among admitted edits. The vacuum's relationality thus emerges as the agent of becoming: persistent yet enabling the full cycle of construction that begets the universe from nullity. This independence ensures modularity: alterations to dynamical parameters (e.g., temperature scaling) perturb selection without reshaping kinematic possibility, facilitating isolation of ontology from mechanism and permitting the theory's scalability across regimes.
+This stratification upholds **Coherentist Justification**. Ontology affords the task space, while the axioms govern which edits receive physical admission. The dynamics select among admitted edits. The vacuum's relationality thus emerges as the agent of becoming: persistent yet enabling the full cycle of construction that begets the universe from nullity. This independence ensures modularity: alterations to dynamical parameters (e.g., temperature scaling) perturb selection without reshaping kinematic possibility, facilitating isolation of ontology from mechanism and permitting the theory's scalability across regimes. In particular, restricting $\mathfrak{T}$ to single-edge primitive edits isolates the atomic kinematic repertoire (a single-edit specialization of the multi-trial counting envelope in **Finite Information Substrate** <Ref id="1.3.5" label="§1.3.5" />); concurrent multi-edge chord batches require the reciprocity-filtering axioms introduced in Chapter 2 to exclude colliding 2-cycles.
 
 ---
 
@@ -5208,8 +5459,12 @@ The proof proceeds by construction, decomposing any valid transformation in the 
 │   ├── 1.5.6.2 Validation: Lean 4 Core
 │   └── 1.5.6.3 Commentary: Constructor Reversibility
 │
-└── 1.5.7 Proof: Vacuum Repertoire
-    └── 1.5.7.1 Validation: Lean 4 Core
+├── 1.5.7 Proof: Vacuum Repertoire
+│   ├── 1.5.7.1 Example: Recorded Rollback and Unrecorded Height Drift
+│   ├── 1.5.7.2 Validation: Lean 4 Core
+│   └── 1.5.7.3 Validation: Lean 4 Core
+│
+└── 1.5.8 Corollary: Substrate Trajectory Realization
 ```
 
 ### 1.5.4.2 Diagram: Task Repertoire {#1.5.4.2}
@@ -5336,7 +5591,11 @@ Type-theoretic certification of the incidence dynamics and dynamic-carrier prese
 3.  **Scope Boundary:** Carrier preservation holds across legal elementary addition and deletion traces without standalone vertex creation. Dynamical transition weights remain outside this kinematic Core certificate.
 
 ```lean
-import QBD.Ch01.Defs
+module
+
+public import QBD.Ch01.Defs
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -5660,7 +5919,7 @@ By subordinating the existence of vertices strictly to the incidence of directed
 
 This relational subordination guarantees that empty space cannot exist as an autonomous substance. A vertex deprived of all incident edges ceases to participate in the active state graph, carrying zero structural weight in the task space. Consequently, spatial volume and physical entity identity are constructed from the bottom up out of network topology, preventing non-relational substantivalism from polluting the substrate.
 
-The result distinguishes the fixed ambient vertex set of this primitive repertoire from the vertices currently supported by at least one edge. Activation and isolation alter incidence status within that ambient set. Neither operation creates a new vertex label or proves an extension of the ambient set to arbitrary graph sizes. A variable-vertex model therefore needs a separately specified state-space construction; it cannot be inferred solely from an endpoint becoming active.
+The result distinguishes the fixed ambient vertex set of this primitive repertoire from the vertices currently supported by at least one edge. Activation and isolation alter incidence status within that ambient set. Neither operation creates a new vertex label or proves an extension of the ambient set to arbitrary graph sizes. A variable-vertex model therefore needs a separately specified state-space construction; it cannot be inferred solely from an endpoint becoming active. Holding the ambient carrier fixed at size $N$ is likewise required by **Finite State Recurrence** <Ref id="1.3.7" label="§1.3.7" /> and the countable snapshot space of the two-sided Markov analysis, while active-vertex growth inside $V$ corresponds to the constant-ambient ($b = 0$) specialization of the finite information substrate.
 
 ---
 
@@ -5669,7 +5928,7 @@ The result distinguishes the fixed ambient vertex set of this primitive repertoi
 :::info[**Reversibility of Primitives via Partial Inverses on Active Adjacency and Heights**]
 :::
 
-Let a snapshot have adjacency $E(x)\in\{0,1\}$ and height $H(x)\in\mathbb N$ at every directed pair $x$, with height zero when absent. Both fields are restored by adding an absent pair and then deleting it, or by deleting an active pair and then restoring it at its saved height.
+Let a snapshot have adjacency $E(x)\in\{0,1\}$ and height $H(x)\in\mathbb N_0$ at every directed pair $x$, with height zero when absent. Both fields are restored by adding an absent pair and then deleting it, or by deleting an active pair and then restoring it at its saved height.
 
 ### 1.5.6.1 Proof: Reversibility of Primitives {#1.5.6.1}
 
@@ -5735,7 +5994,11 @@ Type-theoretic certification of the active-field rollback identities and substra
 3.  **Scope Boundary:** Active-field restoration requires saved rollback heights, whereas unrecorded re-insertion alters heights and full substrate add-then-delete strictly grows the ledger. Dynamical transition probabilities remain outside this kinematic Core check.
 
 ```lean
-import QBD.Ch01.Defs
+module
+
+public import QBD.Ch01.Defs
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -5926,9 +6189,44 @@ $$
 (R_1\circ\cdots\circ R_{m-1})(G_{m-1})=\cdots=G_0 .
 $$
 
+**IV. Concrete Substrate Trajectory Realization**
+
+By induction along any trajectory of idle steps and legal elementary tasks starting from a valid $N$-vertex substrate, every snapshot preserves validity, each addition increments the active edge count by one with one fresh ledger record, and each deletion decrements the active edge count by one with unchanged ledger. The trajectory therefore lifts directly to an asymmetric edit history satisfying **Temporal Finitude** <Ref id="1.3.4" label="§1.3.4" />, and whenever initialized at tick $0$ every observation ledger satisfies **Monotonicity of History** <Ref id="1.4.5" label="§1.4.5" />.
+
 Q.E.D.
 
-### 1.5.7.1 Type-Theoretic Validation via Lean 4 Core {#1.5.7.1}
+### 1.5.7.1 Example: Recorded Rollback and Unrecorded Height Drift {#1.5.7.1}
+
+:::tip[**Active-Field Reversibility vs. Historical Irreversibility via Three-Vertex Runs**]
+:::
+
+**I. Fixed-Carrier Setup and Relational Vertex Activation**
+
+Fix the static ambient vertex set $V = \{0, 1, 2\}$ with initial valid substrate $G_0$ at $t_L = 0$ holding active edge $E_0 = \{(0, 1)\}$ at height $H_0(0, 1) = 0$ and ledger $\mathcal{E}_0 = [\omega_0]$ where $\omega_0 = (0, 1, 0, 0)$. Vertex $2$ has incidence degree $0$, so the active vertex set is $V_{act}(G_0) = \{0, 1\} \subsetneq V$ (**Relational Vertex Emergence** <Ref id="1.5.5" label="§1.5.5" />).
+
+**II. Recorded Rollback and Strict Ledger Growth**
+
+Apply $\mathfrak{T}_{add}(1, 2)$ at $t_L = 0 \to 1$, computing $h_{\mathrm{new}}(1, 2) = 1 + H_0(0, 1) = 1$ and appending $\omega_1 = (1, 2, 1, 1)$ to $\mathcal{E}_1$, which activates vertex $2$ ($V_{act}(G_1) = \{0, 1, 2\}$) without mutating $V$. Then apply $\mathfrak{T}_{del}(1, 2)$ at $t_L = 1 \to 2$, removing $(1, 2)$ from active $E_2$ while retaining $\omega_1$ in $\mathcal{E}_2$:
+
+| Tick $t_L$ | Task Applied | Active Edges $E_{t_L}$ | Active Vertices $V_{act}$ | Ledger Size $\|\mathcal{E}_{t_L}\|$ |
+| :--- | :--- | :--- | :--- | :--- |
+| $0$ | Initial state | $\{(0, 1)\}$ ($h=0$) | $\{0, 1\}$ | $1$ |
+| $1$ | $\mathfrak{T}_{add}(1, 2)$ | $\{(0, 1), (1, 2)\}$ ($h=0, 1$) | $\{0, 1, 2\}$ | $2$ |
+| $2$ | $\mathfrak{T}_{del}(1, 2)$ | $\{(0, 1)\}$ ($h=0$) | $\{0, 1\}$ | $2$ |
+
+Folding the recorded undo log restores the active snapshot $(E_0, H_0)$ identically, yet the full substrate never returns to $G_0$ because $|\mathcal{E}_2| = 2 > 1 = |\mathcal{E}_0|$ and $t_L = 2 \ne 0$ (**Reversibility of Primitives** <Ref id="1.5.6" label="§1.5.6" />).
+
+**III. Unrecorded Delete-Then-Add Height Drift Contrast**
+
+Consider the same carrier $V = \{0, 1, 2\}$ after inserting $(0, 1)$ (height $1$), inserting $(1, 2)$ (height $2$), and deleting $(0, 1)$, matching the Lean witness `deletionWitness` where $(1, 2)$ remains active at height $2$ with no incoming edges to vertex $1$. Deleting $(1, 2)$ without saving its prior height and immediately re-adding $(1, 2)$ evaluates the source-maximum rule as
+
+$$
+h_{\mathrm{new}}(1, 2) = 1 + \max(\varnothing \cup \{0\}) = 1 \ne 2.
+$$
+
+Omitting the recorded height therefore alters the active height field upon re-insertion, demonstrating why exact active-snapshot rollback requires saved height metadata (**Vacuum Repertoire** <Ref id="1.5.4" label="§1.5.4" />). This three-vertex sequence verifies kinematic legality and rollback boundaries only; it assigns no dynamical transition weights.
+
+### 1.5.7.2 Type-Theoretic Validation via Lean 4 Core {#1.5.7.2}
 
 :::note[**Lean 4 Encoding of Vacuum Repertoire via Typed Task Runs and Recorded Rollback**]
 :::
@@ -5940,8 +6238,12 @@ Type-theoretic certification of the finite composition, ledger monotonicity, and
 3.  **Scope Boundary:** Initial substrate validity and per-step legality are supplied as discrete structural hypotheses on a fixed ambient vertex set. Thermodynamic selection weights and variable-vertex extensions remain outside this kinematic Core certificate.
 
 ```lean
-import QBD.Ch01.L1_5_5_RelationalVertexEmergence
-import QBD.Ch01.L1_5_6_ReversibilityOfPrimitives
+module
+
+public import QBD.Ch01.L1_5_5_RelationalVertexEmergence
+public import QBD.Ch01.L1_5_6_ReversibilityOfPrimitives
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -6072,6 +6374,371 @@ end QBD.Ch01
 
 The machine-checked proofs establish that every finite sequence of legal elementary edge additions and deletions preserves substrate validity, ambient vertex invariance, incidence-defined vertex activation, and causal adjacency at every step while extending the creation ledger append-only and admitting exact active-snapshot restoration via its recorded rollback log. Dynamical selection rules and variable-vertex constructions remain outside this kinematic assembly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the assembled claims of **Vacuum Repertoire** <Ref id="1.5.7" label="§1.5.7" />.
 
+### 1.5.7.3 Type-Theoretic Validation via Lean 4 Core {#1.5.7.3}
+
+:::note[**Lean 4 Encoding of Substrate Trajectory Realization via Forward-Only Capstone Assembly**]
+:::
+
+Type-theoretic certification of the concrete substrate trajectory realization following from **Vacuum Repertoire** <Ref id="1.5.4" label="§1.5.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** The capstone module imports the certified modules for temporal finitude, history monotonicity, and vacuum repertoire, defining legal `SubstrateTrajectory` runs with optional idle steps and lifting them into `TemporalEditHistory`.
+2.  **Certified Claims:** The module certifies per-step validity (`SubstrateTrajectory.state_valid`), exact unit edge-count updates under adjacency addition and deletion, the concrete observation-ledger active-tick bound (`substrate_observation_active_tick_bound`), the joint concrete finitude bundle (`temporal_finitude_complete`), and concrete ledger causal birth rules, source-maximum height, and history monotonicity (`substrate_history_monotonicity`) in **Vacuum Repertoire** <Ref id="1.5.7" label="§1.5.7" />.
+3.  **Scope Boundary:** The capstone certifies all concrete Chapter 1 structural invariants on fixed-vertex causal-graph substrates under arbitrary legal task policies. Dynamical selection rules and probabilistic transition weights are introduced in Chapter 2 and Chapter 3.
+
+```lean
+module
+
+public import QBD.Ch01.T1_3_4_TemporalFinitude
+public import QBD.Ch01.T1_4_5_HistoryMonotonicity
+public import QBD.Ch01.T1_5_4_VacuumRepertoire
+
+@[expose] public section
+
+namespace QBD.Ch01
+
+/-- Read a Boolean adjacency at its off-diagonal coordinates. -/
+def offDiagonalAdjacency {N : Nat} (G : FinDiGraph N) : LoopFreeAdjacency N :=
+  fun e => G (e.source, e.target)
+
+private theorem edgeCount_update {N : Nat} (G : FinDiGraph N) (u v : Fin N)
+    (different : u ≠ v) (value : Bool) :
+    edgeCount (offDiagonalAdjacency (updateAt G (u, v) value)) + (G (u, v)).toNat =
+      edgeCount (offDiagonalAdjacency G) + value.toNat := by
+  let coords := List.ofFn (fun i : Fin (N * (N - 1)) => offDiagonalAt i)
+  let edited : OffDiagonal N := ⟨u, v, different.symm⟩
+  have distinct : coords.Nodup := by
+    apply List.nodup_iff_eq_of_getElem_eq.2
+    intro i j hi hj eq
+    simp only [coords, List.getElem_ofFn] at eq
+    have indices := congrArg offDiagonalIndex eq
+    rw [offDiagonal_index_at, offDiagonal_index_at] at indices
+    exact congrArg Fin.val indices
+  have member : edited ∈ coords :=
+    List.mem_ofFn.2 ⟨offDiagonalIndex edited, offDiagonal_at_index edited⟩
+  obtain ⟨before, after, split, _⟩ := List.eq_append_cons_of_mem member
+  rw [split, List.nodup_append] at distinct
+  have unchanged (x : OffDiagonal N) (other : x ≠ edited) :
+      offDiagonalAdjacency (updateAt G (u, v) value) x = offDiagonalAdjacency G x := by
+    have differentPair : (x.source, x.target) ≠ (u, v) := by
+      intro same
+      apply other
+      cases x
+      simp only [Prod.mk.injEq] at same
+      obtain ⟨rfl, rfl⟩ := same
+      rfl
+    simp [offDiagonalAdjacency, updateAt, differentPair]
+  have beforeCount : before.countP (offDiagonalAdjacency (updateAt G (u, v) value)) =
+      before.countP (offDiagonalAdjacency G) :=
+    List.countP_congr fun x hx => by
+      rw [unchanged x (fun eq => distinct.2.2 x hx edited (by simp) eq)]
+  have afterCount : after.countP (offDiagonalAdjacency (updateAt G (u, v) value)) =
+      after.countP (offDiagonalAdjacency G) :=
+    List.countP_congr fun x hx => by
+      rw [unchanged x (fun eq => (List.nodup_cons.1 distinct.2.1).1 (eq ▸ hx))]
+  have indicator (b : Bool) : (if b then (1 : Nat) else 0) = b.toNat := by
+    cases b <;> rfl
+  have countCons (p : OffDiagonal N → Bool) :
+      (edited :: after).countP p = after.countP p + (p edited).toNat := by
+    rw [List.countP_cons, indicator]
+  have newValue : offDiagonalAdjacency (updateAt G (u, v) value) edited = value := by
+    simp [offDiagonalAdjacency, edited, updateAt]
+  change (coords.filter _).length + _ = (coords.filter _).length + _
+  rw [← List.countP_eq_length_filter, ← List.countP_eq_length_filter, split,
+    List.countP_append, List.countP_append, countCons, countCons, beforeCount, afterCount, newValue]
+  change before.countP (offDiagonalAdjacency G) +
+      (after.countP (offDiagonalAdjacency G) + value.toNat) + (G (u, v)).toNat =
+    before.countP (offDiagonalAdjacency G) +
+      (after.countP (offDiagonalAdjacency G) + (G (u, v)).toNat) + value.toNat
+  omega
+
+theorem edgeCount_addAdjacency {N : Nat} (G : FinDiGraph N) (u v : Fin N)
+    (different : u ≠ v) (absent : G (u, v) = false) :
+    edgeCount (offDiagonalAdjacency (addAdjacency u v G)) =
+      edgeCount (offDiagonalAdjacency G) + 1 := by
+  simpa [addAdjacency, absent] using edgeCount_update G u v different true
+
+theorem edgeCount_delAdjacency {N : Nat} (G : FinDiGraph N) (u v : Fin N)
+    (different : u ≠ v) (present : G (u, v) = true) :
+    edgeCount (offDiagonalAdjacency (delAdjacency u v G)) + 1 =
+      edgeCount (offDiagonalAdjacency G) := by
+  simpa [delAdjacency, present] using edgeCount_update G u v different false
+
+/-- An initial valid substrate and a policy choosing a legal edit or an idle observation. -/
+structure SubstrateTrajectory (N : Nat) where
+  initial : CausalGraphSubstrate N
+  initial_valid : initial.Valid
+  choose : (t : LogicalTime) → (G : CausalGraphSubstrate N) → Option (ElementaryTaskSpace G)
+
+/-- An idle tick advances the global logical clock while leaving snapshot and ledger unchanged. -/
+def idleStep {N : Nat} (G : CausalGraphSubstrate N) : CausalGraphSubstrate N :=
+  { G with tick := G.tick + 1 }
+
+theorem idleStep_valid {N : Nat} {G : CausalGraphSubstrate N} (valid : G.Valid) :
+    (idleStep G).Valid := by
+  obtain ⟨causal, normalized, active, unique, past, initial⟩ := valid
+  exact ⟨causal, normalized, active, unique,
+    fun ω member => Nat.le_trans (past ω member) (Nat.le_succ _), initial⟩
+
+def applyOptionalEdit {N : Nat} {G : CausalGraphSubstrate N}
+    (task : Option (ElementaryTaskSpace G)) : CausalGraphSubstrate N :=
+  match task with
+  | none => idleStep G
+  | some edit => edit.apply
+
+/-- The observation index advances on idle steps as well as edits. -/
+def SubstrateTrajectory.state {N : Nat} (traj : SubstrateTrajectory N) :
+    LogicalTime → CausalGraphSubstrate N
+  | 0 => traj.initial
+  | t + 1 => applyOptionalEdit (traj.choose t (traj.state t))
+
+/-- Every trajectory step, whether an edit or an idle hold, advances `tick` by one. -/
+theorem SubstrateTrajectory.state_tick {N : Nat} (traj : SubstrateTrajectory N) (t : Nat) :
+    (traj.state t).tick = traj.initial.tick + t := by
+  induction t with
+  | zero => simp [SubstrateTrajectory.state]
+  | succ t ih =>
+    change (applyOptionalEdit (traj.choose t (traj.state t))).tick = _
+    cases traj.choose t (traj.state t) with
+    | none => simp [applyOptionalEdit, idleStep, ih, Nat.add_assoc]
+    | some task =>
+      rcases task with ⟨⟨u, v⟩ | ⟨u, v⟩, _⟩ <;>
+        simp [applyOptionalEdit, ElementaryTaskSpace.apply, edgeAdditionTask, edgeDeletionTask,
+          ih, Nat.add_assoc]
+
+theorem SubstrateTrajectory.state_valid {N : Nat} (traj : SubstrateTrajectory N) (t : Nat) :
+    (traj.state t).Valid := by
+  induction t with
+  | zero => exact traj.initial_valid
+  | succ t ih =>
+    change (applyOptionalEdit (traj.choose t (traj.state t))).Valid
+    cases traj.choose t (traj.state t) with
+    | none => exact idleStep_valid ih
+    | some task => exact task.apply_valid ih
+
+def editRecords {N : Nat} {G : CausalGraphSubstrate N} :
+    Option (ElementaryTaskSpace G) → List (CreationOccurrence N)
+  | some ⟨.add u v, _⟩ => [⟨(u, v), G.tick + 1, newCreationHeight G.snapshot u⟩]
+  | _ => []
+
+def editInsertions {N : Nat} {G : CausalGraphSubstrate N} :
+    Option (ElementaryTaskSpace G) → Nat
+  | some ⟨.add _ _, _⟩ => 1
+  | _ => 0
+
+def editDeletions {N : Nat} {G : CausalGraphSubstrate N} :
+    Option (ElementaryTaskSpace G) → Nat
+  | some ⟨.del _ _, _⟩ => 1
+  | _ => 0
+
+theorem nodup_of_key_nodup {α β : Type} (key : α → β) {xs : List α}
+    (unique : (xs.map key).Nodup) : xs.Nodup := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    obtain ⟨fresh, rest⟩ := List.nodup_cons.1 unique
+    exact List.nodup_cons.2 ⟨fun member => fresh (List.mem_map_of_mem member), ih rest⟩
+
+/-- Extract the active adjacency, edit counts and retained records from the legal run. -/
+def SubstrateTrajectory.toTemporalEditHistory {N : Nat} (traj : SubstrateTrajectory N) :
+    TemporalEditHistory (CreationOccurrence N) N where
+  ledger :=
+    { occurrences := fun t => (traj.state t).ledger
+      increments := fun t => editRecords (traj.choose t (traj.state t))
+      nodup := fun t => nodup_of_key_nodup _ (traj.state_valid t).2.2.2.1
+      append_tick := by
+        intro t
+        change (applyOptionalEdit (traj.choose t (traj.state t))).ledger = _
+        cases traj.choose t (traj.state t) with
+        | none => simp [applyOptionalEdit, idleStep, editRecords]
+        | some task =>
+          rcases task with ⟨⟨u, v⟩ | ⟨u, v⟩, legal⟩
+          · rfl
+          · simp [applyOptionalEdit, ElementaryTaskSpace.apply, edgeDeletionTask, editRecords] }
+  adjacency := fun t => offDiagonalAdjacency (traj.state t).snapshot.E
+  asymmetric := fun t e => (traj.state_valid t).1.2 e.source e.target
+  insertions := fun t => editInsertions (traj.choose t (traj.state t))
+  deletions := fun t => editDeletions (traj.choose t (traj.state t))
+  records_per_insertion := by
+    intro t
+    change editInsertions (traj.choose t (traj.state t)) =
+      (editRecords (traj.choose t (traj.state t))).length
+    cases traj.choose t (traj.state t) with
+    | none => rfl
+    | some task =>
+      rcases task with ⟨⟨u, v⟩ | ⟨u, v⟩, legal⟩ <;> rfl
+  balance := by
+    intro t
+    change edgeCount (offDiagonalAdjacency
+      (applyOptionalEdit (traj.choose t (traj.state t))).snapshot.E) + _ = _
+    cases traj.choose t (traj.state t) with
+    | none => rfl
+    | some task =>
+      rcases task with ⟨⟨u, v⟩ | ⟨u, v⟩, legal⟩
+      · exact edgeCount_addAdjacency _ u v legal.1 legal.2.1
+      · exact edgeCount_delAdjacency _ u v legal.1 legal.2
+
+/-- Every increment is the record of an actual insertion at this observation. -/
+theorem SubstrateTrajectory.increment_spec {N : Nat} (traj : SubstrateTrajectory N)
+    {t : Nat} {ω : CreationOccurrence N}
+    (member : ω ∈ traj.toTemporalEditHistory.ledger.increments t) :
+    ω.birth = (traj.state t).tick + 1 ∧
+      ω.height = newCreationHeight (traj.state t).snapshot ω.edge.1 := by
+  change ω ∈ editRecords (traj.choose t (traj.state t)) at member
+  cases chosen : traj.choose t (traj.state t) with
+  | none => simp [chosen, editRecords] at member
+  | some task =>
+    rcases task with ⟨⟨u, v⟩ | ⟨u, v⟩, legal⟩
+    · obtain rfl := List.mem_singleton.1 (by simpa [chosen, editRecords] using member)
+      exact ⟨rfl, rfl⟩
+    · simp [chosen, editRecords] at member
+
+theorem substrate_observation_active_tick_bound {N : Nat} (traj : SubstrateTrajectory N)
+    {a b B : Nat} (ordered : a ≤ b) (observationSize : (traj.state b).ledger.length = B) :
+    activeTickCount traj.toTemporalEditHistory a b ≤ N * (N - 1) / 2 + 2 * B :=
+  observation_active_tick_bound traj.toTemporalEditHistory ordered observationSize
+
+/-- Capacity, recurrence and duration bounds for a concrete legal substrate trajectory. -/
+structure TemporalFinitudeComplete {N : Nat} (traj : SubstrateTrajectory N) (M : Nat) : Prop where
+  substrate_capacity : ∀ Δ a b T : Nat,
+    (∀ t, t < T → ∀ w, d_in (traj.state t).snapshot.E w ≤ Δ ∧
+      d_out (traj.state t).snapshot.E w ≤ Δ) →
+    (∀ t, t < T → N ≤ a + b * t) →
+    tickSum (fun t => candidateChordCount (traj.state t).snapshot.E +
+      2 * directedTriangleCount (traj.state t).snapshot.E) T ≤
+      3 * Δ ^ 2 * (a * T + b * T * (T - 1) / 2)
+  active_ticks : ∀ {a b B : Nat}, a ≤ b → (traj.state b).ledger.length = B →
+    activeTickCount traj.toTemporalEditHistory a b ≤ N * (N - 1) / 2 + 2 * B
+  recurrence : ∀ observe : Fin (3 ^ (N * (N - 1) / 2) + 1) → Nat,
+    ∃ i j, i < j ∧ traj.toTemporalEditHistory.adjacency (observe i) =
+      traj.toTemporalEditHistory.adjacency (observe j)
+  supertask : ∀ {A B τ : Nat}, A ≤ B → 0 < τ →
+    OrderedStepIntervals A B τ ((B - A) / τ + 1) → False
+  histories : TemporalFinitude M
+
+theorem temporal_finitude_complete {N : Nat} (traj : SubstrateTrajectory N) (M : Nat) :
+    TemporalFinitudeComplete traj M where
+  substrate_capacity := graph_trial_exponent_horizon_bound (fun _ => N)
+    (fun t => (traj.state t).snapshot.E)
+  active_ticks := substrate_observation_active_tick_bound traj
+  recurrence := fun observe => finite_state_recurrence N
+    (fun k => traj.toTemporalEditHistory.adjacency (observe k))
+    (fun k => traj.toTemporalEditHistory.asymmetric (observe k))
+  supertask := supertask_impossibility
+  histories := temporal_finitude M
+
+/-- The dependent was inserted before the observation, and the predecessor was active
+    and incoming to its source immediately before that insertion. -/
+def SubstrateDep {N : Nat} (traj : SubstrateTrajectory N) (observation : Nat)
+    (ω η : CreationOccurrence N) : Prop :=
+  ∃ t, t < observation ∧ η ∈ traj.toTemporalEditHistory.ledger.increments t ∧
+    ∃ e : CausalRelation (traj.state t),
+      e.val.2 = η.edge.1 ∧ (traj.state t).activeOccurrence e = ω
+
+/-- Occurrences retained at a given observation, including deleted occurrences. -/
+abbrev SubstrateTrajectory.LedgerAt {N : Nat} (traj : SubstrateTrajectory N) (observation : Nat) :=
+  {ω : CreationOccurrence N // ω ∈ (traj.state observation).ledger}
+
+theorem substrate_causal_birth_rules {N : Nat} (traj : SubstrateTrajectory N) (observation : Nat) :
+    CausalBirthRules (fun ω : traj.LedgerAt observation => ω.val.birth)
+      (fun ω η => SubstrateDep traj observation ω.val η.val) := by
+  have earlier (ω η : traj.LedgerAt observation)
+      (dependency : SubstrateDep traj observation ω.val η.val) : ω.val.birth < η.val.birth := by
+    obtain ⟨t, _, created, e, _, rflEq⟩ := dependency
+    have listed := (traj.state_valid t).2.2.1 e
+    have past := (traj.state_valid t).2.2.2.2.1 _ listed
+    rw [rflEq] at past
+    rw [(traj.increment_spec created).1]
+    exact Nat.lt_succ_of_le past
+  exact ⟨fun η zero ω dependency => Nat.not_lt_zero _ (zero ▸ earlier ω η dependency),
+    fun {_ _} dependency => earlier _ _ dependency⟩
+
+private theorem positive_birth_has_increment {N : Nat} (traj : SubstrateTrajectory N)
+    (fromZero : traj.initial.tick = 0) {ω : CreationOccurrence N} (positive : 0 < ω.birth)
+    {observation : Nat} (member : ω ∈ (traj.state observation).ledger) :
+    ∃ t, t < observation ∧ ω ∈ traj.toTemporalEditHistory.ledger.increments t := by
+  let ledger := traj.toTemporalEditHistory.ledger
+  change ω ∈ ledger.occurrences observation at member
+  induction observation with
+  | zero =>
+    have past : ω.birth ≤ traj.initial.tick := traj.initial_valid.2.2.2.2.1 _ member
+    rw [fromZero] at past
+    exact False.elim (Nat.not_lt_zero _ (Nat.lt_of_lt_of_le positive past))
+  | succ observation ih =>
+    rw [ledger.append_tick] at member
+    rcases List.mem_append.1 member with old | new
+    · obtain ⟨t, earlier, increment⟩ := ih old
+      exact ⟨t, Nat.lt_trans earlier (Nat.lt_succ_self _), increment⟩
+    · exact ⟨observation, Nat.lt_succ_self _, new⟩
+
+/-- A run initialized at tick zero assigns the shifted incoming maximum to each later birth. -/
+theorem substrate_source_maximum_height {N : Nat} (traj : SubstrateTrajectory N)
+    (fromZero : traj.initial.tick = 0) (observation : Nat) :
+    SourceMaximumHeight (fun ω : traj.LedgerAt observation => ω.val.birth)
+      (fun ω η => SubstrateDep traj observation ω.val η.val) (fun ω => ω.val.height) := by
+  constructor
+  · intro η zero
+    exact (traj.state_valid observation).2.2.2.2.2 _ η.property zero
+  · intro η positive
+    obtain ⟨t, beforeObservation, created⟩ :=
+      positive_birth_has_increment traj fromZero positive η.property
+    let ledger := traj.toTemporalEditHistory.ledger
+    let snapshot := (traj.state t).snapshot
+    have maximumSpec := snapshot.incomingMaximum_spec η.val.edge.1
+    apply (source_max_shifted_iff _ _ _).1
+    refine ⟨snapshot.incomingMaximum η.val.edge.1, ⟨?_, ?_⟩, (traj.increment_spec created).2⟩
+    · intro ω dependency
+      obtain ⟨s, _, alsoCreated, e, incoming, active⟩ := dependency
+      have same : s = t := by
+        rcases Nat.lt_trichotomy s t with earlier | equal | later
+        · exact False.elim (ledger_increments_disjoint ledger earlier alsoCreated created)
+        · exact equal
+        · exact False.elim (ledger_increments_disjoint ledger later created alsoCreated)
+      subst s
+      change ω.val.height ≤ snapshot.incomingMaximum η.val.edge.1
+      rw [← active]
+      obtain ⟨⟨u, v⟩, present⟩ := e
+      change v = η.val.edge.1 at incoming
+      change snapshot.H (u, v) ≤ snapshot.incomingMaximum η.val.edge.1
+      rw [incoming] at present ⊢
+      exact maximumSpec.1 u present
+    · rcases maximumSpec.2 with zero | ⟨u, present, attained⟩
+      · exact Or.inl zero
+      · let e : CausalRelation (traj.state t) := ⟨(u, η.val.edge.1), present⟩
+        have listed := (traj.state_valid t).2.2.1 e
+        let ω : traj.LedgerAt observation :=
+          ⟨(traj.state t).activeOccurrence e,
+            ledger_monotone ledger (Nat.le_of_lt beforeObservation) listed⟩
+        exact Or.inr ⟨ω, ⟨t, beforeObservation, created, e, rfl, rfl⟩, attained⟩
+
+theorem substrate_history_monotonicity {N : Nat} (traj : SubstrateTrajectory N)
+    (fromZero : traj.initial.tick = 0) (observation : Nat) :
+    HistoryMonotonicity (fun ω : traj.LedgerAt observation => ω.val.birth)
+      (fun ω η => SubstrateDep traj observation ω.val η.val) (fun ω => ω.val.height) :=
+  monotonicity_of_history (substrate_causal_birth_rules traj observation)
+    (substrate_source_maximum_height traj fromZero observation)
+
+end QBD.Ch01
+
+#print axioms QBD.Ch01.SubstrateTrajectory.state_tick
+#print axioms QBD.Ch01.SubstrateTrajectory.state_valid
+#print axioms QBD.Ch01.substrate_observation_active_tick_bound
+#print axioms QBD.Ch01.temporal_finitude_complete
+#print axioms QBD.Ch01.substrate_history_monotonicity
+```
+
+**Verification Summary:**
+
+The machine-checked proofs unify the Chapter 1 theorems in strictly forward-only dependency order, certifying that every legal trajectory of elementary tasks and idle steps on a valid finite causal-graph substrate satisfies the concrete active-tick, temporal-finitude, and history-monotonicity invariants. Dynamical transition probabilities and variable-vertex extensions remain outside this kinematic Core certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the assembled claims of **Substrate Trajectory Realization** <Ref id="1.5.8" label="§1.5.8" />.
+
+---
+
+### 1.5.8 Corollary: Substrate Trajectory Realization {#1.5.8}
+
+:::info[**Substrate Trajectory Realization via Legal Elementary Task Runs**]
+:::
+
+Let $(G_{t_L})_{t_L \in \mathbb{N}_0}$ be a trajectory on a fixed $N$-vertex **Causal Graph Substrate** <Ref id="1.4.1" label="§1.4.1" /> starting from a valid initial state $G_0$, where each tick either holds idle or applies a legal operation in the elementary task space. Every snapshot remains valid, the trajectory lifts to an asymmetric edit history satisfying **Temporal Finitude** <Ref id="1.3.4" label="§1.3.4" />, and whenever $G_0$ starts at tick $0$ every observation ledger satisfies monotonicity of history.
+
 ---
 
 ### 1.5.Z Implications and Synthesis {#1.5.Z}
@@ -6092,11 +6759,11 @@ Kinematic freedom alone supplies the alphabet of structural transformations with
 :::note[**End of Chapter 1**]
 :::
 
-Avoiding the shifting sands of space and time, the inquiry anchors the universe in the bedrock of discrete events and causal links. By rejecting the siren call of the continuum, this chapter establishes a finite, computable substrate where "where" is defined strictly by connectivity and "when" by the relentless iterator $t_L$. The graph is a living record of existence, growing step by step from a definitive origin.
+Avoiding the shifting sands of space and time, the inquiry anchors the universe in the bedrock of discrete events and causal links. Setting aside the continuum assumption, this chapter establishes a finite, computable substrate where "where" is defined strictly by connectivity and "when" by the relentless iterator $t_L$. The graph is a living record of existence, growing step by step from a definitive origin.
 
 Yet, raw potential is indistinguishable from chaos; without legislation, the graph risks tangling into circular logic or fragmenting into disjoint realities. The urgent need for constraints becomes clear: a physical universe must be more than mathematically possible, it must be causally coherent. The infinite degrees of freedom require pruning to ensure history remains linear and logic remains sound.
 
-The *substance* of reality is now established, but its *laws* remain unwritten. To carve a cosmos out of this raw potential, strict axioms must distinguish the physically valid from the merely constructible. We turn now to **Chapter 2**, where the fundamental rules of existence will be enacted.
+The *substance* of reality is now established, but its *laws* remain unwritten. To select physical dynamics from this kinematic repertoire, strict axioms must distinguish the physically valid from the merely constructible. We turn now to **Chapter 2**, where the fundamental rules of existence will be enacted.
 
 ---
 
@@ -6104,19 +6771,19 @@ The *substance* of reality is now established, but its *laws* remain unwritten. 
 
 | Symbol | Description | Context / First Used |
 | :--- | :--- | :--- |
-| $\mathfrak{S}$ | A finite formal system | [§1.1.1](/monograph/rules/ontology/1.1/#1.1.1) |
-| $\mathcal{A}_{\mathrm{ax}}$ | The Axiomatic Basis (set of foundational postulates) | [§1.1.1](/monograph/rules/ontology/1.1/#1.1.1) |
-| $\mathfrak{D}$ | A Formal Deductive System tuple $(\mathcal{L}, \mathcal{A}_{\mathrm{ax}}, \mathcal{I})$ | [§1.1.2](/monograph/rules/ontology/1.1/#1.1.2) |
-| $\mathcal{L}$ | The Formal Language (alphabet and grammar) | [§1.1.2](/monograph/rules/ontology/1.1/#1.1.2) |
-| $\mathcal{I}$ | The set of Rules of Inference | [§1.1.2](/monograph/rules/ontology/1.1/#1.1.2) |
+| $\mathcal{A}_{\mathrm{ax}}$ | The non-logical Axiomatic Basis (set of foundational postulates) | [§1.1.2](/monograph/rules/ontology/1.1/#1.1.2) |
+| $\mathfrak{D}$ | An effectively axiomatized Formal Deductive System $(\mathcal{L}, \mathcal{A}_{\mathrm{ax}}, \mathcal{I})$ | [§1.1.2](/monograph/rules/ontology/1.1/#1.1.2) |
+| $\mathcal{L}$ | The Formal Language (alphabet and recursive grammar specifying $\mathrm{WFF}(\mathcal{L})$) | [§1.1.2](/monograph/rules/ontology/1.1/#1.1.2) |
+| $\mathcal{I}$ | The fixed underlying logical calculus (logical axioms and computable rules of inference) | [§1.1.2](/monograph/rules/ontology/1.1/#1.1.2) |
 | $\vdash$ | Syntactic derivability (provability) | [§1.1.2](/monograph/rules/ontology/1.1/#1.1.2) |
-| $\models$ | Semantic entailment (truth) | [§1.1.2](/monograph/rules/ontology/1.1/#1.1.2) |
-| $\Gamma$ | A set of premises | [§1.1.2](/monograph/rules/ontology/1.1/#1.1.2) |
-| $\theta$ | A derived theorem | [§1.1.2](/monograph/rules/ontology/1.1/#1.1.2) |
-| $\mathfrak{F}$ | A consistent, effectively axiomatized first-order theory extending Robinson arithmetic | [§1.1.3](/monograph/rules/ontology/1.1/#1.1.3) |
-| $\mathcal{G}_{\mathrm{G\ddot{o}del}}$ | The Gödel sentence (true in the standard model of arithmetic, yet unprovable in $\mathfrak{F}$) | [§1.1.3](/monograph/rules/ontology/1.1/#1.1.3) |
-| $Con(\mathfrak{F})$ | The consistency statement of system $\mathfrak{F}$ | [§1.1.3](/monograph/rules/ontology/1.1/#1.1.3) |
-| $\perp$ | Logical contradiction | [§1.1.6](/monograph/rules/ontology/1.1/#1.1.6) |
+| $\models$ | Semantic entailment (truth across all models) | [§1.1.2](/monograph/rules/ontology/1.1/#1.1.2) |
+| $\Gamma$ | A set of additional hypotheses / premises | [§1.1.2](/monograph/rules/ontology/1.1/#1.1.2) |
+| $\theta$ | A derived formula / theorem | [§1.1.2](/monograph/rules/ontology/1.1/#1.1.2) |
+| $\mathcal{G}_{\mathfrak{D}}$ | The Gödel diagonal sentence of $\mathfrak{D}$ ($\mathfrak{D} \vdash \mathcal{G}_{\mathfrak{D}} \leftrightarrow \neg\mathrm{Prov}_{\mathfrak{D}}(\ulcorner \mathcal{G}_{\mathfrak{D}} \urcorner)$) | [§1.1.3](/monograph/rules/ontology/1.1/#1.1.3) |
+| $\mathrm{Con}(\mathfrak{D})$ | The standard arithmetized consistency statement of system $\mathfrak{D}$ | [§1.1.3](/monograph/rules/ontology/1.1/#1.1.3) |
+| $\bot$ | Logical contradiction | [§1.1.6](/monograph/rules/ontology/1.1/#1.1.6) |
+| $\mathrm{CAP}$ | Constrained Axiomatic Pluralism | [§1.1.6](/monograph/rules/ontology/1.1/#1.1.6) |
+| $W(T \mid D, G, E)$ | Defeasible methodological warrant for adopting theory $T$ given domain $D$, objectives $G$, and evidence $E$ | [§1.1.6](/monograph/rules/ontology/1.1/#1.1.6) |
 | $\text{DAG}$ | Directed Acyclic Graph (relational foundation of causal order) | [§1.2.1](/monograph/rules/ontology/1.2/#1.2.1) |
 | $V_A, V_B$ | Disjoint vertex partitions (Bipartite definition) | [§1.2.2](/monograph/rules/ontology/1.2/#1.2.2) |
 | $(v_0, v_1, \dots, v_n)$ | Directed path vertex sequence in graph $G$ | [§1.2.3](/monograph/rules/ontology/1.2/#1.2.3) |
@@ -6134,13 +6801,19 @@ The *substance* of reality is now established, but its *laws* remain unwritten. 
 | $U_0$ | Specified initial state indexed by $t_L = 0$ on a trajectory | [§1.3.3](/monograph/rules/ontology/1.3/#1.3.3) |
 | $U_{t_L}$ | Global state of the universe at step $t_L$ | [§1.3.3](/monograph/rules/ontology/1.3/#1.3.3) |
 | $\mathcal{U}$ | Universal Evolution Operator | [§1.3.3](/monograph/rules/ontology/1.3/#1.3.3) |
+| $\Psi$ | Wavefunction in canonical quantum gravity heuristic analogies | [§1.3.3.1](/monograph/rules/ontology/1.3/#1.3.3.1) |
+| $\Lambda, \rho_\Lambda$ | Cosmological constant and vacuum energy density $\rho_\Lambda = c^4\Lambda/(8\pi G)$ | [§1.3.3.3](/monograph/rules/ontology/1.3/#1.3.3.3) |
+| $\mathcal{T}_{\mathrm{UMG}}$ | Accumulated four-volume unimodular time in Henneaux-Teitelboim gravity | [§1.3.3.3](/monograph/rules/ontology/1.3/#1.3.3.3) |
 | $M_{\mathrm{st}}$ | Number of available present states in the history encoding | [§1.3.4](/monograph/rules/ontology/1.3/#1.3.4) |
+| $K$ | Branch depth of comb or binary continuing-prefix history encodings | [§1.3.4](/monograph/rules/ontology/1.3/#1.3.4) |
 | $A_t$ | Number of binary addition trials at tick $t$ | [§1.3.5](/monograph/rules/ontology/1.3/#1.3.5) |
 | $C_t$ | Number of old triangles with deletion trials at tick $t$ | [§1.3.5](/monograph/rules/ontology/1.3/#1.3.5) |
 | $T$ | Discrete tick horizon in asymptotic entropy bounds | [§1.3.5](/monograph/rules/ontology/1.3/#1.3.5) |
 | $O(\cdot)$ | Big O notation (asymptotic growth) | [§1.3.5](/monograph/rules/ontology/1.3/#1.3.5) |
 | $\Xi_t$ | Realized list of local update choices at tick $t$ | [§1.3.5.1](/monograph/rules/ontology/1.3/#1.3.5.1) |
+| $S_g$ | Product outcome space of update trials in frozen snapshot $g$ | [§1.3.5.1](/monograph/rules/ontology/1.3/#1.3.5.1) |
 | $H_S$ | Shannon entropy in bits | [§1.3.5.1](/monograph/rules/ontology/1.3/#1.3.5.1) |
+| $d_{\mathrm{in}}(w), d_{\mathrm{out}}(w)$ | Incoming and outgoing vertex degrees at vertex $w$ | [§1.3.5.1](/monograph/rules/ontology/1.3/#1.3.5.1) |
 | $P_2(G_t)$ | Count of supporting directed 2-paths in snapshot $G_t$ | [§1.3.5.1](/monograph/rules/ontology/1.3/#1.3.5.1) |
 | $\Delta$ | Maximum vertex degree bound in snapshot entropy estimates | [§1.3.5.1](/monograph/rules/ontology/1.3/#1.3.5.1) |
 | $\mathcal E_t$ | Cumulative set of creation occurrences through tick $t$ | [§1.3.6](/monograph/rules/ontology/1.3/#1.3.6) |
@@ -6171,6 +6844,1438 @@ The *substance* of reality is now established, but its *laws* remain unwritten. 
 | $V_{act}$ | Active vertex set (vertices with non-zero incidence degree) | [§1.5.5](/monograph/rules/ontology/1.5/#1.5.5) |
 | $\mathfrak{T}_{vac}$ | Vacuum Repertoire of admissible primitive operations | [§1.5.5](/monograph/rules/ontology/1.5/#1.5.5) |
 
+{/* LEAN-LIBRARY-DEPENDENCIES:START */}
+
+---
+
+### Lean Library Dependencies
+
+The following `QBD` and `QBDMathlib` modules are transitively imported by this chapter's Lean 4 formalizations and are not already printed in full in earlier subsections of this chapter.
+
+#### `QBD.Core.Graph` (`code/lean/QBD/Core/Graph.lean`)
+
+```lean
+module
+
+@[expose] public section
+
+namespace QBD
+
+universe u
+
+/-- An ordered pair of vertices. -/
+abbrev Edge (V : Type u) := V × V
+
+/-- A directed graph on the vertex type `V`. -/
+structure DiGraph (V : Type u) where
+  Adj : V → V → Prop
+
+/-- A Boolean adjacency table on a fixed finite vertex set. -/
+abbrev FinDiGraph (n : Nat) := Edge (Fin n) → Bool
+
+def FinDiGraph.toDiGraph {n : Nat} (G : FinDiGraph n) : DiGraph (Fin n) :=
+  ⟨fun u v => G (u, v) = true⟩
+
+def DiGraph.HasEdge {V : Type u} (G : DiGraph V) (e : Edge V) : Prop := G.Adj e.1 e.2
+
+def DiGraph.Bipartite {V : Type u} (G : DiGraph V) : Prop :=
+  ∃ side : V → Bool, ∀ ⦃u v⦄, G.Adj u v → side u ≠ side v
+
+def DiGraph.TwoPath {V : Type u} (G : DiGraph V) (v w u : V) : Prop :=
+  v ≠ w ∧ w ≠ u ∧ v ≠ u ∧ G.Adj v w ∧ G.Adj w u
+
+def DiGraph.TwoCycle {V : Type u} (G : DiGraph V) (u v : V) : Prop :=
+  u ≠ v ∧ G.Adj u v ∧ G.Adj v u
+
+def DiGraph.ThreeCycle {V : Type u} (G : DiGraph V) (v w u : V) : Prop :=
+  G.TwoPath v w u ∧ G.Adj u v
+
+/-- Nonempty directed reachability for an arbitrary relation. -/
+inductive Reachable {V : Type u} (adj : V → V → Prop) : V → V → Prop where
+  | single {u v} : adj u v → Reachable adj u v
+  | tail {u v w} : Reachable adj u v → adj v w → Reachable adj u w
+
+/-- No nonempty directed walk returns to its start. -/
+def DiGraph.DAG {V : Type u} (G : DiGraph V) : Prop :=
+  ∀ v, ¬ Reachable G.Adj v v
+
+/-- The active adjacency excludes self-edges and opposite orientations. -/
+def CausalAdjacency {n : Nat} (G : FinDiGraph n) : Prop :=
+  (∀ x, G (x, x) = false) ∧ (∀ u v, G (u, v) = true → G (v, u) = false)
+
+/-- The ordered pairs of different vertices. -/
+structure OffDiagonal (N : Nat) where
+  source : Fin N
+  target : Fin N
+  different : target ≠ source
+
+abbrev LoopFreeAdjacency (N : Nat) := OffDiagonal N → Bool
+
+def OffDiagonal.reverse {N : Nat} (edge : OffDiagonal N) : OffDiagonal N :=
+  ⟨edge.target, edge.source, Ne.symm edge.different⟩
+
+/-- Replace a single coordinate of a function. -/
+def updateAt {α : Type u} {β : Type v} [DecidableEq α]
+    (f : α → β) (key : α) (value : β) : α → β :=
+  fun x => if x = key then value else f x
+
+-- The incoming neighbors of a vertex in ambient vertex order.
+def inNeighbors {N : Nat} (G : FinDiGraph N) (x : Fin N) : List (Fin N) :=
+  (List.finRange N).filter (fun y => G (y, x))
+
+-- The outgoing neighbors of a vertex in ambient vertex order.
+def outNeighbors {N : Nat} (G : FinDiGraph N) (x : Fin N) : List (Fin N) :=
+  (List.finRange N).filter (fun y => G (x, y))
+
+-- Incoming degree counts the sources of present incoming edges.
+def d_in {N : Nat} (G : FinDiGraph N) (x : Fin N) : Nat := (inNeighbors G x).length
+
+-- Outgoing degree counts the targets of present outgoing edges.
+def d_out {N : Nat} (G : FinDiGraph N) (x : Fin N) : Nat := (outNeighbors G x).length
+
+-- Total incidence degree is the sum of the incoming and outgoing degrees.
+def d_tot {N : Nat} (G : FinDiGraph N) (x : Fin N) : Nat := d_in G x + d_out G x
+
+-- An active vertex has positive total incidence degree.
+def V_act {N : Nat} (G : FinDiGraph N) (x : Fin N) : Prop := 0 < d_tot G x
+
+end QBD
+```
+
+#### `QBD.Core.Walk` (`code/lean/QBD/Core/Walk.lean`)
+
+```lean
+module
+
+public import QBD.Core.Graph
+
+@[expose] public section
+
+namespace QBD
+
+universe u
+
+theorem Reachable.trans {V : Type u} {adj : V → V → Prop} {a b c : V}
+    (first : Reachable adj a b) (second : Reachable adj b c) : Reachable adj a c := by
+  induction second with
+  | single step => exact .tail first step
+  | tail _ step ih => exact .tail ih step
+
+/-- A directed walk, including the length-zero walk at any vertex. -/
+inductive Walk {V : Type u} (G : DiGraph V) : V → V → Type u where
+  | nil (v : V) : Walk G v v
+  | cons {u v w : V} : G.Adj u v → Walk G v w → Walk G u w
+
+namespace Walk
+
+variable {V : Type u} {G : DiGraph V} {u v w : V}
+
+def length : {a b : V} → Walk G a b → Nat
+  | _, _, .nil _ => 0
+  | _, _, .cons _ rest => rest.length + 1
+
+def vertices : {a b : V} → Walk G a b → List V
+  | _, _, .nil x => [x]
+  | x, _, .cons _ rest => x :: rest.vertices
+
+def edges : {a b : V} → Walk G a b → List (Edge V)
+  | _, _, .nil _ => []
+  | x, _, @cons _ _ _ y _ _ rest => (x, y) :: rest.edges
+
+theorem edge_adj (path : Walk G u v) {e : Edge V} (member : e ∈ path.edges) :
+    G.Adj e.1 e.2 := by
+  induction path with
+  | nil => simp [edges] at member
+  | cons step rest ih =>
+    rcases List.mem_cons.mp member with rfl | tail
+    · exact step
+    · exact ih tail
+
+theorem length_edges (path : Walk G u v) : path.edges.length = path.length := by
+  induction path with
+  | nil => rfl
+  | cons step rest ih => simp [edges, length, ih]
+
+def append : {a b c : V} → Walk G a b → Walk G b c → Walk G a c
+  | _, _, _, .nil _, second => second
+  | _, _, _, .cons step rest, second => .cons step (rest.append second)
+
+theorem length_append (first : Walk G u v) (second : Walk G v w) :
+    (first.append second).length = first.length + second.length := by
+  induction first with
+  | nil => simp [append, length]
+  | cons step rest ih => simp only [append, length, ih]; omega
+
+def snoc (p : Walk G u v) (step : G.Adj v w) : Walk G u w :=
+  p.append (.cons step (.nil w))
+
+@[simp] theorem length_snoc (p : Walk G u v) (step : G.Adj v w) :
+    (p.snoc step).length = p.length + 1 := by simp [snoc, length_append, length]
+
+theorem vertices_length (p : Walk G u v) : p.vertices.length = p.length + 1 := by
+  induction p with
+  | nil => rfl
+  | cons _ _ ih => simp [vertices, length, ih]
+
+theorem start_mem (p : Walk G u v) : u ∈ p.vertices := by cases p <;> exact List.mem_cons_self ..
+
+theorem end_mem (p : Walk G u v) : v ∈ p.vertices := by
+  induction p with
+  | nil => exact List.mem_cons_self ..
+  | cons _ _ ih => exact List.mem_cons_of_mem _ ih
+
+theorem exists_snoc (p : Walk G u v) :
+    (∃ eq : u = v, p = (eq ▸ Walk.nil u : Walk G u v)) ∨
+      ∃ (mid : V) (q : Walk G u mid) (step : G.Adj mid v), p = q.snoc step := by
+  induction p with
+  | nil => exact Or.inl ⟨rfl, rfl⟩
+  | cons first rest ih =>
+    rcases ih with ⟨eq, rfl⟩ | ⟨mid, q, step, rfl⟩
+    · cases eq
+      exact Or.inr ⟨_, .nil _, first, rfl⟩
+    · exact Or.inr ⟨mid, .cons first q, step, rfl⟩
+
+def map {H : DiGraph V} (includeEdge : ∀ ⦃a b⦄, G.Adj a b → H.Adj a b) :
+    {a b : V} → Walk G a b → Walk H a b
+  | _, _, .nil x => .nil x
+  | _, _, .cons step rest => .cons (includeEdge step) (map includeEdge rest)
+
+theorem length_map {H : DiGraph V} (includeEdge : ∀ ⦃a b⦄, G.Adj a b → H.Adj a b)
+    (p : Walk G u v) : (p.map includeEdge).length = p.length := by
+  induction p with
+  | nil => rfl
+  | cons _ rest ih => exact congrArg (· + 1) ih
+
+theorem vertices_map {H : DiGraph V} (includeEdge : ∀ ⦃a b⦄, G.Adj a b → H.Adj a b)
+    (p : Walk G u v) : (p.map includeEdge).vertices = p.vertices := by
+  induction p with
+  | nil => rfl
+  | cons _ rest ih => exact congrArg (_ :: ·) ih
+
+def reverse (symm : ∀ ⦃a b⦄, G.Adj a b → G.Adj b a) : {a b : V} → Walk G a b → Walk G b a
+  | _, _, .nil x => .nil x
+  | _, _, .cons step rest => (reverse symm rest).snoc (symm step)
+
+theorem predecessor (p : Walk G u v) {z : V} (visited : z ∈ p.vertices) (notStart : z ≠ u) :
+    ∃ x ∈ p.vertices, G.Adj x z := by
+  induction p with
+  | nil => exact False.elim (notStart (List.mem_singleton.mp visited))
+  | @cons a b c step rest ih =>
+    have tail := (List.mem_cons.mp visited).resolve_left notStart
+    by_cases atHead : z = b
+    · exact ⟨a, List.mem_cons_self .., atHead.symm ▸ step⟩
+    · obtain ⟨x, inside, edge⟩ := ih tail atHead
+      exact ⟨x, List.mem_cons_of_mem _ inside, edge⟩
+
+theorem vertices_snoc (p : Walk G u v) (step : G.Adj v w) :
+    (p.snoc step).vertices = p.vertices ++ [w] := by
+  induction p with
+  | nil => rfl
+  | cons _ _ ih => simp only [snoc, append, vertices, List.cons_append]; exact congrArg (_ :: ·) (ih step)
+
+theorem closed_predecessor (p : Walk G u u) (positive : 0 < p.length) {z : V}
+    (visited : z ∈ p.vertices) : ∃ x ∈ p.vertices, G.Adj x z := by
+  by_cases equal : z = u
+  · subst z
+    rcases p.exists_snoc with ⟨eq, rfl⟩ | ⟨x, q, step, rfl⟩
+    · exact False.elim (Nat.lt_irrefl 0 positive)
+    · exact ⟨x, by rw [vertices_snoc]; exact List.mem_append_left _ q.end_mem, step⟩
+  · exact p.predecessor visited equal
+
+theorem suffix (p : Walk G u v) {z : V} (visited : z ∈ p.vertices) : Nonempty (Walk G z v) := by
+  induction p with
+  | nil => obtain rfl := List.mem_singleton.mp visited; exact ⟨.nil _⟩
+  | cons step rest ih =>
+    rcases List.mem_cons.mp visited with rfl | tail
+    · exact ⟨.cons step rest⟩
+    · exact ih tail
+
+theorem simple_suffix (p : Walk G u v) (simple : p.vertices.Nodup) {z : V} (visited : z ∈ p.vertices) :
+    ∃ q : Walk G z v, q.vertices.Nodup := by
+  induction p with
+  | nil => obtain rfl := List.mem_singleton.mp visited; exact ⟨.nil _, simple⟩
+  | cons step rest ih =>
+    rcases List.mem_cons.mp visited with rfl | tail
+    · exact ⟨.cons step rest, simple⟩
+    · exact ih (List.nodup_cons.mp simple).2 tail
+
+theorem simple_prefix (p : Walk G u v) (simple : p.vertices.Nodup) {z : V} (visited : z ∈ p.vertices) :
+    ∃ q : Walk G u z, q.vertices.Nodup ∧ q.vertices ⊆ p.vertices := by
+  induction p with
+  | nil => obtain rfl := List.mem_singleton.mp visited; exact ⟨.nil _, simple, fun _ h => h⟩
+  | cons step rest ih =>
+    rcases List.mem_cons.mp visited with rfl | tail
+    · exact ⟨.nil _, by simp [vertices], fun _ h => List.mem_singleton.mp h ▸ List.mem_cons_self ..⟩
+    · obtain ⟨q, distinct, sub⟩ := ih (List.nodup_cons.mp simple).2 tail
+      refine ⟨.cons step q, List.nodup_cons.mpr ⟨fun h => (List.nodup_cons.mp simple).1 (sub h), distinct⟩, ?_⟩
+      intro a member
+      exact (List.mem_cons.mp member).elim (fun eq => List.mem_cons.mpr (Or.inl eq))
+        (fun h => List.mem_cons_of_mem _ (sub h))
+
+theorem exists_simple (p : Walk G u v) : ∃ q : Walk G u v, q.vertices.Nodup := by
+  classical
+  induction p with
+  | nil => exact ⟨.nil _, by simp [vertices]⟩
+  | @cons a b c step _ ih =>
+    obtain ⟨q, distinct⟩ := ih
+    by_cases repeated : a ∈ q.vertices
+    · exact q.simple_suffix distinct repeated
+    · exact ⟨.cons step q, List.nodup_cons.mpr ⟨repeated, distinct⟩⟩
+
+def IsSimple (path : Walk G u v) : Prop := path.vertices.Nodup
+
+/-- The endpoint is repeated once to close the walk. -/
+def IsCycle (path : Walk G u u) : Prop := 0 < path.length ∧ path.vertices.dropLast.Nodup
+
+theorem reachable_of_positive_length (path : Walk G u v) (positive : 0 < path.length) :
+    Reachable G.Adj u v := by
+  induction path with
+  | nil => exact False.elim (Nat.lt_irrefl 0 positive)
+  | cons step rest ih =>
+    cases rest with
+    | nil => exact .single step
+    | cons next tail => exact (.single step : Reachable G.Adj _ _).trans (ih (Nat.zero_lt_succ _))
+
+theorem exists_positive_walk (path : Reachable G.Adj u v) :
+    ∃ walk : Walk G u v, 0 < walk.length := by
+  induction path with
+  | single step => exact ⟨.cons step (.nil _), Nat.zero_lt_succ _⟩
+  | tail _ step ih =>
+    obtain ⟨walk, _⟩ := ih
+    refine ⟨walk.append (.cons step (.nil _)), ?_⟩
+    rw [length_append]
+    exact Nat.zero_lt_succ _
+
+theorem dag_iff_no_closed_walk : G.DAG ↔ ∀ x (walk : Walk G x x), walk.length = 0 := by
+  constructor
+  · intro dag x walk
+    by_cases zero : walk.length = 0
+    · exact zero
+    · exact False.elim (dag x (walk.reachable_of_positive_length (Nat.zero_lt_of_ne_zero zero)))
+  · intro noClosedWalk x reachable
+    obtain ⟨walk, positive⟩ := exists_positive_walk reachable
+    rw [noClosedWalk x walk] at positive
+    exact Nat.lt_irrefl 0 positive
+
+theorem no_cycle_in_dag (dag : G.DAG) (walk : Walk G u u) : ¬ walk.IsCycle :=
+  fun cycle => dag u (walk.reachable_of_positive_length cycle.1)
+
+end Walk
+
+end QBD
+```
+
+#### `QBD.Core.EdgePath` (`code/lean/QBD/Core/EdgePath.lean`)
+
+```lean
+module
+
+public import QBD.Core.Walk
+
+@[expose] public section
+
+namespace QBD
+
+universe u
+
+variable {V : Type u}
+
+/-- Ordered edge lists retain the endpoints of a directed walk. -/
+def DirectedEdgePath (E : Edge V → Prop) (start finish : V) : List (Edge V) → Prop
+  | [] => start = finish
+  | e :: rest => E e ∧ e.1 = start ∧ DirectedEdgePath E e.2 finish rest
+
+instance directedEdgePathDecidable [DecidableEq V] (E : Edge V → Prop) [DecidablePred E]
+    (start finish : V) (path : List (Edge V)) : Decidable (DirectedEdgePath E start finish path) :=
+  match path with
+  | [] => inferInstanceAs (Decidable (start = finish))
+  | e :: rest =>
+    letI := directedEdgePathDecidable E e.2 finish rest
+    inferInstanceAs (Decidable (E e ∧ e.1 = start ∧ DirectedEdgePath E e.2 finish rest))
+
+def IsEdgePathMonotone (height : Edge V → Nat) (path : List (Edge V)) : Prop :=
+  path.Pairwise (fun e next => height e < height next)
+
+def IsAdjacentHeightIncreasing (height : Edge V → Nat) : List (Edge V) → Prop
+  | [] => True
+  | [_] => True
+  | e :: next :: rest => height e < height next ∧ IsAdjacentHeightIncreasing height (next :: rest)
+
+def IsSimple (start : V) (path : List (Edge V)) : Prop := (start :: path.map Prod.snd).Nodup
+
+instance [DecidableEq V] (start : V) (path : List (Edge V)) : Decidable (IsSimple start path) :=
+  inferInstanceAs (Decidable (start :: path.map Prod.snd).Nodup)
+
+def edgesFrom (start : V) : List V → List (Edge V)
+  | [] => []
+  | next :: rest => (start, next) :: edgesFrom next rest
+
+def cycleEdges : List V → List (Edge V)
+  | [] => []
+  | start :: rest => edgesFrom start (rest ++ [start])
+
+def IsSimpleCycle (E : Edge V → Prop) (vertices : List V) : Prop :=
+  vertices ≠ [] ∧ vertices.Nodup ∧ ∀ e ∈ cycleEdges vertices, E e
+
+instance [DecidableEq V] (E : Edge V → Prop) [DecidablePred E] (vertices : List V) :
+    Decidable (IsSimpleCycle E vertices) := by
+  unfold IsSimpleCycle
+  infer_instance
+
+theorem DirectedEdgePath.append {E : Edge V → Prop} {a b c : V} {p q : List (Edge V)}
+    (first : DirectedEdgePath E a b p) (second : DirectedEdgePath E b c q) :
+    DirectedEdgePath E a c (p ++ q) := by
+  induction p generalizing a with
+  | nil => exact (show a = b from first) ▸ second
+  | cons e rest ih => exact ⟨first.1, first.2.1, ih first.2.2⟩
+
+theorem DirectedEdgePath.edgesFrom_rebuild {E : Edge V → Prop} {a b : V} {path : List (Edge V)}
+    (directed : DirectedEdgePath E a b path) : edgesFrom a (path.map Prod.snd) = path := by
+  induction path generalizing a with
+  | nil => rfl
+  | cons e rest ih =>
+    obtain ⟨_, source, tail⟩ := directed
+    rw [← source]
+    change (e.1, e.2) :: edgesFrom e.2 (rest.map Prod.snd) = e :: rest
+    rw [ih tail]
+
+theorem Walk.directedEdgePath {G : DiGraph V} {a b : V} (walk : Walk G a b) :
+    DirectedEdgePath G.HasEdge a b walk.edges := by
+  induction walk with
+  | nil => rfl
+  | cons step rest ih => exact ⟨step, rfl, ih⟩
+
+theorem Reachable.prepend {R : V → V → Prop} {a b c : V} (step : R a b)
+    (rest : Reachable R b c) : Reachable R a c := (Reachable.single step).trans rest
+
+theorem Reachable.first {R : V → V → Prop} {a b : V} (path : Reachable R a b) : ∃ x, R a x := by
+  induction path with
+  | single edge => exact ⟨_, edge⟩
+  | tail _ _ ih => exact ih
+
+/-- A nonempty relation chain with its number of steps. -/
+inductive RelationChain (R : V → V → Prop) : Nat → V → V → Prop where
+  | one {a b} : R a b → RelationChain R 1 a b
+  | cons {a b c m} : R a b → RelationChain R m b c → RelationChain R (m + 1) a c
+
+theorem RelationChain.toReachable {R : V → V → Prop} {m : Nat} {a b : V}
+    (chain : RelationChain R m a b) : Reachable R a b := by
+  induction chain with
+  | one edge => exact .single edge
+  | cons edge _ ih => exact .prepend edge ih
+
+theorem RelationChain.snoc {R : V → V → Prop} {m : Nat} {a b c : V}
+    (chain : RelationChain R m a b) (edge : R b c) : RelationChain R (m + 1) a c := by
+  induction chain with
+  | one first => exact .cons first (.one edge)
+  | cons first _ ih => exact .cons first (ih edge)
+
+theorem Reachable.toChain {R : V → V → Prop} {a b : V} (path : Reachable R a b) :
+    ∃ m, RelationChain R m a b := by
+  induction path with
+  | single edge => exact ⟨1, .one edge⟩
+  | tail _ edge ih =>
+    obtain ⟨m, initial⟩ := ih
+    exact ⟨m + 1, initial.snoc edge⟩
+
+end QBD
+```
+
+#### `QBD.Core.Finite` (`code/lean/QBD/Core/Finite.lean`)
+
+```lean
+module
+
+public import QBD.Core.Graph
+
+@[expose] public section
+
+namespace QBD
+
+universe u
+
+/-- Enumerate all lists of entries from a finite alphabet up to a length bound. -/
+def boundedLists {α : Type u} (alphabet : List α) : Nat → List (List α)
+  | 0 => [[]]
+  | bound + 1 => [] :: alphabet.flatMap (fun a => (boundedLists alphabet bound).map (a :: ·))
+
+theorem mem_boundedLists {n bound : Nat} {xs : List (Fin n)} (length : xs.length ≤ bound) :
+    xs ∈ boundedLists (List.finRange n) bound := by
+  induction bound generalizing xs with
+  | zero => simp [List.length_eq_zero_iff.mp (Nat.eq_zero_of_le_zero length), boundedLists]
+  | succ bound ih =>
+    cases xs with
+    | nil => simp [boundedLists]
+    | cons v rest =>
+      exact List.mem_cons_of_mem _ (List.mem_flatMap.mpr ⟨v, List.mem_finRange v,
+        List.mem_map.mpr ⟨rest, ih (by simpa using length), rfl⟩⟩)
+
+theorem nodup_fin_length {n : Nat} {xs : List (Fin n)} (distinct : xs.Nodup) : xs.length ≤ n := by
+  simpa using distinct.length_le_of_subset (fun v _ => List.mem_finRange v)
+
+instance finForallDecidable {n : Nat} (P : Fin n → Prop) [DecidablePred P] : Decidable (∀ v, P v) :=
+  decidable_of_iff (∀ v ∈ List.finRange n, P v)
+    ⟨fun all v => all v (List.mem_finRange v), fun all v _ => all v⟩
+
+-- Compress the indices of `Fin (n + 1)` after removing one index.
+def removeIndex {n : Nat} (hole x : Fin (n + 1)) (different : x ≠ hole) : Fin n :=
+  if below : x.val < hole.val then ⟨x.val, Nat.lt_of_lt_of_le below (Nat.le_of_lt_succ hole.isLt)⟩
+  else ⟨x.val - 1, by
+    have ne : x.val ≠ hole.val := fun eq => different (Fin.ext eq)
+    have bound := x.isLt
+    omega⟩
+
+-- Expand a compressed index, skipping the removed index.
+def insertIndex {n : Nat} (hole : Fin (n + 1)) (x : Fin n) : Fin (n + 1) :=
+  if x.val < hole.val then ⟨x.val, by omega⟩ else ⟨x.val + 1, by omega⟩
+
+-- The expanded index lies outside the hole.
+/-- The retained index is below the hole or its successor is strictly above it. -/
+theorem insertIndex_ne {n : Nat} (hole : Fin (n + 1)) (x : Fin n) :
+    insertIndex hole x ≠ hole := by
+  intro eq
+  have values := congrArg Fin.val eq
+  unfold insertIndex at values
+  split at values <;> simp only at values <;> omega
+
+-- Expansion recovers every original index other than the hole.
+/-- Compression subtracts one only above the deleted index, where expansion adds it back. -/
+private theorem insert_removeIndex {n : Nat} (hole x : Fin (n + 1)) (different : x ≠ hole) :
+    insertIndex hole (removeIndex hole x different) = x := by
+  have ne : x.val ≠ hole.val := fun eq => different (Fin.ext eq)
+  apply Fin.ext
+  unfold removeIndex
+  split <;> rename_i side
+  · unfold insertIndex
+    simp only [ite_eq_left side]
+  · have notBelow : ¬ x.val - 1 < hole.val := by omega
+    unfold insertIndex
+    simp only [ite_eq_right notBelow]
+    omega
+
+-- Compression recovers the index used to expand outside the hole.
+/-- Expanding and then deleting the skipped index leaves a compressed index unchanged. -/
+private theorem remove_insertIndex {n : Nat} (hole : Fin (n + 1)) (x : Fin n) :
+    removeIndex hole (insertIndex hole x) (insertIndex_ne hole x) = x := by
+  apply Fin.ext
+  by_cases below : x.val < hole.val
+  · have expandedBelow : (insertIndex hole x).val < hole.val := by
+      simpa only [insertIndex, ite_eq_left below] using below
+    rw [removeIndex, dite_eq_left expandedBelow]
+    simp only [insertIndex, ite_eq_left below]
+  · have expandedNotBelow : ¬ (insertIndex hole x).val < hole.val := by
+      simp only [insertIndex, ite_eq_right below]
+      omega
+    rw [removeIndex, dite_eq_right expandedNotBelow]
+    change (insertIndex hole x).val - 1 = x.val
+    simp only [insertIndex, ite_eq_right below]
+    omega
+
+-- Injecting into a finite index type cannot increase its cardinality.
+/-- Delete the last source index and its image, then apply induction on the target size. -/
+theorem injective_history_capacity {h M : Nat} (encode : Fin h → Fin M)
+    (injective : ∀ ⦃i j⦄, encode i = encode j → i = j) : h ≤ M := by
+  induction M generalizing h with
+  | zero =>
+    cases h with
+    | zero => exact Nat.le_refl _
+    | succ h => exact Fin.elim0 (encode ⟨0, Nat.zero_lt_succ h⟩)
+  | succ M ih =>
+    cases h with
+    | zero => exact Nat.zero_le _
+    | succ h =>
+      let hole := encode (Fin.last h)
+      have avoids (i : Fin h) : encode i.castSucc ≠ hole := by
+        intro eq
+        have same := congrArg Fin.val (injective eq)
+        exact (Nat.ne_of_lt i.isLt) same
+      let reduced (i : Fin h) := removeIndex hole (encode i.castSucc) (avoids i)
+      have reducedInjective : ∀ ⦃i j⦄, reduced i = reduced j → i = j := by
+        intro i j eq
+        have expanded := congrArg (insertIndex hole) eq
+        change insertIndex hole (removeIndex hole _ _) = insertIndex hole (removeIndex hole _ _) at expanded
+        rw [insert_removeIndex, insert_removeIndex] at expanded
+        have same := congrArg Fin.val (injective expanded)
+        exact Fin.ext same
+      exact Nat.succ_le_succ (ih reduced reducedInjective)
+
+-- Pigeonhole collisions can be given in increasing observation order.
+/-- If all distinct indices had distinct images, capacity would imply `m + 1 ≤ m`. -/
+theorem finite_pigeonhole (m : Nat) (f : Fin (m + 1) → Fin m) :
+    ∃ i j, i < j ∧ f i = f j := by
+  classical
+  by_cases collision : ∃ i j, i < j ∧ f i = f j
+  · exact collision
+  · have injective : ∀ ⦃i j⦄, f i = f j → i = j := by
+      intro i j same
+      rcases Nat.lt_trichotomy i.val j.val with before | equal | after
+      · exact False.elim (collision ⟨i, j, before, same⟩)
+      · exact Fin.ext equal
+      · exact False.elim (collision ⟨j, i, after, same.symm⟩)
+    exact False.elim ((Nat.not_succ_le_self m) (injective_history_capacity f injective))
+
+-- Row-major indexing of a product of two finite index types.
+def productIndex {m n : Nat} (row : Fin m) (column : Fin n) : Fin (m * n) :=
+  ⟨row.val * n + column.val, by
+    have up := Nat.mul_le_mul_right n (Nat.succ_le_of_lt row.isLt)
+    rw [Nat.succ_mul] at up
+    omega⟩
+
+-- Quotient and remainder recover both coordinates of a product index.
+/-- The column is strictly less than the row width, so it cannot carry into the row. -/
+private theorem productIndex_injective {m n : Nat} {a c : Fin m} {b d : Fin n}
+    (equal : productIndex a b = productIndex c d) : a = c ∧ b = d := by
+  have positive := Nat.lt_of_le_of_lt (Nat.zero_le _) b.isLt
+  have values : a.val * n + b.val = c.val * n + d.val := congrArg Fin.val equal
+  have columns := congrArg (· % n) values
+  rw [Nat.mul_add_mod_self_right, Nat.mul_add_mod_self_right,
+    Nat.mod_eq_of_lt b.isLt, Nat.mod_eq_of_lt d.isLt] at columns
+  refine ⟨Fin.ext ?_, Fin.ext columns⟩
+  have rows := congrArg (· / n) values
+  rw [Nat.add_comm (a.val * n), Nat.add_comm (c.val * n),
+    Nat.add_mul_div_right _ _ positive, Nat.add_mul_div_right _ _ positive,
+    Nat.div_eq_of_lt b.isLt, Nat.div_eq_of_lt d.isLt, Nat.zero_add, Nat.zero_add] at rows
+  exact rows
+
+/-- More observations than an injective finite state code can represent force recurrence. -/
+theorem finite_trajectory_recurrence {S : Type u} (m : Nat) (encode : S → Fin m)
+    (injective : ∀ ⦃a b⦄, encode a = encode b → a = b) (trajectory : Fin (m + 1) → S) :
+    ∃ i j, i < j ∧ trajectory i = trajectory j := by
+  obtain ⟨i, j, ordered, collision⟩ := finite_pigeonhole m (fun t => encode (trajectory t))
+  exact ⟨i, j, ordered, injective collision⟩
+
+-- The two endpoints determine an off-diagonal pair.
+/-- Proofs of different endpoints identify the same edge once its endpoints agree. -/
+private theorem offDiagonal_ext {N : Nat} {a b : OffDiagonal N}
+    (source : a.source = b.source) (target : a.target = b.target) : a = b := by
+  cases a
+  cases b
+  cases source
+  cases target
+  rfl
+
+-- Index each source row by the targets remaining after removing its diagonal entry.
+def offDiagonalIndex : {N : Nat} → OffDiagonal N → Fin (N * (N - 1))
+  | 0, edge => Fin.elim0 edge.source
+  | _n + 1, edge => productIndex edge.source (removeIndex edge.source edge.target edge.different)
+
+-- Recover the source and the target from an off-diagonal coordinate.
+def offDiagonalAt : {N : Nat} → Fin (N * (N - 1)) → OffDiagonal N
+  | 0, i => Fin.elim0 i
+  | n + 1, i =>
+    have positive : 0 < n := by
+      have bound := i.isLt
+      change i.val < (n + 1) * n at bound
+      by_cases zero : n = 0
+      · simp [zero] at bound
+      · omega
+    let source : Fin (n + 1) := ⟨i.val / n, (Nat.div_lt_iff_lt_mul positive).2 i.isLt⟩
+    let column : Fin n := ⟨i.val % n, Nat.mod_lt _ positive⟩
+    ⟨source, insertIndex source column, insertIndex_ne source column⟩
+
+-- Every ordered pair is recovered from its coordinate.
+/-- Quotient and remainder recover the compressed position, then expansion skips the diagonal. -/
+theorem offDiagonal_at_index {N : Nat} (edge : OffDiagonal N) :
+    offDiagonalAt (offDiagonalIndex edge) = edge := by
+  cases N with
+  | zero => exact Fin.elim0 edge.source
+  | succ n =>
+    obtain ⟨source, target, different⟩ := edge
+    let column := removeIndex source target different
+    have positive := Nat.lt_of_le_of_lt (Nat.zero_le _) column.isLt
+    have row : (source.val * n + column.val) / n = source.val := by
+      rw [Nat.add_comm, Nat.add_mul_div_right _ _ positive, Nat.div_eq_of_lt column.isLt, Nat.zero_add]
+    have col : (source.val * n + column.val) % n = column.val := Nat.mul_add_mod_of_lt column.isLt
+    have sameSource : (offDiagonalAt (offDiagonalIndex ⟨source, target, different⟩)).source = source :=
+      Fin.ext row
+    have sameColumn : (⟨(source.val * n + column.val) % n, Nat.mod_lt _ positive⟩ : Fin n) = column :=
+      Fin.ext col
+    have sameTarget : (offDiagonalAt (offDiagonalIndex ⟨source, target, different⟩)).target = target := by
+      change insertIndex (offDiagonalAt (offDiagonalIndex ⟨source, target, different⟩)).source
+        ⟨(source.val * n + column.val) % n, Nat.mod_lt _ positive⟩ = target
+      rw [sameSource, sameColumn, insert_removeIndex]
+    exact offDiagonal_ext sameSource sameTarget
+
+-- Every coordinate is recovered from its ordered pair.
+/-- Deleting the expanded target position recovers the remainder in the division algorithm. -/
+theorem offDiagonal_index_at {N : Nat} (i : Fin (N * (N - 1))) :
+    offDiagonalIndex (offDiagonalAt i) = i := by
+  cases N with
+  | zero => exact Fin.elim0 i
+  | succ n =>
+    have positive : 0 < n := by
+      have bound := i.isLt
+      change i.val < (n + 1) * n at bound
+      by_cases zero : n = 0
+      · simp [zero] at bound
+      · omega
+    let source := (offDiagonalAt i).source
+    let column : Fin n := ⟨i.val % n, Nat.mod_lt _ positive⟩
+    change productIndex source (removeIndex source (insertIndex source column) (insertIndex_ne _ _)) = i
+    rw [remove_insertIndex]
+    apply Fin.ext
+    change i.val / n * n + i.val % n = i.val
+    rw [Nat.mul_comm, Nat.add_comm, Nat.mod_add_div]
+
+-- Encode a finite Boolean vector by adding the last bit as the least significant digit.
+def bitVectorCode : (n : Nat) → (Fin n → Bool) → Fin (2 ^ n)
+  | 0, _ => ⟨0, by decide⟩
+  | n + 1, bits =>
+    let earlier := bitVectorCode n (fun i => bits i.castSucc)
+    let digit := (bits (Fin.last n)).toNat
+    ⟨2 * earlier.val + digit, by
+      have digitBound : digit < 2 := by
+        dsimp [digit]
+        cases bits (Fin.last n) <;> decide
+      have prefixBound := earlier.isLt
+      rw [Nat.pow_succ, Nat.mul_comm (2 ^ n)]
+      omega⟩
+
+-- Boolean vector codes distinguish all coordinates.
+/-- Equality of codes gives equality of the final bit and of the two prefix codes. -/
+private theorem bitVectorCode_injective (n : Nat) {a b : Fin n → Bool}
+    (same : bitVectorCode n a = bitVectorCode n b) : a = b := by
+  induction n with
+  | zero => funext i; exact Fin.elim0 i
+  | succ n ih =>
+    have values := congrArg Fin.val same
+    change 2 * (bitVectorCode n (fun i => a i.castSucc)).val + (a (Fin.last n)).toNat =
+      2 * (bitVectorCode n (fun i => b i.castSucc)).val + (b (Fin.last n)).toNat at values
+    have digitBound (digit : Bool) : digit.toNat < 2 := by cases digit <;> decide
+    have aDigit := digitBound (a (Fin.last n))
+    have bDigit := digitBound (b (Fin.last n))
+    have digits : (a (Fin.last n)).toNat = (b (Fin.last n)).toNat := by omega
+    have sameLast : a (Fin.last n) = b (Fin.last n) := by
+      revert digits
+      cases a (Fin.last n) <;> cases b (Fin.last n) <;> decide
+    have sameEarlier : (bitVectorCode n (fun i => a i.castSucc)).val =
+        (bitVectorCode n (fun i => b i.castSucc)).val := by omega
+    have prefixes := ih (Fin.ext sameEarlier)
+    funext i
+    exact Fin.lastCases sameLast (fun j => congrFun prefixes j) i
+
+/-- Encode each off-diagonal adjacency bit into a finite state index. -/
+def loopFreeAdjacencyCode (N : Nat) (adjacency : LoopFreeAdjacency N) : Fin (2 ^ (N * (N - 1))) :=
+  bitVectorCode _ (fun i => adjacency (offDiagonalAt i))
+
+theorem loopFreeAdjacencyCode_injective {N : Nat} {a b : LoopFreeAdjacency N}
+    (equal : loopFreeAdjacencyCode N a = loopFreeAdjacencyCode N b) : a = b := by
+  funext edge
+  have bits := congrFun (bitVectorCode_injective _ equal) (offDiagonalIndex edge)
+  simpa only [offDiagonal_at_index] using bits
+
+-- The active ordered pairs of an adjacency, listed in coordinate order.
+def activeEdges {N : Nat} (adjacency : LoopFreeAdjacency N) : List (OffDiagonal N) :=
+  (List.ofFn (fun i : Fin (N * (N - 1)) => offDiagonalAt i)).filter adjacency
+
+-- Count the active ordered pairs at a snapshot.
+def edgeCount {N : Nat} (adjacency : LoopFreeAdjacency N) : Nat := (activeEdges adjacency).length
+
+-- An active edge excludes the reversed edge at the same snapshot.
+def AsymmetricAdjacency {N : Nat} (adjacency : LoopFreeAdjacency N) : Prop :=
+  ∀ edge, adjacency edge = true → adjacency edge.reverse = false
+
+-- The active list is duplicate-free and contains precisely the present edges.
+/-- The off-diagonal coordinates enumerate distinct edges, and filtering preserves distinctness. -/
+private theorem activeEdges_spec {N : Nat} (adjacency : LoopFreeAdjacency N) :
+    (activeEdges adjacency).Nodup ∧ ∀ edge, edge ∈ activeEdges adjacency ↔ adjacency edge = true := by
+  constructor
+  · have allDistinct : (List.ofFn (fun i : Fin (N * (N - 1)) => offDiagonalAt i)).Nodup := by
+      apply List.nodup_iff_eq_of_getElem_eq.2
+      intro i j hi hj eq
+      simp only [List.getElem_ofFn] at eq
+      have indices := congrArg offDiagonalIndex eq
+      rw [offDiagonal_index_at, offDiagonal_index_at] at indices
+      exact congrArg Fin.val indices
+    exact allDistinct.filter _
+  · intro edge
+    unfold activeEdges
+    rw [List.mem_filter]
+    refine ⟨And.right, fun present => ⟨?_, present⟩⟩
+    exact List.mem_ofFn.2 ⟨offDiagonalIndex edge, offDiagonal_at_index edge⟩
+
+-- An asymmetric loop-free graph uses at most half the off-diagonal pairs.
+/-- Assign each active edge both its own coordinate and the unused reverse coordinate.
+    Asymmetry separates the two classes, and reversal is injective. -/
+theorem asymmetric_adjacency_edge_bound {N : Nat} (adjacency : LoopFreeAdjacency N)
+    (asymmetric : AsymmetricAdjacency adjacency) :
+    2 * edgeCount adjacency ≤ N * (N - 1) ∧ edgeCount adjacency ≤ N * (N - 1) / 2 := by
+  let edges := activeEdges adjacency
+  let count := edgeCount adjacency
+  have posInList (i : Fin (2 * count)) : i.val / 2 < edges.length := by
+    change i.val / 2 < count
+    have bound := i.isLt
+    omega
+  let edgeAt (i : Fin (2 * count)) := edges[i.val / 2]'(posInList i)
+  let oriented (i : Fin (2 * count)) := if i.val % 2 = 0 then edgeAt i else (edgeAt i).reverse
+  have present (i : Fin (2 * count)) : adjacency (edgeAt i) = true :=
+    (activeEdges_spec adjacency).2 _ |>.1 (List.getElem_mem (posInList i))
+  have sameEdgeIndex {i j : Fin (2 * count)} (eq : edgeAt i = edgeAt j) : i.val / 2 = j.val / 2 :=
+    (activeEdges_spec adjacency).1.eq_of_getElem_eq (posInList i) (posInList j) eq
+  have sameOrientation {i j : Fin (2 * count)} (eq : oriented i = oriented j) : i = j := by
+    have orientation (k : Fin (2 * count)) : adjacency (oriented k) = decide (k.val % 2 = 0) := by
+      by_cases even : k.val % 2 = 0
+      · simpa [oriented, even] using present k
+      · simpa [oriented, even] using asymmetric (edgeAt k) (present k)
+    have parityTest := congrArg adjacency eq
+    rw [orientation, orientation] at parityTest
+    have parity : i.val % 2 = j.val % 2 := by
+      by_cases even : i.val % 2 = 0 <;> by_cases other : j.val % 2 = 0 <;>
+        simp [even, other] at parityTest <;> omega
+    have original : edgeAt i = edgeAt j := by
+      by_cases even : i.val % 2 = 0
+      · have other : j.val % 2 = 0 := parity ▸ even
+        simpa [oriented, even, other] using eq
+      · have other : ¬ j.val % 2 = 0 := parity ▸ even
+        have reversed : (edgeAt i).reverse = (edgeAt j).reverse := by
+          simpa [oriented, even, other] using eq
+        exact congrArg OffDiagonal.reverse reversed
+    have positions := sameEdgeIndex original
+    apply Fin.ext
+    omega
+  have doubled : 2 * count ≤ N * (N - 1) :=
+    injective_history_capacity (fun i => offDiagonalIndex (oriented i)) (by
+      intro i j eq
+      exact sameOrientation (by simpa only [offDiagonal_at_index] using congrArg offDiagonalAt eq))
+  exact ⟨doubled, (Nat.le_div_iff_mul_le (by decide : 0 < 2)).2
+    (by rwa [Nat.mul_comm count 2])⟩
+
+-- An unordered pair of distinct vertices, represented in canonical increasing order.
+structure OrderedPair (N : Nat) where
+  source : Fin N
+  target : Fin N
+  ordered : source.val < target.val
+
+-- Enumerate all strictly increasing vertex pairs in `Fin N`.
+def orderedPairs : (N : Nat) → List (OrderedPair N)
+  | 0 => []
+  | n + 1 =>
+    (orderedPairs n).map (fun p => ⟨p.source.castSucc, p.target.castSucc, p.ordered⟩) ++
+      (List.finRange n).map (fun i => ⟨i.castSucc, Fin.last n, i.isLt⟩)
+
+private theorem mul_succ_step (k : Nat) : (k + 2) * (k + 1) = (k + 1) * k + 2 * (k + 1) := by
+  calc
+    (k + 2) * (k + 1) = (k + 1) * (k + 2) := Nat.mul_comm _ _
+    _ = (k + 1) * k + (k + 1) * 2 := Nat.mul_add (k + 1) k 2
+    _ = (k + 1) * k + 2 * (k + 1) := by rw [Nat.mul_comm (k + 1) 2]
+
+private theorem even_mul_pred (n : Nat) : 2 ∣ n * (n - 1) := by
+  induction n with
+  | zero => exact ⟨0, rfl⟩
+  | succ k ih =>
+    cases k with
+    | zero => exact ⟨0, rfl⟩
+    | succ m =>
+      obtain ⟨q, hq⟩ := ih
+      refine ⟨q + (m + 1), ?_⟩
+      simp only [Nat.succ_sub_one] at hq ⊢
+      rw [mul_succ_step, hq]
+      omega
+
+-- There are exactly `N * (N - 1) / 2` unordered pairs of distinct vertices.
+theorem orderedPairs_length (N : Nat) : (orderedPairs N).length = N * (N - 1) / 2 := by
+  induction N with
+  | zero => rfl
+  | succ n ih =>
+    simp only [orderedPairs, List.length_append, List.length_map, List.length_finRange, ih,
+      Nat.succ_sub_one]
+    cases n with
+    | zero => rfl
+    | succ k =>
+      obtain ⟨q, hq⟩ := even_mul_pred (k + 1)
+      simp only [Nat.succ_sub_one] at hq ⊢
+      rw [mul_succ_step, hq, ← Nat.mul_add, Nat.mul_div_cancel_left _ (by decide : 0 < 2),
+        Nat.mul_div_cancel_left _ (by decide : 0 < 2)]
+
+-- Every strictly increasing pair appears in the canonical enumeration.
+theorem orderedPairs_complete {N : Nat} (p : OrderedPair N) : p ∈ orderedPairs N := by
+  induction N with
+  | zero => exact Fin.elim0 p.source
+  | succ n ih =>
+    simp only [orderedPairs, List.mem_append, List.mem_map, List.mem_finRange, true_and]
+    by_cases hLast : p.target.val = n
+    · right
+      have hsLt : p.source.val < n := by have := p.ordered; omega
+      refine ⟨⟨p.source.val, hsLt⟩, ?_⟩
+      cases p with
+      | mk s t ord =>
+        have hs : (⟨s.val, hsLt⟩ : Fin n).castSucc = s := Fin.ext rfl
+        have ht : Fin.last n = t := Fin.ext hLast.symm
+        cases hs; cases ht; rfl
+    · left
+      have htLt : p.target.val < n := by
+        have := p.target.isLt
+        omega
+      have hsLt : p.source.val < n := Nat.lt_trans p.ordered htLt
+      refine ⟨⟨⟨p.source.val, hsLt⟩, ⟨p.target.val, htLt⟩, p.ordered⟩, ih _, ?_⟩
+      cases p; rfl
+
+-- Encode a list of ternary digits into `Fin (3 ^ digits.length)`.
+def ternaryListCode : (digits : List (Fin 3)) → Fin (3 ^ digits.length)
+  | [] => ⟨0, by decide⟩
+  | d :: rest =>
+    let tailCode := ternaryListCode rest
+    ⟨d.val + 3 * tailCode.val, by
+      have hd := d.isLt
+      have ht := tailCode.isLt
+      rw [List.length_cons, Nat.pow_succ, Nat.mul_comm (3 ^ rest.length)]
+      omega⟩
+
+private theorem ternaryListCode_injective :
+    ∀ {a b : List (Fin 3)}, a.length = b.length →
+      (ternaryListCode a).val = (ternaryListCode b).val → a = b
+  | [], [], _, _ => rfl
+  | _ :: _, [], h, _ => by simp at h
+  | [], _ :: _, h, _ => by simp at h
+  | da :: ra, db :: rb, hLen, hVal => by
+    have hLen' : ra.length = rb.length := by simpa using hLen
+    change da.val + 3 * (ternaryListCode ra).val = db.val + 3 * (ternaryListCode rb).val at hVal
+    have hda := da.isLt
+    have hdb := db.isLt
+    have hDigit : da.val = db.val := by omega
+    have hTail : (ternaryListCode ra).val = (ternaryListCode rb).val := by omega
+    rw [Fin.ext hDigit, ternaryListCode_injective hLen' hTail]
+
+-- Canonical forward and reverse off-diagonal edges of a strictly increasing pair.
+def OrderedPair.forward {N : Nat} (p : OrderedPair N) : OffDiagonal N :=
+  ⟨p.source, p.target, fun h => Nat.ne_of_gt p.ordered (congrArg Fin.val h)⟩
+
+def OrderedPair.backward {N : Nat} (p : OrderedPair N) : OffDiagonal N :=
+  ⟨p.target, p.source, fun h => Nat.ne_of_lt p.ordered (congrArg Fin.val h)⟩
+
+-- Ternary state of an unordered pair under an asymmetric adjacency: 0 absent, 1 forward, 2 reverse.
+def pairOrientationState {N : Nat} (adjacency : LoopFreeAdjacency N) (p : OrderedPair N) : Fin 3 :=
+  if adjacency p.forward then ⟨1, by decide⟩
+  else if adjacency p.backward then ⟨2, by decide⟩
+  else ⟨0, by decide⟩
+
+/-- Encode an asymmetric loop-free adjacency into `Fin (3 ^ (N * (N - 1) / 2))`. -/
+def asymmetricAdjacencyCode (N : Nat) (adjacency : LoopFreeAdjacency N) :
+    Fin (3 ^ (N * (N - 1) / 2)) :=
+  let digits := (orderedPairs N).map (pairOrientationState adjacency)
+  have hLen : digits.length = N * (N - 1) / 2 := by
+    simp [digits, orderedPairs_length]
+  Fin.cast (congrArg (3 ^ ·) hLen) (ternaryListCode digits)
+
+theorem asymmetricAdjacencyCode_injective {N : Nat} {a b : LoopFreeAdjacency N}
+    (ha : AsymmetricAdjacency a) (hb : AsymmetricAdjacency b)
+    (equal : asymmetricAdjacencyCode N a = asymmetricAdjacencyCode N b) : a = b := by
+  have hVal : (ternaryListCode ((orderedPairs N).map (pairOrientationState a))).val =
+      (ternaryListCode ((orderedPairs N).map (pairOrientationState b))).val := by
+    simpa [asymmetricAdjacencyCode] using congrArg Fin.val equal
+  have hList : (orderedPairs N).map (pairOrientationState a) =
+      (orderedPairs N).map (pairOrientationState b) :=
+    ternaryListCode_injective (by simp) hVal
+  have hPair : ∀ p : OrderedPair N, pairOrientationState a p = pairOrientationState b p := by
+    intro p
+    have hMem := orderedPairs_complete p
+    have hEq : ∀ (xs : List (OrderedPair N)),
+        xs.map (pairOrientationState a) = xs.map (pairOrientationState b) →
+        ∀ x ∈ xs, pairOrientationState a x = pairOrientationState b x := by
+      intro xs
+      induction xs with
+      | nil => intro _ _ h; cases h
+      | cons y ys ih =>
+        intro h x hx
+        simp only [List.map_cons, List.cons.injEq] at h
+        rcases List.mem_cons.1 hx with rfl | hTail
+        · exact h.1
+        · exact ih h.2 x hTail
+    exact hEq (orderedPairs N) hList p hMem
+  funext edge
+  obtain ⟨u, v, hne⟩ := edge
+  have hLtOrGt : u.val < v.val ∨ v.val < u.val := by
+    have : v.val ≠ u.val := fun h => hne (Fin.ext h)
+    omega
+  rcases hLtOrGt with hlt | hgt
+  · let p : OrderedPair N := ⟨u, v, hlt⟩
+    have hEdge : (⟨u, v, hne⟩ : OffDiagonal N) = p.forward := rfl
+    rw [hEdge]
+    have hp := congrArg Fin.val (hPair p)
+    unfold pairOrientationState at hp
+    cases hau : a p.forward <;> cases hbu : b p.forward
+    · rfl
+    · simp only [hau, hbu, Bool.false_eq_true, ↓reduceIte] at hp
+      split at hp <;> simp at hp
+    · simp only [hau, hbu, Bool.false_eq_true, ↓reduceIte] at hp
+      split at hp <;> simp at hp
+    · rfl
+  · let p : OrderedPair N := ⟨v, u, hgt⟩
+    have hEdge : (⟨u, v, hne⟩ : OffDiagonal N) = p.backward := rfl
+    rw [hEdge]
+    have hp := congrArg Fin.val (hPair p)
+    unfold pairOrientationState at hp
+    cases hau : a p.backward <;> cases hbu : b p.backward
+    · rfl
+    · have hbRev : b p.forward = false := hb p.backward hbu
+      simp only [hau, hbu, hbRev, Bool.false_eq_true, ↓reduceIte] at hp
+      split at hp <;> simp at hp
+    · have haRev : a p.forward = false := ha p.backward hau
+      simp only [hau, hbu, haRev, Bool.false_eq_true, ↓reduceIte] at hp
+      split at hp <;> simp at hp
+    · rfl
+
+-- Sum a natural quantity over the vertices or other indices of a finite type.
+def finSum {n : Nat} (f : Fin n → Nat) : Nat := ((List.finRange n).map f).sum
+
+end QBD
+```
+
+#### `QBD.Core.Timestamp` (`code/lean/QBD/Core/Timestamp.lean`)
+
+```lean
+module
+
+public import QBD.Core.Walk
+
+@[expose] public section
+
+namespace QBD
+
+universe u
+
+/-- A directed adjacency table and the creation height at each coordinate. -/
+structure TimestampedGraph (V : Type u) (Membership : Type := Bool) where
+  E : Edge V → Membership
+  H : Edge V → Nat
+
+theorem TimestampedGraph.ext {V : Type u} {Membership : Type}
+    {first second : TimestampedGraph V Membership}
+    (adjacency : first.E = second.E) (heights : first.H = second.H) : first = second := by
+  cases first
+  cases second
+  exact (TimestampedGraph.mk.injEq ..).mpr ⟨adjacency, heights⟩
+
+def TimestampedGraph.toDiGraph {V : Type u} (G : TimestampedGraph V) : DiGraph V :=
+  ⟨fun u v => G.E (u, v) = true⟩
+
+abbrev TimestampedGraph.edges {V : Type u} (G : TimestampedGraph V) (e : Edge V) : Prop :=
+  G.E e = true
+
+abbrev TimestampedGraph.height {V : Type u} (G : TimestampedGraph V) : Edge V → Nat := G.H
+
+@[simp] theorem TimestampedGraph.toDiGraph_adj {V : Type u} (G : TimestampedGraph V) (a b : V) :
+    G.toDiGraph.Adj a b ↔ G.edges (a, b) := Iff.rfl
+
+instance {V : Type u} (G : TimestampedGraph V) (a b : V) : Decidable (G.toDiGraph.Adj a b) :=
+  inferInstanceAs (Decidable (G.E (a, b) = true))
+
+def TimestampedGraph.ofOptionalHeights {V : Type u} (heightAt : Edge V → Option Nat) : TimestampedGraph V :=
+  ⟨fun e => (heightAt e).isSome, fun e => (heightAt e).getD 0⟩
+
+abbrev RelTimestampedGraph (V : Type u) := TimestampedGraph V Prop
+
+abbrev RelTimestampedGraph.edges {V : Type u} (G : RelTimestampedGraph V) : Edge V → Prop := G.E
+
+abbrev RelTimestampedGraph.height {V : Type u} (G : RelTimestampedGraph V) : Edge V → Nat := G.H
+
+def TimestampedGraph.toRel {V : Type u} (G : TimestampedGraph V) : RelTimestampedGraph V :=
+  ⟨G.edges, G.H⟩
+
+@[simp] theorem TimestampedGraph.toRel_edges {V : Type u} (G : TimestampedGraph V) (e : Edge V) :
+    G.toRel.edges e ↔ G.edges e := Iff.rfl
+
+@[simp] theorem TimestampedGraph.toRel_height {V : Type u} (G : TimestampedGraph V) (e : Edge V) :
+    G.toRel.height e = G.height e := rfl
+
+/-- The heights increase across direct dependencies between occurrences. -/
+def StrictCausalMonotonicity {Ω : Type u} (D : Ω → Ω → Prop) (h : Ω → Nat) : Prop :=
+  ∀ ⦃ω η⦄, D ω η → h ω < h η
+
+theorem StrictCausalMonotonicity.onReachable {Ω : Type u} {D : Ω → Ω → Prop} {h : Ω → Nat}
+    (monotone : StrictCausalMonotonicity D h) : StrictCausalMonotonicity (Reachable D) h := by
+  intro ω η path
+  induction path with
+  | single step => exact monotone step
+  | tail _ step ih => exact Nat.lt_trans ih (monotone step)
+
+theorem StrictCausalMonotonicity.dag {Ω : Type u} {D : Ω → Ω → Prop} {h : Ω → Nat}
+    (monotone : StrictCausalMonotonicity D h) : (DiGraph.mk D).DAG :=
+  fun ω loop => Nat.lt_irrefl (h ω) (monotone.onReachable loop)
+
+variable {Ω : Type u}
+
+-- An attained maximum among zero and the heights of the selected elements.
+def AttainedHeightMaximum (selected : Ω → Prop) (h : Ω → Nat) (m : Nat) : Prop :=
+  (∀ ω, selected ω → h ω ≤ m) ∧ (m = 0 ∨ ∃ ω, selected ω ∧ m = h ω)
+
+/-- The maximum active incoming height, with zero included for a source without incoming edges. -/
+def TimestampedGraph.incomingMaximum {N : Nat} (G : TimestampedGraph (Fin N)) (source : Fin N) : Nat :=
+  (0 :: (inNeighbors G.E source).map (fun x => G.H (x, source))).max (by simp)
+
+theorem TimestampedGraph.incomingMaximum_spec {N : Nat} (G : TimestampedGraph (Fin N))
+    (source : Fin N) : AttainedHeightMaximum (fun x => G.E (x, source) = true)
+      (fun x => G.H (x, source)) (G.incomingMaximum source) := by
+  constructor
+  · intro x incoming
+    have listed : x ∈ inNeighbors G.E source := by simpa [inNeighbors] using incoming
+    have listedHeight : G.H (x, source) ∈ (inNeighbors G.E source).map (fun y => G.H (y, source)) :=
+      List.mem_map.2 ⟨x, listed, rfl⟩
+    have heightListed := List.mem_cons_of_mem 0 listedHeight
+    exact List.le_max_of_mem heightListed
+  · have member : G.incomingMaximum source ∈ 0 :: (inNeighbors G.E source).map (fun x => G.H (x, source)) :=
+      List.max_mem _
+    rcases List.mem_cons.1 member with zero | heightListed
+    · exact Or.inl zero
+    · obtain ⟨x, listed, height⟩ := List.mem_map.1 heightListed
+      exact Or.inr ⟨x, by simpa [inNeighbors] using listed, height.symm⟩
+
+-- The shifted attained maximum at a later creation occurrence.
+def ShiftedSourceMaximum (D : Ω → Ω → Prop) (h : Ω → Nat) (η : Ω) : Prop :=
+  (1 ≤ h η ∧ ∀ ω, D ω η → h ω + 1 ≤ h η) ∧
+  (h η = 1 ∨ ∃ ω, D ω η ∧ h η = h ω + 1)
+
+-- The birth conditions on direct dependencies between creation occurrences.
+structure CausalBirthRules (birth : Ω → Nat) (D : Ω → Ω → Prop) : Prop where
+  initial_no_predecessors : ∀ η, birth η = 0 → ∀ ω, ¬ D ω η
+  predecessor_earlier : ∀ {ω η}, D ω η → birth ω < birth η
+
+-- Zero initialization and the source-maximum recurrence at later births.
+def SourceMaximumHeight (birth : Ω → Nat) (D : Ω → Ω → Prop) (h : Ω → Nat) : Prop :=
+  (∀ η, birth η = 0 → h η = 0) ∧
+  (∀ η, 0 < birth η → ShiftedSourceMaximum D h η)
+
+-- The later-birth floor and direct dependency bounds on a natural labeling.
+def AdmissibleLabeling (birth : Ω → Nat) (D : Ω → Ω → Prop) (c : Ω → Nat) : Prop :=
+  (∀ η, 0 < birth η → 1 ≤ c η) ∧ (∀ ω η, D ω η → c ω + 1 ≤ c η)
+
+-- An admissible labeling bounded above pointwise by every admissible labeling.
+def PointwiseLeastAdmissible (birth : Ω → Nat) (D : Ω → Ω → Prop) (h : Ω → Nat) : Prop :=
+  AdmissibleLabeling birth D h ∧ ∀ c, AdmissibleLabeling birth D c → ∀ η, h η ≤ c η
+
+-- The unshifted and shifted source-maximum specifications are equivalent.
+/-- Adding one to an attained maximum with floor zero gives exactly the attained maximum
+    of successor heights with floor one. Subtracting one recovers the original maximum. -/
+theorem source_max_shifted_iff (D : Ω → Ω → Prop) (h : Ω → Nat) (η : Ω) :
+    (∃ m, AttainedHeightMaximum (fun ω => D ω η) h m ∧ h η = 1 + m) ↔
+    ShiftedSourceMaximum D h η := by
+  constructor
+  · intro ⟨m, ⟨bounds, attained⟩, recurrence⟩
+    rw [Nat.add_comm 1 m] at recurrence
+    refine ⟨⟨?_, ?_⟩, ?_⟩
+    · rw [recurrence]
+      exact Nat.succ_le_succ (Nat.zero_le m)
+    · intro ω predecessor
+      rw [recurrence]
+      exact Nat.succ_le_succ (bounds ω predecessor)
+    · rcases attained with zero | ⟨ω, predecessor, equal⟩
+      · exact Or.inl (recurrence.trans (congrArg (· + 1) zero))
+      · exact Or.inr ⟨ω, predecessor, recurrence.trans (congrArg (· + 1) equal)⟩
+  · intro ⟨⟨floor, bounds⟩, attained⟩
+    have recurrence : h η = (h η - 1) + 1 := (Nat.sub_add_cancel floor).symm
+    refine ⟨h η - 1, ⟨?_, ?_⟩, recurrence.trans (Nat.add_comm _ _)⟩
+    · intro ω predecessor
+      have bound := bounds ω predecessor
+      rw [recurrence] at bound
+      exact Nat.le_of_succ_le_succ bound
+    · rcases attained with one | ⟨ω, predecessor, equal⟩
+      · exact Or.inl (congrArg (· - 1) one)
+      · exact Or.inr ⟨ω, predecessor, (congrArg (· - 1) equal).trans (Nat.add_sub_cancel _ _)⟩
+
+-- The source-maximum height is admissible.
+/-- The shifted recurrence supplies the later-birth floor and every direct dependency bound. -/
+theorem source_max_is_admissible {birth : Ω → Nat} {D : Ω → Ω → Prop} {h : Ω → Nat}
+    (birthRules : CausalBirthRules birth D) (source : SourceMaximumHeight birth D h) :
+    AdmissibleLabeling birth D h := by
+  constructor
+  · intro η later
+    exact (source.2 η later).1.1
+  · intro ω η predecessor
+    rcases Nat.eq_zero_or_pos (birth η) with initial | later
+    · exact False.elim (birthRules.initial_no_predecessors η initial ω predecessor)
+    · exact (source.2 η later).1.2 ω predecessor
+
+end QBD
+```
+
+#### `QBD.Core` (`code/lean/QBD/Core.lean`)
+
+```lean
+module
+
+public import QBD.Core.Graph
+public import QBD.Core.Walk
+public import QBD.Core.EdgePath
+public import QBD.Core.Finite
+public import QBD.Core.Timestamp
+```
+
+#### `QBD.Ch01.Defs` (`code/lean/QBD/Ch01/Defs.lean`)
+
+```lean
+module
+
+public import QBD.Core
+
+@[expose] public section
+
+namespace QBD.Ch01
+
+universe u v
+
+/-- §1.2.3 Directed path, including paths of length zero. -/
+abbrev DirectedPath {V : Type u} (G : DiGraph V) (a b : V) := Walk G a b
+
+/-- §1.2.5 Simple directed two-path. -/
+abbrev TwoPath {V : Type u} (G : DiGraph V) (a b c : V) := G.TwoPath a b c
+
+/-- §1.2.6 Positive-length closed path, simple before returning to its start. -/
+abbrev Cycle {V : Type u} {G : DiGraph V} {a : V} (path : DirectedPath G a a) := path.IsCycle
+
+/-- §1.2.7 Directed two-cycle. -/
+abbrev TwoCycle {V : Type u} (G : DiGraph V) (a b : V) := G.TwoCycle a b
+
+/-- §1.2.8 Directed three-cycle. -/
+abbrev ThreeCycle {V : Type u} (G : DiGraph V) (a b c : V) := G.ThreeCycle a b c
+
+/-- §1.3.2 Proper duration from the path length and its edge heights in path order. -/
+def emergentPhysicalTime {V : Type u} {Duration : Type v} {a b : V}
+    (G : TimestampedGraph V) (f : Nat → List Nat → Duration)
+    (path : DirectedPath G.toDiGraph a b) : Duration :=
+  f path.length (path.edges.map G.H)
+
+/-- §1.3.3 Global logical time counts forward updates from zero. -/
+abbrev LogicalTime := Nat
+
+/-- §1.4.2 A persistent abstract event in a fixed ambient vertex type. -/
+abbrev AbstractEvent (N : Nat) := Fin N
+
+/-- An edge creation record, with separate birth tick and causal height. -/
+structure CreationOccurrence (N : Nat) where
+  edge : Edge (AbstractEvent N)
+  birth : LogicalTime
+  height : Nat
+  deriving DecidableEq
+
+/-- §1.4.1 The active graph, its birth coordinates, and the retained creation ledger. -/
+structure CausalGraphSubstrate (N : Nat) where
+  tick : LogicalTime
+  snapshot : TimestampedGraph (AbstractEvent N)
+  activeBirth : Edge (AbstractEvent N) → LogicalTime
+  ledger : List (CreationOccurrence N)
+
+/-- §1.4.3 A causal relation is an ordered pair present in the active graph. -/
+abbrev CausalRelation {N : Nat} (G : CausalGraphSubstrate N) :=
+  {e : Edge (AbstractEvent N) // G.snapshot.E e = true}
+
+/-- §1.4.4 The height of the active occurrence of a causal relation. -/
+def creationTimestamp {N : Nat} (G : CausalGraphSubstrate N) (e : CausalRelation G) : Nat :=
+  G.snapshot.H e.val
+
+def CausalGraphSubstrate.activeOccurrence {N : Nat} (G : CausalGraphSubstrate N)
+    (e : CausalRelation G) : CreationOccurrence N :=
+  ⟨e.val, G.activeBirth e.val, creationTimestamp G e⟩
+
+/-- The spatial and historical invariants of a well-formed substrate snapshot. -/
+def CausalGraphSubstrate.Valid {N : Nat} (G : CausalGraphSubstrate N) : Prop :=
+  CausalAdjacency G.snapshot.E ∧
+  (∀ e, G.snapshot.E e = false → G.snapshot.H e = 0) ∧
+  (∀ e : CausalRelation G, G.activeOccurrence e ∈ G.ledger) ∧
+  (G.ledger.map (fun ω => (ω.edge, ω.birth))).Nodup ∧
+  (∀ ω ∈ G.ledger, ω.birth ≤ G.tick) ∧
+  (∀ ω ∈ G.ledger, ω.birth = 0 → ω.height = 0)
+
+/-- §1.4.4 Height assigned to a new edge from `source`, using the input snapshot. -/
+def newCreationHeight {N : Nat} (G : TimestampedGraph (AbstractEvent N))
+    (source : AbstractEvent N) : Nat :=
+  1 + G.incomingMaximum source
+
+def addRecordedEdge {V : Type u} [DecidableEq V] (e : Edge V) (height : Nat)
+    (G : TimestampedGraph V) : TimestampedGraph V :=
+  ⟨updateAt G.E e true, updateAt G.H e height⟩
+
+def deleteRecordedEdge {V : Type u} [DecidableEq V] (e : Edge V)
+    (G : TimestampedGraph V) : TimestampedGraph V × Nat :=
+  (⟨updateAt G.E e false, updateAt G.H e 0⟩, G.H e)
+
+def addAdjacency {N : Nat} (u v : Fin N) (G : FinDiGraph N) : FinDiGraph N :=
+  updateAt G (u, v) true
+
+def delAdjacency {N : Nat} (u v : Fin N) (G : FinDiGraph N) : FinDiGraph N :=
+  updateAt G (u, v) false
+
+inductive VacuumTask (N : Nat) where
+  | add (u v : AbstractEvent N)
+  | del (u v : AbstractEvent N)
+
+def VacuumTask.result {N : Nat} (task : VacuumTask N) (G : FinDiGraph N) : FinDiGraph N :=
+  match task with
+  | .add u v => addAdjacency u v G
+  | .del u v => delAdjacency u v G
+
+def VacuumTask.Legal {N : Nat} (task : VacuumTask N) (G : FinDiGraph N) : Prop :=
+  match task with
+  | .add u v => u ≠ v ∧ G (u, v) = false ∧ G (v, u) = false
+  | .del u v => u ≠ v ∧ G (u, v) = true
+
+/-- §1.5.1 Elementary tasks admissible at the input snapshot. -/
+abbrev ElementaryTaskSpace {N : Nat} (G : CausalGraphSubstrate N) :=
+  {task : VacuumTask N // task.Legal G.snapshot.E}
+
+/-- §1.5.2 Insert one edge with its source-side height and append its creation record. -/
+def edgeAdditionTask {N : Nat} (G : CausalGraphSubstrate N) (u v : AbstractEvent N)
+    (_legal : (VacuumTask.add u v).Legal G.snapshot.E) : CausalGraphSubstrate N :=
+  let height := newCreationHeight G.snapshot u
+  let birth := G.tick + 1
+  { tick := birth
+    snapshot := addRecordedEdge (u, v) height G.snapshot
+    activeBirth := updateAt G.activeBirth (u, v) birth
+    ledger := G.ledger ++ [⟨(u, v), birth, height⟩] }
+
+/-- §1.5.3 Delete an active edge while retaining its record in the ledger. -/
+def edgeDeletionTask {N : Nat} (G : CausalGraphSubstrate N) (u v : AbstractEvent N)
+    (_legal : (VacuumTask.del u v).Legal G.snapshot.E) : CausalGraphSubstrate N :=
+  { tick := G.tick + 1
+    snapshot := (deleteRecordedEdge (u, v) G.snapshot).1
+    activeBirth := updateAt G.activeBirth (u, v) 0
+    ledger := G.ledger }
+
+def ElementaryTaskSpace.apply {N : Nat} {G : CausalGraphSubstrate N} :
+    ElementaryTaskSpace G → CausalGraphSubstrate N
+  | ⟨.add u v, legal⟩ => edgeAdditionTask G u v legal
+  | ⟨.del u v, legal⟩ => edgeDeletionTask G u v legal
+
+end QBD.Ch01
+```
+
+#### `QBDMathlib.Core.Entropy` (`code/lean-mathlib/QBDMathlib/Core/Entropy.lean`)
+
+```lean
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+
+@[expose] public section
+
+namespace QBDMathlib
+
+noncomputable section
+
+variable {X Y : Type*} [Fintype X] [Fintype Y]
+
+/-- A finite outcome law with real probabilities. -/
+structure FiniteLaw (Ω : Type*) [Fintype Ω] where
+  weight : Ω → ℝ
+  nonneg : ∀ x, 0 ≤ weight x
+  total : ∑ x, weight x = 1
+
+/-- Total real mass of a finite weight function. -/
+def mass (p : X → ℝ) : ℝ := ∑ x, p x
+
+/-- Natural-logarithm Shannon entropy on a finite type. -/
+def shannonEntropy (p : X → ℝ) : ℝ :=
+  ∑ x, -(p x * Real.log (p x))
+
+/-- Shannon entropy as the negation of the positive-log product sum. -/
+theorem shannonEntropy_eq_neg_sum (p : X → ℝ) :
+    shannonEntropy p = -∑ x, p x * Real.log (p x) := by
+  simp [shannonEntropy]
+
+/-- Finite Kullback-Leibler divergence (natural logarithm). -/
+def finiteKL (p q : X → ℝ) : ℝ :=
+  ∑ x, p x * Real.log (p x / q x)
+
+private theorem neg_mul_log_mul (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    -(a * b * Real.log (a * b)) =
+      b * (-(a * Real.log a)) + a * (-(b * Real.log b)) := by
+  rcases ha.eq_or_lt with zero | pos
+  · simp [← zero]
+  rcases hb.eq_or_lt with zero | positive
+  · simp [← zero]
+  rw [Real.log_mul pos.ne' positive.ne']
+  ring
+
+/-- Chain rule for the Shannon entropy of a joint finite law factored by a kernel. -/
+theorem trajectory_entropy_chain_rule (p : FiniteLaw X) (K : X → FiniteLaw Y) :
+    shannonEntropy (fun xy : X × Y => p.weight xy.1 * (K xy.1).weight xy.2) =
+      shannonEntropy p.weight + ∑ x, p.weight x * shannonEntropy (K x).weight := by
+  unfold shannonEntropy
+  rw [Fintype.sum_prod_type]
+  calc
+    _ = ∑ x, (-(p.weight x * Real.log (p.weight x)) +
+        p.weight x * ∑ y, -((K x).weight y * Real.log ((K x).weight y))) := by
+      apply Finset.sum_congr rfl
+      intro x _
+      simp_rw [neg_mul_log_mul _ _ (p.nonneg x) ((K x).nonneg _), Finset.sum_add_distrib,
+        ← Finset.mul_sum, ← Finset.sum_mul, (K x).total, one_mul]
+    _ = _ := Finset.sum_add_distrib
+
+/-- Monotonicity of finite joint Shannon entropy under kernel extension. -/
+theorem trajectory_entropy_monotone (p : FiniteLaw X) (K : X → FiniteLaw Y) :
+    shannonEntropy p.weight ≤
+      shannonEntropy (fun xy : X × Y => p.weight xy.1 * (K xy.1).weight xy.2) := by
+  rw [trajectory_entropy_chain_rule]
+  apply le_add_of_nonneg_right
+  apply Finset.sum_nonneg
+  intro x _
+  apply mul_nonneg (p.nonneg x)
+  apply Finset.sum_nonneg
+  intro y _
+  have leOne : (K x).weight y ≤ 1 := by
+    rw [← (K x).total]
+    exact Finset.single_le_sum (fun z _ => (K x).nonneg z) (Finset.mem_univ y)
+  exact neg_nonneg.mpr (mul_nonpos_of_nonneg_of_nonpos ((K x).nonneg y)
+    (Real.log_nonpos ((K x).nonneg y) leOne))
+
+private theorem relative_term_lower {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (support : 0 < a → 0 < b) : a - b ≤ a * Real.log (a / b) := by
+  rcases ha.eq_or_lt with zero | pos
+  · simpa [← zero] using (neg_nonpos.mpr hb)
+  have bp := support pos
+  have logBound := mul_le_mul_of_nonneg_left
+    (Real.log_le_sub_one_of_pos (div_pos bp pos)) ha
+  rw [Real.log_div bp.ne' pos.ne'] at logBound
+  rw [Real.log_div pos.ne' bp.ne']
+  have clear : a * (b / a - 1) = b - a := by field_simp
+  rw [clear] at logBound
+  linarith
+
+/-- Log-sum inequality with the support condition for finite real KL. -/
+theorem finite_log_sum (a b : X → ℝ) (ha : ∀ x, 0 ≤ a x) (hb : ∀ x, 0 ≤ b x)
+    (support : ∀ x, 0 < a x → 0 < b x) :
+    mass a * Real.log (mass a / mass b) ≤ finiteKL a b := by
+  classical
+  by_cases zero : mass a = 0
+  · have zeroAt (x : X) : a x = 0 := by
+      have bound : a x ≤ mass a := Finset.single_le_sum (fun y _ => ha y) (Finset.mem_univ x)
+      linarith [ha x]
+    simp [zero, finiteKL, zeroAt]
+  have ap : 0 < mass a := lt_of_le_of_ne (Finset.sum_nonneg (fun x _ => ha x)) (Ne.symm zero)
+  have bp : 0 < mass b := by
+    by_contra! notPos
+    have allZero : ∀ x, a x = 0 := by
+      intro x
+      have bound : b x ≤ mass b := Finset.single_le_sum (fun y _ => hb y) (Finset.mem_univ x)
+      by_contra ne
+      have := support x (lt_of_le_of_ne (ha x) (Ne.symm ne))
+      linarith
+    exact zero (by simp [mass, allZero])
+  let ratio := mass a / mass b
+  have ratioPos : 0 < ratio := div_pos ap bp
+  have expand (x : X) :
+      a x * Real.log (a x / (b x * ratio)) =
+        a x * Real.log (a x / b x) - a x * Real.log ratio := by
+    rcases (ha x).eq_or_lt with h | h
+    · simp [← h]
+    rw [show a x / (b x * ratio) = (a x / b x) / ratio by ring,
+      Real.log_div (div_pos h (support x h)).ne' ratioPos.ne']
+    ring
+  have sumBound := Finset.sum_le_sum (s := (Finset.univ : Finset X)) (fun x _ =>
+    relative_term_lower (ha x) (mul_nonneg (hb x) ratioPos.le)
+      (fun positive => mul_pos (support x positive) ratioPos))
+  simp_rw [expand, Finset.sum_sub_distrib, ← Finset.sum_mul] at sumBound
+  change mass a - mass b * ratio ≤ finiteKL a b - mass a * Real.log ratio at sumBound
+  have cancel : mass b * ratio = mass a := by dsimp [ratio]; field_simp
+  rw [cancel, sub_self] at sumBound
+  exact sub_nonneg.mp sumBound
+
+end
+
+end QBDMathlib
+```
+
+{/* LEAN-LIBRARY-DEPENDENCIES:END */}
+
 \newpage
 # References
 
@@ -6188,7 +8293,21 @@ The postulate identifies an additional assumption that matters when applying the
 
 ---
 
-### 7. **Ambjørn, J., Jurkiewicz, J., & Loll, R. (2005).** {#A.7}
+### 6. **Albert, H. (1985).** {#A.6}
+**"Treatise on Critical Reason" (trans. M. V. Rorty; original work published 1968)**
+- *Princeton University Press, Princeton*
+    * **Link:** [https://archive.org/details/treatiseoncritic0000albe](https://archive.org/details/treatiseoncritic0000albe)
+
+
+**Overview:**
+Albert formulates the Münchhausen trilemma, showing that linear attempts to secure ultimate justification terminate in infinite regress, circularity, or arbitrary axiomatic stopping.
+
+**Relevance to QBD:**
+Section 1.1.1 frames the epistemological challenge confronting foundational axioms using Albert's trilemma.
+
+---
+
+### 8. **Ambjørn, J., Jurkiewicz, J., & Loll, R. (2005).** {#A.8}
 **"Reconstructing the Universe"**
     * **Link:** [https://arxiv.org/abs/hep-th/0505154](https://arxiv.org/abs/hep-th/0505154)
 
@@ -6201,7 +8320,7 @@ This seminal work in discrete quantum gravity provides vital conceptual backing 
 
 ---
 
-### 8. **Anderson, E. (2012).** {#A.8}
+### 9. **Anderson, E. (2012).** {#A.9}
 **"The Problem of Time in Quantum Gravity"**
     * **Link:** [https://arxiv.org/abs/1009.2157](https://arxiv.org/abs/1009.2157)
 
@@ -6214,7 +8333,35 @@ The problem of time is resolved in QBD by the dual-time architecture developed i
 
 ---
 
-### 19. **Benardete, J. A. (1964).** {#A.19}
+### 17. **Banach, S., & Tarski, A. (1924).** {#A.17}
+**"Sur la décomposition des ensembles de points en parties respectivement congruentes"**
+- *Fundamenta Mathematicae*, 6(1), 244–277
+    * **Link:** [https://doi.org/10.4064/FM-6-1-244-277](https://doi.org/10.4064/FM-6-1-244-277)
+
+
+**Overview:**
+Banach and Tarski prove using the Axiom of Choice that a solid three-dimensional ball can be partitioned into finitely many disjoint non-measurable subsets and reassembled via rigid motions into two identical balls.
+
+**Relevance to QBD:**
+Section 1.1.5 cites this paradoxical consequence to show that accepting AC rests on extrinsic systemic fertility rather than naive geometric intuition.
+
+---
+
+### 22. **Beltrami, E. (1868).** {#A.22}
+**"Saggio di interpretazione della geometria non-euclidea"**
+- *Giornale di Matematiche*, 6, 284–312
+    * **Link:** [http://eudml.org/doc/203338](http://eudml.org/doc/203338)
+
+
+**Overview:**
+Beltrami constructs an explicit interpretation of hyperbolic plane geometry within Euclidean space, establishing the relative consistency of non-Euclidean geometry.
+
+**Relevance to QBD:**
+Section 1.1.4 uses Beltrami's disk model to illustrate the shift from self-evidence to relative consistency as a criterion of formal legitimacy.
+
+---
+
+### 23. **Benardete, J. A. (1964).** {#A.23}
 **"Infinity: An Essay in Metaphysics"**
 - *Clarendon Press*
     * **Link:** [https://books.google.com/books/about/Infinity.html?id=wMgtAAAAMAAJ](https://books.google.com/books/about/Infinity.html?id=wMgtAAAAMAAJ)
@@ -6228,7 +8375,7 @@ The Grim Reaper example adapts this kind of accumulating-action paradox to disti
 
 ---
 
-### 20. **Bennett, C. H. (1982).** {#A.20}
+### 24. **Bennett, C. H. (1982).** {#A.24}
 **"The thermodynamics of computation: a review"**
     * **Link:** [https://link.springer.com/article/10.1007/BF02084158](https://link.springer.com/article/10.1007/BF02084158)
 
@@ -6241,7 +8388,7 @@ Bennett's insights are foundational for the dynamical rewrite rules formulated i
 
 ---
 
-### 23. **Bombelli, L., Lee, J., Meyer, D., & Sorkin, R. D. (1987).** {#A.23}
+### 27. **Bombelli, L., Lee, J., Meyer, D., & Sorkin, R. D. (1987).** {#A.27}
 **"Space-time as a causal set"**
     * **Link:** [https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.59.521](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.59.521)
 
@@ -6254,7 +8401,7 @@ This classic paper is the conceptual precursor to the Causal Graph substrate def
 
 ---
 
-### 24. **Bondy, J. A., & Murty, U. S. R. (2008).** {#A.24}
+### 28. **Bondy, J. A., & Murty, U. S. R. (2008).** {#A.28}
 **"Graph Theory"**
     * **Link:** [https://link.springer.com/book/9781846289699](https://link.springer.com/book/9781846289699)
 
@@ -6267,7 +8414,119 @@ This textbook serves as the standard reference for all graph-theoretic operation
 
 ---
 
-### 38. **Deutsch, D., & Marletto, C. (2015).** {#A.38}
+### 29. **BonJour, L. (1985).** {#A.29}
+**"The Structure of Empirical Knowledge"**
+- *Harvard University Press, Cambridge, MA*
+    * **Link:** [https://www.hup.harvard.edu/books/9780674843813](https://www.hup.harvard.edu/books/9780674843813)
+
+
+**Overview:**
+BonJour develops a systematic defense of epistemological coherentism in the domain of empirical justification.
+
+**Relevance to QBD:**
+Section 1.1.6 positions methodological coherentism within the broader coherentist lineage while distinguishing Tier 2 methodological warrant from empirical truth theories.
+
+---
+
+### 32. **Brown, M. J. (2009).** {#A.32}
+**"Relational Quantum Mechanics and the Determinacy Problem"**
+- *British Journal for the Philosophy of Science*, 60(4), 679–695
+    * **Link:** [https://doi.org/10.1093/bjps/axp017](https://doi.org/10.1093/bjps/axp017)
+
+
+**Overview:**
+Brown raises the determinacy problem against Relational Quantum Mechanics, questioning how relational facts yield definite outcomes across observer descriptions.
+
+**Relevance to QBD:**
+Section 1.1.8 cites Brown's critique as part of the live coherentist evaluation of RQM's interpretive trade-offs.
+
+---
+
+### 33. **Brukner, Č. (2018).** {#A.33}
+**"A No-Go Theorem for Observer-Independent Facts"**
+- *Entropy*, 20(5), 350
+    * **Link:** [https://doi.org/10.3390/e20050350](https://doi.org/10.3390/e20050350)
+
+
+**Overview:**
+Brukner derives a no-go theorem using extended Wigner's friend scenarios to challenge the coexistence of observer-independent facts with standard quantum assumptions.
+
+**Relevance to QBD:**
+Section 1.1.8 references Brukner's result in evaluating intersubjective consistency pressures on relational interpretations of quantum mechanics.
+
+---
+
+### 38. **Carnap, R. (1937).** {#A.38}
+**"The Logical Syntax of Language" (trans. A. Smeaton; original work published 1934)**
+- *Kegan Paul, Trench, Trubner & Co., London*
+    * **Link:** [https://archive.org/details/thelogicalsyntaxofl0000rudo](https://archive.org/details/thelogicalsyntaxofl0000rudo)
+
+
+**Overview:**
+Carnap introduces the Principle of Tolerance, rejecting dogmatic privilege for a single formal language or logical syntax.
+
+**Relevance to QBD:**
+Section 1.1.6 situates constrained axiomatic pluralism relative to Carnap's tolerance while adding explicit three-tier warrant and discriminatory criteria.
+
+---
+
+### 39. **Carnap, R. (1950).** {#A.39}
+**"Empiricism, Semantics, and Ontology"**
+- *Revue Internationale de Philosophie*, 4(11), 20–40
+    * **Link:** [https://www.jstor.org/stable/23932367](https://www.jstor.org/stable/23932367)
+
+
+**Overview:**
+Carnap distinguishes internal questions settled within a linguistic framework from external pragmatic decisions to adopt a framework.
+
+**Relevance to QBD:**
+Section 1.1.6 connects Tier 2 methodological warrant to Carnap's pragmatic framework adoption while preserving ontological neutrality.
+
+---
+
+### 41. **Cohen, P. J. (1963).** {#A.41}
+**"The Independence of the Continuum Hypothesis"**
+- *Proceedings of the National Academy of Sciences*, 50(6), 1143–1148
+    * **Link:** [https://doi.org/10.1073/pnas.50.6.1143](https://doi.org/10.1073/pnas.50.6.1143)
+
+
+**Overview:**
+Cohen introduces the method of forcing to establish the relative consistency of the negation of the Continuum Hypothesis and the Axiom of Choice with ZF.
+
+**Relevance to QBD:**
+Sections 1.1.5 and 1.1.6 use Cohen's independence results as central examples of mutually incompatible yet formally legitimate axiomatic extensions.
+
+---
+
+### 42. **Cohen, P. J. (1964).** {#A.42}
+**"The Independence of the Continuum Hypothesis, II"**
+- *Proceedings of the National Academy of Sciences*, 51(1), 105–110
+    * **Link:** [https://doi.org/10.1073/pnas.51.1.105](https://doi.org/10.1073/pnas.51.1.105)
+
+
+**Overview:**
+Cohen completes his exposition of forcing and independence proofs for the Continuum Hypothesis and the Axiom of Choice in set theory.
+
+**Relevance to QBD:**
+Section 1.1.5 cites this companion paper alongside Cohen (1963) for the relative consistency of $\mathrm{ZF} + \neg\mathrm{AC}$.
+
+---
+
+### 45. **Daniels, N. (1979).** {#A.45}
+**"Wide Reflective Equilibrium and Theory Acceptance in Ethics"**
+- *The Journal of Philosophy*, 76(5), 256–282
+    * **Link:** [https://doi.org/10.2307/2025881](https://doi.org/10.2307/2025881)
+
+
+**Overview:**
+Daniels develops the distinction between narrow and wide reflective equilibrium as a model of mutual adjustment incorporating background theories and methodological constraints.
+
+**Relevance to QBD:**
+Section 1.1.7 invokes wide reflective equilibrium to distinguish holistic coherentist justification from vicious linear circularity.
+
+---
+
+### 50. **Deutsch, D., & Marletto, C. (2015).** {#A.50}
 **"Constructor Theory of Information"**
 - *Proceedings of the Royal Society A, 471, 20140540*
     * **Link:** [https://arxiv.org/abs/1405.5563](https://arxiv.org/abs/1405.5563)
@@ -6281,7 +8540,7 @@ The distinction motivates the separation between the elemental task space and th
 
 ---
 
-### 39. **Diestel, R. (2017).** {#A.39}
+### 51. **Diestel, R. (2017).** {#A.51}
 **"Graph Theory (5th ed.)"**
 - *Springer*
     * **Link:** [https://diestel-graph-theory.com/](https://diestel-graph-theory.com/)
@@ -6295,7 +8554,7 @@ This textbook is the foundation for the graph-theoretic proofs across the monogr
 
 ---
 
-### 43. **Enderton, H. B. (2001).** {#A.43}
+### 55. **Enderton, H. B. (2001).** {#A.55}
 **"A Mathematical Introduction to Logic (2nd ed.)"**
     * **Link:** [https://www.sciencedirect.com/book/9780122384523/a-mathematical-introduction-to-logic](https://www.sciencedirect.com/book/9780122384523/a-mathematical-introduction-to-logic)
 
@@ -6308,7 +8567,21 @@ This logic reference is necessary for the epistemological foundations laid in Ch
 
 ---
 
-### 51. **Gambini, R., Porto, R. A., Torterolo, S., & Pullin, J. (2009).** {#A.51}
+### 59. **Frauchiger, D., & Renner, R. (2018).** {#A.59}
+**"Quantum Theory Cannot Consistently Describe the Use of Itself"**
+- *Nature Communications*, 9(1), 3711
+    * **Link:** [https://doi.org/10.1038/s41467-018-05739-8](https://doi.org/10.1038/s41467-018-05739-8)
+
+
+**Overview:**
+Frauchiger and Renner formulate an extended Wigner's friend thought experiment exposing tensions between universal quantum theory, single outcomes, and inter-agent consistency.
+
+**Relevance to QBD:**
+Section 1.1.8 cites this scenario as one of the live conceptual pressures motivating extensions such as cross-perspective links in RQM.
+
+---
+
+### 64. **Gambini, R., Porto, R. A., Torterolo, S., & Pullin, J. (2009).** {#A.64}
 **"Conditional probabilities with Dirac observables and the problem of time in quantum gravity"**
 - *Physical Review D*, 79(4), 041501(R)
     * **Link:** [https://doi.org/10.1103/PhysRevD.79.041501](https://doi.org/10.1103/PhysRevD.79.041501) (arXiv: [https://arxiv.org/abs/0809.4235](https://arxiv.org/abs/0809.4235))
@@ -6322,7 +8595,21 @@ The Page-Wootters mechanism is the conceptual precursor to the relational time f
 
 ---
 
-### 55. **Gödel, K. (1931).** {#A.55}
+### 68. **Gödel, K. (1930).** {#A.68}
+**"Die Vollständigkeit der Axiome des logischen Funktionenkalküls"**
+- *Monatshefte für Mathematik und Physik*, 37(1), 349–360
+    * **Link:** [https://doi.org/10.1007/BF01696781](https://doi.org/10.1007/BF01696781)
+
+
+**Overview:**
+Gödel proves the semantic completeness of classical first-order predicate logic: every semantically valid formula is syntactically derivable.
+
+**Relevance to QBD:**
+Sections 1.1.2 and 1.1.3 contrast semantic completeness of the logical calculus with syntactic incompleteness of arithmetical theories.
+
+---
+
+### 69. **Gödel, K. (1931).** {#A.69}
 **"On Formally Undecidable Propositions of Principia Mathematica and Related Systems"**
     * **Link:** [https://homepages.uc.edu/~martinj/History_of_Logic/Godel/Godel%20%E2%80%93%20On%20Formally%20Undecidable%20Propositions%20of%20Principia%20Mathematica%201931.pdf](https://homepages.uc.edu/~martinj/History_of_Logic/Godel/Godel%20%E2%80%93%20On%20Formally%20Undecidable%20Propositions%20of%20Principia%20Mathematica%201931.pdf)
 
@@ -6335,7 +8622,77 @@ Godel's incompleteness theorems provide the logical motivation for the epistemol
 
 ---
 
-### 66. **Henneaux, M., & Teitelboim, C. (1989).** {#A.66}
+### 70. **Gödel, K. (1938).** {#A.70}
+**"The Consistency of the Axiom of Choice and of the Generalized Continuum-Hypothesis"**
+- *Proceedings of the National Academy of Sciences*, 24(12), 556–557
+    * **Link:** [https://doi.org/10.1073/pnas.24.12.556](https://doi.org/10.1073/pnas.24.12.556)
+
+
+**Overview:**
+Gödel announces the constructible universe $L$, establishing that if ZF is consistent, then ZFC and the Generalized Continuum Hypothesis are also consistent.
+
+**Relevance to QBD:**
+Sections 1.1.5 and 1.1.6 cite Gödel's relative consistency result alongside Cohen's forcing proofs.
+
+---
+
+### 71. **Gödel, K. (1964).** {#A.71}
+**"What Is Cantor's Continuum Problem?" (revised ed.; reprinted 1983 in Benacerraf & Putnam, eds., *Philosophy of Mathematics*, pp. 470–485)**
+- *Cambridge University Press, Cambridge*
+    * **Link:** [https://doi.org/10.1017/CBO9781139171519.025](https://doi.org/10.1017/CBO9781139171519.025)
+
+
+**Overview:**
+Gödel articulates the distinction between intrinsic conceptual plausibility and extrinsic justification by mathematical fruitfulness in assessing new set-theoretic axioms.
+
+**Relevance to QBD:**
+Sections 1.1.3 and 1.1.6 draw on Gödel's extrinsic criteria while remaining neutral regarding his Platonism.
+
+---
+
+### 72. **Goodman, N. (1955).** {#A.72}
+**"Fact, Fiction, and Forecast"**
+- *Harvard University Press, Cambridge, MA*
+    * **Link:** [https://www.hup.harvard.edu/books/9780674290716](https://www.hup.harvard.edu/books/9780674290716)
+
+
+**Overview:**
+Goodman introduces the mutual adjustment of deductive and inductive rules with accepted inferential judgments, initiating the modern concept of reflective equilibrium.
+
+**Relevance to QBD:**
+Sections 1.1.6 and 1.1.7 cite Goodman as a precursor to wide reflective equilibrium in methodological coherentism.
+
+---
+
+### 79. **Haack, S. (1993).** {#A.79}
+**"Evidence and Inquiry: Towards Reconstruction in Epistemology"**
+- *Blackwell, Oxford*
+    * **Link:** [https://www.wiley.com/en-us/Evidence+and+Inquiry%3A+Towards+Reconstruction+in+Epistemology-p-9780631196792](https://www.wiley.com/en-us/Evidence+and+Inquiry%3A+Towards+Reconstruction+in+Epistemology-p-9780631196792)
+
+
+**Overview:**
+Haack develops *foundherentism*, a hybrid epistemology combining modest, defeasible foundational inputs with coherentist mutual support.
+
+**Relevance to QBD:**
+Sections 1.1.1 and 1.1.7 compare methodological coherentism against modest foundationalism and foundherentism.
+
+---
+
+### 81. **Hamkins, J. D. (2012).** {#A.81}
+**"The Set-Theoretic Multiverse"**
+- *The Review of Symbolic Logic*, 5(3), 416–449
+    * **Link:** [https://doi.org/10.1017/S1755020311000359](https://doi.org/10.1017/S1755020311000359)
+
+
+**Overview:**
+Hamkins defends an ontological multiverse view on which there are many diverse, equally real concepts of set instantiated by distinct set-theoretic universes.
+
+**Relevance to QBD:**
+Section 1.1.6 contrasts ontological multiverse realism with the ontologically neutral methodological pluralism of CAP.
+
+---
+
+### 85. **Henneaux, M., & Teitelboim, C. (1989).** {#A.85}
 **"The Cosmological Constant and General Covariance"**
 - *Physics Letters B*, 222(2), 195–199
     * **Link:** [https://www.sciencedirect.com/science/article/pii/0370269389912513](https://www.sciencedirect.com/science/article/pii/0370269389912513)
@@ -6349,7 +8706,77 @@ The global variable provides a comparison for the role of an evolution parameter
 
 ---
 
-### 77. **Konopka, T., Markopoulou, F., & Smolin, L. (2006).** {#A.77}
+### 86. **Hilbert, D. (1899).** {#A.86}
+**"Grundlagen der Geometrie"**
+- *B. G. Teubner, Leipzig*
+    * **Link:** [https://archive.org/details/grundlagendergeo00hilb](https://archive.org/details/grundlagendergeo00hilb)
+
+
+**Overview:**
+Hilbert provides a rigorous modern axiomatization of Euclidean geometry, completing Euclid's implicit assumptions and treating axioms as implicit definitions of abstract relational structures.
+
+**Relevance to QBD:**
+Section 1.1.4 cites Hilbert's axiomatization in tracing the shift from intuitive self-evidence to structural consistency.
+
+---
+
+### 87. **Hjortland, O. T. (2017).** {#A.87}
+**"Anti-Exceptionalism about Logic"**
+- *Philosophical Studies*, 174(3), 631–658
+    * **Link:** [https://doi.org/10.1007/s11098-016-0785-8](https://doi.org/10.1007/s11098-016-0785-8)
+
+
+**Overview:**
+Hjortland argues that logical theories are evaluated by abductive and comparative methodological criteria continuous with the sciences.
+
+**Relevance to QBD:**
+Section 1.1.6 notes that the same fallibilist, comparative methodology extends naturally to the choice of background logic.
+
+---
+
+### 88. **Höhn, P. A., Smith, A. R. H., & Lock, M. P. E. (2021).** {#A.88}
+**"Trinity of relational quantum dynamics"**
+- *Physical Review D*, 104(6), 066001
+    * **Link:** [https://arxiv.org/abs/1912.00033](https://arxiv.org/abs/1912.00033)
+
+
+**Overview:**
+Höhn, Smith, and Lock establish a formal equivalence among three formulations of relational quantum dynamics: the Page-Wootters conditional probability formalism, quantum relational observables, and the perspective-neutral quantum reference frame framework. They show how inequivalent clock decompositions are related by quantum frame transformations without requiring an external background clock.
+
+**Relevance to QBD:**
+Chapter 1 cites this work in §1.3.3.5 to acknowledge contemporary perspective-neutral and quantum-reference-frame extensions of the Page-Wootters mechanism while distinguishing their timeless block-state ontology from QBD's discrete Global Sequencer $t_L$.
+
+---
+
+### 91. **Isham, C. J. (1992).** {#A.91}
+**"Canonical Quantum Gravity and the Problem of Time"**
+- *Integrable Systems, Quantum Groups, and Quantum Field Theories*, NATO ASI Series C, Vol. 409, pp. 157-287
+    * **Link:** [https://arxiv.org/abs/gr-qc/9210011](https://arxiv.org/abs/gr-qc/9210011)
+
+
+**Overview:**
+Isham provides a foundational survey and classification of the Problem of Time in canonical quantum gravity, analyzing the structural clash between diffeomorphism invariance, the Wheeler-DeWitt Hamiltonian constraint, and unitary quantum evolution. He catalogs internal-time, unimodular, and timeless approaches together with the multiple-choice and global-time obstructions.
+
+**Relevance to QBD:**
+Chapter 1 cites Isham alongside Anderson (2012) to situate QBD's Dual Time Architecture $(t_{phys}, t_L)$ within the canonical Problem-of-Time literature.
+
+---
+
+### 98. **Kanamori, A. (2003).** {#A.98}
+**"The Higher Infinite: Large Cardinals in Set Theory from Their Beginnings" (2nd ed.)**
+- *Springer, Berlin*
+    * **Link:** [https://doi.org/10.1007/978-3-540-88867-3](https://doi.org/10.1007/978-3-540-88867-3)
+
+
+**Overview:**
+Kanamori provides the standard historical and technical monograph on large cardinals, consistency strength hierarchies, and determinacy axioms in set theory.
+
+**Relevance to QBD:**
+Section 1.1.6 cites Kanamori regarding the higher consistency strength of $\mathrm{ZF} + \mathrm{AD}$ relative to $\mathrm{ZFC}$.
+
+---
+
+### 104. **Konopka, T., Markopoulou, F., & Smolin, L. (2006).** {#A.104}
 **"Quantum Graphity"**
 - *arXiv:hep-th/0611197*
     * **Link:** [https://arxiv.org/abs/hep-th/0611197](https://arxiv.org/abs/hep-th/0611197)
@@ -6363,7 +8790,35 @@ Quantum Graphity is a precedent for studying geometrogenesis in a network with d
 
 ---
 
-### 79. **Lamport, L. (1978).** {#A.79}
+### 105. **Kuhn, T. S. (1977).** {#A.105}
+**"Objectivity, Value Judgment, and Theory Choice"**
+- *In* *The Essential Tension: Selected Studies in Scientific Tradition and Change*, *pp. 320–339, University of Chicago Press, Chicago*
+    * **Link:** [https://press.uchicago.edu/ucp/books/book/chicago/E/bo3632906.html](https://press.uchicago.edu/ucp/books/book/chicago/E/bo3632906.html)
+
+
+**Overview:**
+Kuhn argues that shared scientific values (accuracy, consistency, scope, simplicity, fruitfulness) guide rational theory choice without fixing a unique algorithm.
+
+**Relevance to QBD:**
+Section 1.1.7 draws on Kuhn's account of shared values and weighted trade-offs to explain rational pluralism under shared criteria.
+
+---
+
+### 107. **Lakatos, I. (1976).** {#A.107}
+**"Proofs and Refutations: The Logic of Mathematical Discovery" (J. Worrall & E. Zahar, eds.)**
+- *Cambridge University Press, Cambridge*
+    * **Link:** [https://doi.org/10.1017/CBO9781139171472](https://doi.org/10.1017/CBO9781139171472)
+
+
+**Overview:**
+Lakatos shows historically that mathematical definitions, proofs, and standards of rigor evolve fallibly through interaction with counterexamples and practice.
+
+**Relevance to QBD:**
+Section 1.1.7 invokes Lakatos to support the fallible, second-order revisability of methodological norms.
+
+---
+
+### 108. **Lamport, L. (1978).** {#A.108}
 **"Time, clocks, and the ordering of events in a distributed system"**
     * **Link:** [https://doi.org/10.1145/359545.359563](https://doi.org/10.1145/359545.359563)
 
@@ -6376,7 +8831,7 @@ Lamport's logical clock formalism is the starting point for the dual-time archit
 
 ---
 
-### 81. **Landauer, R. (1991).** {#A.81}
+### 110. **Landauer, R. (1991).** {#A.110}
 **"Information is Physical"**
     * **Link:** [https://doi.org/10.1063/1.881299](https://doi.org/10.1063/1.881299)
 
@@ -6389,7 +8844,77 @@ This physical principle is foundational for the dynamical rewrite engine formula
 
 ---
 
-### 91. **Marker, D. (2002).** {#A.91}
+### 111. **Laudan, L. (1984).** {#A.111}
+**"Science and Values: The Aims of Science and Their Role in Scientific Debate"**
+- *University of California Press, Berkeley*
+    * **Link:** [https://www.ucpress.edu/book/9780520057432/science-and-values](https://www.ucpress.edu/book/9780520057432/science-and-values)
+
+
+**Overview:**
+Laudan proposes a reticulated model in which theories, methodological rules, and cognitive aims mutually constrain and justify one another.
+
+**Relevance to QBD:**
+Section 1.1.7 adapts Laudan's reticulated model to supply second-order justification for both evaluative criteria and methodological objectives.
+
+---
+
+### 120. **Maddy, P. (1988a).** {#A.120}
+**"Believing the Axioms. I"**
+- *The Journal of Symbolic Logic*, 53(2), 481–511
+    * **Link:** [https://doi.org/10.2307/2274520](https://doi.org/10.2307/2274520)
+
+
+**Overview:**
+Maddy surveys the intrinsic and extrinsic reasons mathematicians offer for adopting the axioms of ZFC, including the Axiom of Choice.
+
+**Relevance to QBD:**
+Sections 1.1.5 and 1.1.6 draw on Maddy's distinction between intrinsic plausibility and extrinsic fertility.
+
+---
+
+### 121. **Maddy, P. (1988b).** {#A.121}
+**"Believing the Axioms. II"**
+- *The Journal of Symbolic Logic*, 53(3), 736–764
+    * **Link:** [https://doi.org/10.2307/2274569](https://doi.org/10.2307/2274569)
+
+
+**Overview:**
+Maddy examines extrinsic arguments for new set-theoretic axioms, including large cardinals and the Axiom of Determinacy.
+
+**Relevance to QBD:**
+Section 1.1.6 cites Maddy's analysis of $\mathrm{ZF} + \mathrm{AD}$ as a fertile rival incompatible with full $\mathrm{AC}$.
+
+---
+
+### 122. **Maddy, P. (1997).** {#A.122}
+**"Naturalism in Mathematics"**
+- *Oxford University Press, Oxford*
+    * **Link:** [https://doi.org/10.1093/0198250754.001.0001](https://doi.org/10.1093/0198250754.001.0001)
+
+
+**Overview:**
+Maddy develops mathematical naturalism, evaluating axiom choices via internal methodological goals such as "unify" and "maximize."
+
+**Relevance to QBD:**
+Section 1.1.6 situates CAP relative to Maddy's naturalism, extending it across mathematics and physics with an explicit second-order account.
+
+---
+
+### 123. **Maddy, P. (2011).** {#A.123}
+**"Defending the Axioms: On the Philosophical Foundations of Set Theory"**
+- *Oxford University Press, Oxford*
+    * **Link:** [https://doi.org/10.1093/acprof:oso/9780199596188.001.0001](https://doi.org/10.1093/acprof:oso/9780199596188.001.0001)
+
+
+**Overview:**
+Maddy refines her naturalistic defense of set-theoretic axioms alongside her thin realism and arealism options.
+
+**Relevance to QBD:**
+Section 1.1.6 distinguishes CAP's ontological neutrality from Maddy's specific naturalistic metaphysics.
+
+---
+
+### 125. **Marker, D. (2002).** {#A.125}
 **"Model Theory: An Introduction"**
     * **Link:** [https://link.springer.com/book/10.1007/b98860](https://link.springer.com/book/10.1007/b98860)
 
@@ -6402,7 +8927,21 @@ This reference is necessary for the logical and model-theoretic analyses conduct
 
 ---
 
-### 104. **Page, D. N., & Wootters, W. K. (1983).** {#A.104}
+### 134. **Neurath, O. (1932).** {#A.134}
+**"Protokollsätze"**
+- *Erkenntnis*, 3(1), 204–214
+    * **Link:** [https://doi.org/10.1007/BF01886420](https://doi.org/10.1007/BF01886420)
+
+
+**Overview:**
+Neurath introduces the celebrated metaphor of sailors who must rebuild their ship at sea without ever being able to dismantle it in dry dock.
+
+**Relevance to QBD:**
+Sections 1.1.6 and 1.1.7 use Neurath's ship to contrast holistic coherentism with hierarchical foundationalism.
+
+---
+
+### 140. **Page, D. N., & Wootters, W. K. (1983).** {#A.140}
 **"Evolution without evolution: Dynamics described by stationary observables"**
     * **Link:** [https://journals.aps.org/prd/abstract/10.1103/PhysRevD.27.2885](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.27.2885)
 
@@ -6415,7 +8954,7 @@ This relational time approach is the core architecture used to solve the problem
 
 ---
 
-### 105. **Palmigiano, A., & Sadrzadeh, M. (Eds.). (2023).** {#A.105}
+### 141. **Palmigiano, A., & Sadrzadeh, M. (Eds.). (2023).** {#A.141}
 **"Samson Abramsky on Logic and Structure in Computer Science and Beyond"**
     * **Link:** [https://link.springer.com/book/10.1007/978-3-031-24117-8](https://link.springer.com/book/10.1007/978-3-031-24117-8)
 
@@ -6428,7 +8967,91 @@ This volume is the direct reference for the categorical quantum mechanics models
 
 ---
 
-### 114. **Rovelli, C. (1996).** {#A.114}
+### 142. **Parsons, C. (2008).** {#A.142}
+**"Mathematical Thought and Its Objects"**
+- *Cambridge University Press, Cambridge*
+    * **Link:** [https://doi.org/10.1017/CBO9780511498534](https://doi.org/10.1017/CBO9780511498534)
+
+
+**Overview:**
+Parsons develops a nuanced account of mathematical intuition for elementary arithmetic and finitary objects within a broadly structuralist framework.
+
+**Relevance to QBD:**
+Section 1.1.7 compares methodological coherentism with modest foundationalism and mathematical intuitionism/rationalism.
+
+---
+
+### 147. **Pienaar, J. (2021).** {#A.147}
+**"A Quintet of Quandaries: Five No-Go Theorems for Relational Quantum Mechanics"**
+- *Foundations of Physics*, 51(5), 97
+    * **Link:** [https://doi.org/10.1007/s10701-021-00500-6](https://doi.org/10.1007/s10701-021-00500-6)
+
+
+**Overview:**
+Pienaar formulates five targeted no-go arguments exposing tensions between radical relationalism, objectivity, and intersubjective agreement in RQM.
+
+**Relevance to QBD:**
+Section 1.1.8 cites Pienaar's quandaries as part of the ongoing critical assessment of RQM under CAP.
+
+---
+
+### 150. **Quine, W. V. O. (1951).** {#A.150}
+**"Two Dogmas of Empiricism"**
+- *The Philosophical Review*, 60(1), 20–43
+    * **Link:** [https://doi.org/10.2307/2181906](https://doi.org/10.2307/2181906)
+
+
+**Overview:**
+Quine argues for epistemic holism, holding that statements face experience as a connected corporate body rather than in isolation.
+
+**Relevance to QBD:**
+Section 1.1.6 locates methodological coherentism within the holistic tradition descending from Quine.
+
+---
+
+### 152. **Rawls, J. (1971).** {#A.152}
+**"A Theory of Justice"**
+- *Harvard University Press, Cambridge, MA*
+    * **Link:** [https://www.hup.harvard.edu/books/9780674257689](https://www.hup.harvard.edu/books/9780674257689)
+
+
+**Overview:**
+Rawls develops and names *reflective equilibrium* as the process of mutually adjusting general principles and considered judgments.
+
+**Relevance to QBD:**
+Section 1.1.7 draws on Rawls (alongside Goodman and Daniels) to clarify non-vicious holistic adjustment.
+
+---
+
+### 154. **Rideout, D. P., & Sorkin, R. D. (1999).** {#A.154}
+**"A Classical Sequential Growth Dynamics for Causal Sets"**
+- *Physical Review D*, 61(2), 024002
+    * **Link:** [https://arxiv.org/abs/gr-qc/9904062](https://arxiv.org/abs/gr-qc/9904062)
+
+
+**Overview:**
+Rideout and Sorkin construct a stochastic family of Classical Sequential Growth (CSG) dynamics in which a causal set grows element by element through discrete birth steps subject to internal temporality, Bell causality, and discrete general covariance (label invariance). The resulting dynamics realizes an objective process of discrete becoming while ensuring that physical probabilities depend only on the unlabeled causal poset rather than on the external birth-step ordering.
+
+**Relevance to QBD:**
+Chapter 1 compares QBD's Dual Time Architecture ($t_L$ vs. emergent $t_{phys}$) with CSG dynamics as a closely allied discrete-accretion ontology that distinguishes an unobservable sequential generation order from the internal causal partial order.
+
+---
+
+### 156. **Rosser, J. B. (1936).** {#A.156}
+**"Extensions of Some Theorems of Gödel and Church"**
+- *The Journal of Symbolic Logic*, 1(3), 87–91
+    * **Link:** [https://doi.org/10.2307/2269028](https://doi.org/10.2307/2269028)
+
+
+**Overview:**
+Rosser strengthens Gödel's First Incompleteness Theorem by replacing the assumption of $\omega$-consistency with simple consistency.
+
+**Relevance to QBD:**
+Section 1.1.3 cites Rosser's strengthening in the formal statement and proof sketch of the Gödel-Rosser Incompleteness Theorems.
+
+---
+
+### 157. **Rovelli, C. (1996).** {#A.157}
 **"Relational Quantum Mechanics"**
     * **Link:** [https://arxiv.org/abs/quant-ph/9609002](https://arxiv.org/abs/quant-ph/9609002)
 
@@ -6441,7 +9064,7 @@ RQM is the central epistemological foundation for the update dynamics formulated
 
 ---
 
-### 115. **Rovelli, C., & Smolin, L. (1990).** {#A.115}
+### 158. **Rovelli, C., & Smolin, L. (1990).** {#A.158}
 **"Loop space representation of quantum general relativity"**
     * **Link:** [https://doi.org/10.1016/0550-3213(90)90019-A](https://doi.org/10.1016/0550-3213(90)90019-A)
 
@@ -6454,7 +9077,49 @@ This loop space representation is the foremost conceptual template for the spati
 
 ---
 
-### 124. **Smolin, L. (2013).** {#A.124}
+### 159. **Russell, B. (1907).** {#A.159}
+**"The Regressive Method of Discovering the Premises of Mathematics" (original lecture 1907; published 1973 in D. Lackey, ed., *Essays in Analysis*, pp. 272–283)**
+- *George Allen & Unwin, London*
+    * **Link:** [https://books.google.com/books?q=Essays+in+Analysis+Bertrand+Russell+Douglas+Lackey](https://books.google.com/books?q=Essays+in+Analysis+Bertrand+Russell+Douglas+Lackey)
+
+
+**Overview:**
+Russell argues that logical and mathematical axioms are often justified regressively by the familiar, indispensable consequences they entail.
+
+**Relevance to QBD:**
+Section 1.1.6 includes Russell's regressive method in the philosophical lineage of extrinsic axiomatic justification.
+
+---
+
+### 166. **Shapiro, S. (1997).** {#A.166}
+**"Philosophy of Mathematics: Structure and Ontology"**
+- *Oxford University Press, New York*
+    * **Link:** [https://doi.org/10.1093/0195139305.003.0004](https://doi.org/10.1093/0195139305.003.0004)
+
+
+**Overview:**
+Shapiro develops *ante rem* structuralism, treating mathematical theories as describing abstract freestanding relational structures.
+
+**Relevance to QBD:**
+Section 1.1.6 distinguishes CAP's ontological neutrality from Shapiro's structuralist ontology.
+
+---
+
+### 167. **Shapiro, S. (2014).** {#A.167}
+**"Varieties of Logic"**
+- *Oxford University Press, Oxford*
+    * **Link:** [https://doi.org/10.1093/acprof:oso/9780199696529.001.0001](https://doi.org/10.1093/acprof:oso/9780199696529.001.0001)
+
+
+**Overview:**
+Shapiro defends a form of logical pluralism, arguing that multiple logical consequence relations can legitimately govern different mathematical structures.
+
+**Relevance to QBD:**
+Section 1.1.6 notes how comparative, fallibilist methodology extends beyond non-logical axioms to background logics.
+
+---
+
+### 170. **Smolin, L. (2013).** {#A.170}
 **"Temporal Naturalism"**
 - *arXiv:1310.8539*
     * **Link:** [https://arxiv.org/abs/1310.8539](https://arxiv.org/abs/1310.8539)
@@ -6468,7 +9133,7 @@ The account supplies philosophical context for treating succession as fundamenta
 
 ---
 
-### 125. **Sorkin, R. D. (2005).** {#A.125}
+### 171. **Sorkin, R. D. (2005).** {#A.171}
 **"Causal sets: Discrete gravity"**
 - *In Lectures on Quantum Gravity (pp. 305-327). Springer*
     * **Link:** [https://arxiv.org/abs/gr-qc/0309009](https://arxiv.org/abs/gr-qc/0309009)
@@ -6482,7 +9147,7 @@ Sorkin's causal set model is a core physical pillar for the discrete causal subs
 
 ---
 
-### 131. **'t Hooft, G. (2014).** {#A.131}
+### 177. **'t Hooft, G. (2014).** {#A.177}
 **"The Cellular Automaton Interpretation of Quantum Mechanics"**
 - *arXiv:1405.1548*
     * **Link:** [https://arxiv.org/abs/1405.1548](https://arxiv.org/abs/1405.1548)
@@ -6496,7 +9161,7 @@ The update index in the automaton provides a comparison for the logical tick in 
 
 ---
 
-### 147. **Wolfram, S. (2002).** {#A.147}
+### 193. **Wolfram, S. (2002).** {#A.193}
 **"A New Kind of Science"**
     * **Link:** [https://www.wolframscience.com/nks/](https://www.wolframscience.com/nks/)
 
@@ -6509,7 +9174,7 @@ Wolfram's computational paradigm is a key conceptual precursor to the graph rewr
 
 ---
 
-### 148. **Wolfram, S. (2020).** {#A.148}
+### 194. **Wolfram, S. (2020).** {#A.194}
 **"A Project to Find the Fundamental Theory of Physics"**
     * **Link:** [https://writings.stephenwolfram.com/2020/04/finally-we-may-have-a-path-to-the-fundamental-theory-of-physics-and-its-beautiful/](https://writings.stephenwolfram.com/2020/04/finally-we-may-have-a-path-to-the-fundamental-theory-of-physics-and-its-beautiful/)
 
@@ -6519,3 +9184,17 @@ Wolfram introduces the Wolfram Physics Project, proposing a formal computational
 
 **Relevance to QBD:**
 This project is a direct conceptual and computational precursor to QBD. We build upon Wolfram's hypergraph framework by adding structured topological braids and quantum error correction to resolve the vacuum stability problem. Citing this proposal establishes the contemporary context of discrete network models, highlighting our integration of topological stability.
+
+---
+
+### 196. **Zermelo, E. (1904).** {#A.196}
+**"Beweis, daß jede Menge wohlgeordnet werden kann"**
+- *Mathematische Annalen*, 59(4), 514–516
+    * **Link:** [https://doi.org/10.1007/BF01445300](https://doi.org/10.1007/BF01445300)
+
+
+**Overview:**
+Zermelo explicitly formulates the Axiom of Choice and uses it to prove the Well-Ordering Theorem.
+
+**Relevance to QBD:**
+Section 1.1.5 cites Zermelo's formulation in examining the debate over non-constructive principles.

@@ -4020,7 +4020,7 @@ def R(annotated_graph, T, mu, lambda_cat):
     return (add_proposals, del_proposals)
 ```
 
-This implementation adheres to the Micro/Macro separation principle, operating exclusively on local variables with universal constants derived in **Thermodynamic Foundations** <Ref id="4.4" label="§4.4" />.
+This implementation adheres to the Micro/Macro separation principle, operating exclusively on local variables with universal constants derived in **Information-Theoretic Foundations & Modulus Invariance** <Ref id="4.4" label="§4.4" />.
 
 **Lean 4 (`QBD.Ch04.Defs`):**
 
@@ -4140,7 +4140,7 @@ Section 4.5.6 formalizes the properties of the QBD lemma regarding addition prob
 
 **I. Thermodynamic Factor and Barrierless Condition**
 
-Let $T>0$ and let the clipped exponential Metropolis-Hastings acceptance factor <Cite id="A.126" label="(Metropolis et al., 1953)" /> <Cite id="A.83" label="(Hastings, 1970)" /> be
+Let $T>0$ and let the clipped exponential Metropolis-Hastings acceptance factor <Cite id="A.127" label="(Metropolis et al., 1953)" /> <Cite id="A.83" label="(Hastings, 1970)" /> be
 
 $$
 P_{thermo}=\min\{1,e^{-\Delta F/T}\},\qquad

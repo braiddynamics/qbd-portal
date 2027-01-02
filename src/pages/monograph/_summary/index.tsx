@@ -284,15 +284,15 @@ export default function MonographSummary() {
   return (
 <Layout
       title="QBD Summary Atlas: The Source Code of Cosmic Evolution"
-      description="Mapping a Fault-Tolerant, Self-Compiling Universe. This interactive atlas decomposes the 26-chapter mechanics of a background-independent cosmos. Discover a framework where local network rewrites act as universal quantum gates, the vacuum executes a self-repairing stabilizer code, and gravity emerges naturally as the entropic drag of information processing.">
+      description="Mapping a Fault-Tolerant, Self-Compiling Universe. This interactive atlas decomposes the 28-chapter mechanics of a background-independent cosmos. Discover a framework where local network rewrites act as universal quantum gates, the vacuum executes a self-repairing stabilizer code, and gravity emerges naturally as the entropic drag of information processing.">
       
       <Head>
         <meta name="robots" content="index, follow" />
-        <meta name="description" content="Mapping a Fault-Tolerant, Self-Compiling Universe. This interactive atlas decomposes the 25-chapter mechanics of a background-independent cosmos. Discover a framework where local network rewrites act as universal quantum gates, the vacuum executes a self-repairing stabilizer code, and gravity emerges naturally as the entropic drag of information processing." />
+        <meta name="description" content="Mapping a Fault-Tolerant, Self-Compiling Universe. This interactive atlas decomposes the 28-chapter mechanics of a background-independent cosmos. Discover a framework where local network rewrites act as universal quantum gates, the vacuum executes a self-repairing stabilizer code, and gravity emerges naturally as the entropic drag of information processing." />
         <meta property="og:title" content="Quantum Braid Dynamics | The Source Code of Cosmic Evolution" />
-        <meta property="og:description" content="Mapping a Fault-Tolerant, Self-Compiling Universe. This interactive atlas decomposes the 25-chapter mechanics of a background-independent cosmos. Discover a framework where local network rewrites act as universal quantum gates, the vacuum executes a self-repairing stabilizer code, and gravity emerges naturally as the entropic drag of information processing." />
+        <meta property="og:description" content="Mapping a Fault-Tolerant, Self-Compiling Universe. This interactive atlas decomposes the 28-chapter mechanics of a background-independent cosmos. Discover a framework where local network rewrites act as universal quantum gates, the vacuum executes a self-repairing stabilizer code, and gravity emerges naturally as the entropic drag of information processing." />
         <meta name="twitter:title" content="Quantum Braid Dynamics | The Source Code of Cosmic Evolution" />
-        <meta name="twitter:description" content="Mapping a Fault-Tolerant, Self-Compiling Universe. This interactive atlas decomposes the 25-chapter mechanics of a background-independent cosmos. Discover a framework where local network rewrites act as universal quantum gates, the vacuum executes a self-repairing stabilizer code, and gravity emerges naturally as the entropic drag of information processing." />
+        <meta name="twitter:description" content="Mapping a Fault-Tolerant, Self-Compiling Universe. This interactive atlas decomposes the 28-chapter mechanics of a background-independent cosmos. Discover a framework where local network rewrites act as universal quantum gates, the vacuum executes a self-repairing stabilizer code, and gravity emerges naturally as the entropic drag of information processing." />
       </Head>
 
       <main style={{ padding: '2rem 0 6rem 0', position: 'relative', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>

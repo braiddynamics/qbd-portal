@@ -1,0 +1,8 @@
+§24.3.6.2 Simple and Double Horizon Clock Rates
+critical mass coefficient: 0.44881006545
+h       sqrt(h)*simple   h*double
+1e-02   2.8093673985     1.7387366331
+1e-04   2.8282327097     1.7321174762
+1e-06   2.8284251802     1.7320514742
+1e-08   2.8284271053     1.7320508142
+status: pass

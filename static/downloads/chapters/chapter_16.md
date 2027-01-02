@@ -174,8 +174,9 @@ The proof proceeds by construction, composing isometric tensor layers to derive 
 │   └── 16.1.7.4 Commentary: Dual-Curve Calibration vs Primal Hops
 │
 └── 16.1.8 Proof: Ryu-Takayanagi Correspondence
-    ├── 16.1.8.1 Calculation: Cut-Capacity Verification
-    └── 16.1.8.2 Validation: Lean 4 and Mathlib
+    ├── 16.1.8.1 Example: Two Cut Bonds and a Logical Bell Pair
+    ├── 16.1.8.2 Calculation: Cut-Capacity Verification
+    └── 16.1.8.3 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -305,6 +306,7 @@ public import QBDMathlib.Ch16.Defs
 @[expose] public section
 
 namespace QBDMathlib.Ch16
+open QBDMathlib.Core.Matrix
 open Matrix
 
 theorem tensor_adjoint (A : Matrix m n ℂ) (B : Matrix p q ℂ) :
@@ -494,7 +496,7 @@ open Matrix
 theorem uniform_entropy {r : ℕ} (hr : 0 < r) :
     shannonEntropy (fun _ : Fin r => (r : ℝ)⁻¹) = Real.log r := by
   have hr' : (r : ℝ) ≠ 0 := by exact_mod_cast hr.ne'
-  rw [shannonEntropy, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+  rw [shannonEntropy_eq_neg_sum, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
     nsmul_eq_mul, Real.log_inv]
   field_simp
 
@@ -534,7 +536,7 @@ theorem entropy_cap {r : ℕ} (p : Fin r → ℝ) (hp : ∀ i, 0 ≤ p i)
       · simp [hi]
       · rw [Real.log_div (inv_ne_zero hr'.ne') hi, Real.log_inv, mul_sub]
     simp_rw [each]
-    rw [Finset.sum_sub_distrib, ← Finset.sum_mul, hn, one_mul, shannonEntropy]
+    rw [Finset.sum_sub_distrib, ← Finset.sum_mul, hn, one_mul, shannonEntropy_eq_neg_sum]
     ring
   have rightSum : (∑ i : Fin r, ((r : ℝ)⁻¹ - p i)) = 0 := by
     rw [Finset.sum_sub_distrib, hn, Finset.sum_const, Finset.card_univ,
@@ -707,6 +709,7 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 @[expose] public section
 
 namespace QBDMathlib.Ch16
+open QBDMathlib.Core.Matrix
 open Matrix
 open scoped BigOperators
 
@@ -832,7 +835,8 @@ theorem boundary_spectrum [Fintype A] [DecidableEq A] {m D : ℕ}
     diagonal (fun i => (hL.eigenvalues i : ℂ))
   have hU : Uᴴ * U = 1 := Unitary.coe_star_mul_self hL.eigenvectorUnitary
   have hρ : ρL = U * diagonalValues * Uᴴ := by
-    simpa [U, diagonalValues, Matrix.star_eq_conjTranspose, Matrix.mul_assoc, Function.comp_def] using hL.spectral_theorem
+    simpa [U, diagonalValues, Matrix.star_eq_conjTranspose, Matrix.mul_assoc,
+      Function.comp_def] using hL.spectral_theorem
   have hI : Iᴴ * I = 1 := by simp [I]
   let E := W * (U ⊗ₘ I)
   have hE : Eᴴ * E = 1 := matrix_isometry_mul _ _ hW (matrix_isometry_tensor _ _ hU hI)
@@ -865,7 +869,7 @@ theorem replicated_entropy {m D : ℕ} (hD : 0 < D) (p : Fin m → ℝ)
     · simp [← h]
     · rw [Real.log_div h.ne' hD']
       field_simp
-  simp only [shannonEntropy, Fintype.sum_prod_type, Finset.sum_const, Finset.card_univ,
+  simp only [shannonEntropy_eq_neg_sum, Fintype.sum_prod_type, Finset.sum_const, Finset.card_univ,
     Fintype.card_fin, nsmul_eq_mul, component]
   rw [Finset.sum_sub_distrib, ← Finset.sum_mul, hn, one_mul]
   ring
@@ -885,7 +889,7 @@ theorem vonNeumannEntropy_eq_shannon [Fintype A] [DecidableEq A]
   rw [vonNeumannEntropy, hρ.roots_charpoly_eq_eigenvalues, Multiset.map_map]
   have reOfReal (x : ℝ) : (RCLike.ofReal (K := ℂ) x).re = x :=
     RCLike.ofReal_re (K := ℂ) x
-  simp only [shannonEntropy, Finset.sum, Function.comp_apply, reOfReal]
+  simp only [shannonEntropy_eq_neg_sum, Finset.sum, Function.comp_apply, reOfReal]
 
 theorem boundary_vonNeumannEntropy [Fintype A] [DecidableEq A]
     {m D : ℕ} (hD : 0 < D) (W : Matrix A (Fin m × Fin D) ℂ) (hW : Wᴴ * W = 1)
@@ -908,7 +912,7 @@ theorem boundary_vonNeumannEntropy [Fintype A] [DecidableEq A]
   simp only [Polynomial.roots_X_sub_C, Multiset.bind_singleton, Multiset.map_add,
     Multiset.map_nsmul, Multiset.sum_add, Multiset.sum_nsmul, Multiset.map_singleton,
     Multiset.sum_singleton, Complex.zero_re, zero_mul, smul_zero, zero_add, Multiset.map_map,
-    Function.comp_apply, Complex.ofReal_re, shannonEntropy, Finset.sum]
+    Function.comp_apply, Complex.ofReal_re, shannonEntropy_eq_neg_sum, Finset.sum]
 
 theorem factored_encoding_vonNeumannEntropy [Fintype R] [DecidableEq R]
     [Fintype A] [DecidableEq A] [Fintype Ac] {m D : ℕ} (hD : 0 < D)
@@ -1636,7 +1640,38 @@ Vanishing value error does not by itself control first derivatives with respect 
 
 Q.E.D.
 
-### 16.1.8.1 Calculation: Cut-Capacity Verification {#16.1.8.1}
+### 16.1.8.1 Example: Two Cut Bonds and a Logical Bell Pair {#16.1.8.1}
+
+:::tip[**An Extra Entropy Contribution at Fixed Cut Length**]
+:::
+
+**I. A Two-Bond Minimum**
+
+Take a planar network with two edge-disjoint paths between its terminals, one through each of two intermediate vertices. Each bond has unit cut cost and dimension $\chi=2$. Separating the terminals requires cutting both paths, and removing the two bonds at the first terminal suffices. Thus $q=2$ and the ancillary rank is $D=2^2=4$.
+
+Use a cut encoding with one logical qubit on each side. Let the side isometries simply identify the logical and ancillary registers with their output registers. Prepare the cut ancillas in $|\Phi_4\rangle=\tfrac12\sum_{j=0}^3|j\rangle_a|j\rangle_b$.
+
+**II. A Pure Logical Marginal**
+
+Start the logical pair in $|0\rangle_L|0\rangle_R$. Tracing out the second side leaves $\rho_A=|0\rangle\langle0|_L\otimes I_a/4$. Its four nonzero eigenvalues are all $1/4$. With the prescribed length per bond the entropy and length agree in the calibrated units (**Ryu-Takayanagi Correspondence** <Ref id="16.1.2" label="§16.1.2" />).
+
+$$
+S(A)=-4\cdot\tfrac14\ln\tfrac14=2\ln2,\qquad
+L=2(4G_N\ln2),\qquad \frac{L}{4G_N}=2\ln2.
+$$
+
+**III. Entangling the Logical Inputs**
+
+Keep the cut, ancillas and isometries fixed. Replace the logical input by $(|00\rangle+|11\rangle)_{LR}/\sqrt2$. The joint input remains pure, but the logical marginal now has two equal eigenvalues (**Code-Model Entropy Identity** <Ref id="16.1.5" label="§16.1.5" />).
+
+$$
+\rho_A=\frac{I_L}{2}\otimes\frac{I_a}{4}=\frac{I_8}{8},
+\qquad S(A)-\frac{L}{4G_N}=\ln8-\ln4=\ln2.
+$$
+
+The additional entropy comes entirely from the logical Bell pair. The original two bonds still carry the same ancillary entropy. This finite comparison tests the pure-marginal assumption independently of any continuum path calibration.
+
+### 16.1.8.2 Calculation: Cut-Capacity Verification {#16.1.8.2}
 
 :::note[**Measurement of Dyadic Cut Capacity by Weighted Terminal Separation**]
 :::
@@ -1653,8 +1688,8 @@ import numpy as np
 from scipy.optimize import curve_fit
 
 def verify_ryu_takayanagi_scaling():
-    """§16.1.8.1: MERA-like graph cut capacity S vs boundary size L and bond dimension chi."""
-    print("Discrete MERA Min-Cut & Bond Dimension Scaling (Section 16.1.8.1)")
+    """§16.1.8.2: MERA-like graph cut capacity S vs boundary size L and bond dimension chi."""
+    print("Discrete MERA Min-Cut & Bond Dimension Scaling (Section 16.1.8.2)")
     print("=" * 75)
 
     # 1. Bulk Geometry Construction (MERA / AdS Discretization)
@@ -1749,7 +1784,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 
 ```text
-Discrete MERA Min-Cut & Bond Dimension Scaling (Section 16.1.8.1)
+Discrete MERA Min-Cut & Bond Dimension Scaling (Section 16.1.8.2)
 ===========================================================================
 Bond Dim (chi)  | Region (L)   | Min-Cut (|Cut|)  | Capacity C(L, chi) | Ratio S/ln(L)
 ---------------------------------------------------------------------------
@@ -1796,7 +1831,7 @@ checks:
 **Conclusion:**
 The dyadic scale comparison in **AdS Geodesic & Dyadic MERA Scaling** <Ref id="16.1.6.1" label="§16.1.6.1" /> supplies the logarithmic reference. The integer minimum cut equals $\log_2 L+2$ for all listed sizes. At $\chi=8$ the fitted coefficient in the convention $S=(c_{\mathrm{eff}}/3)\ln L+k$ is 9.0000 and the offset is 4.1589. The cut counts and fitted coefficient confirm the proof's cut-weight normalization on the tested network.
 
-### 16.1.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.1.8.2}
+### 16.1.8.3 Type-Theoretic Validation via Lean 4 and Mathlib {#16.1.8.3}
 
 :::note[**Lean 4 Encoding of Ryu-Takayanagi Correspondence via Factored Cut Entropy and Calibrated Continuum Limit**]
 :::
@@ -1818,6 +1853,7 @@ public import QBDMathlib.Ch16.L16_1_7_PlanarDualCut
 @[expose] public section
 
 namespace QBDMathlib.Ch16
+open QBDMathlib.Core.Matrix
 open Filter Set Matrix
 open scoped Topology BigOperators
 
@@ -2006,8 +2042,9 @@ The proof proceeds by construction, deriving interior saturation and moving-shel
 │   └── 16.2.7.3 Commentary: Event Horizon as a Pixelated Screen
 │
 └── 16.2.8 Proof: Horizon Entropy Bound
-    ├── 16.2.8.1 Calculation: Exposed-Face Horizon Entropy Scaling
-    └── 16.2.8.2 Validation: Lean 4 and Mathlib
+    ├── 16.2.8.1 Example: Three Fair Plaquettes with One Parity Constraint
+    ├── 16.2.8.2 Calculation: Exposed-Face Horizon Entropy Scaling
+    └── 16.2.8.3 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -2734,7 +2771,7 @@ theorem binary_assignment_entropy (N : ℕ) :
   constructor
   · rw [Finset.sum_const, Finset.card_univ, hc, nsmul_eq_mul, Nat.cast_pow]
     simp [hne]
-  · rw [shannonEntropy, Finset.sum_const, Finset.card_univ, hc, nsmul_eq_mul,
+  · rw [shannonEntropy_eq_neg_sum, Finset.sum_const, Finset.card_univ, hc, nsmul_eq_mul,
       Nat.cast_pow, Real.log_inv, Real.log_pow, ← mul_assoc]
     simp [hne]
 
@@ -2819,7 +2856,44 @@ An encoded state satisfies $S/k_B\le A/(4\ell_P^2)$ at the assigned area. The ma
 
 Q.E.D.
 
-### 16.2.8.1 Calculation: Exposed-Face Horizon Entropy Scaling {#16.2.8.1}
+### 16.2.8.1 Example: Three Fair Plaquettes with One Parity Constraint {#16.2.8.1}
+
+:::tip[**Identical Local Readouts at Three Different Horizon Entropies**]
+:::
+
+**I. The Full Binary Horizon**
+
+Take $N_f=3$ binary plaquettes with computational basis $|abc\rangle$ and assigned area $A=12\ell_P^2\ln2$. The full binary space has eight basis states. For $\rho_{\mathrm{full}}=I_8/8$ all three plaquettes read zero or one with equal probability and the entropy saturates the bound (**Horizon Entropy Bound** <Ref id="16.2.2" label="§16.2.2" />).
+
+$$
+S_{\mathrm{full}}/k_B=-8\cdot\tfrac18\ln\tfrac18
+=3\ln2=A/(4\ell_P^2).
+$$
+
+**II. A Constraint Invisible to Pairs**
+
+Require even parity $a\oplus b\oplus c=0$ and mix the four allowed strings uniformly. The complete list is
+
+| $a$ | $b$ | $c$ | Probability |
+| --- | --- | --- | --- |
+| 0 | 0 | 0 | $1/4$ |
+| 0 | 1 | 1 | $1/4$ |
+| 1 | 0 | 1 | $1/4$ |
+| 1 | 1 | 0 | $1/4$ |
+
+Any two columns display each binary pair exactly once. Hence even the two-plaquette readout distributions agree with the full model. The third bit is fixed once the first two are known. The mixed state has four nonzero eigenvalues of $1/4$, so $S/k_B=2\ln2$. The parity constraint costs one bit at unchanged area.
+
+**III. A Coherent State on the Same Strings**
+
+Prepare the normalized vector
+
+$$
+|\psi\rangle=\tfrac12(|000\rangle+|011\rangle+|101\rangle+|110\rangle).
+$$
+
+All computational readout probabilities still agree with the table. The density matrix $|\psi\rangle\langle\psi|$ has a single nonzero eigenvalue of one, giving zero von Neumann entropy. The readout distribution retains Shannon entropy $\ln4$. Saturation of the horizon bound requires the full mixed spectrum, which local fairness and even the complete computational readout table cannot certify.
+
+### 16.2.8.2 Calculation: Exposed-Face Horizon Entropy Scaling {#16.2.8.2}
 
 :::note[**Comparison of Area and Volume Scaling from Face and Site Counts**]
 :::
@@ -2836,8 +2910,8 @@ import numpy as np
 from scipy.optimize import curve_fit
 
 def verify_bekenstein_scaling():
-    """§16.2.8.1: count exposed lattice horizon faces, verify d_ent ~ 2 vs d_vol ~ 3, and check S/A normalization."""
-    print("Trapped Horizon Stabilizer Plaquette Microstate Counting (Section 16.2.8.1)")
+    """§16.2.8.2: count exposed lattice horizon faces, verify d_ent ~ 2 vs d_vol ~ 3, and check S/A normalization."""
+    print("Trapped Horizon Stabilizer Plaquette Microstate Counting (Section 16.2.8.2)")
     print("=" * 85)
 
     radii = [2, 3, 4, 5, 6, 7, 8]
@@ -2947,7 +3021,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 
 ```text
-Trapped Horizon Stabilizer Plaquette Microstate Counting (Section 16.2.8.1)
+Trapped Horizon Stabilizer Plaquette Microstate Counting (Section 16.2.8.2)
 =====================================================================================
 Radius (R) | Volume (Nodes) | Boundary Faces | Area A (ell_P^2)   | Entropy S_micro  | S / A Ratio
 --------------------------------------------------------------------------------------------
@@ -2975,7 +3049,7 @@ checks:
 **Conclusion:**
 Throughout the table $S/(k_BA)=0.2500$ at $\ell_P=1$ under the calibration in **Calibrated Horizon Plaquette Entropy** <Ref id="16.2.7.1" label="§16.2.7.1" />. The fitted exponents are about 2.95 for occupied-site volume and 1.95 for exposed-face entropy. These finite counts confirm the proof's area normalization and exhibit the separate volume scaling of the sampled lattice regions.
 
-### 16.2.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.2.8.2}
+### 16.2.8.3 Type-Theoretic Validation via Lean 4 and Mathlib {#16.2.8.3}
 
 :::note[**Lean 4 Encoding of Horizon Entropy Bound via Binary Microstate Ceiling and Moving-Shell Flux Constraint**]
 :::
@@ -3150,8 +3224,9 @@ The proof proceeds by construction, expanding free bulk fields into normalizable
 │   └── 16.3.4.3 Commentary: Discrete Smearing & Noise Amplification
 │
 └── 16.3.5 Proof: Causal-Wedge Free-Scalar Reconstruction
-    ├── 16.3.5.1 Calculation: Covariance Regression of a Shadow Kernel
-    └── 16.3.5.2 Validation: Lean 4 and Mathlib
+    ├── 16.3.5.1 Example: Unique Bulk Value from Ambiguous Amplitudes
+    ├── 16.3.5.2 Calculation: Covariance Regression of a Shadow Kernel
+    └── 16.3.5.3 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -3211,7 +3286,7 @@ As $r\to\infty$, $1/f=r^{-2}(1-r^{-2})^{-1}=r^{-2}(1+O(r^{-2}))$. For $F\sim r^{
 
 **III. Evaluation of the Retained Modes**
 
-For retained modes $f_j$ with coefficients $c_j$, the bulk value is $\sum_j c_j f_j(v)$ and $B_{ij}=\lim_{r\to\infty}r^{\Delta_\Phi} f_j(r,x_i)$ at boundary spacetime samples $x_i\in D[A]$. These define $u_j(v)=f_j(v)$ and $b=Bc$. Infinite-mode smearing requires a specified prescription and additional control <Cite id="A.62" label="(Hamilton et al., 2006)" />. Evanescent-mode limitations are analyzed separately <Cite id="A.112" label="(Rey & Rosenhaus, 2014)" />.
+For retained modes $f_j$ with coefficients $c_j$, the bulk value is $\sum_j c_j f_j(v)$ and $B_{ij}=\lim_{r\to\infty}r^{\Delta_\Phi} f_j(r,x_i)$ at boundary spacetime samples $x_i\in D[A]$. These define $u_j(v)=f_j(v)$ and $b=Bc$. Infinite-mode smearing requires a specified prescription and additional control <Cite id="A.80" label="(Hamilton et al., 2006)" />. Evanescent-mode limitations are analyzed separately <Cite id="A.153" label="(Rey & Rosenhaus, 2014)" />.
 
 **IV. Common Mode Coefficients**
 
@@ -3421,7 +3496,7 @@ theorem inverse_sample (S : RetainedSVD M N r) :
   have hd : diagonal (fun j => (S.σ j : ℂ)⁻¹) * diagonal (fun j => (S.σ j : ℂ)) =
       (1 : Matrix (Fin r) (Fin r) ℂ) := by
     rw [diagonal_mul_diagonal]
-    simp [inv_mul_cancel₀, (S.positive _).ne']
+    simp [(S.positive _).ne']
   unfold pseudoInverse sample
   simp only [Matrix.mul_assoc]
   rw [← Matrix.mul_assoc S.Uᴴ S.U, S.left_orthonormal, Matrix.one_mul,
@@ -3743,7 +3818,45 @@ For identifiable evaluation on the retained space, the row $u(v)B^+$ is exact on
 
 Q.E.D.
 
-### 16.3.5.1 Calculation: Covariance Regression of a Shadow Kernel {#16.3.5.1}
+### 16.3.5.1 Example: Unique Bulk Value from Ambiguous Amplitudes {#16.3.5.1}
+
+:::tip[**An Invisible Mode Difference and a Tenfold Noise Amplification**]
+:::
+
+**I. Two Samples of Three Modes**
+
+Take three real mode amplitudes $c=(c_1,c_2,c_3)^{\mathsf T}$ and the illustrative boundary sampling map
+
+$$
+B=\begin{pmatrix}1&1&0\\0&0&1/10\end{pmatrix},
+\qquad b=\begin{pmatrix}4\\3/10\end{pmatrix}.
+$$
+
+The samples fix $c_1+c_2=4$ and $c_3=3$. Every solution has the form $(2+t,2-t,3)^{\mathsf T}$. The invisible direction is $(1,-1,0)^{\mathsf T}$.
+
+**II. A Resolved Evaluation Row**
+
+At a point with evaluation row $u=(1,1,1)$, the two unknown contributions proportional to $t$ cancel. The pseudoinverse splits the first sample equally and multiplies the second by ten (**Causal-Wedge Free-Scalar Reconstruction** <Ref id="16.3.2" label="§16.3.2" />).
+
+$$
+B^+=\begin{pmatrix}1/2&0\\1/2&0\\0&10\end{pmatrix},
+\qquad uB^+=(1,10),\qquad uB^+b=4+3=7.
+$$
+
+Both $(4,0,3)$ and $(0,4,3)$ give this same value. At a second point with row $u'=(1,0,0)$ they give four and zero. The pseudoinverse returns two there, selecting the minimum-norm solution without resolving the ambiguity.
+
+**III. Perturbing a Visible Mode**
+
+Increase the second sample by $1/100$ and leave the first fixed. The reconstructed value for $u$ rises from $7$ to $7.1$. An equal perturbation of the first sample changes it by only $0.01$. The Euclidean error bound gives (**Finite-Mode Inversion & Stability** <Ref id="16.3.4" label="§16.3.4" />)
+
+$$
+|\delta\Phi|\le\|(1,10)\|_2\,\|\delta b\|_2
+=\frac{\sqrt{101}}{100}.
+$$
+
+Perturbing the second sample alone nearly attains the bound. Exact identifiability permits strong sensitivity to noise. This matrix tests the finite inversion criterion without asserting a particular set of AdS mode functions.
+
+### 16.3.5.2 Calculation: Covariance Regression of a Shadow Kernel {#16.3.5.2}
 
 :::note[**Recovery of a Prescribed Profile via Covariance Projection on a Clipped Arc**]
 :::
@@ -3758,8 +3871,8 @@ Verification of the finite covariance support projection in **Causal-Wedge Free-
 import numpy as np
 
 def run_covariance_projection():
-    """§16.3.5.1: Check covariance projection for a prescribed compact kernel."""
-    print("Clipped-Support Covariance Projection (Section 16.3.5.1)")
+    """§16.3.5.2: Check covariance projection for a prescribed compact kernel."""
+    print("Clipped-Support Covariance Projection (Section 16.3.5.2)")
     print("=" * 80)
 
     N_boundary = 100
@@ -3831,7 +3944,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 
 ```text
-Clipped-Support Covariance Projection (Section 16.3.5.1)
+Clipped-Support Covariance Projection (Section 16.3.5.2)
 ================================================================================
 Bulk Depth (z) | Subregion A Frac   | Support Threshold | Support Included | Projected Weight Fraction | Status
 ------------------------------------------------------------------------------------------
@@ -3866,7 +3979,7 @@ checks:
 **Conclusion:**
 At depth 0.90, retaining 0.60 of the circle clips the prescribed support and retains 0.994373 of the squared covariance norm. Retaining 0.80 includes the support and gives 1.000000 to the printed precision. The two cases distinguish approximate from exact representation under the criterion in **Finite-Mode Inversion & Stability** <Ref id="16.3.4.1" label="§16.3.4.1" />. The computed weights confirm the proof's exact recovery criterion on the prescribed finite profile.
 
-### 16.3.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.3.5.2}
+### 16.3.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#16.3.5.3}
 
 :::note[**Lean 4 Encoding of Causal-Wedge Free-Scalar Reconstruction via Asymptotic Boundary Limits and Perturbed Stability**]
 :::
@@ -4036,7 +4149,8 @@ The proof proceeds by construction, compressing complementary boundary operators
 │   └── 16.4.4.4 Commentary: Fault-Tolerant Bulk Geometry
 │
 └── 16.4.5 Proof: Subregion-Subregion Duality
-    └── 16.4.5.1 Validation: Lean 4 and Mathlib
+    ├── 16.4.5.1 Example: Recovering a Bell Pair through a Scrambled Cut
+    └── 16.4.5.2 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -4119,6 +4233,7 @@ public import QBDMathlib.Ch16.L16_1_5_CodeModelEntropy
 @[expose] public section
 
 namespace QBDMathlib.Ch16
+open QBDMathlib.Core.Matrix
 open Matrix
 
 noncomputable def appendBell [DecidableEq L] [DecidableEq R] (D : ℕ) :
@@ -4485,6 +4600,7 @@ public import QBDMathlib.Ch16.L16_4_3_ComplementErasureDecoupling
 @[expose] public section
 
 namespace QBDMathlib.Ch16
+open QBDMathlib.Core.Matrix
 open Matrix
 
 def wedgeOperator [Fintype L] (D : ℕ) (W : Matrix A (L × Fin D) ℂ)
@@ -4630,7 +4746,44 @@ For every allowed logical input and reference $F$, $(\mathrm{id}_F\otimes\mathca
 
 Q.E.D.
 
-### 16.4.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#16.4.5.1}
+### 16.4.5.1 Example: Recovering a Bell Pair through a Scrambled Cut {#16.4.5.1}
+
+:::tip[**Identical Logical Marginals with Different Reference Correlations**]
+:::
+
+**I. An Encoded Qubit with a Reference**
+
+Let the logical qubit $L$ share $|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt2$ with a reference $F$. Append an independent Bell pair on $a,b$ and take the other logical input to be one-dimensional. Region $A$ holds $L,a$ after the reversible encoding $W_A|j,k\rangle=|j,k\oplus j\rangle$. The complement holds $b$ (**Subregion-Subregion Duality** <Ref id="16.4.2" label="§16.4.2" />).
+
+In register order $F,L,a,b$ the encoded vector is
+
+$$
+|\Psi\rangle=\tfrac12(|0000\rangle+|0011\rangle+|1110\rangle+|1101\rangle).
+$$
+
+**II. Decoding before Discarding the Ancilla**
+
+Erasing $b$ leaves an equal mixture of two vectors on $F,L,a$. Grouping the terms by the erased bit gives
+
+$$
+|\psi_0\rangle=\frac{|000\rangle+|111\rangle}{\sqrt2},\qquad
+|\psi_1\rangle=\frac{|001\rangle+|110\rangle}{\sqrt2}.
+$$
+
+Applying $W_A^\dagger=W_A$ sends each $|\psi_k\rangle$ to $|\Phi^+\rangle_{FL}|k\rangle_a$. Discarding $a$ now recovers the original Bell pair with unit fidelity (**Wedge Operator Pushing & Recovery** <Ref id="16.4.4" label="§16.4.4" />). On the encoded registers the logical flip acts as $X_LX_a$, since changing $j$ also changes the second output bit.
+
+**III. Discarding the Ancilla Too Early**
+
+Trace out $a$ before the inverse operation. In both branches the two reference labels have orthogonal ancillary labels, so their cross terms vanish. The remaining state is
+
+$$
+\rho_{FL}=\tfrac12(|00\rangle\langle00|+|11\rangle\langle11|),
+\qquad \langle\Phi^+|\rho_{FL}|\Phi^+\rangle=\tfrac12.
+$$
+
+The logical marginal alone is $I/2$ in both procedures. The reference detects the loss of coherence. Early disposal enlarges the erased region beyond the complement specified in the recovery theorem.
+
+### 16.4.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.4.5.2}
 
 :::note[**Lean 4 Encoding of Subregion-Subregion Duality via Reference-Entangled Erasure Recovery and Commutant Protection**]
 :::
@@ -4649,6 +4802,7 @@ public import QBDMathlib.Ch16.L16_4_4_WedgeOperatorPushing
 @[expose] public section
 
 namespace QBDMathlib.Ch16
+open QBDMathlib.Core.Matrix
 open Matrix
 
 def referenceBlock (τ : Matrix (F × A) (F × A) ℂ) (f f' : F) : Matrix A A ℂ :=
@@ -4917,8 +5071,9 @@ The proof proceeds by construction, renormalizing the Fefferman-Graham boundary 
 │   └── 16.5.7.3 Commentary: Bulk Field Equations via Boundary Thermodynamics
 │
 └── 16.5.8 Proof: First Law of Holographic Entanglement
-    ├── 16.5.8.1 Calculation: Fefferman-Graham Metric Asymptotics
-    └── 16.5.8.2 Validation: Lean 4 and Mathlib
+    ├── 16.5.8.1 Example: A Bulk Profile Invisible to Concentric Balls
+    ├── 16.5.8.2 Calculation: Fefferman-Graham Metric Asymptotics
+    └── 16.5.8.3 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -5016,7 +5171,7 @@ Its leading coefficient cancels the residual above. This calculation at weight t
 
 **III. General Divergent Weights and Finite Scheme Terms**
 
-The general Einstein subtraction theorem constructs the higher intrinsic local densities from the Fefferman-Graham recursion on an asymptotically locally AdS Einstein expansion <Cite id="A.37" label="(de Haro et al., 2001)" />. Its hypotheses here are the local Einstein asymptotics, the fixed boundary sources, and a fixed infrared cutoff. The origin of the divergent orders can be seen directly. A normalizable coefficient first enters $g(z)$ at order $z^d$. The terms containing a new coefficient $H$ at $z^n$ in the tangential radial evolution equation are the linear terms $zg''-(d-1)g'-\operatorname{tr}(g^{-1}g')g$. The two tangential derivatives in the term $2z\operatorname{Ric}[g]$ first act on $H$ at order $z^{n+1}$. The terms quadratic in $g'$ at order $z^{n-1}$ involve only earlier powers. For the new coefficient the three linear terms yield
+The general Einstein subtraction theorem constructs the higher intrinsic local densities from the Fefferman-Graham recursion on an asymptotically locally AdS Einstein expansion <Cite id="A.49" label="(de Haro et al., 2001)" />. Its hypotheses here are the local Einstein asymptotics, the fixed boundary sources, and a fixed infrared cutoff. The origin of the divergent orders can be seen directly. A normalizable coefficient first enters $g(z)$ at order $z^d$. The terms containing a new coefficient $H$ at $z^n$ in the tangential radial evolution equation are the linear terms $zg''-(d-1)g'-\operatorname{tr}(g^{-1}g')g$. The two tangential derivatives in the term $2z\operatorname{Ric}[g]$ first act on $H$ at order $z^{n+1}$. The terms quadratic in $g'$ at order $z^{n-1}$ involve only earlier powers. For the new coefficient the three linear terms yield
 
 $$
 \begin{aligned}
@@ -5223,7 +5378,7 @@ $$
 
 The assumed trace condition drops the second term. Linearized intrinsic-curvature terms at fixed flat source contain tangential derivatives of the normalizable perturbation and at least two additional powers of $z$ after this rescaling, so they vanish in the limit for the smooth asymptotic data.
 
-The trace and divergence conditions on $g_{(d)}$ are asymptotic data here. In the source and response convention of **Boundary Operator-Bulk Field Correspondence** <Ref id="16.5.1" label="§16.5.1" />, the varied coefficient is $g_{(d)}$ while the source is held fixed. Curved sources can contribute local stress terms, including scheme and anomaly terms <Cite id="A.37" label="(de Haro et al., 2001)" />.
+The trace and divergence conditions on $g_{(d)}$ are asymptotic data here. In the source and response convention of **Boundary Operator-Bulk Field Correspondence** <Ref id="16.5.1" label="§16.5.1" />, the varied coefficient is $g_{(d)}$ while the source is held fixed. Curved sources can contribute local stress terms, including scheme and anomaly terms <Cite id="A.49" label="(de Haro et al., 2001)" />.
 
 **IV. Normalizable Stress Coefficient**
 
@@ -5409,7 +5564,7 @@ $$
 \xi=\frac{\pi}{R_A}\bigl[(R_A^2-t^2-z^2-|x-x_0|^2)\partial_t-2t(z\partial_z+(x-x_0)^i\partial_i)\bigr].
 $$
 
-At $z=0,t=0$ only $\xi^t=\pi(R_A^2-|x-x_0|^2)/R_A$ remains. The fixed-source charge dictionary gives its variation as $\int_A\xi^t\,\delta T_{tt}\,\mathrm{d}^{d-1}x=\delta\langle H_A\rangle$ <Cite id="A.46" label="(Faulkner et al., 2014)" />.
+At $z=0,t=0$ only $\xi^t=\pi(R_A^2-|x-x_0|^2)/R_A$ remains. The fixed-source charge dictionary gives its variation as $\int_A\xi^t\,\delta T_{tt}\,\mathrm{d}^{d-1}x=\delta\langle H_A\rangle$ <Cite id="A.58" label="(Faulkner et al., 2014)" />.
 
 **III. Bifurcation Normalization and Stokes**
 
@@ -5610,7 +5765,7 @@ $$
 \int q^j\,\mathrm{d}\mu_x(q)=\int_0^\infty e^{-(j+1)z^2}f(x,z)\,\mathrm{d}z=0,\qquad j=0,1,\ldots .
 $$
 
-For each continuous $g$ on $[0,1]$ let $p_n$ be polynomials tending to $g$ uniformly. The moments give $\int p_n\,\mathrm{d}\mu_x=0$, and $|\int(g-p_n)\,\mathrm{d}\mu_x|\le\|g-p_n\|_\infty|\mu_x|([0,1])\to0$. Thus $\mu_x$ is the zero finite measure. The map $z\mapsto e^{-z^2}$ is one-to-one on $(0,\infty)$ with continuous inverse on $(0,1)$, so the original measure $e^{-z^2}f(x,z)\,\mathrm{d}z$ vanishes. Its prefactor is positive. Hence $f=0$ almost everywhere, and smoothness makes it zero at each bulk point. On the broader admitted class, the hemisphere and vertical hyperplane integrals collectively give the full totally geodesic hyperbolic transform of $\delta E_{tt}$. Its injectivity is used on that class under the stated falloff and continuity hypotheses <Cite id="A.46" label="(Faulkner et al., 2014)" />.
+For each continuous $g$ on $[0,1]$ let $p_n$ be polynomials tending to $g$ uniformly. The moments give $\int p_n\,\mathrm{d}\mu_x=0$, and $|\int(g-p_n)\,\mathrm{d}\mu_x|\le\|g-p_n\|_\infty|\mu_x|([0,1])\to0$. Thus $\mu_x$ is the zero finite measure. The map $z\mapsto e^{-z^2}$ is one-to-one on $(0,\infty)$ with continuous inverse on $(0,1)$, so the original measure $e^{-z^2}f(x,z)\,\mathrm{d}z$ vanishes. Its prefactor is positive. Hence $f=0$ almost everywhere, and smoothness makes it zero at each bulk point. On the broader admitted class, the hemisphere and vertical hyperplane integrals collectively give the full totally geodesic hyperbolic transform of $\delta E_{tt}$. Its injectivity is used on that class under the stated falloff and continuity hypotheses <Cite id="A.58" label="(Faulkner et al., 2014)" />.
 
 **IV. Tangential Tensor Polarization**
 
@@ -6039,7 +6194,40 @@ In the admitted smooth fixed-source class, the first-law equality for all balls 
 
 Q.E.D.
 
-### 16.5.8.1 Calculation: Fefferman-Graham Metric Asymptotics {#16.5.8.1}
+### 16.5.8.1 Example: A Bulk Profile Invisible to Concentric Balls {#16.5.8.1}
+
+:::tip[**Translation Reveals a Residual That Every Centered Radius Misses**]
+:::
+
+**I. A Weighted Profile on the Upper Half-Plane**
+
+Take boundary dimension $d=2$ and one equal-time slice with coordinates $(x,z)$, $z>0$. Use the weighted density $f=z^{-1}\delta E_{tt}$ and choose $f(x,z)=x\,\eta(x^2+z^2)$, where $\eta$ is a smooth cutoff equal to one on $[0,4]$ and zero on $[9,\infty)$. The profile is integrable. For center $a$ and radius $r$ the rescaled ball integral is (**Radon Injectivity & Boost Polarization** <Ref id="16.5.6" label="§16.5.6" />)
+
+$$
+I(a,r)=\int_{\substack{(x-a)^2+z^2<r^2\\z>0}}
+\bigl(r^2-(x-a)^2-z^2\bigr)f(x,z)\,\mathrm dx\,\mathrm dz .
+$$
+
+**II. Every Radius at the Origin**
+
+At $a=0$ the domain and the quadratic weight are invariant under $x\mapsto-x$. The profile changes sign. Each contribution from $x>0$ therefore cancels its reflected partner, giving $I(0,r)=0$ for every positive radius. Differentiating these data in $r$ still gives zero. Yet at $(1,1)$ the profile has value one.
+
+**III. Moving the Center by One Unit**
+
+Take $a=1$ and $r=1$. Throughout this half-disk the distance to the origin is at most two, so the cutoff equals one. With $x=1+s\cos\theta$ and $z=s\sin\theta$, the Jacobian is $s$. The angular integral removes the cosine term.
+
+$$
+\begin{aligned}
+I(1,1)
+&=\int_0^1\int_0^\pi(1-s^2)(1+s\cos\theta)s\,\mathrm d\theta\,\mathrm ds\\
+&=\pi\int_0^1(s-s^3)\,\mathrm ds
+=\pi\left(\tfrac12-\tfrac14\right)=\tfrac\pi4.
+\end{aligned}
+$$
+
+The translated ball detects a failure of the vanishing integral condition. This test concerns the need for all centers in the scalar inversion step (**First Law of Holographic Entanglement** <Ref id="16.5.8" label="§16.5.8" />). It prescribes a trial density on one slice. Realizing that density by an admissible metric perturbation and recovering the remaining tensor components are separate questions.
+
+### 16.5.8.2 Calculation: Fefferman-Graham Metric Asymptotics {#16.5.8.2}
 
 :::note[**Extraction of a Normalizable Stress Coefficient via Radial Integration**]
 :::
@@ -6055,8 +6243,8 @@ import numpy as np
 from scipy.integrate import solve_ivp
 
 def run_fefferman_graham_asymptotics():
-    """§16.5.8.1: integrate Fefferman-Graham radial ODEs and extract holographic stress-tensor coefficient g_(3)."""
-    print("Fefferman-Graham Metric ODE Integration & Holographic Stress Tensor (Section 16.5.8.1)")
+    """§16.5.8.2: integrate Fefferman-Graham radial ODEs and extract holographic stress-tensor coefficient g_(3)."""
+    print("Fefferman-Graham Metric ODE Integration & Holographic Stress Tensor (Section 16.5.8.2)")
     print("=" * 75)
 
     d = 3  # Boundary spacetime dimension (AdS_4 / CFT_3)
@@ -6110,7 +6298,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 
 ```text
-Fefferman-Graham Metric ODE Integration & Holographic Stress Tensor (Section 16.5.8.1)
+Fefferman-Graham Metric ODE Integration & Holographic Stress Tensor (Section 16.5.8.2)
 ===========================================================================
 Radial Cutoff (z)    | g_(3)_00 Coefficient   | T_00^boundary      | g3 Extraction Error
 ---------------------------------------------------------------------------
@@ -6129,7 +6317,7 @@ checks:
 **Conclusion:**
 With the normalization of **Holographic Stress Tensor** <Ref id="16.5.4.1" label="§16.5.4.1" />, the inferred coefficient rounds to 0.500000 and the stress component to 1.500000. The smallest cutoff has coefficient error $1.52\times10^{-7}$, and all five errors are below $10^{-6}$. These values confirm the proof's coefficient extraction and stress normalization on the prescribed radial profile.
 
-### 16.5.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.5.8.2}
+### 16.5.8.3 Type-Theoretic Validation via Lean 4 and Mathlib {#16.5.8.3}
 
 :::note[**Lean 4 Encoding of First Law of Holographic Entanglement via Unified Wald-Stokes, Boost Polarization, and Radial Elimination**]
 :::
@@ -7866,7 +8054,6 @@ abbrev L (s : S) := Fin (c.l s)
 abbrev R (s : S) := Fin (c.r s)
 abbrev D (s : S) := Fin (c.d s)
 abbrev Logical := Σ s, L c s × R c s
-abbrev Op (I : Type*) := Matrix I I ℂ
 def leftRange (s : S) := c.W s * (c.W s)ᴴ
 def rightRange (s : S) := c.V s * (c.V s)ᴴ
 def amp (s : S) (k : D c s) : ℂ := Real.sqrt (c.μ s k)
@@ -8388,6 +8575,7 @@ public import QBDMathlib.Ch16.L16_7_3_EncoderIsometry
 @[expose] public section
 
 namespace QBDMathlib.Ch16.Cut
+open QBDMathlib.Core.Matrix
 open Matrix
 open scoped Kronecker
 noncomputable section
@@ -8609,6 +8797,7 @@ public import QBDMathlib.Ch16.L16_7_4_SectorErasure
 @[expose] public section
 
 namespace QBDMathlib.Ch16.Cut
+open QBDMathlib.Core.Matrix
 open Matrix
 open scoped Kronecker
 noncomputable section
@@ -8881,7 +9070,7 @@ theorem product_entropy (p : A → ℝ) (q : B → ℝ)
     (hp : ∑ i, p i = 1) (hq : ∑ j, q j = 1) :
     shannonEntropy (fun x : A × B => p x.1 * q x.2) =
     shannonEntropy p + shannonEntropy q := by
-  simp only [shannonEntropy, Fintype.sum_prod_type, log_product, Finset.sum_add_distrib,
+  simp only [shannonEntropy_eq_neg_sum, Fintype.sum_prod_type, log_product, Finset.sum_add_distrib,
     ← Finset.sum_mul, ← Finset.mul_sum, hp, hq, one_mul, neg_add]
 
 end
@@ -9045,7 +9234,7 @@ private theorem diagonal_entropy [DecidableEq A] {J : Type*} [Fintype J] [Decida
   simp only [Polynomial.roots_X_sub_C, Multiset.bind_singleton, Multiset.map_add,
     Multiset.map_nsmul, Multiset.sum_add, Multiset.sum_nsmul, Multiset.map_singleton,
     Multiset.sum_singleton, Complex.zero_re, zero_mul, smul_zero, zero_add, Multiset.map_map,
-    Function.comp_apply, Complex.ofReal_re, shannonEntropy, Finset.sum]
+    Function.comp_apply, Complex.ofReal_re, shannonEntropy_eq_neg_sum, Finset.sum]
 
 variable {I : S → Type*} [∀ s, Fintype (I s)] [∀ s, DecidableEq (I s)]
 
@@ -9081,14 +9270,14 @@ theorem orthogonal_mixture [DecidableEq A]
     rw [conjTranspose_apply, conjTranspose_apply]
     simp only [r, Z, Complex.ofReal_mul]
     ring
-  rw [eq, diagonal_entropy Z hz, shannonEntropy, Fintype.sum_sigma]
+  rw [eq, diagonal_entropy Z hz, shannonEntropy_eq_neg_sum, Fintype.sum_sigma]
   have row (s : S) : (∑ i, r ⟨s,i⟩ * Real.log (r ⟨s,i⟩)) =
       p s * Real.log (p s) + p s * ∑ i, q s i * Real.log (q s i) := by
     rcases (hp s).eq_or_lt with he | he
     · simp [r, ← he]
     simp only [r, log_product, Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.mul_sum,
       hq s he, one_mul]
-  simp only [row, Finset.sum_add_distrib, shannonEntropy, mul_neg, Finset.sum_neg_distrib,
+  simp only [row, Finset.sum_add_distrib, shannonEntropy_eq_neg_sum, mul_neg, Finset.sum_neg_distrib,
     neg_add]
 
 end
@@ -9311,6 +9500,7 @@ public import QBDMathlib.Ch16.L16_7_7_OrthogonalMixture
 @[expose] public section
 
 namespace QBDMathlib.Ch16.Cut
+open QBDMathlib.Core.Matrix
 open Matrix
 open scoped Kronecker
 noncomputable section
@@ -9382,9 +9572,9 @@ theorem flat_bell [DecidableEq A] [Unique S] (hρ : ρ.PosSemidef ∧ ρ.trace =
   have ha : shannonEntropy (c.μ default) = Real.log (c.d default) := by
     have e : ∀ k, Real.log (c.μ default k) = -Real.log (c.d default) :=
       fun k => by rw [flat, Real.log_inv]
-    simp only [shannonEntropy, e, ← Finset.sum_mul, c.norm, one_mul, neg_neg]
+    simp only [shannonEntropy_eq_neg_sum, e, ← Finset.sum_mul, c.norm, one_mul, neg_neg]
   rw [recorded_sector_entropy c hρ, offset_trace, Fintype.sum_unique, Fintype.sum_unique, ha]
-  simp [shannonEntropy, hm, dataEntropy, normalized]
+  simp [shannonEntropy_eq_neg_sum, hm, dataEntropy, normalized]
 
 end
 end QBDMathlib.Ch16.Cut
@@ -9681,6 +9871,7 @@ public import QBDMathlib.Ch16.SectorRecoveryDefs
 @[expose] public section
 
 namespace QBDMathlib.Ch16.Cut
+open QBDMathlib.Core.Matrix
 open Matrix
 open scoped Kronecker ComplexOrder
 noncomputable section
@@ -10129,6 +10320,7 @@ public import QBDMathlib.Ch16.L16_8_5_SuccessEffect
 @[expose] public section
 
 namespace QBDMathlib.Ch16.Cut
+open QBDMathlib.Core.Matrix
 open Matrix
 open scoped Kronecker ComplexOrder
 noncomputable section
@@ -10801,6 +10993,7 @@ public import QBDMathlib.Ch16.L16_8_7_MutualCommutants
 @[expose] public section
 
 namespace QBDMathlib.Ch16.Cut
+open QBDMathlib.Core.Matrix
 open Matrix
 open scoped Kronecker ComplexOrder
 noncomputable section
@@ -10938,10 +11131,774 @@ Static encoding and recovery determine what a boundary region can measure on one
 | $\mathcal D_A$ | Sectorwise complementary recovery channel on physical system $A$ | [§16.8.1](/monograph/stage/holography/16.8/#16.8.1) |
 | $\rho_{F,\alpha\alpha}$ | Diagonal sector block with finite reference $F$ | [§16.8.1](/monograph/stage/holography/16.8/#16.8.1) |
 
+{/* LEAN-LIBRARY-DEPENDENCIES:START */}
+
+---
+
+### Lean Library Dependencies
+
+The following `QBD` and `QBDMathlib` modules are transitively imported by this chapter's Lean 4 formalizations and are not already printed in full in earlier subsections of this chapter.
+
+#### `QBD.Ch11.Defs` (`code/lean/QBD/Ch11/Defs.lean`)
+
+```lean
+module
+
+public import Std
+
+@[expose] public section
+
+namespace QBD.Ch11
+
+structure CausalGraph (V : Type) where
+  edge : V → V → Prop
+  irrefl : ∀ u, ¬ edge u u
+  asymm : ∀ u v, edge u v → ¬ edge v u
+
+/-- A finite vertex enumeration, with each vertex counted exactly once. -/
+structure Enumeration (V : Type) where
+  vertices : List V
+  nodup : vertices.Nodup
+  complete : ∀ x : V, x ∈ vertices
+
+namespace CausalGraph
+
+variable {V : Type}
+
+def past (G : CausalGraph V) (u x : V) : Prop := G.edge x u
+
+def future (G : CausalGraph V) (u x : V) : Prop := G.edge u x
+
+theorem sectors_disjoint (G : CausalGraph V) (u x : V) :
+    (G.past u x → x ≠ u) ∧ (G.future u x → x ≠ u) ∧
+    (G.past u x → ¬ G.future u x) :=
+  ⟨fun h e => G.irrefl u (e ▸ h), fun h e => G.irrefl u (e ▸ h), G.asymm x u⟩
+
+def undirAdj (G : CausalGraph V) (u v : V) : Prop := G.edge u v ∨ G.edge v u
+
+/-- Walks suffice for shortest paths: any repeated segment can be omitted. -/
+inductive Walk (adj : V → V → Prop) : V → V → Nat → Prop
+  | nil (u) : Walk adj u u 0
+  | cons {u v w n} : adj u v → Walk adj v w n → Walk adj u w (n + 1)
+
+abbrev UndirPath (G : CausalGraph V) := Walk G.undirAdj
+abbrev DirPath (G : CausalGraph V) := Walk G.edge
+
+theorem exists_shortest {adj : V → V → Prop} {u v : V}
+    (h : ∃ n, Walk adj u v n) :
+    ∃ n, Walk adj u v n ∧ ∀ m, Walk adj u v m → n ≤ m := by
+  obtain ⟨n, hn⟩ := h
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
+    by_cases shorter : ∃ m, m < n ∧ Walk adj u v m
+    · obtain ⟨m, hm, hw⟩ := shorter
+      exact ih m hm hw
+    · exact ⟨n, hn, fun m hw => Nat.le_of_not_gt fun hm => shorter ⟨m, hm, hw⟩⟩
+
+open Classical in
+/-- The value `none` represents infinite distance between components. -/
+noncomputable def shortestDistance (adj : V → V → Prop) (u v : V) : Option Nat :=
+  if h : ∃ n, Walk adj u v n then some (Classical.choose (exists_shortest h)) else none
+
+noncomputable abbrev distance (G : CausalGraph V) := shortestDistance G.undirAdj
+
+theorem shortestDistance_eq_some {adj : V → V → Prop} {u v : V} {n : Nat} :
+    shortestDistance adj u v = some n ↔
+      Walk adj u v n ∧ ∀ m, Walk adj u v m → n ≤ m := by
+  classical
+  unfold shortestDistance
+  split
+  · rename_i h
+    have hs := Classical.choose_spec (exists_shortest h)
+    simp only [Option.some.injEq]
+    constructor
+    · rintro rfl
+      exact hs
+    · intro hn
+      exact Nat.le_antisymm (hs.2 n hn.1) (hn.2 _ hs.1)
+  · rename_i h
+    simp [show ¬ Walk adj u v n from fun hw => h ⟨n, hw⟩]
+
+theorem shortestDistance_eq_none {adj : V → V → Prop} {u v : V} :
+    shortestDistance adj u v = none ↔ ¬ ∃ n, Walk adj u v n := by
+  classical
+  unfold shortestDistance
+  split <;> simp_all
+
+end CausalGraph
+
+open Classical in
+noncomputable def neighbors (e : Enumeration V) (p : V → Prop) : List V :=
+  e.vertices.filter (fun x => decide (p x))
+
+open Classical in
+noncomputable def pointMass (u : V) (a : Rat) (x : V) : Rat :=
+  if x = u then a else 0
+
+open Classical in
+/-- An empty sector returns its entire weight to the center. -/
+noncomputable def sector (e : Enumeration V) (u : V) (p : V → Prop) (a : Rat) (x : V) :
+    Rat :=
+  if (neighbors e p).isEmpty then pointMass u a x
+  else if p x then a / ((neighbors e p).length : Rat) else 0
+
+noncomputable def lazyMeasure (G : CausalGraph V) (e : Enumeration V)
+    (alpha beta : Rat) (u x : V) : Rat :=
+  pointMass u alpha x + sector e u (G.past u) beta x + sector e u (G.future u) beta x
+
+end QBD.Ch11
+```
+
+#### `QBD.Ch16.Defs` (`code/lean/QBD/Ch16/Defs.lean`)
+
+```lean
+module
+public import Init
+@[expose] public section
+
+namespace QBD.Ch16
+
+/-- A directed map with a specified reverse map. No inverse laws are built in. -/
+structure AdjointPair (A : Type u) (B : Type v) where
+  forward : A → B
+  backward : B → A
+
+namespace AdjointPair
+
+def adjoint (w : AdjointPair A B) : AdjointPair B A := ⟨w.backward, w.forward⟩
+
+def identity (A : Type u) : AdjointPair A A := ⟨id, id⟩
+
+def comp (v : AdjointPair B C) (w : AdjointPair A B) : AdjointPair A C :=
+  ⟨v.forward ∘ w.forward, w.backward ∘ v.backward⟩
+
+def IsIsometry (w : AdjointPair A B) : Prop := ∀ x, w.backward (w.forward x) = x
+
+end AdjointPair
+
+def colorChange (x y : Bool) : Nat := if x = y then 0 else 1
+
+def sumOver (xs : List A) (f : A → Nat) : Nat := (xs.map f).sum
+
+theorem sumOver_add (xs : List A) (f g : A → Nat) :
+    sumOver xs (fun x => f x + g x) = sumOver xs f + sumOver xs g := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [sumOver, List.map_cons, List.sum_cons] at ih ⊢
+    omega
+
+theorem sumOver_congr (xs : List A) {f g : A → Nat} (h : ∀ x ∈ xs, f x = g x) :
+    sumOver xs f = sumOver xs g := congrArg List.sum (List.map_congr_left h)
+
+theorem sumOver_const (xs : List A) (n : Nat) :
+    sumOver xs (fun _ => n) = xs.length * n := by
+  induction xs with
+  | nil => simp [sumOver]
+  | cons x xs ih =>
+    simp only [sumOver, List.map_cons, List.sum_cons, List.length_cons] at ih ⊢
+    rw [ih, Nat.add_mul, Nat.one_mul, Nat.add_comm]
+
+theorem sumOver_swap (xs : List A) (ys : List B) (f : A → B → Nat) :
+    sumOver xs (fun x => sumOver ys (f x)) = sumOver ys (fun y => sumOver xs (fun x => f x y)) := by
+  induction xs with
+  | nil =>
+    change 0 = sumOver ys (fun _ => 0)
+    simp [sumOver_const]
+  | cons x xs ih =>
+    change sumOver ys (f x) + sumOver xs (fun z => sumOver ys (f z)) =
+      sumOver ys (fun y => f x y + sumOver xs (fun z => f z y))
+    rw [sumOver_add, ih]
+
+theorem sumOver_countP (xs : List A) (p : A → Bool) :
+    sumOver xs (fun x => if p x then 1 else 0) = xs.countP p := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    change (if p x then 1 else 0) + sumOver xs (fun x => if p x then 1 else 0) =
+      (x :: xs).countP p
+    rw [ih]
+    cases hp : p x <;> simp [hp, Nat.add_comm]
+
+end QBD.Ch16
+```
+
+#### `QBDMathlib.Core.Entropy` (`code/lean-mathlib/QBDMathlib/Core/Entropy.lean`)
+
+```lean
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+
+@[expose] public section
+
+namespace QBDMathlib
+
+noncomputable section
+
+variable {X Y : Type*} [Fintype X] [Fintype Y]
+
+/-- A finite outcome law with real probabilities. -/
+structure FiniteLaw (Ω : Type*) [Fintype Ω] where
+  weight : Ω → ℝ
+  nonneg : ∀ x, 0 ≤ weight x
+  total : ∑ x, weight x = 1
+
+/-- Total real mass of a finite weight function. -/
+def mass (p : X → ℝ) : ℝ := ∑ x, p x
+
+/-- Natural-logarithm Shannon entropy on a finite type. -/
+def shannonEntropy (p : X → ℝ) : ℝ :=
+  ∑ x, -(p x * Real.log (p x))
+
+/-- Shannon entropy as the negation of the positive-log product sum. -/
+theorem shannonEntropy_eq_neg_sum (p : X → ℝ) :
+    shannonEntropy p = -∑ x, p x * Real.log (p x) := by
+  simp [shannonEntropy]
+
+/-- Finite Kullback-Leibler divergence (natural logarithm). -/
+def finiteKL (p q : X → ℝ) : ℝ :=
+  ∑ x, p x * Real.log (p x / q x)
+
+private theorem neg_mul_log_mul (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    -(a * b * Real.log (a * b)) =
+      b * (-(a * Real.log a)) + a * (-(b * Real.log b)) := by
+  rcases ha.eq_or_lt with zero | pos
+  · simp [← zero]
+  rcases hb.eq_or_lt with zero | positive
+  · simp [← zero]
+  rw [Real.log_mul pos.ne' positive.ne']
+  ring
+
+/-- Chain rule for the Shannon entropy of a joint finite law factored by a kernel. -/
+theorem trajectory_entropy_chain_rule (p : FiniteLaw X) (K : X → FiniteLaw Y) :
+    shannonEntropy (fun xy : X × Y => p.weight xy.1 * (K xy.1).weight xy.2) =
+      shannonEntropy p.weight + ∑ x, p.weight x * shannonEntropy (K x).weight := by
+  unfold shannonEntropy
+  rw [Fintype.sum_prod_type]
+  calc
+    _ = ∑ x, (-(p.weight x * Real.log (p.weight x)) +
+        p.weight x * ∑ y, -((K x).weight y * Real.log ((K x).weight y))) := by
+      apply Finset.sum_congr rfl
+      intro x _
+      simp_rw [neg_mul_log_mul _ _ (p.nonneg x) ((K x).nonneg _), Finset.sum_add_distrib,
+        ← Finset.mul_sum, ← Finset.sum_mul, (K x).total, one_mul]
+    _ = _ := Finset.sum_add_distrib
+
+/-- Monotonicity of finite joint Shannon entropy under kernel extension. -/
+theorem trajectory_entropy_monotone (p : FiniteLaw X) (K : X → FiniteLaw Y) :
+    shannonEntropy p.weight ≤
+      shannonEntropy (fun xy : X × Y => p.weight xy.1 * (K xy.1).weight xy.2) := by
+  rw [trajectory_entropy_chain_rule]
+  apply le_add_of_nonneg_right
+  apply Finset.sum_nonneg
+  intro x _
+  apply mul_nonneg (p.nonneg x)
+  apply Finset.sum_nonneg
+  intro y _
+  have leOne : (K x).weight y ≤ 1 := by
+    rw [← (K x).total]
+    exact Finset.single_le_sum (fun z _ => (K x).nonneg z) (Finset.mem_univ y)
+  exact neg_nonneg.mpr (mul_nonpos_of_nonneg_of_nonpos ((K x).nonneg y)
+    (Real.log_nonpos ((K x).nonneg y) leOne))
+
+private theorem relative_term_lower {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (support : 0 < a → 0 < b) : a - b ≤ a * Real.log (a / b) := by
+  rcases ha.eq_or_lt with zero | pos
+  · simpa [← zero] using (neg_nonpos.mpr hb)
+  have bp := support pos
+  have logBound := mul_le_mul_of_nonneg_left
+    (Real.log_le_sub_one_of_pos (div_pos bp pos)) ha
+  rw [Real.log_div bp.ne' pos.ne'] at logBound
+  rw [Real.log_div pos.ne' bp.ne']
+  have clear : a * (b / a - 1) = b - a := by field_simp
+  rw [clear] at logBound
+  linarith
+
+/-- Log-sum inequality with the support condition for finite real KL. -/
+theorem finite_log_sum (a b : X → ℝ) (ha : ∀ x, 0 ≤ a x) (hb : ∀ x, 0 ≤ b x)
+    (support : ∀ x, 0 < a x → 0 < b x) :
+    mass a * Real.log (mass a / mass b) ≤ finiteKL a b := by
+  classical
+  by_cases zero : mass a = 0
+  · have zeroAt (x : X) : a x = 0 := by
+      have bound : a x ≤ mass a := Finset.single_le_sum (fun y _ => ha y) (Finset.mem_univ x)
+      linarith [ha x]
+    simp [zero, finiteKL, zeroAt]
+  have ap : 0 < mass a := lt_of_le_of_ne (Finset.sum_nonneg (fun x _ => ha x)) (Ne.symm zero)
+  have bp : 0 < mass b := by
+    by_contra! notPos
+    have allZero : ∀ x, a x = 0 := by
+      intro x
+      have bound : b x ≤ mass b := Finset.single_le_sum (fun y _ => hb y) (Finset.mem_univ x)
+      by_contra ne
+      have := support x (lt_of_le_of_ne (ha x) (Ne.symm ne))
+      linarith
+    exact zero (by simp [mass, allZero])
+  let ratio := mass a / mass b
+  have ratioPos : 0 < ratio := div_pos ap bp
+  have expand (x : X) :
+      a x * Real.log (a x / (b x * ratio)) =
+        a x * Real.log (a x / b x) - a x * Real.log ratio := by
+    rcases (ha x).eq_or_lt with h | h
+    · simp [← h]
+    rw [show a x / (b x * ratio) = (a x / b x) / ratio by ring,
+      Real.log_div (div_pos h (support x h)).ne' ratioPos.ne']
+    ring
+  have sumBound := Finset.sum_le_sum (s := (Finset.univ : Finset X)) (fun x _ =>
+    relative_term_lower (ha x) (mul_nonneg (hb x) ratioPos.le)
+      (fun positive => mul_pos (support x positive) ratioPos))
+  simp_rw [expand, Finset.sum_sub_distrib, ← Finset.sum_mul] at sumBound
+  change mass a - mass b * ratio ≤ finiteKL a b - mass a * Real.log ratio at sumBound
+  have cancel : mass b * ratio = mass a := by dsimp [ratio]; field_simp
+  rw [cancel, sub_self] at sumBound
+  exact sub_nonneg.mp sumBound
+
+end
+
+end QBDMathlib
+```
+
+#### `QBDMathlib.Core.Matrix` (`code/lean-mathlib/QBDMathlib/Core/Matrix.lean`)
+
+```lean
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+
+@[expose] public section
+
+namespace QBDMathlib
+
+abbrev Op (I : Type*) := Matrix I I ℂ
+
+end QBDMathlib
+
+namespace QBDMathlib.Core.Matrix
+
+abbrev tensor {m n p q : Type*} (A : _root_.Matrix m n ℂ) (B : _root_.Matrix p q ℂ) :
+    _root_.Matrix (m × p) (n × q) ℂ := _root_.Matrix.kroneckerMap (· * ·) A B
+
+scoped infixr:70 " ⊗ₘ " => tensor
+
+end QBDMathlib.Core.Matrix
+```
+
+#### `QBDMathlib.Ch16.Defs` (`code/lean-mathlib/QBDMathlib/Ch16/Defs.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Core.Entropy
+public import QBDMathlib.Core.Matrix
+public import Mathlib.Analysis.Matrix.Order
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+public import Mathlib.Tactic
+
+@[expose] public section
+
+namespace QBDMathlib.Ch16
+
+open Matrix
+open scoped BigOperators
+
+def partialTrace {A B : Type*} [Fintype B] (ρ : Matrix (A × B) (A × B) ℂ) :
+    Matrix A A ℂ := fun i j => ∑ b, ρ (i, b) (j, b)
+
+def matrixInner {ι : Type*} [Fintype ι] (v w : ι → ℂ) : ℂ :=
+  star v ⬝ᵥ w
+
+/-- Two-power scalar expansion along the positive radial coordinate. -/
+structure AsymptoticScalarData where
+  d : ℝ
+  m : ℝ
+  R : ℝ
+  Δ : ℝ
+  φ₀ : ℝ
+  φNorm : ℝ
+  field : ℝ → ℝ
+  remainder : ℝ → ℝ
+  indicial : Δ * (Δ - d) = m ^ 2 * R ^ 2
+  aboveBreitenlohner : d / 2 < Δ
+  expansion : ∀ z > 0, field z = z ^ (d - Δ) * φ₀ + z ^ Δ * φNorm + remainder z
+  remainder_little_o :
+    Filter.Tendsto (fun z => remainder z / z ^ Δ) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
+
+/-- Componentwise normalizable metric data for the Brown–York limit. -/
+structure FeffermanGrahamData where
+  d : ℝ
+  R : ℝ
+  G : ℝ
+  η : ℝ
+  h : ℝ
+  trh : ℝ
+  g : ℝ → ℝ
+  g' : ℝ → ℝ
+  q : ℝ → ℝ
+  r₁ : ℝ → ℝ
+  r₂ : ℝ → ℝ
+  hR : 0 < R
+  hg : Filter.Tendsto g (nhdsWithin 0 (Set.Ioi 0)) (nhds η)
+  hg' : ∀ z > 0, g' z = d * z ^ (d - 1) * h + r₁ z
+  hq : ∀ z > 0, q z = d * z ^ (d - 1) * trh + r₂ z
+  hr₁ : Filter.Tendsto (fun z => r₁ z / z ^ (d - 1)) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
+  hr₂ : Filter.Tendsto (fun z => r₂ z / z ^ (d - 1)) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
+
+end QBDMathlib.Ch16
+```
+
+#### `QBDMathlib.Ch16.SourcedFirstLawDefs` (`code/lean-mathlib/QBDMathlib/Ch16/SourcedFirstLawDefs.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch16.L16_5_5_WaldStokesIdentity
+public import QBDMathlib.Ch16.L16_5_6_RadonBoostPolarization
+public import QBDMathlib.Ch16.L16_5_7_RadialConstraintElimination
+
+@[expose] public section
+
+namespace QBDMathlib.Ch16.Sourced
+open Filter MeasureTheory Matrix
+open scoped Topology Interval
+noncomputable section
+
+/-- At one point, evaluated on an oriented tangent tuple. The linear functional
+is the pulled-back interior product. Its geometric interpretation is external. -/
+structure Slice (d : ℕ) where
+  g : (Fin (d+1) → ℝ) →ₗ[ℝ] (Fin (d+1) → ℝ) →ₗ[ℝ] ℝ
+  symmetric : ∀ v w, g v w = g w v
+  u : Fin (d+1) → ℝ
+  unit : g u u = -1
+  future : 0 < u 0
+  spacelike : ∀ v, g v u = 0 → v ≠ 0 → 0 < g v v
+  pull : (Fin (d+1) → ℝ) →ₗ[ℝ] ℝ
+  tangent : ∀ v, g v u = 0 → pull v = 0
+  oriented : 0 < pull u
+
+abbrev Frame (d : ℕ) := Fin d → ℝ
+abbrev Event (X : Type*) := X × Set.Ioi (0 : ℝ)
+/-- Symmetric tensor blocks, with radial index raised in the radial equations.
+Only values at positive z are tested. -/
+abbrev Blocks (d : ℕ) (X : Type*) :=
+  (Event X → Matrix (Fin d) (Fin d) ℝ) ×
+  (Fin d → X → ℝ → ℝ) × (X → ℝ → ℝ)
+
+/-- Direction, translated time, centre and positive radius. -/
+abbrev Ball (d : ℕ) (C : Type*) := Frame d × ℝ × C × Set.Ioi (0 : ℝ)
+
+/-- One fixed-source perturbation and one subtraction scheme at one order,
+in natural units. X indexes full radial rays. Weight includes frame normalization. -/
+structure Data (d : ℕ) (X C : Type*) [MeasurableSpace X] where
+  dim : 3 ≤ d
+  G : ℝ
+  positive : 0 < G
+  /-- δ(G_ab + Λg_ab) on the common AdS background. -/
+  F : Blocks d X
+  /-- δT_bulk for the same variation, with boundary sources held fixed. -/
+  T : Blocks d X
+  admitted : Frame d → ℝ → Prop
+  time : Frame d → X → ℝ
+  μ : Ball d C → Measure (Event X)
+  onSlice : ∀ b, ∀ᵐ p ∂μ b, time b.1 p.1 = b.2.1
+  weight : Ball d C → Event X → ℝ
+  h : Ball d C → ℝ
+  area : Ball d C → ℝ
+  bulk : Ball d C → ℝ
+  /-- Net remaining local and quantum terms after matched counterterms. -/
+  extra : Ball d C → ℝ
+  entropy : Ball d C → ℝ
+
+variable {d : ℕ} {X C : Type*} [MeasurableSpace X] (P : Data d X C)
+
+def k := 8 * Real.pi * P.G
+def E : Blocks d X := P.F - k P • P.T
+def a (b : Ball d C) := P.area b / (4 * P.G)
+def Test (b : Ball d C) := P.admitted b.1 b.2.1
+def density (U : Blocks d X) (b : Ball d C) (p : Event X) :=
+  P.weight b p * boostQuadratic (U.1 p) b.1
+def B (U : Blocks d X) (b : Ball d C) := ∫ p, density P U b p ∂P.μ b
+def FirstLaw := ∀ b, Test P b → P.h b = P.entropy b
+def Tangential := ∀ p, (E P).1 p = 0
+def Mixed := ∀ i x z, 0 < z → (E P).2.1 i x z = 0
+def Normal := ∀ x z, 0 < z → (E P).2.2 x z = 0
+def Vanishes := Tangential P ∧ Mixed P ∧ Normal P
+
+/-- Regulated charges include matched subtractions. J is represented per unit
+induced volume. The raised vector represents ξᵃF_ab with the last index raised. -/
+structure Charge (b : Ball d C) where
+  slice : Event X → Slice d
+  raised : Event X → Fin (d+1) → ℝ
+  pairing : ∀ᵐ p ∂P.μ b, (slice p).g (raised p) (slice p).u = density P P.F b p
+  outer : ℝ → ℝ
+  inner : ℝ → ℝ
+  dχ : ℝ → ℝ
+  J : ℝ → ℝ
+  stokes : ∀ ε > 0, outer ε - inner ε = dχ ε
+  offShell : ∀ ε > 0, dχ ε = -2 * J ε / (16 * Real.pi * P.G)
+  boundary : Tendsto outer (𝓝[>] 0) (𝓝 (P.h b))
+  horizon : Tendsto inner (𝓝[>] 0) (𝓝 (((2 * Real.pi) / (8 * Real.pi * P.G)) * P.area b))
+  pullback : Tendsto J (𝓝[>] 0) (𝓝 (∫ p,
+    (slice p).pull (raised p) / (slice p).pull (slice p).u ∂P.μ b))
+
+structure Comparison where
+  charge : ∀ b, Test P b → Charge P b
+  finiteF : ∀ b, Test P b → Integrable (density P P.F b) (P.μ b)
+  finiteT : ∀ b, Test P b → Integrable (density P P.T b) (P.μ b)
+  corrected : ∀ b, Test P b → P.entropy b = a P b + P.bulk b + P.extra b
+  modular : ∀ b, Test P b → P.bulk b = B P P.T b
+  cancellation : ∀ b, Test P b → P.extra b = 0
+
+/-- Coarea after removing the nonzero ball prefactor. Injectivity restricted
+to this residual on each admitted translated slice. -/
+structure Transform where
+  shell : Frame d → ℝ → C → ℝ → ℝ
+  factor : Ball d C → ℝ
+  nonzero : ∀ b, Test P b → factor b ≠ 0
+  regular : ∀ u τ, P.admitted u τ → ∀ c, Continuous (shell u τ c)
+  coarea : ∀ b, Test P b → B P (E P) b = factor b *
+    ∫ r in (0 : ℝ)..b.2.2.2.val, (b.2.2.2.val ^ 2 - r ^ 2) * shell b.1 b.2.1 b.2.2.1 r
+  injective : ∀ u τ, P.admitted u τ → (∀ c r, 0 < r → shell u τ c r = 0) →
+    ∀ p : Event X, P.time u p.1 = τ → boostQuadratic ((E P).1 p) u = 0
+
+def Through (x : X) (u : Frame d) := P.admitted u (P.time u x)
+
+structure Coverage where
+  symm : ∀ p, ((E P).1 p)ᵀ = (E P).1 p
+  t : Fin d
+  rest : ∀ x, Through P x (boostBasis t 1)
+  plus : ∀ x i, i ≠ t → Through P x (boostBasis t 1 + boostBasis i (1/2))
+  minus : ∀ x i, i ≠ t → Through P x (boostBasis t 1 + boostBasis i (-(1/2)))
+  pair : ∀ x i j, i ≠ t → j ≠ t → i ≠ j →
+    Through P x (boostBasis t 1 + (boostBasis i (1/2) + boostBasis j (1/2)))
+
+abbrev Divergence (d : ℕ) (X : Type*) :=
+  Blocks d X → Event X → Fin (d+1) → ℝ
+
+/-- Require linearity only on the smooth combination in use. -/
+structure Conservation (D : Divergence d X) : Prop where
+  linear : D (P.F - k P • P.T) = D P.F - k P • D P.T
+  bianchi : D P.F = 0
+  matter : D P.T = 0
+
+structure MixedData (D : Divergence d X) : Prop where
+  reduce : D (E P) = 0 → Tangential P → ∀ i x z, 0 < z →
+    deriv ((E P).2.1 i x) z - ((d + 1 : ℝ) / z) * (E P).2.1 i x z = 0
+  diff : ∀ i x z, 0 < z → DifferentiableAt ℝ ((E P).2.1 i x) z
+  limit : ∀ i x, Tendsto (fun z : ℝ => z ^ (-(d + 1 : ℝ)) * (E P).2.1 i x z)
+    (𝓝[>] 0) (𝓝 0)
+
+structure NormalData (D : Divergence d X) : Prop where
+  reduce : D (E P) = 0 → Tangential P → Mixed P → ∀ x z, 0 < z →
+    deriv ((E P).2.2 x) z - ((d : ℝ) / z) * (E P).2.2 x z = 0
+  diff : ∀ x z, 0 < z → DifferentiableAt ℝ ((E P).2.2 x) z
+  limit : ∀ x, Tendsto (fun z : ℝ => z ^ (-(d : ℝ)) * (E P).2.2 x z)
+    (𝓝[>] 0) (𝓝 0)
+
+end
+end QBDMathlib.Ch16.Sourced
+```
+
+#### `QBDMathlib.Ch16.CutSectorDefs` (`code/lean-mathlib/QBDMathlib/Ch16/CutSectorDefs.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch16.L16_1_5_CodeModelEntropy
+public import QBDMathlib.Core.Matrix
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.LinearAlgebra.Matrix.Rank
+
+@[expose] public section
+
+namespace QBDMathlib.Ch16.Cut
+open Matrix
+open scoped Kronecker
+noncomputable section
+
+open scoped ComplexOrder
+variable {S A B : Type*} [Fintype S] [DecidableEq S] [Fintype A] [Fintype B]
+
+/-- Bases for both ancillary factors are Schmidt bases. Local changes of
+basis are absorbed into W and V. Zero Schmidt slots are allowed. -/
+structure Code (S A B : Type*) [Fintype A] [Fintype B] where
+  l : S → ℕ
+  r : S → ℕ
+  d : S → ℕ
+  μ : ∀ s, Fin (d s) → ℝ
+  nonneg : ∀ s k, 0 ≤ μ s k
+  norm : ∀ s, ∑ k, μ s k = 1
+  W : ∀ s, Matrix A (Fin (l s) × Fin (d s)) ℂ
+  V : ∀ s, Matrix B (Fin (r s) × Fin (d s)) ℂ
+  left : ∀ s, (W s)ᴴ * W s = 1
+  right : ∀ s, (V s)ᴴ * V s = 1
+  leftOrth : ∀ s t, s ≠ t → (W s)ᴴ * W t = 0
+  rightOrth : ∀ s t, s ≠ t → (V s)ᴴ * V t = 0
+
+variable (c : Code S A B)
+abbrev L (s : S) := Fin (c.l s)
+abbrev R (s : S) := Fin (c.r s)
+abbrev D (s : S) := Fin (c.d s)
+abbrev Logical := Σ s, L c s × R c s
+def leftRange (s : S) := c.W s * (c.W s)ᴴ
+def rightRange (s : S) := c.V s * (c.V s)ᴴ
+def amp (s : S) (k : D c s) : ℂ := Real.sqrt (c.μ s k)
+def ancilla (s : S) : Op (D c s) := diagonal fun k => (c.μ s k : ℂ)
+
+def encoder : Matrix (A × B) (Logical c) ℂ :=
+  fun ab x => ∑ k, amp c x.1 k * c.W x.1 ab.1 (x.2.1,k) * c.V x.1 ab.2 (x.2.2,k)
+
+def retained (ρ : Op (Logical c)) : Op A :=
+  partialTrace (encoder c * ρ * (encoder c)ᴴ)
+
+def marginal (ρ : Op (Logical c)) (s : S) : Op (L c s) :=
+  ∑ j : R c s, ρ.submatrix (fun i => ⟨s,i,j⟩) (fun i => ⟨s,i,j⟩)
+
+def mass (ρ : Op (Logical c)) (s : S) := (marginal c ρ s).trace.re
+
+def normalized (ρ : Op (Logical c)) (s : S) (_ : 0 < mass c ρ s) :=
+  (mass c ρ s : ℂ)⁻¹ • marginal c ρ s
+
+def dataEntropy (ρ : Op (Logical c)) (s : S) :=
+  if h : 0 < mass c ρ s then vonNeumannEntropy (normalized c ρ s h) else 0
+
+def sectorProjection (s : S) : Op (Logical c) :=
+  diagonal fun x => if x.1 = s then 1 else 0
+
+def offset : Op (Logical c) :=
+  ∑ s, (shannonEntropy (c.μ s) : ℂ) • sectorProjection c s
+
+end
+end QBDMathlib.Ch16.Cut
+```
+
+#### `QBDMathlib.Ch16.SectorRecoveryDefs` (`code/lean-mathlib/QBDMathlib/Ch16/SectorRecoveryDefs.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch16.L16_7_4_SectorErasure
+
+@[expose] public section
+
+namespace QBDMathlib.Ch16.Cut
+open QBDMathlib.Core.Matrix
+open Matrix
+open scoped Kronecker ComplexOrder
+noncomputable section
+
+variable {S A B : Type*} [Fintype S] [Fintype A] [Fintype B] (c : Code S A B)
+
+abbrev Data := Σ s, L c s
+def compress (X : Op A) (s : S) := (c.W s)ᴴ * X * c.W s
+def strip (X : Op A) (s : S) := partialTrace (compress c X s)
+def success (s : S) (k : D c s) : Matrix (L c s) A ℂ :=
+  ((c.W s)ᴴ).submatrix (fun i => (i,k)) id
+def imageP := ∑ s, leftRange c s
+variable [DecidableEq A]
+def reject := (1 : Op A) - imageP c
+
+variable [DecidableEq S]
+/-- The fallback is a basis state of the direct sum, selected once per decoder. -/
+def flagVec (p : Data c) (s : S) (i : L c s) : ℂ := if (⟨s,i⟩ : Data c) = p then 1 else 0
+def fallback (p : Data c) (s : S) : Op (L c s) := vecMulVec (flagVec c p s) (star (flagVec c p s))
+def failure (p : Data c) (s : S) (a : A) : Matrix (L c s) A ℂ :=
+  fun i b => flagVec c p s i * reject c a b
+
+def decode (p : Data c) (s : S) : Op A →ₗ[ℂ] Op (L c s) where
+  toFun X := (∑ k, success c s k * X * (success c s k)ᴴ) +
+    ∑ a, failure c p s a * X * (failure c p s a)ᴴ
+  map_add' X Y := by simp only [Matrix.mul_add, Matrix.add_mul, Finset.sum_add_distrib]; abel
+  map_smul' z X := by simp [Matrix.mul_smul, Matrix.smul_mul, Finset.smul_sum, smul_add]
+
+def liftRef {F I J : Type*} (Φ : Op I →ₗ[ℂ] Op J) (X : Op (F × I)) : Op (F × J) :=
+  fun x y => Φ (X.submatrix (Prod.mk x.1) (Prod.mk y.1)) x.2 y.2
+
+abbrev exchange : Code S B A where
+  l := c.r
+  r := c.l
+  d := c.d
+  μ := c.μ
+  nonneg := c.nonneg
+  norm := c.norm
+  W := c.V
+  V := c.W
+  left := c.right
+  right := c.left
+  leftOrth := c.rightOrth
+  rightOrth := c.leftOrth
+
+def flipLogical : Logical (exchange c) ≃ Logical c where
+  toFun x := ⟨x.1,x.2.swap⟩
+  invFun x := ⟨x.1,x.2.swap⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+def observable (X : ∀ s, Op (L c s)) : Op (Logical c) :=
+  blockDiagonal' fun s => X s ⊗ₘ (1 : Op (R c s))
+def leftAlg : Set (Op (Logical c)) := Set.range (observable c)
+def flipOp (X : Op (Logical c)) := X.submatrix (flipLogical c) (flipLogical c)
+def rightAlg : Set (Op (Logical c)) := {X | flipOp c X ∈ leftAlg (exchange c)}
+def commutant {I : Type*} [Fintype I] (M : Set (Op I)) : Set (Op I) :=
+  {Y | ∀ X ∈ M, X * Y = Y * X}
+
+end
+end QBDMathlib.Ch16.Cut
+```
+
+#### `QBD.Ch14.Defs` (`code/lean/QBD/Ch14/Defs.lean`)
+
+```lean
+module
+
+public import QBD.Ch11.Defs
+
+@[expose] public section
+
+namespace QBD.Ch14
+
+open QBD.Ch11
+
+/-- Nonempty directed reachability. -/
+def CausalOrder {V : Type} (G : CausalGraph V) (x y : V) : Prop :=
+  ∃ n, 0 < n ∧ G.DirPath x y n
+
+def IsAcyclic {V : Type} (G : CausalGraph V) : Prop :=
+  ∀ x, ¬ CausalOrder G x x
+
+/-- Reflexive causal future, including its base point. -/
+def causalFuture {V : Type} (r : V → V → Prop) (p x : V) : Prop :=
+  p = x ∨ r p x
+
+/-- Reflexive causal past, including its base point. -/
+def causalPast {V : Type} (r : V → V → Prop) (q x : V) : Prop :=
+  causalFuture r x q
+
+def causalDiamond {V : Type} (r : V → V → Prop) (p q x : V) : Prop :=
+  causalFuture r p x ∧ causalPast r q x
+
+structure OrderEmbedding {V M : Type} (r : V → V → Prop) (s : M → M → Prop) where
+  toFun : V → M
+  injective : Function.Injective toFun
+  map_rel_iff : ∀ x y, r x y ↔ s (toFun x) (toFun y)
+
+structure OrderIsomorphism {V M : Type} (r : V → V → Prop) (s : M → M → Prop)
+    extends OrderEmbedding r s where
+  surjective : Function.Surjective toFun
+
+end QBD.Ch14
+```
+
+{/* LEAN-LIBRARY-DEPENDENCIES:END */}
+
 \newpage
 # References
 
-### 37. **de Haro, S., Skenderis, K., & Solodukhin, S. N. (2001).** {#A.37}
+### 49. **de Haro, S., Skenderis, K., & Solodukhin, S. N. (2001).** {#A.49}
 **"Holographic Reconstruction of Spacetime and Renormalization in the AdS/CFT Correspondence"**
 - *Communications in Mathematical Physics, 217, 595–622.*
     * **Link:** [https://arxiv.org/abs/hep-th/0002230](https://arxiv.org/abs/hep-th/0002230)
@@ -10955,7 +11912,7 @@ Sections 16.5.3 and 16.5.4 use the Einstein asymptotic prescription and identify
 
 ---
 
-### 46. **Faulkner, T., Guica, M., Hartman, T., Myers, R. C., & Van Raamsdonk, M. (2014).** {#A.46}
+### 58. **Faulkner, T., Guica, M., Hartman, T., Myers, R. C., & Van Raamsdonk, M. (2014).** {#A.58}
 **"Gravitation from entanglement in holographic CFTs"**
 - *Journal of High Energy Physics, 2014(3), 051.*
     * **Link:** [https://arxiv.org/abs/1312.7856](https://arxiv.org/abs/1312.7856)
@@ -10969,7 +11926,7 @@ Sections 16.5.5–16.5.7 use the off-shell charge identity and give the ball, bo
 
 ---
 
-### 62. **Hamilton, A., Kabat, D., Lifschytz, G., & Lowe, D. A. (2006).** {#A.62}
+### 80. **Hamilton, A., Kabat, D., Lifschytz, G., & Lowe, D. A. (2006).** {#A.80}
 **"Holographic representation of local bulk operators"**
 - *Physical Review D, 74, 066009.*
     * **Link:** [https://arxiv.org/abs/hep-th/0606141](https://arxiv.org/abs/hep-th/0606141)
@@ -10983,7 +11940,7 @@ Section 16.3.3 uses the boundary extrapolation in the free-field comparison.
 
 ---
 
-### 112. **Rey, S.-J., & Rosenhaus, V. (2014).** {#A.112}
+### 153. **Rey, S.-J., & Rosenhaus, V. (2014).** {#A.153}
 **"Scanning Tunneling Macroscopy, Black Holes, and AdS/CFT Bulk Locality"**
 - *arXiv:1403.3943.*
     * **Link:** [https://arxiv.org/abs/1403.3943](https://arxiv.org/abs/1403.3943)

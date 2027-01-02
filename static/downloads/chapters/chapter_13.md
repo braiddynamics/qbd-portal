@@ -143,9 +143,10 @@ The argument proceeds via Direct Construction, deriving local flux conservation 
 │   └── 13.1.5.3 Commentary: Physical Origin of Mass-Energy
 │
 └── 13.1.6 Proof: Conservation of Complexity Flux
-    ├── 13.1.6.1 Calculation: Flux Conservation Verification
-    ├── 13.1.6.2 Validation: Lean 4 and Mathlib
-    └── 13.1.6.3 Diagram: Local Conservation
+    ├── 13.1.6.1 Example: A Stationary Triangle with Active Deletions
+    ├── 13.1.6.2 Calculation: Flux Conservation Verification
+    ├── 13.1.6.3 Validation: Lean 4 and Mathlib
+    └── 13.1.6.4 Diagram: Local Conservation
 ```
 
 ---
@@ -670,7 +671,54 @@ yielding an exact equation of state parameter $w = p_{\text{vac}} / \rho_{\text{
 
 Q.E.D.
 
-### 13.1.6.1 Calculation: Flux Conservation Verification {#13.1.6.1}
+### 13.1.6.1 Example: A Stationary Triangle with Active Deletions {#13.1.6.1}
+
+:::tip[**Equal Turnover in Each Slot and a Perturbation Invisible to the Total Count**]
+:::
+
+**I. Four Occupancy States**
+
+Take the isolated triangle $a\to b\to c\to a$. Label its edges $1,2,3$ in that order. Write $C$ for the closed triangle and $P_i$ for the path missing edge $i$. Set $\lambda=1/2$ and $\mu=(\ln2)/2$. At stress two the total deletion probability is $q=\tfrac12(1+2\lambda)e^{-2\mu}=1/2$. Each open path closes with probability one because its addition stress is zero (**Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />).
+
+In the order $(C,P_1,P_2,P_3)$ the occupancy kernel and a candidate row law are
+
+$$
+K=\begin{pmatrix}
+1/2&1/6&1/6&1/6\\
+1&0&0&0\\
+1&0&0&0\\
+1&0&0&0
+\end{pmatrix},
+\qquad \pi=(2/3,1/9,1/9,1/9).
+$$
+
+This projection forgets heights and birth records. The four occupancy states close under the tick because those labels do not enter these particular transition probabilities.
+
+**II. Turnover at Stationarity**
+
+The closed state receives $(2/3)(1/2)+3(1/9)=2/3$. Each gap receives $(2/3)(1/6)=1/9$, so $\pi K=\pi$. For the slot $a\to b$, addition requires the initial gap $P_1$ and deletion requires the corresponding choice from $C$ (**Stationary Slot Flux** <Ref id="13.1.4" label="§13.1.4" />).
+
+$$
+P_{\mathrm{add}}(a,b)=\tfrac19,\qquad
+P_{\mathrm{del}}(a,b)=\tfrac23\cdot\tfrac16=\tfrac19,
+\qquad T_{ab}=0.
+$$
+
+The slot changes with probability $2/9$. The other two slots have the same turnover. In particular the zero mean flux coexists with an accepted edit on two thirds of the ticks.
+
+**III. Redistributing the Gaps**
+
+Move the entire weight of $P_2$ to $P_1$. The new row $\pi'=(2/3,2/9,0,1/9)$ still gives the same distribution of edge counts, and $\pi'K=\pi$. The deletion probabilities remain fixed, but the addition probabilities now differ.
+
+$$
+(T_{ab},T_{bc},T_{ca})
+=(2/9,0,1/9)-(1/9,1/9,1/9)
+=(1/9,-1/9,0).
+$$
+
+The total change sums to zero while the outgoing sum at $a$ is $1/9$. Preserving the edge count distribution for one tick therefore falls short of invariance of the labeled occupancy law. The stationary calculation makes no claim of an invariant distribution on cumulative histories.
+
+### 13.1.6.2 Calculation: Flux Conservation Verification {#13.1.6.2}
 
 :::note[**Verification of Flux Divergence Conservation via Trivalent Graph Simulation**]
 :::
@@ -913,7 +961,7 @@ Equil: Total edges at end: 4
 **Conclusion:**
 The finite run gives maximum absolute outgoing and incoming sums of $0.005$ each, with $\left|\sum_b(T_{ab}+T_{ba})\right|\le0.01$ by the triangle inequality. The final edge count is four. The entries $T_{0,1}=-0.005$ and $T_{2,4}=0.005$ are signed proposal-count averages for this run. Exact vanishing in the ensemble identity uses invariance of the graph law (**Stationary Slot Flux** <Ref id="13.1.4" label="§13.1.4" />). The numerical results validate the derivation in the Proof.
 
-### 13.1.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#13.1.6.2}
+### 13.1.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#13.1.6.3}
 
 :::note[**Lean 4 Encoding of Conservation of Complexity Flux via Unified Discrete and Weak-Limit Assembly**]
 :::
@@ -983,7 +1031,7 @@ end QBDMathlib.Ch13
 
 The Lean 4 kernel with Mathlib assembles global stationarity, flux separation, and weak-limit localization into a single conservation certificate. Both the discrete slot-balance identities and pointwise vanishing of the stationary weak-limit stress field discharge cleanly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Conservation of Complexity Flux** <Ref id="13.1.2" label="§13.1.2" />.
 
-### 13.1.6.3 Diagram: Local Conservation {#13.1.6.3}
+### 13.1.6.4 Diagram: Local Conservation {#13.1.6.4}
 
 :::note[**Visualization of the Detailed Balance Mechanism restoring Equilibrium at a Vertex as Local Conservation**]
 :::
@@ -1108,9 +1156,10 @@ The proof proceeds via Direct Construction, showing that the homeostatic state c
 │   └── 13.2.5.3 Commentary: Physical Significance
 │
 ├── 13.2.6 Proof: Emergent Field Equations
-│   ├── 13.2.6.1 Calculation: Unified Field Equation Verification
-│   ├── 13.2.6.2 Validation: Lean 4 Core
-│   └── 13.2.6.3 Validation: Lean 4 and Mathlib
+│   ├── 13.2.6.1 Example: A Four-Slot Residual with Zero Row Sums
+│   ├── 13.2.6.2 Calculation: Unified Field Equation Verification
+│   ├── 13.2.6.3 Validation: Lean 4 Core
+│   └── 13.2.6.4 Validation: Lean 4 and Mathlib
 │
 └── 13.2.7 Corollary: Immunity to Entropic Gravity Critiques
     └── 13.2.7.1 Calculation: Quantum Coherence & Conservative Mechanics
@@ -1672,7 +1721,47 @@ The **Discrete Einstein Field Equations** are verified as the necessary geometri
 
 Q.E.D.
 
-### 13.2.6.1 Calculation: Unified Field Equation Verification {#13.2.6.1}
+### 13.2.6.1 Example: A Four-Slot Residual with Zero Row Sums {#13.2.6.1}
+
+:::tip[**A Single-Slot Test Detects What the Global Sum Misses**]
+:::
+
+**I. Four Potential Links**
+
+Take four potential directed slots $a\to b$, $a\to d$, $c\to b$ and $c\to d$. The underlying undirected links form a square. Write $R_{ij}=\mathcal G_{ij}-\kappa T_{ij}$ for the residual of the proposed field equation (**Emergent Field Equations** <Ref id="13.2.2" label="§13.2.2" />). Order the source rows as $a,c$ and the target columns as $b,d$. Consider the following trial residual, extended by zero elsewhere.
+
+$$
+R=\frac16\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+$$
+
+This array tests which linear constraints determine a residual. It is not an assertion that a particular graph and tick law realize these four entries.
+
+**II. Cancellation within the Square**
+
+Every row and every column contains one positive and one negative entry. The outgoing sums, incoming sums and total sum therefore vanish. Even weighting every source and target separately fails to reveal the discrepancy. For example, choose source weights $(2,3)$ and target weights $(5,7)$ and add them on each slot.
+
+$$
+v=\begin{pmatrix}7&9\\8&10\end{pmatrix},
+\qquad
+\sum_{ij}v_{ij}R_{ij}=\frac{7-9-8+10}{6}=0.
+$$
+
+All cancellation occurs on one square. Independent copies with independently chosen overall signs retain these cancellations and have zero mutual information between distinct squares. A restriction on distant correlations alone leaves this local pattern available.
+
+**III. Testing One Slot**
+
+The variational response premise requires equality of the two weighted sums for every test supported on potential slots (**Curvature-Flux Coupling** <Ref id="13.2.4" label="§13.2.4" />). Put unit weight on $a\to b$ and zero on the other three positions.
+
+$$
+v^{ab}=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+\sum_{ij}v^{ab}_{ij}\mathcal G_{ij}
+-\kappa\sum_{ij}v^{ab}_{ij}T_{ij}
+=R_{ab}=\tfrac16.
+$$
+
+The trial array fails this test. Repeating the test at the other three positions reads out $-1/6,-1/6,1/6$. Equality on all four indicators forces all four residuals to vanish. The example isolates the extra information supplied by the response premise beyond the conservation sums.
+
+### 13.2.6.2 Calculation: Unified Field Equation Verification {#13.2.6.2}
 
 :::note[**Verification of the Discrete Field Equation via Exact Topological Response and Statistical Regression**]
 :::
@@ -1859,7 +1948,7 @@ def protocol_b_affine_regression(G_vac_theory):
 
 if __name__ == "__main__":
     print("=================================================================")
-    print("   §13.2.6.1 Discrete Field Equation")
+    print("   §13.2.6.2 Discrete Field Equation")
     print("=================================================================")
     
     # Run Protocol A
@@ -1878,7 +1967,7 @@ if __name__ == "__main__":
 
 ```text
 =================================================================
-   §13.2.6.1 Discrete Field Equation
+   §13.2.6.2 Discrete Field Equation
 =================================================================
 Protocol A: Exact Mechanism (3-Node Topology Change)
 -----------------------------------------------------------------
@@ -1903,7 +1992,7 @@ Protocol B: Thermodynamic Robustness (Affine Regression)
 **Conclusion:**
 The simulation confirms the validity of the discrete Einstein field equations across both deterministic and stochastic regimes. Protocol A establishes the exact quantization of the geometric response: the nucleation of a single 3-cycle generates a curvature increment $\Delta \mathcal{G} \approx 0.333333$ for a flux input $\Delta T = 1.0$, fixing the discrete gravitational coupling at $\kappa = 1/3$ with machine precision. Protocol B demonstrates the robustness of this law against vacuum fluctuations. The regression analysis yields a coefficient of determination $R^2 \approx 0.9979$, indicating that the linear signal dominates the thermodynamic noise. The extracted coupling $\kappa \approx 0.3348$ aligns with the theoretical target within $0.43\%$, and the vacuum intercept $\mathcal{G}_{\text{vac}} \approx 0.1655$ converges to the background curvature measured in Protocol A within $0.73\%$. This dual verification proves that the affine relation $\mathcal{G}_{ab} = \kappa T_{ab} + \Lambda$ constitutes a stable attractor of the graph dynamics.
 
-### 13.2.6.2 Type-Theoretic Validation via Lean 4 Core {#13.2.6.2}
+### 13.2.6.3 Type-Theoretic Validation via Lean 4 Core {#13.2.6.3}
 
 :::note[**Lean 4 Encoding of Emergent Field Equations Core via Connected Kernel, Divergence-Free Circulation, and Orbit Telescoping**]
 :::
@@ -2017,7 +2106,7 @@ end QBD.Ch13
 
 The Lean 4 Core kernel verifies one-dimensionality of the conserved-observable kernel on weakly connected graphs, zero discrete divergence for both detailed-balance and cyclic-circulation fluxes, multi-tick stationarity invariance, and exact periodic-orbit action telescoping. All proofs compile constructively in Lean Core. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Emergent Field Equations** <Ref id="13.2.2" label="§13.2.2" />.
 
-### 13.2.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#13.2.6.3}
+### 13.2.6.4 Type-Theoretic Validation via Lean 4 and Mathlib {#13.2.6.4}
 
 :::note[**Lean 4 Encoding of Emergent Field Equations via End-to-End Discrete Coupling and Continuum Weak-Limit Transfer**]
 :::
@@ -2313,7 +2402,7 @@ The direct construction combines exact action invariance with the uniform Bianch
 │   └── 13.3.5.3 Commentary: Suppression of Geometric Leaks
 │
 └── 13.3.6 Proof: Discrete Divergence-Free Geometry
-    ├── 13.3.6.1 Calculation: Bianchi Error Scaling
+    ├── 13.3.6.1 Example: A Boundary Residual That Survives Refinement
     └── 13.3.6.2 Validation: Lean 4 and Mathlib
 ```
 
@@ -3200,102 +3289,54 @@ If the comparison holds for each such $\xi$, then $\nabla_\mu\mathcal G^{\mu\nu}
 
 Q.E.D.
 
-### 13.3.6.1 Calculation: Bianchi Error Scaling {#13.3.6.1}
+### 13.3.6.1 Example: A Boundary Residual That Survives Refinement {#13.3.6.1}
 
-:::note[**Evaluation of Finite-Graph Divergence via a Skew Cycle-Current Proxy**]
+:::tip[**Vanishing Mean Divergence with a Fixed Maximum at the Endpoints**]
 :::
 
-This calculation tests finite-graph cancellation for a skew cycle-current proxy. For a three-vertex circulation, Lean 4 Core proves the same cancellation (**Discrete Divergence-Free Geometry** <Ref id="13.3.6" label="§13.3.6" />). This numerical verification is based on the following protocols:
+**I. A Directed Path with Unit Ground Costs**
 
-1.  **Conserved Flux Generation:** The algorithm constructs regular graphs and injects strictly conserved stress-energy flux configurations generated from closed cycle flows.
-2.  **Proxy Construction:** The protocol multiplies the conserved flux by the Einstein-Hilbert coupling constant to form a skew proxy.
-3.  **Divergence Evaluation:** The metric evaluates the row sums of the proxy at each graph size.
+Take $N\ge6$ vertices in a directed path $1\to2\to\cdots\to N$. Use the undirected unit-edge transport metric and $\alpha=\beta=1/3$. Let $D_N(a)=\sum_{b\in N(a)}\mathcal G_{ab}$, with $\mathcal G_{ab}=K(a,b)/2$ on neighboring pairs in either orientation (**Discrete Bianchi Identity** <Ref id="13.3.1" label="§13.3.1" />).
 
-```python
-import numpy as np
-import networkx as nx
+At the first edge the two laws are
 
-def verify_bianchi_identity():
-    np.random.seed(42)
-    print("--- §13.3.6.1 Discrete Bianchi Identity ---")
-    print("Objective: Check divergence-free condition ∇·G = 0 for conserved fluxes")
-    print("=" * 65)
+$$
+\mu_1=\tfrac23\delta_1+\tfrac13\delta_2,\qquad
+\mu_2=\tfrac13(\delta_1+\delta_2+\delta_3).
+$$
 
-    sizes = [50, 100, 500]
+Moving the surplus third from vertex one to vertex three costs $2/3$. Both separating cuts require that third to cross, so the cost is optimal. The first edge has curvature $1/3$, as does the last by reflection and exchange of the two equally weighted temporal sectors.
 
-    print(f"{'N (Nodes)':<12} | {'Mean Divergence (Error)':<25} | {'Max Divergence':<20}")
-    print("-" * 65)
+**II. An Average That Misses Four Vertices**
 
-    for N in sizes:
-        # 1. Generate a Connected Graph (Toroidal Lattice Proxy for Closed Manifold)
-        # Using a regular graph ensures well-defined neighborhoods
-        k = 4 # Degree
-        G = nx.random_regular_graph(k, N, seed=42)
+On every edge between interior vertices, the two uniform three-site laws differ by a translation of one step. Shifting all mass costs one, and their mean positions differ by one, giving a matching lower bound. These edges have zero curvature. Only the two end edges contribute to the divergence.
 
-        # 2. Generate Conserved Flux T_ab (Simulating Equilibrium)
-        # To strictly satisfy sum_b T_ab = 0, treat edges as flow pipes.
-        # Random cycle flows are inherently divergence-free.
-        T_matrix = np.zeros((N, N))
+$$
+D_N(a)=
+\begin{cases}
+1/6 & a\in\{1,2,N-1,N\},\\
+0 & \text{otherwise},
+\end{cases}
+\qquad
+\frac1N\sum_a |D_N(a)|=\frac{2}{3N}.
+$$
 
-        # Add random cycle flows
-        num_cycles = N * 2
-        for _ in range(num_cycles):
-            try:
-                # Find a random cycle
-                cycle = nx.find_cycle(G, source=np.random.choice(range(N)))
-                flow_mag = np.random.normal(0, 1)
+At $N=8$ the mean is $1/12$. At $N=32$ it falls to $1/48$. The sequence $a_N=1$ still gives $D_N(a_N)=1/6$ at every size.
 
-                # Finite skew 1-form cycle circulation test (§13.2.6.2),
-                # distinct from symmetric transport curvature G_ba = G_ab (§13.2.1).
-                for u, v in cycle:
-                    T_matrix[u, v] += flow_mag
-                    T_matrix[v, u] -= flow_mag # Skew cycle-current circulation
-            except:
-                pass
+**III. Closing the Path**
 
-        # 3. Compute Skew Proxy G_ab via Field Equation
-        # G_matrix = kappa * T_matrix tests conserved cycle circulation sum_v G_uv = 0
-        kappa = 0.3333
-        G_matrix = kappa * T_matrix
+Add $N\to1$. Every vertex now has one past and one future neighbor. After cancellation of common mass, each adjacent pair requires moving one third between sites three hops apart on the cycle. The shorter route has length $\min(3,N-3)=3$, so $W_1=1$ and every divergence vanishes.
 
-        # 4. Calculate Divergence of G at each node
-        # Div(u) = Sum_v G_uv
-        divergences = np.sum(G_matrix, axis=1)
+**IV. Testing the Uniform Bound**
 
-        # 5. Metrics
-        mean_err = np.mean(np.abs(divergences))
-        max_err = np.max(np.abs(divergences))
+Assign the refinement scale $\ell_0=1/N$ while retaining unit graph costs for curvature. The original paths would need to satisfy the following inequality for fixed constants to meet the uniform hypothesis (**Discrete Divergence-Free Geometry** <Ref id="13.3.2" label="§13.3.2" />).
 
-        print(f"{N:<12} | {mean_err:<25.4e} | {max_err:<20.4e}")
+$$
+\tfrac16=\|D_N\|_\infty
+\le \frac{C_1}{N^2}+C_2\frac{(\log N)^2}{\sqrt N}.
+$$
 
-    print("-" * 65)
-    print("RESULT: Divergence vanishes to machine precision.")
-    print("        Cycle-current cancellation is exact for this skew proxy.")
-    print("=================================================================")
-
-if __name__ == "__main__":
-    verify_bianchi_identity()
-```
-
-**Simulation Results:**
-
-```text
---- §13.3.6.1 Discrete Bianchi Identity ---
-Objective: Check divergence-free condition ∇·G = 0 for conserved fluxes
-=================================================================
-N (Nodes)    | Mean Divergence (Error)   | Max Divergence
------------------------------------------------------------------
-50           | 3.5527e-17                | 8.8818e-16
-100          | 1.6931e-16                | 8.6597e-15
-500          | 2.0400e-17                | 1.7764e-15
------------------------------------------------------------------
-RESULT: Divergence vanishes to machine precision.
-        Cycle-current cancellation is exact for this skew proxy.
-=================================================================
-```
-
-**Conclusion:**
-The skew proxy has zero row sums up to floating-point roundoff at the tested sizes because each cycle contributes equal incoming and outgoing flux at every vertex it visits. The thermodynamic-limit result for the symmetric Einstein tensor uses the uniform bound in **Bianchi Error Scaling** <Ref id="13.3.5" label="§13.3.5" />. The numerical results validate the derivation in the Proof.
+The right side tends to zero, so the inequality eventually fails. The cycles satisfy the numerical bound trivially. These one-dimensional families test the difference between mean and uniform control. Neither supplies the four-dimensional midpoint comparison used to derive the bound.
 
 ### 13.3.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#13.3.6.2}
 
@@ -3473,3 +3514,2056 @@ Having derived the local, microscopic field equations, we must now recover the f
 | $R_{\text{disc}}$ | Discrete scalar curvature | [§13.2.1](/monograph/stage/dynamics/13.2/#13.2.1) |
 | $\kappa$ | Discrete gravitational coupling | [§13.2.5](/monograph/stage/dynamics/13.2/#13.2.5) |
 | $\nabla \cdot \mathcal{G}$ | Discrete Bianchi divergence operator | [§13.3.1](/monograph/stage/dynamics/13.3/#13.3.1) |
+
+{/* LEAN-LIBRARY-DEPENDENCIES:START */}
+
+---
+
+### Lean Library Dependencies
+
+The following `QBD` and `QBDMathlib` modules are transitively imported by this chapter's Lean 4 formalizations and are not already printed in full in earlier subsections of this chapter.
+
+#### `QBD.Ch11.Defs` (`code/lean/QBD/Ch11/Defs.lean`)
+
+```lean
+module
+
+public import Std
+
+@[expose] public section
+
+namespace QBD.Ch11
+
+structure CausalGraph (V : Type) where
+  edge : V → V → Prop
+  irrefl : ∀ u, ¬ edge u u
+  asymm : ∀ u v, edge u v → ¬ edge v u
+
+/-- A finite vertex enumeration, with each vertex counted exactly once. -/
+structure Enumeration (V : Type) where
+  vertices : List V
+  nodup : vertices.Nodup
+  complete : ∀ x : V, x ∈ vertices
+
+namespace CausalGraph
+
+variable {V : Type}
+
+def past (G : CausalGraph V) (u x : V) : Prop := G.edge x u
+
+def future (G : CausalGraph V) (u x : V) : Prop := G.edge u x
+
+theorem sectors_disjoint (G : CausalGraph V) (u x : V) :
+    (G.past u x → x ≠ u) ∧ (G.future u x → x ≠ u) ∧
+    (G.past u x → ¬ G.future u x) :=
+  ⟨fun h e => G.irrefl u (e ▸ h), fun h e => G.irrefl u (e ▸ h), G.asymm x u⟩
+
+def undirAdj (G : CausalGraph V) (u v : V) : Prop := G.edge u v ∨ G.edge v u
+
+/-- Walks suffice for shortest paths: any repeated segment can be omitted. -/
+inductive Walk (adj : V → V → Prop) : V → V → Nat → Prop
+  | nil (u) : Walk adj u u 0
+  | cons {u v w n} : adj u v → Walk adj v w n → Walk adj u w (n + 1)
+
+abbrev UndirPath (G : CausalGraph V) := Walk G.undirAdj
+abbrev DirPath (G : CausalGraph V) := Walk G.edge
+
+theorem exists_shortest {adj : V → V → Prop} {u v : V}
+    (h : ∃ n, Walk adj u v n) :
+    ∃ n, Walk adj u v n ∧ ∀ m, Walk adj u v m → n ≤ m := by
+  obtain ⟨n, hn⟩ := h
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
+    by_cases shorter : ∃ m, m < n ∧ Walk adj u v m
+    · obtain ⟨m, hm, hw⟩ := shorter
+      exact ih m hm hw
+    · exact ⟨n, hn, fun m hw => Nat.le_of_not_gt fun hm => shorter ⟨m, hm, hw⟩⟩
+
+open Classical in
+/-- The value `none` represents infinite distance between components. -/
+noncomputable def shortestDistance (adj : V → V → Prop) (u v : V) : Option Nat :=
+  if h : ∃ n, Walk adj u v n then some (Classical.choose (exists_shortest h)) else none
+
+noncomputable abbrev distance (G : CausalGraph V) := shortestDistance G.undirAdj
+
+theorem shortestDistance_eq_some {adj : V → V → Prop} {u v : V} {n : Nat} :
+    shortestDistance adj u v = some n ↔
+      Walk adj u v n ∧ ∀ m, Walk adj u v m → n ≤ m := by
+  classical
+  unfold shortestDistance
+  split
+  · rename_i h
+    have hs := Classical.choose_spec (exists_shortest h)
+    simp only [Option.some.injEq]
+    constructor
+    · rintro rfl
+      exact hs
+    · intro hn
+      exact Nat.le_antisymm (hs.2 n hn.1) (hn.2 _ hs.1)
+  · rename_i h
+    simp [show ¬ Walk adj u v n from fun hw => h ⟨n, hw⟩]
+
+theorem shortestDistance_eq_none {adj : V → V → Prop} {u v : V} :
+    shortestDistance adj u v = none ↔ ¬ ∃ n, Walk adj u v n := by
+  classical
+  unfold shortestDistance
+  split <;> simp_all
+
+end CausalGraph
+
+open Classical in
+noncomputable def neighbors (e : Enumeration V) (p : V → Prop) : List V :=
+  e.vertices.filter (fun x => decide (p x))
+
+open Classical in
+noncomputable def pointMass (u : V) (a : Rat) (x : V) : Rat :=
+  if x = u then a else 0
+
+open Classical in
+/-- An empty sector returns its entire weight to the center. -/
+noncomputable def sector (e : Enumeration V) (u : V) (p : V → Prop) (a : Rat) (x : V) :
+    Rat :=
+  if (neighbors e p).isEmpty then pointMass u a x
+  else if p x then a / ((neighbors e p).length : Rat) else 0
+
+noncomputable def lazyMeasure (G : CausalGraph V) (e : Enumeration V)
+    (alpha beta : Rat) (u x : V) : Rat :=
+  pointMass u alpha x + sector e u (G.past u) beta x + sector e u (G.future u) beta x
+
+end QBD.Ch11
+```
+
+#### `QBD.Ch11.L11_2_6_MetricNecessity` (`code/lean/QBD/Ch11/L11_2_6_MetricNecessity.lean`)
+
+```lean
+module
+
+public import QBD.Ch11.Defs
+
+@[expose] public section
+
+namespace QBD.Ch11
+namespace CausalGraph
+
+variable {V : Type} {adj : V → V → Prop}
+
+theorem Walk.append {u v w : V} {m n : Nat}
+    (h : Walk adj u v m) (k : Walk adj v w n) : Walk adj u w (m + n) := by
+  induction h with
+  | nil => simpa using k
+  | cons e _ ih => simpa [Nat.succ_add] using Walk.cons e (ih k)
+
+theorem Walk.reverse {u v : V} {n : Nat} (symm : ∀ {x y}, adj x y → adj y x)
+    (h : Walk adj u v n) : Walk adj v u n := by
+  induction h with
+  | nil => exact .nil _
+  | cons e _ ih => exact ih.append (.cons (symm e) (.nil _))
+
+variable (G : CausalGraph V)
+
+theorem distance_symm (u v : V) : G.distance u v = G.distance v u := by
+  have rev {x y : V} {n : Nat} (h : G.UndirPath x y n) : G.UndirPath y x n :=
+    h.reverse Or.symm
+  cases h : G.distance u v with
+  | none =>
+    symm
+    apply shortestDistance_eq_none.mpr
+    intro ⟨n, hn⟩
+    exact shortestDistance_eq_none.mp h ⟨n, rev hn⟩
+  | some n =>
+    symm
+    obtain ⟨hw, hm⟩ := shortestDistance_eq_some.mp h
+    exact shortestDistance_eq_some.mpr ⟨rev hw, fun m hh => hm m (rev hh)⟩
+
+theorem distance_le_walk {u v : V} {n : Nat} (h : G.UndirPath u v n) :
+    ∃ m ≤ n, G.distance u v = some m := by
+  obtain ⟨m, hm, hmin⟩ := exists_shortest ⟨n, h⟩
+  exact ⟨m, hmin n h, shortestDistance_eq_some.mpr ⟨hm, hmin⟩⟩
+
+theorem distance_triangle {u v w : V} {m n : Nat}
+    (h : G.distance u v = some m) (k : G.distance v w = some n) :
+    ∃ l ≤ m + n, G.distance u w = some l :=
+  G.distance_le_walk ((shortestDistance_eq_some.mp h).1.append
+    (shortestDistance_eq_some.mp k).1)
+
+theorem distance_zero_iff (u v : V) : G.distance u v = some 0 ↔ u = v := by
+  constructor
+  · intro h
+    have hp := (shortestDistance_eq_some.mp h).1
+    cases hp
+    rfl
+  · rintro rfl
+    exact shortestDistance_eq_some.mpr ⟨.nil _, fun _ _ => Nat.zero_le _⟩
+
+theorem distance_adj {u v : V} (h : G.undirAdj u v) : G.distance u v = some 1 := by
+  refine shortestDistance_eq_some.mpr ⟨.cons h (.nil _), ?_⟩
+  intro m hw
+  cases hw with
+  | nil => exact False.elim (h.elim (G.irrefl _) (G.irrefl _))
+  | cons => omega
+
+theorem distance_edge {u v : V} (h : G.edge u v) : G.distance u v = some 1 :=
+  G.distance_adj (Or.inl h)
+
+open Classical in
+theorem support_walk (e : Enumeration V) (a b : Rat) (u x : V)
+    (h : lazyMeasure G e a b u x ≠ 0) : ∃ n ≤ 1, G.UndirPath u x n := by
+  by_cases he : x = u
+  · subst x
+    exact ⟨0, by decide, .nil _⟩
+  by_cases hp : G.past u x
+  · exact ⟨1, by decide, .cons (Or.inr hp) (.nil _)⟩
+  by_cases hf : G.future u x
+  · exact ⟨1, by decide, .cons (Or.inl hf) (.nil _)⟩
+  exfalso
+  apply h
+  have hz (p : V → Prop) (hn : ¬ p x) : sector e u p b x = 0 := by
+    unfold sector
+    split
+    · simp [pointMass, he]
+    · simp_all
+  simp [lazyMeasure, pointMass, he, hz _ hp, hz _ hf, Rat.zero_add]
+
+theorem support_distance_le_three (e : Enumeration V) (a b : Rat) {u v x y : V}
+    (huv : G.edge u v) (hx : lazyMeasure G e a b u x ≠ 0)
+    (hy : lazyMeasure G e a b v y ≠ 0) :
+    ∃ n ≤ 3, G.distance x y = some n := by
+  obtain ⟨i, hi, hxi⟩ := G.support_walk e a b u x hx
+  obtain ⟨j, hj, hyj⟩ := G.support_walk e a b v y hy
+  have mid : G.UndirPath u v 1 := .cons (Or.inl huv) (.nil v)
+  obtain ⟨n, hn, hd⟩ := G.distance_le_walk
+    ((hxi.reverse Or.symm).append (mid.append hyj))
+  exact ⟨n, by omega, hd⟩
+
+end CausalGraph
+
+def singleEdge : CausalGraph Bool where
+  edge u v := u = false ∧ v = true
+  irrefl := by intro u; cases u <;> simp
+  asymm := by intro u v h; rcases h with ⟨rfl, rfl⟩; simp
+
+theorem singleEdge_no_backward_path :
+    CausalGraph.shortestDistance singleEdge.edge true false = none := by
+  apply CausalGraph.shortestDistance_eq_none.mpr
+  rintro ⟨n, h⟩
+  cases h with
+  | cons h _ => exact Bool.noConfusion h.1
+
+end QBD.Ch11
+```
+
+#### `QBD.Ch13.Defs` (`code/lean/QBD/Ch13/Defs.lean`)
+
+```lean
+module
+
+public import QBD.Ch11.Defs
+
+@[expose] public section
+
+namespace QBD.Ch13
+
+inductive EquivClosure {α : Type} (R : α → α → Prop) : α → α → Prop where
+  | refl (x : α) : EquivClosure R x x
+  | fwd (x y : α) : R x y → EquivClosure R x y
+  | bwd (x y : α) : R y x → EquivClosure R x y
+  | trans (x y z : α) : EquivClosure R x y → EquivClosure R y z → EquivClosure R x z
+
+def IsWeaklyConnected {α : Type} (R : α → α → Prop) : Prop :=
+  ∀ (x y : α), EquivClosure R x y
+
+def IsConservedObservable {α β : Type} (R : α → α → Prop) (f : α → β) : Prop :=
+  ∀ (x y : α), R x y → f x = f y
+
+structure AddCommGroup (α : Type) where
+  zero : α
+  one  : α
+  add  : α → α → α
+  neg  : α → α
+  sub  : α → α → α
+  add_zero : ∀ a, add a zero = a
+  zero_add : ∀ a, add zero a = a
+  add_comm : ∀ a b, add a b = add b a
+  add_assoc : ∀ a b c, add (add a b) c = add a (add b c)
+  add_left_neg : ∀ a, add (neg a) a = zero
+  sub_self : ∀ a, sub a a = zero
+
+variable {α : Type}
+
+/--
+A discrete 1-form (flux) on directed pairs of vertices V with skew-symmetry:
+  T(u, v) = - T(v, u).
+-/
+structure DiscreteOneForm (V : Type) (α : Type) (G_alg : AddCommGroup α) where
+  flux : V → V → α
+  skew : ∀ u v, flux v u = G_alg.neg (flux u v)
+
+/--
+Discrete divergence of a 1-form at vertex u across a finite neighborhood list:
+  div T(u) = ∑_{v ∈ neighbors} T(u, v).
+-/
+def discrete_divergence {V : Type} (G_alg : AddCommGroup α) (T : DiscreteOneForm V α G_alg) (u : V) (neighbors : List V) : α :=
+  neighbors.foldl (fun acc v => G_alg.add acc (T.flux u v)) G_alg.zero
+
+def cycle_flux (G_alg : AddCommGroup α) (u v w : Nat) : Nat → Nat → α :=
+  fun x y =>
+    if x = u ∧ y = v then G_alg.one
+    else if x = v ∧ y = u then G_alg.neg G_alg.one
+    else if x = v ∧ y = w then G_alg.one
+    else if x = w ∧ y = v then G_alg.neg G_alg.one
+    else if x = w ∧ y = u then G_alg.one
+    else if x = u ∧ y = w then G_alg.neg G_alg.one
+    else G_alg.zero
+
+def SchedulerStep (S : Type) := S → S
+
+def multi_step {S : Type} (U : SchedulerStep S) : Nat → S → S
+  | 0, s => s
+  | n + 1, s => U (multi_step U n s)
+
+def IsStationaryState {S : Type} (U : SchedulerStep S) (s : S) : Prop :=
+  U s = s
+
+/-- A vertex bijection preserving and reflecting directed edges. -/
+structure CausalAutomorphism {V : Type} (G : QBD.Ch11.CausalGraph V) where
+  toFun : V → V
+  invFun : V → V
+  left_inv : ∀ x, invFun (toFun x) = x
+  right_inv : ∀ x, toFun (invFun x) = x
+  edge_iff : ∀ x y, G.edge (toFun x) (toFun y) ↔ G.edge x y
+
+end QBD.Ch13
+```
+
+#### `QBD.Ch11.L11_2_4_MeasureValidity` (`code/lean/QBD/Ch11/L11_2_4_MeasureValidity.lean`)
+
+```lean
+module
+
+public import QBD.Ch11.Defs
+
+@[expose] public section
+
+namespace QBD.Ch11
+
+open Classical in
+private theorem sum_indicator (l : List V) (p : V → Prop) (a : Rat) :
+    (l.map (fun x => if p x then a else 0)).sum =
+      ((l.filter (fun x => decide (p x))).length : Rat) * a := by
+  induction l with
+  | nil => simp
+  | cons x xs ih =>
+    by_cases hx : p x <;> simp [hx, ih] <;> grind
+
+open Classical in
+private theorem sum_pointMass (l : List V) (hn : l.Nodup) (u : V) (a : Rat) :
+    (l.map (pointMass u a)).sum = pointMass u a u * (if u ∈ l then 1 else 0) := by
+  induction l with
+  | nil => simp [pointMass]
+  | cons x xs ih =>
+    obtain ⟨hx, hxs⟩ := List.nodup_cons.mp hn
+    rw [List.map_cons, List.sum_cons, ih hxs]
+    by_cases he : x = u
+    · subst x
+      simp [pointMass, hx, Rat.add_zero]
+    · simp [pointMass, he, Ne.symm he, Rat.zero_add]
+
+open Classical in
+theorem sector_sum (e : Enumeration V) (u : V) (p : V → Prop) (a : Rat) :
+    (e.vertices.map (sector e u p a)).sum = a := by
+  unfold sector
+  split
+  · rw [sum_pointMass _ e.nodup]
+    simp [pointMass, e.complete]
+  · rename_i h
+    unfold neighbors at *
+    rw [sum_indicator]
+    have hn : (e.vertices.filter (fun x => decide (p x))).length ≠ 0 := by
+      intro hz
+      exact h (by rw [List.eq_nil_of_length_eq_zero hz]; rfl)
+    have hc : ((List.filter (fun x => decide (p x)) e.vertices).length : Rat) ≠ 0 := by
+      intro hz
+      apply hn
+      have hh := congrArg Rat.num hz
+      simpa using hh
+    calc
+      _ = a * ((List.filter (fun x => decide (p x)) e.vertices).length : Rat) /
+            ((List.filter (fun x => decide (p x)) e.vertices).length : Rat) := by grind
+      _ = a := Rat.mul_div_cancel hc
+
+private theorem sum_add (l : List V) (f g : V → Rat) :
+    (l.map (fun x => f x + g x)).sum = (l.map f).sum + (l.map g).sum := by
+  induction l with
+  | nil => simp [Rat.zero_add]
+  | cons x xs ih => simp [ih]; grind
+
+theorem lazyMeasure_valid (G : CausalGraph V) (e : Enumeration V)
+    {alpha beta : Rat} (ha : 0 < alpha) (hb : 0 < beta) (h : alpha + 2 * beta = 1) (u : V) :
+    (∀ x, 0 ≤ lazyMeasure G e alpha beta u x) ∧
+      (e.vertices.map (lazyMeasure G e alpha beta u)).sum = 1 := by
+  classical
+  constructor
+  · intro x
+    have hp (m : Rat) (hm : 0 ≤ m) : 0 ≤ pointMass u m x := by
+      unfold pointMass
+      split <;> grind
+    have hs (p : V → Prop) : 0 ≤ sector e u p beta x := by
+      unfold sector
+      split
+      · exact hp beta (by grind)
+      · split
+        · have hn : 0 < ((neighbors e p).length : Rat) := by
+            rw [Rat.lt_iff]
+            simp
+            rename_i h _
+            cases hh : neighbors e p with
+            | nil => simp [hh] at h
+            | cons => simp
+          exact Rat.le_of_lt ((Rat.lt_div_iff hn).2 (by simpa [Rat.zero_mul] using hb))
+        · exact Rat.le_refl
+    unfold lazyMeasure
+    have := hp alpha (by grind)
+    have := hs (G.past u)
+    have := hs (G.future u)
+    grind
+  · unfold lazyMeasure
+    rw [sum_add, sum_add, sum_pointMass _ e.nodup, sector_sum, sector_sum]
+    simp [pointMass, e.complete]
+    grind
+
+theorem triality_measure_valid (G : CausalGraph V) (e : Enumeration V) (u : V) :
+    (∀ x, 0 ≤ lazyMeasure G e (1/3) (1/3) u x) ∧
+      (e.vertices.map (lazyMeasure G e (1/3) (1/3) u)).sum = 1 :=
+  lazyMeasure_valid G e (by grind) (by grind) (by grind) u
+
+end QBD.Ch11
+```
+
+#### `QBD.Ch11.L11_2_7_CompensationByCausalMeasures` (`code/lean/QBD/Ch11/L11_2_7_CompensationByCausalMeasures.lean`)
+
+```lean
+module
+
+public import QBD.Ch11.L11_2_4_MeasureValidity
+public import QBD.Ch11.L11_2_6_MetricNecessity
+
+@[expose] public section
+
+namespace QBD.Ch11
+
+def CausalGraph.reverse (G : CausalGraph V) : CausalGraph V where
+  edge u v := G.edge v u
+  irrefl := G.irrefl
+  asymm u v := G.asymm v u
+
+theorem reversal_preserves_measure (G : CausalGraph V) (e : Enumeration V)
+    (a b : Rat) (u x : V) :
+    lazyMeasure G.reverse e a b u x = lazyMeasure G e a b u x := by
+  unfold lazyMeasure
+  change _ + sector e u (G.future u) b x + sector e u (G.past u) b x =
+    _ + sector e u (G.past u) b x + sector e u (G.future u) b x
+  grind
+
+theorem reversal_preserves_distance (G : CausalGraph V) (u v : V) :
+    G.reverse.distance u v = G.distance u v := by
+  have h : G.reverse.undirAdj = G.undirAdj := by
+    funext x y
+    exact propext or_comm
+  unfold CausalGraph.distance
+  rw [h]
+
+open Classical in
+theorem future_sector_recovers_edge (G : CausalGraph V) (e : Enumeration V)
+    {b : Rat} (hb : 0 < b) {u x : V} (hx : x ≠ u) :
+    sector e u (G.future u) b x ≠ 0 ↔ G.edge u x := by
+  have hm (he : G.edge u x) : x ∈ neighbors e (G.future u) := by
+    simp [neighbors, e.complete, CausalGraph.future, he]
+  unfold sector
+  by_cases he : G.edge u x
+  · have hh : (neighbors e (G.future u)).isEmpty = false := by
+      cases h : neighbors e (G.future u) with
+      | nil => have := hm he; simp [h] at this
+      | cons => rfl
+    have hl : (neighbors e (G.future u)).length ≠ 0 := by
+      cases h : neighbors e (G.future u) with
+      | nil => have := hm he; simp [h] at this
+      | cons => simp
+    simp only [hh, Bool.false_eq_true, ite_false, CausalGraph.future, he, ite_true, iff_true]
+    have hc : ((neighbors e (G.future u)).length : Rat) ≠ 0 := by
+      intro hz
+      apply hl
+      simpa using congrArg Rat.num hz
+    intro hz
+    have heq := Rat.div_mul_cancel (a := b) hc
+    rw [hz, Rat.zero_mul] at heq
+    grind
+  · simp [CausalGraph.future, he, pointMass, hx]
+
+theorem measures_do_not_determine_direction (e : Enumeration Bool) :
+    singleEdge.edge ≠ singleEdge.reverse.edge ∧
+      lazyMeasure singleEdge e = lazyMeasure singleEdge.reverse e := by
+  constructor
+  · intro h
+    have hf : singleEdge.edge false true := ⟨rfl, rfl⟩
+    rw [h] at hf
+    exact Bool.noConfusion hf.1
+  · funext a b u x
+    exact (reversal_preserves_measure singleEdge e a b u x).symm
+
+/-- The directed three-vertex chain of §11.2.7.1. -/
+def threeChain : CausalGraph (Fin 3) where
+  edge u v := v.val = u.val + 1
+  irrefl := by intro u; omega
+  asymm := by intro u v h k; omega
+
+def threeVertices : Enumeration (Fin 3) where
+  vertices := [0, 1, 2]
+  nodup := by decide
+  complete x := by
+    have h : x = 0 ∨ x = 1 ∨ x = 2 := by
+      have hb := x.isLt
+      rcases (show x.val = 0 ∨ x.val = 1 ∨ x.val = 2 by omega) with h | h | h
+      · exact Or.inl (Fin.ext h)
+      · exact Or.inr (Or.inl (Fin.ext h))
+      · exact Or.inr (Or.inr (Fin.ext h))
+    rcases h with rfl | rfl | rfl <;> decide
+
+theorem threeChain_boundary_and_interior :
+    let μ := lazyMeasure threeChain threeVertices (1/3) (1/3)
+    (μ 0 0, μ 0 1, μ 0 2) = (2/3, 1/3, 0) ∧
+    (μ 1 0, μ 1 1, μ 1 2) = (1/3, 1/3, 1/3) := by
+  have h00 : neighbors threeVertices (threeChain.past 0) = [] := by
+    simp [neighbors, threeVertices, threeChain, CausalGraph.past]
+  have h01 : neighbors threeVertices (threeChain.future 0) = [1] := by
+    simp [neighbors, threeVertices, threeChain, CausalGraph.future]
+  have h10 : neighbors threeVertices (threeChain.past 1) = [0] := by
+    simp [neighbors, threeVertices, threeChain, CausalGraph.past]
+  have h11 : neighbors threeVertices (threeChain.future 1) = [2] := by
+    simp [neighbors, threeVertices, threeChain, CausalGraph.future]
+  simp only [lazyMeasure, sector, h00, h01, h10, h11]
+  simp [pointMass, CausalGraph.past, CausalGraph.future, threeChain]
+  grind
+
+end QBD.Ch11
+```
+
+#### `QBD.Ch11` (`code/lean/QBD/Ch11.lean`)
+
+```lean
+module
+
+public import QBD.Ch11.L11_2_4_MeasureValidity
+public import QBD.Ch11.L11_2_6_MetricNecessity
+public import QBD.Ch11.L11_2_7_CompensationByCausalMeasures
+```
+
+#### `QBDMathlib.Ch11.Defs` (`code/lean-mathlib/QBDMathlib/Ch11/Defs.lean`)
+
+```lean
+module
+
+public import QBD.Ch11
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Rat.BigOperators
+public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
+
+open scoped BigOperators
+open QBD.Ch11
+
+namespace QBDMathlib.Ch11
+
+variable {V : Type} [Fintype V]
+
+structure Distribution (V : Type) [Fintype V] where
+  mass : V → ℝ
+  nonneg : ∀ x, 0 ≤ mass x
+  total : ∑ x, mass x = 1
+
+theorem Distribution.ext_mass {μ ν : Distribution V} (h : μ.mass = ν.mass) : μ = ν := by
+  cases μ
+  cases ν
+  cases h
+  rfl
+
+structure Coupling (μ ν : Distribution V) where
+  mass : V → V → ℝ
+  nonneg : ∀ x y, 0 ≤ mass x y
+  left : ∀ x, ∑ y, mass x y = μ.mass x
+  right : ∀ y, ∑ x, mass x y = ν.mass y
+
+def Coupling.independent (μ ν : Distribution V) : Coupling μ ν where
+  mass x y := μ.mass x * ν.mass y
+  nonneg x y := mul_nonneg (μ.nonneg x) (ν.nonneg y)
+  left x := by simp [← Finset.mul_sum, ν.total]
+  right y := by simp [← Finset.sum_mul, μ.total]
+
+theorem Coupling.total {μ ν : Distribution V} (π : Coupling μ ν) :
+    ∑ x, ∑ y, π.mass x y = 1 := by simp [π.left, μ.total]
+
+def transportCost {μ ν : Distribution V} (d : V → V → ℝ) (π : Coupling μ ν) : ℝ :=
+  ∑ x, ∑ y, d x y * π.mass x y
+
+noncomputable def W1 (d : V → V → ℝ) (μ ν : Distribution V) : ℝ :=
+  ⨅ π : Coupling μ ν, transportCost d π
+
+theorem weak_duality {μ ν : Distribution V} {d : V → V → ℝ} {f : V → ℝ}
+    (hf : ∀ x y, f x - f y ≤ d x y) (π : Coupling μ ν) :
+    ∑ x, f x * (μ.mass x - ν.mass x) ≤ transportCost d π := by
+  calc
+    _ = (∑ x, f x * μ.mass x) - ∑ y, f y * ν.mass y := by
+      simp only [mul_sub, Finset.sum_sub_distrib]
+    _ = (∑ x, ∑ y, f x * π.mass x y) - ∑ y, ∑ x, f y * π.mass x y := by
+      simp only [← Finset.mul_sum, π.left, π.right]
+    _ = ∑ x, ∑ y, (f x - f y) * π.mass x y := by
+      rw [Finset.sum_comm (f := fun y x => f y * π.mass x y)]
+      simp only [sub_mul, Finset.sum_sub_distrib]
+    _ ≤ _ := Finset.sum_le_sum fun x _ =>
+      Finset.sum_le_sum fun y _ => mul_le_mul_of_nonneg_right (hf x y) (π.nonneg x y)
+
+theorem W1_le_cost {μ ν : Distribution V} {d : V → V → ℝ}
+    (hd : ∀ x y, 0 ≤ d x y) (π : Coupling μ ν) : W1 d μ ν ≤ transportCost d π :=
+by
+  apply ciInf_le _ π
+  refine ⟨0, ?_⟩
+  rintro _ ⟨ρ, rfl⟩
+  exact Finset.sum_nonneg fun x _ =>
+    Finset.sum_nonneg fun y _ => mul_nonneg (hd x y) (ρ.nonneg x y)
+
+theorem dual_le_W1 {μ ν : Distribution V} {d : V → V → ℝ} {f : V → ℝ}
+    (hf : ∀ x y, f x - f y ≤ d x y) :
+    ∑ x, f x * (μ.mass x - ν.mass x) ≤ W1 d μ ν := by
+  let : Nonempty (Coupling μ ν) := ⟨Coupling.independent μ ν⟩
+  exact le_ciInf fun π => weak_duality hf π
+
+theorem W1_eq_of_certificate {μ ν : Distribution V} {d : V → V → ℝ} {f : V → ℝ}
+    (hf : ∀ x y, f x - f y ≤ d x y) (π : Coupling μ ν)
+    (tight : ∀ x y, π.mass x y ≠ 0 → d x y = f x - f y) :
+    W1 d μ ν = ∑ x, f x * (μ.mass x - ν.mass x) := by
+  have hcost : transportCost d π = ∑ x, f x * (μ.mass x - ν.mass x) := by
+    unfold transportCost
+    calc
+      _ = ∑ x, ∑ y, (f x - f y) * π.mass x y := by
+        apply Finset.sum_congr rfl
+        intro x _
+        apply Finset.sum_congr rfl
+        intro y _
+        by_cases h : π.mass x y = 0
+        · simp [h]
+        · rw [tight x y h]
+      _ = _ := by
+        simp only [sub_mul, mul_sub, Finset.sum_sub_distrib]
+        rw [Finset.sum_comm (f := fun x y => f y * π.mass x y)]
+        simp only [← Finset.mul_sum, π.left, π.right]
+  refine le_antisymm ?_ (dual_le_W1 hf)
+  rw [← hcost]
+  apply ciInf_le _ π
+  refine ⟨∑ x, f x * (μ.mass x - ν.mass x), ?_⟩
+  rintro _ ⟨ρ, rfl⟩
+  exact weak_duality hf ρ
+
+theorem W1_congr_on_support (μ ν : Distribution V) {d d' : V → V → ℝ}
+    (h : ∀ x y, μ.mass x ≠ 0 → ν.mass y ≠ 0 → d x y = d' x y) :
+    W1 d μ ν = W1 d' μ ν := by
+  unfold W1
+  congr 1
+  funext π
+  unfold transportCost
+  apply Finset.sum_congr rfl
+  intro x _
+  apply Finset.sum_congr rfl
+  intro y _
+  by_cases hm : π.mass x y = 0
+  · simp [hm]
+  · have hp := lt_of_le_of_ne (π.nonneg x y) (Ne.symm hm)
+    have hleft : π.mass x y ≤ μ.mass x := by
+      rw [← π.left x]
+      exact Finset.single_le_sum (fun z _ => π.nonneg x z) (Finset.mem_univ y)
+    have hright : π.mass x y ≤ ν.mass y := by
+      rw [← π.right y]
+      exact Finset.single_le_sum (fun z _ => π.nonneg z y) (Finset.mem_univ x)
+    rw [h x y (hp.trans_le hleft).ne' (hp.trans_le hright).ne']
+
+noncomputable def curvature (d : V → V → ℝ) (μ : V → Distribution V) (u v : V) : ℝ :=
+  1 - W1 d (μ u) (μ v) / d u v
+
+open Classical in
+noncomputable def edgeSet (G : CausalGraph V) : Finset (V × V) :=
+  Finset.univ.filter (fun e => G.edge e.1 e.2)
+
+noncomputable def action (G : CausalGraph V) (d : V → V → ℝ)
+    (μ : V → Distribution V) : ℝ :=
+  ∑ e ∈ edgeSet G, curvature d μ e.1 e.2
+
+noncomputable def enumeration (V : Type) [Fintype V] : Enumeration V where
+  vertices := (Finset.univ : Finset V).toList
+  nodup := Finset.nodup_toList _
+  complete x := Finset.mem_toList.mpr (Finset.mem_univ x)
+
+noncomputable def causalDistribution (G : CausalGraph V) (u : V) : Distribution V where
+  mass x := (lazyMeasure G (enumeration V) (1/3) (1/3) u x : Rat)
+  nonneg x := by
+    exact_mod_cast (triality_measure_valid G (enumeration V) u).1 x
+  total := by
+    have h := congrArg (fun r : Rat => (r : ℝ))
+      (triality_measure_valid G (enumeration V) u).2
+    change (↑(((Finset.univ : Finset V).toList.map
+      (lazyMeasure G (enumeration V) (1/3) (1/3) u)).sum) : ℝ) = (↑(1 : Rat) : ℝ) at h
+    rw [Rat.cast_list_sum, List.map_map, Finset.toList, Multiset.sum_map_toList,
+      Rat.cast_one] at h
+    exact h
+
+/-- Real-valued cost on the finite-distance pairs. Across components the
+fallback value is immaterial for an edge's endpoint laws, whose product
+support is contained in one component. -/
+noncomputable def graphCost (G : CausalGraph V) (u v : V) : ℝ :=
+  ((G.distance u v).getD 0 : Nat)
+
+end QBDMathlib.Ch11
+```
+
+#### `QBDMathlib.Ch11.L11_3_3_MeasureDilution` (`code/lean-mathlib/QBDMathlib/Ch11/L11_3_3_MeasureDilution.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch11.Defs
+
+@[expose] public section
+
+open QBD.Ch11
+
+namespace QBDMathlib.Ch11
+
+variable {V : Type}
+
+/-- The fresh vertex is `none`. The old edge relation is preserved on `some`. -/
+def nucleate (G : CausalGraph V) {u v : V} (he : G.edge u v) : CausalGraph (Option V) where
+  edge
+    | some x, some y => G.edge x y
+    | some x, none => x = v
+    | none, some y => y = u
+    | none, none => False
+  irrefl x := by cases x with | none => exact id | some x => exact G.irrefl x
+  asymm x y := by
+    have huv : u ≠ v := fun h => G.irrefl v (h ▸ he)
+    cases x <;> cases y
+    · exact False.elim
+    · intro h k
+      exact huv (h.symm.trans k)
+    · intro h k
+      exact huv (k.symm.trans h)
+    · exact G.asymm _ _
+
+def directedTriangle (G : CausalGraph V) (x y z : V) : Prop :=
+  G.edge x y ∧ G.edge y z ∧ G.edge z x
+
+/-- Each new cycle has a unique representative starting at the fresh vertex. -/
+theorem nucleation_fresh_triangle (G : CausalGraph V) {u v : V} (he : G.edge u v)
+    (x y : Option V) :
+    directedTriangle (nucleate G he) none x y ↔ x = some u ∧ y = some v := by
+  cases x <;> cases y <;> simp [directedTriangle, nucleate]
+  rintro rfl rfl
+  exact he
+
+theorem nucleation_old_triangle (G : CausalGraph V) {u v : V} (he : G.edge u v)
+    (x y z : V) :
+    directedTriangle (nucleate G he) (some x) (some y) (some z) ↔
+      directedTriangle G x y z := Iff.rfl
+
+theorem nucleation_adds_one_triangle [Fintype V] (G : CausalGraph V) {u v : V}
+    (he : G.edge u v) :
+    letI := Classical.decEq (Option V × Option V)
+    letI := Classical.propDecidable
+    ((Finset.univ : Finset (Option V × Option V)).filter
+      (fun (x, y) => directedTriangle (nucleate G he) none x y)).card = 1 := by
+  classical
+  dsimp
+  have h : (Finset.univ : Finset (Option V × Option V)).filter
+      (fun (x, y) => directedTriangle (nucleate G he) none x y) = {(some u, some v)} := by
+    ext z
+    obtain ⟨x, y⟩ := z
+    simp [nucleation_fresh_triangle]
+  rw [h, Finset.card_singleton]
+
+noncomputable def addedMass (n : Nat) : ℝ := (1/3) / (n + 1)
+
+theorem addedMass_pos (n : Nat) : 0 < addedMass n := by
+  unfold addedMass
+  positivity
+
+theorem addedMass_le (n : Nat) : addedMass n ≤ 1/3 := by
+  unfold addedMass
+  apply div_le_self (by norm_num)
+  exact le_add_of_nonneg_left (Nat.cast_nonneg n)
+
+noncomputable def atom (w : V) (x : V) : ℝ := by
+  classical
+  exact if x = w then 1 else 0
+
+/-- Changing one sector while leaving the rest of the endpoint law fixed. -/
+theorem measure_dilution (n : Nat) (oldSector stationary : V → ℝ) (w x : V) :
+    let oldMass := stationary x + (1/3) * oldSector x
+    let newMass := stationary x + (1/3) *
+      (n / ((n : ℝ) + 1) * oldSector x + 1 / ((n : ℝ) + 1) * atom w x)
+    newMass - oldMass = addedMass n * (atom w x - oldSector x) := by
+  have h : (n : ℝ) + 1 ≠ 0 := by positivity
+  dsimp [addedMass]
+  field_simp
+  ring
+
+theorem nucleated_measures_valid [Fintype V] (G : CausalGraph V) {u v : V}
+    (he : G.edge u v) :
+    (∑ x, (causalDistribution (nucleate G he) (some u)).mass x) = 1 ∧
+    (∑ x, (causalDistribution (nucleate G he) (some v)).mass x) = 1 :=
+  ⟨(causalDistribution _ _).total, (causalDistribution _ _).total⟩
+
+open Classical in
+private theorem neighbors_option_count_general [Fintype V] (p : V → Prop) (q : Option V → Prop)
+    (hs : ∀ x, q (some x) ↔ p x) :
+    (neighbors (enumeration (Option V)) q).length =
+      (neighbors (enumeration V) p).length + (if q none then 1 else 0) := by
+  let embed : V ↪ Option V := ⟨some, fun _ _ h => Option.some.inj h⟩
+  let old := neighbors (enumeration V) p
+  let new := neighbors (enumeration (Option V)) q
+  have hold : old.Nodup := (enumeration V).nodup.filter _
+  have hnew : new.Nodup := (enumeration (Option V)).nodup.filter _
+  change new.length = old.length + (if q none then 1 else 0)
+  rw [← List.toFinset_card_of_nodup hnew, ← List.toFinset_card_of_nodup hold]
+  have hnone : none ∉ old.toFinset.map embed := by simp [embed]
+  have hsome (x : V) : some x ∈ old.toFinset.map embed ↔ p x := by
+    simp [old, neighbors, (enumeration V).complete]
+    constructor
+    · rintro ⟨a, ha, h⟩
+      have he : a = x := Option.some.inj h
+      simpa [he] using ha
+    · intro hx
+      exact ⟨x, hx, rfl⟩
+  have he : new.toFinset = if q none then insert none (old.toFinset.map embed)
+      else old.toFinset.map embed := by
+    split
+    · rename_i hn
+      ext x
+      cases x with
+      | none => simp [new, neighbors, (enumeration (Option V)).complete, hn]
+      | some x => simp [new, neighbors, (enumeration (Option V)).complete, hs x, hsome]
+    · rename_i hn
+      ext x
+      cases x with
+      | none => simp [new, neighbors, (enumeration (Option V)).complete, hn, hnone]
+      | some x => simp [new, neighbors, (enumeration (Option V)).complete, hs x, hsome]
+  by_cases hn : q none <;> simp [he, hn, hnone, Finset.card_insert_of_notMem]
+
+private theorem neighbors_option_count [Fintype V] (p : V → Prop) (q : Option V → Prop)
+    (hn : q none) (hs : ∀ x, q (some x) ↔ p x) :
+    (neighbors (enumeration (Option V)) q).length =
+      (neighbors (enumeration V) p).length + 1 := by
+  classical
+  simpa [hn] using neighbors_option_count_general p q hs
+
+open Classical in
+private theorem fresh_sector [Fintype V] (c : V) (p : Option V → Prop) (hp : p none) :
+    sector (enumeration (Option V)) (some c) p (1/3) none =
+      (1/3) / ((neighbors (enumeration (Option V)) p).length : Rat) := by
+  have hm : none ∈ neighbors (enumeration (Option V)) p := by
+    simp [neighbors, (enumeration (Option V)).complete, hp]
+  have he : (neighbors (enumeration (Option V)) p).isEmpty = false := by
+    cases h : neighbors (enumeration (Option V)) p with
+    | nil => simp [h] at hm
+    | cons => rfl
+  simp [sector, he, hp]
+
+open Classical in
+private theorem fresh_sector_zero [Fintype V] (c : V) (p : Option V → Prop) (hp : ¬ p none) :
+    sector (enumeration (Option V)) (some c) p (1/3) none = 0 := by
+  unfold sector
+  split <;> simp_all [pointMass]
+
+theorem nucleated_fresh_masses [Fintype V] (G : CausalGraph V) {u v : V} (he : G.edge u v) :
+    (causalDistribution (nucleate G he) (some u)).mass none =
+      addedMass (neighbors (enumeration V) (G.past u)).length ∧
+    (causalDistribution (nucleate G he) (some v)).mass none =
+      addedMass (neighbors (enumeration V) (G.future v)).length := by
+  have huv : u ≠ v := fun h => G.irrefl v (h ▸ he)
+  have hp : (nucleate G he).past (some u) none := rfl
+  have hf : (nucleate G he).future (some v) none := rfl
+  have hfp : ¬ (nucleate G he).future (some u) none := huv
+  have hpf : ¬ (nucleate G he).past (some v) none := Ne.symm huv
+  have hz (c : V) : pointMass (some c) (1/3) none = 0 := by
+    simp [pointMass]
+  constructor
+  · change (↑(lazyMeasure (nucleate G he) (enumeration (Option V)) (1/3) (1/3) (some _) none) : ℝ) = _
+    unfold lazyMeasure
+    rw [hz, fresh_sector u _ hp, fresh_sector_zero u _ hfp, Rat.zero_add, Rat.add_zero,
+      neighbors_option_count (G.past u) _ hp (fun _ => Iff.rfl)]
+    push_cast
+    rfl
+  · change (↑(lazyMeasure (nucleate G he) (enumeration (Option V)) (1/3) (1/3) (some _) none) : ℝ) = _
+    unfold lazyMeasure
+    rw [hz, fresh_sector v _ hf, fresh_sector_zero v _ hpf, Rat.zero_add,
+      neighbors_option_count (G.future v) _ hf (fun _ => Iff.rfl)]
+    push_cast
+    simp only [zero_add, addedMass]
+
+open Classical in
+private theorem sector_unchanged [Fintype V] (c x : V) (p : V → Prop)
+    (q : Option V → Prop) (hf : ¬ q none) (hs : ∀ z, q (some z) ↔ p z) :
+    sector (enumeration (Option V)) (some c) q (1/3) (some x) =
+      sector (enumeration V) c p (1/3) x := by
+  have hlen := neighbors_option_count_general p q hs
+  simp only [ite_eq_right hf, Nat.add_zero] at hlen
+  have hempty : (neighbors (enumeration (Option V)) q).isEmpty =
+      (neighbors (enumeration V) p).isEmpty := by
+    apply Bool.eq_iff_iff.mpr
+    rw [List.isEmpty_iff_length_eq_zero, List.isEmpty_iff_length_eq_zero, hlen]
+  simp [sector, hempty, hlen, hs x, pointMass]
+
+open Classical in
+private theorem sector_dilution_old [Fintype V] (c x : V) (p : V → Prop)
+    (q : Option V → Prop) (hf : q none) (hs : ∀ z, q (some z) ↔ p z) :
+    sector (enumeration (Option V)) (some c) q (1/3) (some x) -
+      sector (enumeration V) c p (1/3) x =
+      -((1/3 : Rat) / ((neighbors (enumeration V) p).length + 1 : Nat)) *
+        sector (enumeration V) c p 1 x := by
+  have hlen := neighbors_option_count p q hf hs
+  have hnew : (neighbors (enumeration (Option V)) q).isEmpty = false := by
+    apply Bool.eq_false_iff.mpr
+    intro hem
+    have hz := List.isEmpty_iff_length_eq_zero.mp hem
+    omega
+  by_cases he : (neighbors (enumeration V) p).isEmpty
+  · have hz := List.isEmpty_iff_length_eq_zero.mp he
+    have hn : ¬ p x := by
+      intro hpx
+      have hx : x ∈ neighbors (enumeration V) p := by
+        simp [neighbors, (enumeration V).complete, hpx]
+      rw [List.nil_of_isEmpty he] at hx
+      exact List.not_mem_nil hx
+    have hq : ¬ q (some x) := fun h => hn ((hs x).mp h)
+    by_cases hc : x = c
+    · subst x
+      simp [sector, hnew, he, hz, hq, pointMass]
+    · simp [sector, hnew, he, hz, hq, pointMass, hc]
+  · have hpos : 0 < (neighbors (enumeration V) p).length :=
+      Nat.pos_of_ne_zero fun h => he (List.isEmpty_iff_length_eq_zero.mpr h)
+    have hrat : ((neighbors (enumeration V) p).length : Rat) ≠ 0 := by
+      exact_mod_cast (Nat.ne_of_gt hpos)
+    have hrat' : ((neighbors (enumeration V) p).length : Rat) + 1 ≠ 0 := by positivity
+    by_cases hx : p x
+    · simp only [sector, hnew, Bool.false_eq_true, ite_false, he, hs x, hx,
+        ite_true, hlen, Nat.cast_add, Nat.cast_one]
+      field_simp
+      ring
+    · simp [sector, hnew, he, hs x, hx]
+
+/-- The change on each old vertex is the lost weight times its old normalized
+past sector. The mass at the fresh vertex is given by `nucleated_fresh_masses`. -/
+theorem nucleation_dilutes_past [Fintype V] (G : CausalGraph V) {u v : V}
+    (he : G.edge u v) (x : V) :
+    (causalDistribution (nucleate G he) (some u)).mass (some x) -
+      (causalDistribution G u).mass x =
+      -addedMass (neighbors (enumeration V) (G.past u)).length *
+        (sector (enumeration V) u (G.past u) 1 x : ℝ) := by
+  have huv : u ≠ v := fun h => G.irrefl v (h ▸ he)
+  have hp : (nucleate G he).past (some u) none := rfl
+  have hfp : ¬ (nucleate G he).future (some u) none := huv
+  have hchange := sector_dilution_old u x (G.past u) _ hp (fun _ => Iff.rfl)
+  have hsame := sector_unchanged u x (G.future u) _ hfp (fun _ => Iff.rfl)
+  have hpoint : pointMass (some u) (1/3) (some x) = pointMass u (1/3) x := by
+    classical
+    simp [pointMass]
+  change (↑(lazyMeasure (nucleate G he) (enumeration (Option V)) (1/3) (1/3) (some u) (some x)) : ℝ) -
+    (↑(lazyMeasure G (enumeration V) (1/3) (1/3) u x) : ℝ) = _
+  unfold lazyMeasure
+  rw [hpoint, hsame]
+  have h := congrArg (fun a : Rat => (a : ℝ)) hchange
+  push_cast at h ⊢
+  unfold addedMass
+  linarith
+
+theorem nucleation_dilutes_future [Fintype V] (G : CausalGraph V) {u v : V}
+    (he : G.edge u v) (x : V) :
+    (causalDistribution (nucleate G he) (some v)).mass (some x) -
+      (causalDistribution G v).mass x =
+      -addedMass (neighbors (enumeration V) (G.future v)).length *
+        (sector (enumeration V) v (G.future v) 1 x : ℝ) := by
+  have huv : u ≠ v := fun h => G.irrefl v (h ▸ he)
+  have hf : (nucleate G he).future (some v) none := rfl
+  have hpf : ¬ (nucleate G he).past (some v) none := Ne.symm huv
+  have hchange := sector_dilution_old v x (G.future v) _ hf (fun _ => Iff.rfl)
+  have hsame := sector_unchanged v x (G.past v) _ hpf (fun _ => Iff.rfl)
+  have hpoint : pointMass (some v) (1/3) (some x) = pointMass v (1/3) x := by
+    classical
+    simp [pointMass]
+  change (↑(lazyMeasure (nucleate G he) (enumeration (Option V)) (1/3) (1/3) (some v) (some x)) : ℝ) -
+    (↑(lazyMeasure G (enumeration V) (1/3) (1/3) v x) : ℝ) = _
+  unfold lazyMeasure
+  rw [hpoint, hsame]
+  have h := congrArg (fun a : Rat => (a : ℝ)) hchange
+  push_cast at h ⊢
+  unfold addedMass
+  linarith
+
+/-- Contract steps mapped to the same vertex, retaining a walk of no greater length. -/
+private theorem map_walk {W : Type} {a : V → V → Prop} {b : W → W → Prop}
+    (f : V → W) (h : ∀ x y, a x y → f x = f y ∨ b (f x) (f y))
+    {x y : V} {n : Nat} (hw : CausalGraph.Walk a x y n) :
+    ∃ m ≤ n, CausalGraph.Walk b (f x) (f y) m := by
+  induction hw with
+  | nil => exact ⟨0, Nat.le_refl _, .nil _⟩
+  | @cons x z _ n e _ ih =>
+    obtain ⟨m, hm, hp⟩ := ih
+    rcases h x z e with he | he
+    · exact ⟨m, by omega, he ▸ hp⟩
+    · exact ⟨m+1, by omega, .cons he hp⟩
+
+theorem nucleation_preserves_old_distance (G : CausalGraph V) {u v : V}
+    (he : G.edge u v) (x y : V) :
+    (nucleate G he).distance (some x) (some y) = G.distance x y := by
+  let G₁ := nucleate G he
+  have hback (x y : Option V) (h : G₁.undirAdj x y) :
+      x.getD u = y.getD u ∨ G.undirAdj (x.getD u) (y.getD u) := by
+    cases x <;> cases y
+    · exact Or.inl rfl
+    · rcases h with h | h
+      · exact Or.inl h.symm
+      · subst_vars
+        exact Or.inr (Or.inl he)
+    · rcases h with h | h
+      · subst_vars
+        exact Or.inr (Or.inr he)
+      · exact Or.inl h
+    · exact Or.inr h
+  cases h₀ : G.distance x y with
+  | none =>
+    apply CausalGraph.shortestDistance_eq_none.mpr
+    rintro ⟨n, hw⟩
+    obtain ⟨m, _, hm⟩ := map_walk (·.getD u) hback hw
+    exact CausalGraph.shortestDistance_eq_none.mp h₀ ⟨m, hm⟩
+  | some n =>
+    obtain ⟨hw, hmin⟩ := CausalGraph.shortestDistance_eq_some.mp h₀
+    have hforward : G₁.UndirPath (some x) (some y) n := by
+      clear h₀ hmin
+      induction hw with
+      | nil => exact .nil _
+      | @cons a b _ _ e _ ih =>
+        exact .cons (show G₁.undirAdj (some a) (some b) from e) ih
+    apply CausalGraph.shortestDistance_eq_some.mpr
+    refine ⟨hforward, ?_⟩
+    intro m hw'
+    obtain ⟨l, hle, hl⟩ := map_walk (·.getD u) hback hw'
+    exact (hmin l hl).trans hle
+
+/-- Entering the old graph from the fresh vertex takes one step to a center. -/
+theorem nucleation_fresh_distance (G : CausalGraph V) {u v : V} (he : G.edge u v)
+    (x : V) {du dv : Nat} (hu : G.distance u x = some du) (hv : G.distance v x = some dv) :
+    (nucleate G he).distance none (some x) = some (min du dv + 1) := by
+  let H := nucleate G he
+  have hu₁ : H.distance (some u) (some x) = some du :=
+    (nucleation_preserves_old_distance G he u x).trans hu
+  have hv₁ : H.distance (some v) (some x) = some dv :=
+    (nucleation_preserves_old_distance G he v x).trans hv
+  obtain ⟨wu, huMin⟩ := CausalGraph.shortestDistance_eq_some.mp hu₁
+  obtain ⟨wv, hvMin⟩ := CausalGraph.shortestDistance_eq_some.mp hv₁
+  apply CausalGraph.shortestDistance_eq_some.mpr
+  constructor
+  · rcases le_total du dv with h | h
+    · rw [min_eq_left h]
+      exact .cons (show H.undirAdj none (some u) from Or.inl rfl) wu
+    · rw [min_eq_right h]
+      exact .cons (show H.undirAdj none (some v) from Or.inr rfl) wv
+  · intro n hw
+    cases hw with
+    | @cons _ y _ m e rest =>
+      cases y with
+      | none => exact (e.elim id id).elim
+      | some y =>
+        change y = u ∨ y = v at e
+        rcases e with rfl | rfl
+        · have hm := huMin m rest
+          exact Nat.add_le_add_right ((min_le_left du dv).trans hm) _
+        · have hm := hvMin m rest
+          exact Nat.add_le_add_right ((min_le_right du dv).trans hm) _
+
+end QBDMathlib.Ch11
+```
+
+#### `QBDMathlib.Ch11.L11_3_4_TransportFeasibility` (`code/lean-mathlib/QBDMathlib/Ch11/L11_3_4_TransportFeasibility.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch11.L11_3_3_MeasureDilution
+
+@[expose] public section
+
+open QBD.Ch11
+open scoped BigOperators
+
+namespace QBDMathlib.Ch11
+
+variable {V : Type} [Fintype V]
+
+/-- Couple a common diagonal subdistribution and the product of the residual laws. -/
+noncomputable def residualCoupling (μ ν : Distribution V) (common : V → ℝ)
+    (hc : ∀ x, 0 ≤ common x) (hμ : ∀ x, common x ≤ μ.mass x)
+    (hν : ∀ x, common x ≤ ν.mass x) : Coupling μ ν := by
+  classical
+  let M := 1 - ∑ x, common x
+  let r := fun x => μ.mass x - common x
+  let s := fun x => ν.mass x - common x
+  have hr x : 0 ≤ r x := sub_nonneg.mpr (hμ x)
+  have hs x : 0 ≤ s x := sub_nonneg.mpr (hν x)
+  have hrt : ∑ x, r x = M := by simp [r, M, Finset.sum_sub_distrib, μ.total]
+  have hst : ∑ x, s x = M := by simp [s, M, Finset.sum_sub_distrib, ν.total]
+  have hm : 0 ≤ M := hrt ▸ Finset.sum_nonneg fun x _ => hr x
+  have hzero (t : V → ℝ) (ht : ∀ x, 0 ≤ t x) (hts : ∑ x, t x = M)
+      (h : M = 0) (x : V) : t x = 0 := by
+    apply le_antisymm _ (ht x)
+    rw [← h, ← hts]
+    exact Finset.single_le_sum (fun y _ => ht y) (Finset.mem_univ x)
+  refine ⟨fun x y => (if x = y then common x else 0) + r x * s y / M, ?_, ?_, ?_⟩
+  · intro x y
+    exact add_nonneg (by split <;> simp [hc]) (div_nonneg (mul_nonneg (hr x) (hs y)) hm)
+  · intro x
+    simp only [Finset.sum_add_distrib, Fintype.sum_ite_eq, div_eq_mul_inv,
+      ← Finset.sum_mul, ← Finset.mul_sum, hst]
+    rw [← div_eq_mul_inv]
+    by_cases h : M = 0
+    · have hz := hzero r hr hrt h x
+      have he : μ.mass x = common x := sub_eq_zero.mp hz
+      simp [h, he]
+    · rw [mul_div_cancel_right₀ _ h]
+      dsimp [r]
+      ring
+  · intro y
+    simp only [Finset.sum_add_distrib, Fintype.sum_ite_eq', div_eq_mul_inv,
+      ← Finset.sum_mul, hrt]
+    rw [← div_eq_mul_inv]
+    by_cases h : M = 0
+    · have hz := hzero s hs hst h y
+      have he : ν.mass y = common y := sub_eq_zero.mp hz
+      simp [h, he]
+    · rw [mul_comm M, mul_div_cancel_right₀ _ h]
+      dsimp [s]
+      ring
+
+open Classical in
+noncomputable def stationaryAt (μ ν : Distribution V) (w : V) : Coupling μ ν :=
+  residualCoupling μ ν (fun x => if x = w then min (μ.mass w) (ν.mass w) else 0)
+    (fun x => by split <;> simp [μ.nonneg, ν.nonneg])
+    (fun x => by split <;> simp_all [μ.nonneg])
+    (fun x => by split <;> simp_all [ν.nonneg])
+
+theorem stationaryAt_mass (μ ν : Distribution V) (w : V) :
+    (stationaryAt μ ν w).mass w w = min (μ.mass w) (ν.mass w) := by
+  classical
+  simp only [stationaryAt, residualCoupling, ite_true]
+  rcases le_total (μ.mass w) (ν.mass w) with h | h
+  · simp [min_eq_left h]
+  · simp [min_eq_right h]
+
+theorem nucleation_stationary_mass (G : CausalGraph V) {u v : V} (he : G.edge u v) :
+    let H := nucleate G he
+    let π := stationaryAt (causalDistribution H (some u)) (causalDistribution H (some v)) none
+    π.mass none none =
+      min (addedMass (neighbors (enumeration V) (G.past u)).length)
+          (addedMass (neighbors (enumeration V) (G.future v)).length) ∧
+      graphCost H none none * π.mass none none = 0 := by
+  dsimp only
+  obtain ⟨hu, hv⟩ := nucleated_fresh_masses G he
+  rw [stationaryAt_mass, hu, hv]
+  have hz := ((nucleate G he).distance_zero_iff none none).2 rfl
+  simp [graphCost, hz]
+
+noncomputable def cancelCommon (μ ν : Distribution V) : Coupling μ ν :=
+  residualCoupling μ ν (fun x => min (μ.mass x) (ν.mass x))
+    (fun x => le_min (μ.nonneg x) (ν.nonneg x))
+    (fun _ => min_le_left _ _) (fun _ => min_le_right _ _)
+
+/-- An explicit primal plan is optimal if the dual potential is tight on
+all surplus-to-deficit shipments. -/
+theorem W1_eq_of_residual_potential (μ ν : Distribution V) (d : V → V → ℝ) (f : V → ℝ)
+    (hzero : ∀ x, d x x = 0) (hf : ∀ x y, f x - f y ≤ d x y)
+    (ht : ∀ x y, ν.mass x < μ.mass x → μ.mass y < ν.mass y → d x y = f x - f y) :
+    W1 d μ ν = ∑ x, f x * (μ.mass x - ν.mass x) := by
+  classical
+  refine W1_eq_of_certificate hf (cancelCommon μ ν) ?_
+  intro x y h
+  by_cases he : x = y
+  · subst y
+    simp [hzero]
+  · simp only [cancelCommon, residualCoupling, ite_eq_right he, zero_add] at h
+    have hx : ν.mass x < μ.mass x := by
+      by_contra! hle
+      simp [min_eq_left hle] at h
+    have hy : μ.mass y < ν.mass y := by
+      by_contra! hle
+      simp [min_eq_right hle] at h
+    exact ht x y hx hy
+
+end QBDMathlib.Ch11
+```
+
+#### `QBDMathlib.Ch11.L11_3_5_CostContraction` (`code/lean-mathlib/QBDMathlib/Ch11/L11_3_5_CostContraction.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch11.L11_3_3_MeasureDilution
+public import QBDMathlib.Ch11.L11_3_4_TransportFeasibility
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
+
+open scoped BigOperators
+
+namespace QBDMathlib.Ch11
+
+variable {V : Type}
+
+/-- Site codes are the left center, right center, fresh center, left leaves,
+and right leaves, in that order. The pre-state leaves the fresh center unused. -/
+def siteCenter (i : Fin 5) : Fin 3 := ![0, 1, 2, 0, 1] i
+
+def leafDepth (i : Fin 5) : ℕ := ![0, 0, 0, 1, 1] i
+
+open Classical in
+noncomputable def doubleStarCost (site : V → Fin 5) (x y : V) : ℝ :=
+  if x = y then 0 else
+    (leafDepth (site x) + leafDepth (site y) +
+      (if siteCenter (site x) = siteCenter (site y) then 0 else 1) : ℕ)
+
+theorem doubleStarCost_self (site : V → Fin 5) (x : V) : doubleStarCost site x x = 0 := by
+  classical
+  simp [doubleStarCost]
+
+theorem doubleStarCost_symm (site : V → Fin 5) (x y : V) :
+    doubleStarCost site x y = doubleStarCost site y x := by
+  classical
+  by_cases h : x = y
+  · subst y
+    rfl
+  · by_cases hc : siteCenter (site x) = siteCenter (site y) <;>
+      simp [doubleStarCost, h, Ne.symm h, hc, eq_comm (a := siteCenter (site y)),
+        Nat.add_comm (leafDepth (site y)) (leafDepth (site x))]
+
+theorem doubleStarCost_nonneg (site : V → Fin 5) (x y : V) :
+    0 ≤ doubleStarCost site x y := by
+  classical
+  unfold doubleStarCost
+  split <;> positivity
+
+theorem doubleStarCost_triangle (site : V → Fin 5) (x y z : V) :
+    doubleStarCost site x z ≤ doubleStarCost site x y + doubleStarCost site y z := by
+  classical
+  by_cases hxy : x = y
+  · subst y
+    simp [doubleStarCost_self]
+  by_cases hyz : y = z
+  · subst z
+    simp [doubleStarCost_self]
+  by_cases hxz : x = z
+  · subst z
+    rw [doubleStarCost_self]
+    exact add_nonneg (doubleStarCost_nonneg site x y) (doubleStarCost_nonneg site y x)
+  simp only [doubleStarCost, ite_eq_right hxy, ite_eq_right hyz, ite_eq_right hxz]
+  rw [← Nat.cast_add, Nat.cast_le]
+  by_cases ha : siteCenter (site x) = siteCenter (site y) <;>
+    by_cases hb : siteCenter (site y) = siteCenter (site z) <;>
+    by_cases hc : siteCenter (site x) = siteCenter (site z) <;>
+    simp_all <;> omega
+
+def doubleStarPotential (hi : Bool) (i : Fin 5) : ℝ :=
+  ![1, 0, (if hi then 1 else 0), 2, -1] i
+
+private theorem potential_bound (hi : Bool) (i j : Fin 5) :
+    doubleStarPotential hi i - doubleStarPotential hi j ≤
+      ((leafDepth i + leafDepth j + (if siteCenter i = siteCenter j then 0 else 1) : ℕ) : ℝ) := by
+  cases hi <;> fin_cases i <;> fin_cases j <;>
+    norm_num [doubleStarPotential, leafDepth, siteCenter, Matrix.cons_val_zero, Matrix.cons_val_succ]
+
+private theorem potential_tight (hi : Bool) (i j : Fin 5)
+    (hx : i = 0 ∨ i = 3 ∨ i = 2 ∧ hi = true)
+    (hy : j = 1 ∨ j = 4 ∨ j = 2 ∧ hi = false) :
+    ((leafDepth i + leafDepth j + (if siteCenter i = siteCenter j then 0 else 1) : ℕ) : ℝ) =
+      doubleStarPotential hi i - doubleStarPotential hi j := by
+  rcases hx with rfl | rfl | ⟨rfl, rfl⟩ <;> rcases hy with rfl | rfl | ⟨rfl, h⟩ <;>
+    simp_all [doubleStarPotential, leafDepth, siteCenter, Matrix.cons_val_zero] <;>
+    (try cases hi) <;>
+    norm_num [doubleStarPotential, leafDepth, siteCenter, Matrix.cons_val_zero, Matrix.cons_val_succ]
+
+variable [Fintype V]
+
+noncomputable def siteBalance (site : V → Fin 5) (μ ν : Distribution V) (i : Fin 5) : ℝ :=
+  ∑ x, if site x = i then μ.mass x - ν.mass x else 0
+
+theorem doubleStar_optimal_cost (site : V → Fin 5) (μ ν : Distribution V) (hi : Bool)
+    (hs : ∀ x, ν.mass x < μ.mass x → site x = 0 ∨ site x = 3 ∨ site x = 2 ∧ hi = true)
+    (ht : ∀ y, μ.mass y < ν.mass y → site y = 1 ∨ site y = 4 ∨ site y = 2 ∧ hi = false) :
+    W1 (doubleStarCost site) μ ν =
+      ∑ i, doubleStarPotential hi i * siteBalance site μ ν i := by
+  classical
+  rw [W1_eq_of_residual_potential μ ν (doubleStarCost site) (doubleStarPotential hi ∘ site)]
+  · unfold siteBalance
+    simp only [Finset.mul_sum]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro x _
+    simp only [Function.comp_apply, mul_ite, mul_zero]
+    simp
+  · intro x
+    simp [doubleStarCost]
+  · intro x y
+    by_cases he : x = y
+    · subst y
+      simp [doubleStarCost]
+    · simpa [doubleStarCost, he] using potential_bound hi (site x) (site y)
+  · intro x y hx hy
+    have he : x ≠ y := fun h => by subst y; linarith
+    simpa [doubleStarCost, he] using potential_tight hi (site x) (site y) (hs x hx) (ht y hy)
+
+theorem doubleStar_cost_formula (site : V → Fin 5) (μ ν : Distribution V)
+    (a b s L R : ℝ)
+    (hs : ∀ x, ν.mass x < μ.mass x →
+      site x = 0 ∨ site x = 3 ∨ site x = 2 ∧ b ≤ a)
+    (ht : ∀ y, μ.mass y < ν.mass y →
+      site y = 1 ∨ site y = 4 ∨ site y = 2 ∧ a < b)
+    (hu : siteBalance site μ ν 0 = s - a - L)
+    (hw : siteBalance site μ ν 2 = a - b)
+    (hL : siteBalance site μ ν 3 = L)
+    (hR : siteBalance site μ ν 4 = -R) :
+    W1 (doubleStarCost site) μ ν = L + R + s - min a b := by
+  let hi : Bool := decide (b ≤ a)
+  have h := doubleStar_optimal_cost site μ ν hi
+    (fun x hx => by simpa [hi] using hs x hx)
+    (fun y hy => by simpa [hi, not_le] using ht y hy)
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ,
+    Fin.sum_univ_succ] at h
+  simp only [Finset.univ_eq_empty, Finset.sum_empty, add_zero] at h
+  norm_num [doubleStarPotential, Matrix.cons_val_zero, Matrix.cons_val_succ] at h
+  rw [hu, hw, hL, hR] at h
+  by_cases hab : b ≤ a
+  · simp [hi, hab] at h ⊢
+    linarith
+  · simp [hi, hab, min_eq_left (le_of_lt (lt_of_not_ge hab))] at h ⊢
+    linarith
+
+/-- Subtract the certified costs, charging one unit per unit of lost leaf mass. -/
+theorem contraction_identity {W₀ W₁ L R s a b Iu Iv : ℝ}
+    (ha : 0 < a) (hb : 0 < b) (hu : 0 ≤ Iu) (hv : 0 ≤ Iv)
+    (h₀ : W₀ = L + R + s) (h₁ : W₁ = (L-a*Iu) + (R-b*Iv) + s - min a b) :
+    W₀-W₁ = min a b + a*Iu + b*Iv ∧ 0 < W₀-W₁ := by
+  rw [h₀, h₁]
+  constructor
+  · ring
+  · have hm := lt_min ha hb
+    have hu' := mul_nonneg ha.le hu
+    have hv' := mul_nonneg hb.le hv
+    linarith
+
+end QBDMathlib.Ch11
+```
+
+#### `QBDMathlib.Ch11.L11_3_6_ActionComplexityProportionality` (`code/lean-mathlib/QBDMathlib/Ch11/L11_3_6_ActionComplexityProportionality.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch11.L11_3_5_CostContraction
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+
+@[expose] public section
+
+open QBD.Ch11
+open scoped BigOperators
+
+namespace QBDMathlib.Ch11
+
+noncomputable def nonemptyIndicator (n : Nat) : ℝ := if n = 0 then 0 else 1
+
+theorem nonemptyIndicator_nonneg (n : Nat) : 0 ≤ nonemptyIndicator n := by
+  unfold nonemptyIndicator
+  split <;> norm_num
+
+theorem nonemptyIndicator_le_one (n : Nat) : nonemptyIndicator n ≤ 1 := by
+  unfold nonemptyIndicator
+  split <;> norm_num
+
+theorem leaves_mass (n : Nat) : (n : ℝ) * addedMass n = 1/3 - addedMass n := by
+  have h : (n : ℝ) + 1 ≠ 0 := by positivity
+  unfold addedMass
+  field_simp
+  ring
+
+/-- Inputs are the contributions grouped by edge class in §11.3.6. -/
+noncomputable def orientedActionIncrement (p q : Nat) : ℝ :=
+  let a := addedMass p
+  let b := addedMass q
+  let i := nonemptyIndicator p
+  let j := nonemptyIndicator q
+  (min a b + i*a + j*b) - 2*i*a - 2*j*b + (1-2*q*b) + (1-2*p*a)
+
+theorem oriented_action_formula (p q : Nat) :
+    orientedActionIncrement p q = 2/3 + min (addedMass p) (addedMass q) +
+      (2 - nonemptyIndicator p)*addedMass p + (2 - nonemptyIndicator q)*addedMass q := by
+  unfold orientedActionIncrement
+  dsimp only
+  calc
+    _ = min (addedMass p) (addedMass q) - nonemptyIndicator p * addedMass p -
+        nonemptyIndicator q * addedMass q + 2 -
+        2*((q : ℝ)*addedMass q) - 2*((p : ℝ)*addedMass p) := by ring
+    _ = _ := by rw [leaves_mass q, leaves_mass p]; ring
+
+theorem oriented_action_gt (p q : Nat) : 2/3 < orientedActionIncrement p q := by
+  rw [oriented_action_formula]
+  have ha := addedMass_pos p
+  have hb := addedMass_pos q
+  have hm := lt_min ha hb
+  have hp := mul_nonneg (show 0 ≤ 2 - nonemptyIndicator p by linarith [nonemptyIndicator_le_one p]) ha.le
+  have hq := mul_nonneg (show 0 ≤ 2 - nonemptyIndicator q by linarith [nonemptyIndicator_le_one q]) hb.le
+  linarith
+
+variable {V : Type} [Fintype V]
+
+/-- A point excess sent to deficits two hops away. This covers the oriented
+leaf-edge comparisons and the comparison from the fresh site to a center. -/
+theorem two_hop_cost (μ ν : Distribution V) (d : V → V → ℝ) (w : V)
+    (hzero : ∀ x, d x x = 0) (htri : ∀ x y z, d x z ≤ d x y + d y z)
+    (hs : ∀ x, ν.mass x < μ.mass x → x = w)
+    (ht : ∀ y, μ.mass y < ν.mass y → d w y = 2) :
+    W1 d μ ν = 2 * (μ.mass w - ν.mass w) := by
+  classical
+  rw [W1_eq_of_residual_potential μ ν d (fun x => -d w x) hzero
+    (fun x y => by linarith [htri w x y]) (fun x y hx hy => by
+      rw [hs x hx]
+      simp [hzero])]
+  have hpoint (x : V) :
+      -d w x * (μ.mass x - ν.mass x) =
+        -2 * (μ.mass x - ν.mass x) +
+          (if x = w then 2 * (μ.mass w - ν.mass w) else 0) := by
+    by_cases he : x = w
+    · subst x
+      simp [hzero]
+    · have hh : μ.mass x ≤ ν.mass x := le_of_not_gt fun h => he (hs x h)
+      rcases lt_or_eq_of_le hh with h | h
+      · simp [he, ht x h]
+      · simp [he, h]
+  simp only [hpoint, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_sub_distrib,
+    μ.total, ν.total, sub_self, mul_zero, Fintype.sum_ite_eq', zero_add]
+
+theorem W1_symm (μ ν : Distribution V) (d : V → V → ℝ)
+    (hn : ∀ x y, 0 ≤ d x y) (hd : ∀ x y, d x y = d y x) :
+    W1 d μ ν = W1 d ν μ := by
+  have h (α β : Distribution V) : W1 d α β ≤ W1 d β α := by
+    let : Nonempty (Coupling β α) := ⟨Coupling.independent β α⟩
+    apply le_ciInf
+    intro π
+    let τ : Coupling α β := ⟨fun x y => π.mass y x, fun x y => π.nonneg y x,
+      π.right, π.left⟩
+    have he : transportCost d τ = transportCost d π := by
+      unfold transportCost
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro x _
+      apply Finset.sum_congr rfl
+      intro y _
+      exact congrArg (fun t => t * π.mass x y) (hd y x)
+    exact he ▸ W1_le_cost hn τ
+  exact le_antisymm (h μ ν) (h ν μ)
+
+/-- Computing both new-edge costs from the fresh law's single-site surplus. -/
+theorem new_edge_curvatures {p q : Nat} (μ : V → Distribution V) (d : V → V → ℝ) (u v w : V)
+    (hzero : ∀ x, d x x = 0) (htri : ∀ x y z, d x z ≤ d x y + d y z)
+    (hn : ∀ x y, 0 ≤ d x y) (hd : ∀ x y, d x y = d y x)
+    (hvw : d v w = 1) (hwu : d w u = 1)
+    (hs : ∀ c ∈ ({u,v} : Set V), ∀ x, (μ c).mass x < (μ w).mass x → x = w)
+    (ht : ∀ c ∈ ({u,v} : Set V), ∀ y, (μ w).mass y < (μ c).mass y → d w y = 2)
+    (hu : (μ w).mass w - (μ u).mass w = (p : ℝ) * addedMass p)
+    (hv : (μ w).mass w - (μ v).mass w = (q : ℝ) * addedMass q) :
+    curvature d μ v w = 1 - 2*q*addedMass q ∧
+    curvature d μ w u = 1 - 2*p*addedMass p := by
+  have hm : u ∈ ({u,v} : Set V) := by simp
+  have hk : v ∈ ({u,v} : Set V) := by simp
+  unfold curvature
+  rw [hvw, hwu, div_one, div_one, W1_symm (μ v) (μ w) d hn hd,
+    two_hop_cost _ _ _ w hzero htri (hs v hk) (ht v hk),
+    two_hop_cost _ _ _ w hzero htri (hs u hm) (ht u hm), hu, hv]
+  constructor <;> ring
+
+/-- The total change on an oriented leaf sector, obtained from the primal and
+dual transport certificates on each leaf edge. -/
+theorem leaf_curvature_sum {n : Nat} (leaf : Fin n → V) (center : V)
+    (μ₀ μ₁ : V → Distribution V) (d₀ d₁ : V → V → ℝ)
+    (hzero₀ : ∀ x, d₀ x x = 0) (hzero₁ : ∀ x, d₁ x x = 0)
+    (htri₀ : ∀ x y z, d₀ x z ≤ d₀ x y + d₀ y z)
+    (htri₁ : ∀ x y z, d₁ x z ≤ d₁ x y + d₁ y z)
+    (hd₀ : ∀ i, d₀ (leaf i) center = 1) (hd₁ : ∀ i, d₁ (leaf i) center = 1)
+    (hs₀ : ∀ i x, (μ₀ center).mass x < (μ₀ (leaf i)).mass x → x = leaf i)
+    (hs₁ : ∀ i x, (μ₁ center).mass x < (μ₁ (leaf i)).mass x → x = leaf i)
+    (ht₀ : ∀ i y, (μ₀ (leaf i)).mass y < (μ₀ center).mass y → d₀ (leaf i) y = 2)
+    (ht₁ : ∀ i y, (μ₁ (leaf i)).mass y < (μ₁ center).mass y → d₁ (leaf i) y = 2)
+    (hm₀ : ∀ i, (μ₀ (leaf i)).mass (leaf i) - (μ₀ center).mass (leaf i) = 2/3 - (1/3)/n)
+    (hm₁ : ∀ i, (μ₁ (leaf i)).mass (leaf i) - (μ₁ center).mass (leaf i) = 2/3 - addedMass n) :
+    ∑ i, (curvature d₁ μ₁ (leaf i) center - curvature d₀ μ₀ (leaf i) center) =
+      -2 * nonemptyIndicator n * addedMass n := by
+  have hv (i : Fin n) : curvature d₁ μ₁ (leaf i) center - curvature d₀ μ₀ (leaf i) center =
+      2 * (addedMass n - (1/3)/n) := by
+    unfold curvature
+    rw [hd₀, hd₁, div_one, div_one,
+      two_hop_cost _ _ _ _ hzero₀ htri₀ (hs₀ i) (ht₀ i),
+      two_hop_cost _ _ _ _ hzero₁ htri₁ (hs₁ i) (ht₁ i), hm₀, hm₁]
+    ring
+  by_cases hn : n = 0
+  · subst n
+    simp [nonemptyIndicator]
+  · simp only [hv, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+      nonemptyIndicator, ite_eq_right hn]
+    have hnc : (n : ℝ) ≠ 0 := by exact_mod_cast hn
+    calc
+      _ = 2 * ((n : ℝ) * addedMass n) - 2/3 := by field_simp
+      _ = _ := by rw [leaves_mass]; ring
+
+theorem action_from_edge_contributions (p q : Nat) (gain incoming outgoing vw wu : ℝ)
+    (hg : gain = min (addedMass p) (addedMass q) +
+      nonemptyIndicator p * addedMass p + nonemptyIndicator q * addedMass q)
+    (hi : incoming = -2 * nonemptyIndicator p * addedMass p)
+    (ho : outgoing = -2 * nonemptyIndicator q * addedMass q)
+    (hv : vw = 1 - 2*q*addedMass q) (hw : wu = 1 - 2*p*addedMass p) :
+    gain + incoming + outgoing + vw + wu = orientedActionIncrement p q ∧
+      2/3 < gain + incoming + outgoing + vw + wu := by
+  have he : gain + incoming + outgoing + vw + wu = orientedActionIncrement p q := by
+    rw [hg, hi, ho, hv, hw]
+    unfold orientedActionIncrement
+    ring
+  exact ⟨he, he ▸ oriented_action_gt p q⟩
+
+theorem action_increment_on_partition (G₀ G₁ : CausalGraph V) (d₀ d₁ : V → V → ℝ)
+    (μ₀ μ₁ : V → Distribution V) (added : Finset (V × V))
+    (hdisj : Disjoint (edgeSet G₀) added)
+    (hnew : edgeSet G₁ = (edgeSet G₀).disjUnion added hdisj) :
+    action G₁ d₁ μ₁ - action G₀ d₀ μ₀ =
+      (∑ e ∈ edgeSet G₀, (curvature d₁ μ₁ e.1 e.2 - curvature d₀ μ₀ e.1 e.2)) +
+        ∑ e ∈ added, curvature d₁ μ₁ e.1 e.2 := by
+  unfold action
+  rw [hnew, Finset.sum_disjUnion, Finset.sum_sub_distrib]
+  ring
+
+variable {E : Type} [Fintype E]
+
+noncomputable def expectation (π : Distribution E) (f : E → ℝ) : ℝ :=
+  ∑ e, π.mass e * f e
+
+theorem action_complexity_proportionality (π : Distribution E) (ΔS ΔN₃ : E → ℝ)
+    (h : ∀ e, ΔN₃ e = 1) :
+    expectation π ΔS = expectation π ΔS * expectation π ΔN₃ := by
+  simp [expectation, h, π.total]
+
+theorem oriented_ensemble_coefficient_gt (π : Distribution E) (p q : E → Nat) :
+    2/3 < expectation π (fun e => orientedActionIncrement (p e) (q e)) := by
+  classical
+  have hn : ∃ e, 0 < π.mass e := by
+    by_contra! h
+    have hz : ∀ e, π.mass e = 0 := fun e => le_antisymm (h e) (π.nonneg e)
+    simpa [hz] using π.total
+  obtain ⟨e, he⟩ := hn
+  let f := fun j => π.mass j * (orientedActionIncrement (p j) (q j) - 2/3)
+  have hp : 0 < ∑ j, f j := by
+    have hfe : 0 < f e := mul_pos he (sub_pos.mpr (oriented_action_gt (p e) (q e)))
+    exact hfe.trans_le (Finset.single_le_sum
+      (fun j _ => mul_nonneg (π.nonneg j) (sub_nonneg.mpr (oriented_action_gt (p j) (q j)).le))
+      (Finset.mem_univ e))
+  simp only [f, mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, π.total, one_mul] at hp
+  exact sub_pos.mp hp
+
+open MeasureTheory
+
+theorem oriented_action_le (p q : Nat) : orientedActionIncrement p q ≤ 7/3 := by
+  rw [oriented_action_formula]
+  have hp := mul_le_mul_of_nonneg_right
+    (show 2 - nonemptyIndicator p ≤ 2 by linarith [nonemptyIndicator_nonneg p])
+    (addedMass_pos p).le
+  have hq := mul_le_mul_of_nonneg_right
+    (show 2 - nonemptyIndicator q ≤ 2 by linarith [nonemptyIndicator_nonneg q])
+    (addedMass_pos q).le
+  linarith [min_le_left (addedMass p) (addedMass q), addedMass_le p, addedMass_le q]
+
+theorem action_complexity_integral {Ω : Type} [MeasurableSpace Ω] (π : Measure Ω)
+    [IsProbabilityMeasure π] (ΔS ΔN₃ : Ω → ℝ) (h : ΔN₃ =ᵐ[π] fun _ => 1) :
+    (∫ ω, ΔS ω ∂π) = (∫ ω, ΔS ω ∂π) * (∫ ω, ΔN₃ ω ∂π) := by
+  rw [integral_congr_ae h, integral_const]
+  simp
+
+theorem oriented_ensemble_integral_gt {Ω : Type} [MeasurableSpace Ω] (π : Measure Ω)
+    [IsProbabilityMeasure π] (p q : Ω → Nat)
+    (h : AEStronglyMeasurable (fun ω => orientedActionIncrement (p ω) (q ω)) π) :
+    (2/3 : ℝ) < ∫ ω, orientedActionIncrement (p ω) (q ω) ∂π := by
+  let f := fun ω => orientedActionIncrement (p ω) (q ω)
+  have hf : Integrable f π := (integrable_const (2 + 1/3 : ℝ)).mono' h
+    (Filter.Eventually.of_forall fun ω => by
+      rw [Real.norm_of_nonneg (by linarith [oriented_action_gt (p ω) (q ω)] : 0 ≤ f ω)]
+      have hb := oriented_action_le (p ω) (q ω)
+      change f ω ≤ _ at hb
+      linarith)
+  have hpos (ω : Ω) : 0 < f ω - 2/3 := sub_pos.mpr (oriented_action_gt (p ω) (q ω))
+  have hs : Function.support (fun ω => f ω - 2/3) = Set.univ := by
+    ext ω
+    simp [Function.mem_support, (hpos ω).ne']
+  have hp := (integral_pos_iff_support_of_nonneg (fun ω => (hpos ω).le)
+    (hf.sub (integrable_const (2/3 : ℝ)))).2 (by rw [hs]; simp)
+  rw [integral_sub hf (integrable_const (2/3 : ℝ)), integral_const] at hp
+  simpa using hp
+
+end QBDMathlib.Ch11
+```
+
+#### `QBDMathlib.Ch13.Defs` (`code/lean-mathlib/QBDMathlib/Ch13/Defs.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch11.L11_3_6_ActionComplexityProportionality
+
+@[expose] public section
+
+open scoped BigOperators
+
+namespace QBDMathlib.Ch13
+
+open QBD.Ch11 QBDMathlib.Ch11
+
+variable {V Ω : Type} [Fintype Ω]
+
+/-- Outcomes of the complete accepted tick. Both times use the same potential slots;
+outside that set both occupations are false. -/
+structure SlotTick (V Ω : Type) [Fintype Ω] where
+  law : Distribution Ω
+  potential : V → V → Prop
+  before : Ω → V → V → Bool
+  after : Ω → V → V → Bool
+  unused : ∀ ω a b, ¬ potential a b → before ω a b = false ∧ after ω a b = false
+
+def indicator (b : Bool) : ℝ := if b then 1 else 0
+
+noncomputable def pAdd (tick : SlotTick V Ω) (a b : V) : ℝ :=
+  expectation tick.law fun ω => indicator (!tick.before ω a b && tick.after ω a b)
+
+noncomputable def pDel (tick : SlotTick V Ω) (a b : V) : ℝ :=
+  expectation tick.law fun ω => indicator (tick.before ω a b && !tick.after ω a b)
+
+noncomputable def stressEnergy (tick : SlotTick V Ω) (a b : V) : ℝ :=
+  pAdd tick a b - pDel tick a b
+
+noncomputable def skewCurrent (tick : SlotTick V Ω) (a b : V) : ℝ :=
+  stressEnergy tick a b - stressEnergy tick b a
+
+variable [Fintype V]
+
+def totalDegree (occupied : Ω → V → V → Bool) (ω : Ω) (a : V) : ℝ :=
+  ∑ b, (indicator (occupied ω a b) + indicator (occupied ω b a))
+
+open Classical in
+/-- Use the neighborhood trace on the diagonal and the vacuum extension on absent off-diagonal edges. -/
+noncomputable def einsteinTensor (G : CausalGraph V) (a b : V) : ℝ :=
+  if a = b then
+    (1 / 2) * ∑ c ∈ Finset.univ.filter (G.undirAdj a),
+      curvature (graphCost G) (causalDistribution G) a c
+  else if G.edge a b then
+    (1 / 2) * curvature (graphCost G) (causalDistribution G) a b
+  else
+    (1 / 2) * (1 - W1 (graphCost G) (causalDistribution G a) (causalDistribution G b))
+
+open Classical in
+/-- §13.3.1. Sum the Einstein tensor over the undirected one-hop neighborhood. -/
+noncomputable def einsteinDivergence (G : CausalGraph V) (a : V) : ℝ :=
+  ∑ b ∈ Finset.univ.filter (G.undirAdj a), einsteinTensor G a b
+
+end QBDMathlib.Ch13
+```
+
+#### `QBDMathlib.Ch12.Defs` (`code/lean-mathlib/QBDMathlib/Ch12/Defs.lean`)
+
+```lean
+module
+
+public import Mathlib.Analysis.Normed.Group.Continuity
+public import Mathlib.Analysis.Normed.Group.Real
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
+
+open scoped BigOperators
+
+namespace QBDMathlib.Ch12
+
+structure WeightedGraph (V : Type*) where
+  adjacency : V → V → ℝ
+  symmetric : ∀ u v, adjacency u v = adjacency v u
+  nonneg : ∀ u v, 0 ≤ adjacency u v
+
+namespace WeightedGraph
+
+variable {V : Type*} [Fintype V] (G : WeightedGraph V)
+
+noncomputable def degree (u : V) : ℝ := ∑ v, G.adjacency u v
+noncomputable def totalDegree : ℝ := ∑ u, G.degree u
+
+noncomputable def transition [DecidableEq V] (u v : V) : ℝ :=
+  if G.degree u = 0 then if u = v then 1 else 0
+  else G.adjacency u v / G.degree u
+
+noncomputable def stationary (u : V) : ℝ := G.degree u / G.totalDegree
+
+noncomputable def diffusionScale (d : ℕ) (ell : ℝ) : ℝ := 2 * (d + 2) / ell ^ 2
+
+noncomputable def weightedLaplacian [DecidableEq V] (d : ℕ) (ell : ℝ)
+    (f : V → ℝ) (u : V) : ℝ :=
+  diffusionScale d ell * (f u - ∑ v, G.transition u v * f v)
+
+noncomputable def weightedInner (f g : V → ℝ) : ℝ :=
+  ∑ u, G.stationary u * (f u * g u)
+
+noncomputable def dirichletForm [DecidableEq V] (d : ℕ) (ell : ℝ) (f g : V → ℝ) : ℝ :=
+  G.weightedInner f (G.weightedLaplacian d ell g)
+
+end WeightedGraph
+
+end QBDMathlib.Ch12
+```
+
+#### `QBDMathlib.Ch12.L12_2_3_DirectionalMeasures` (`code/lean-mathlib/QBDMathlib/Ch12/L12_2_3_DirectionalMeasures.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch12.Defs
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+
+@[expose] public section
+
+open MeasureTheory
+
+namespace QBDMathlib.Ch12
+
+/-- Weighted samples with a positive total mass. -/
+structure EdgeWeights (E : Type*) [Fintype E] where
+  weight : E → ℝ
+  nonneg : ∀ e, 0 ≤ weight e
+  total_pos : 0 < ∑ e, weight e
+
+namespace EdgeWeights
+
+variable {E : Type*} [Fintype E] (W : EdgeWeights E)
+
+noncomputable def prob (e : E) : ℝ := W.weight e / ∑ e, W.weight e
+
+theorem prob_nonneg (e : E) : 0 ≤ W.prob e := div_nonneg (W.nonneg e) W.total_pos.le
+
+theorem sum_prob : ∑ e, W.prob e = 1 := by
+  unfold prob
+  rw [← Finset.sum_div, div_self W.total_pos.ne']
+
+end EdgeWeights
+
+noncomputable def secondMoment {E : Type*} [Fintype E] {d : ℕ}
+    (W : EdgeWeights E) (n : E → Fin d → ℝ) (i j : Fin d) : ℝ :=
+  ∑ e, W.prob e * (n e i * n e j)
+
+def reflect {d : ℕ} (i : Fin d) (n : Fin d → ℝ) : Fin d → ℝ :=
+  fun j => if j = i then -n j else n j
+
+theorem isotropic_second_moment {d : ℕ} (σ : Measure (Fin d → ℝ))
+    [IsProbabilityMeasure σ]
+    (hsphere : ∀ᵐ n ∂σ, ∑ i, n i ^ 2 = 1)
+    (hrefl : ∀ i : Fin d, MeasurePreserving (reflect i) σ σ)
+    (hperm : ∀ p : Equiv.Perm (Fin d),
+      MeasurePreserving (fun (n : Fin d → ℝ) j => n (p j)) σ σ)
+    (i j : Fin d) :
+    ∫ n, n i * n j ∂σ = if i = j then (d : ℝ)⁻¹ else 0 := by
+  classical
+  have hint (i j : Fin d) : Integrable (fun n : Fin d → ℝ => n i * n j) σ := by
+    apply Integrable.of_bound
+      ((continuous_apply i).mul (continuous_apply j)).aestronglyMeasurable 1
+    filter_upwards [hsphere] with n hn
+    have hc (k : Fin d) : |n k| ≤ 1 := by
+      apply (sq_le_sq₀ (abs_nonneg _) zero_le_one).mp
+      have hk : n k ^ 2 ≤ ∑ l, n l ^ 2 :=
+        Finset.single_le_sum (fun l _ => sq_nonneg (n l)) (Finset.mem_univ k)
+      rw [hn] at hk
+      simpa using hk
+    rw [Real.norm_eq_abs, abs_mul]
+    calc
+      _ ≤ |n i| * 1 := mul_le_mul_of_nonneg_left (hc j) (abs_nonneg _)
+      _ ≤ _ := by simpa using hc i
+  by_cases hij : i = j
+  · subst j
+    rw [ite_eq_left rfl]
+    have hdiag (j : Fin d) : (∫ n, n j * n j ∂σ) = ∫ n, n i * n i ∂σ := by
+      let p := hperm (Equiv.swap i j)
+      have hh := (integral_map p.measurable.aemeasurable
+        ((p.map_eq.symm ▸ hint i i).aestronglyMeasurable)).symm
+      rw [p.map_eq] at hh
+      simpa [Equiv.swap_apply_left] using hh
+    have hsum : (∑ j : Fin d, ∫ n, n j * n j ∂σ) = 1 := by
+      rw [← integral_finsetSum _ (fun j _ => hint j j)]
+      rw [integral_congr_ae (g := fun _ => (1 : ℝ))
+        (hsphere.mono fun n hn => by simpa only [pow_two] using hn)]
+      simp
+    simp only [hdiag, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hsum
+    have hd : (d : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt (Nat.zero_lt_of_lt i.isLt))
+    rw [← one_div]
+    exact (eq_div_iff hd).2 (by rw [mul_comm]; exact hsum)
+  · rw [ite_eq_right hij]
+    let p := hrefl i
+    have h := (integral_map p.measurable.aemeasurable
+      ((p.map_eq.symm ▸ hint i j).aestronglyMeasurable)).symm
+    rw [p.map_eq] at h
+    simp only [reflect, ite_true, ite_eq_right (Ne.symm hij), neg_mul,
+      integral_neg] at h
+    linarith
+
+end QBDMathlib.Ch12
+```
+
+#### `QBDMathlib.Ch12.L12_2_4_RiemannSumApproximation` (`code/lean-mathlib/QBDMathlib/Ch12/L12_2_4_RiemannSumApproximation.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch12.L12_2_3_DirectionalMeasures
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Data.Finset.Lattice.Fold
+
+@[expose] public section
+
+open Filter
+open scoped Topology
+
+namespace QBDMathlib.Ch12
+
+variable {E : Type*} [Fintype E] {d : ℕ}
+
+noncomputable def tensorAverage (W : EdgeWeights E) (n : E → Fin d → ℝ)
+    (S : E → ℝ) : Matrix (Fin d) (Fin d) ℝ :=
+  fun i j => ∑ e, W.prob e * S e * (n e i * n e j)
+
+theorem tensorAverage_symm (W : EdgeWeights E) (n : E → Fin d → ℝ)
+    (S : E → ℝ) (i j : Fin d) :
+    tensorAverage W n S i j = tensorAverage W n S j i := by
+  simp only [tensorAverage, mul_comm (n _ i) (n _ j)]
+
+theorem tensorAverage_linear (W : EdgeWeights E) (n : E → Fin d → ℝ)
+    (S T : E → ℝ) (a b : ℝ) (i j : Fin d) :
+    tensorAverage W n (fun e => a * S e + b * T e) i j =
+      a * tensorAverage W n S i j + b * tensorAverage W n T i j := by
+  simp only [tensorAverage, Finset.mul_sum, ← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun _ _ => by ring
+
+noncomputable def isotropicMoment {d : ℕ} (i j : Fin d) : ℝ :=
+  if i = j then (d : ℝ)⁻¹ else 0
+
+theorem tensorAverage_error (W : EdgeWeights E) (n : E → Fin d → ℝ)
+    (S : E → ℝ) (s δ : ℝ) (i j : Fin d)
+    (hn : ∀ e k, |n e k| ≤ 1) (hS : ∀ e, |S e - s| ≤ δ) :
+    |tensorAverage W n S i j - s * isotropicMoment i j| ≤
+      δ + |s| * |secondMoment W n i j - isotropicMoment i j| := by
+  have hsplit :
+      tensorAverage W n S i j - s * isotropicMoment i j =
+        (∑ e, W.prob e * (S e - s) * (n e i * n e j)) +
+          s * (secondMoment W n i j - isotropicMoment i j) := by
+    simp only [tensorAverage, secondMoment, mul_sub, sub_mul, Finset.sum_sub_distrib,
+      Finset.mul_sum]
+    rw [show (∑ e, W.prob e * s * (n e i * n e j)) =
+      ∑ e, s * (W.prob e * (n e i * n e j)) from Finset.sum_congr rfl fun _ _ => by ring]
+    ring
+  rw [hsplit]
+  refine (abs_add_le _ _).trans (add_le_add ?_ (by rw [abs_mul]))
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+  calc
+    _ ≤ ∑ e, W.prob e * δ := by
+      apply Finset.sum_le_sum
+      intro e _
+      rw [abs_mul, abs_mul, abs_mul, abs_of_nonneg (W.prob_nonneg e)]
+      exact (mul_le_of_le_one_right (mul_nonneg (W.prob_nonneg e) (abs_nonneg _))
+        ((mul_le_mul_of_nonneg_left (hn e j) (abs_nonneg (n e i))).trans
+          (by simpa using hn e i))).trans
+          (mul_le_mul_of_nonneg_left (hS e) (W.prob_nonneg e))
+    _ = δ := by rw [← Finset.sum_mul, W.sum_prob, one_mul]
+
+
+theorem tensorAverage_sup_error [Nonempty E] (W : EdgeWeights E) (n : E → Fin d → ℝ)
+    (S : E → ℝ) (s : ℝ) (i j : Fin d) (hunit : ∀ e, ∑ k, n e k ^ 2 = 1) :
+    |tensorAverage W n S i j - s * isotropicMoment i j| ≤
+      (Finset.univ.sup' Finset.univ_nonempty fun e => |S e - s|) +
+        |s| * |secondMoment W n i j - isotropicMoment i j| := by
+  apply tensorAverage_error
+  · intro e k
+    apply (sq_le_sq₀ (abs_nonneg _) zero_le_one).mp
+    have hk : n e k ^ 2 ≤ ∑ j, n e j ^ 2 :=
+      Finset.single_le_sum (fun j _ => sq_nonneg (n e j)) (Finset.mem_univ k)
+    rw [hunit] at hk
+    simpa using hk
+  · intro e
+    exact Finset.le_sup' (fun e => |S e - s|) (Finset.mem_univ e)
+
+theorem tensorAverage_tendsto {s : ℝ} {i j : Fin d}
+    (W : ℕ → EdgeWeights E) (n : ℕ → E → Fin d → ℝ)
+    (S : ℕ → E → ℝ) (δ : ℕ → ℝ)
+    (hn : ∀ t e k, |n t e k| ≤ 1) (hS : ∀ t e, |S t e - s| ≤ δ t)
+    (hδ : Tendsto δ atTop (𝓝 0))
+    (hM : Tendsto (fun t => secondMoment (W t) (n t) i j) atTop
+      (𝓝 (isotropicMoment i j))) :
+    Tendsto (fun t => tensorAverage (W t) (n t) (S t) i j) atTop
+      (𝓝 (s * isotropicMoment i j)) := by
+  have hz : Tendsto (fun t => tensorAverage (W t) (n t) (S t) i j - s * isotropicMoment i j)
+      atTop (𝓝 0) := by
+    refine squeeze_zero_norm'
+      (f := fun t => tensorAverage (W t) (n t) (S t) i j - s * isotropicMoment i j)
+      (a := fun t => δ t + |s| * |secondMoment (W t) (n t) i j - isotropicMoment i j|)
+      (Eventually.of_forall fun t => ?_) ?_
+    · simpa only [Real.norm_eq_abs] using
+        tensorAverage_error (W t) (n t) (S t) s (δ t) i j (hn t) (hS t)
+    · have hm : Tendsto (fun t => secondMoment (W t) (n t) i j - isotropicMoment i j)
+          atTop (𝓝 0) := by
+        simpa using hM.sub_const (isotropicMoment i j)
+      simpa using hδ.add (hm.abs.const_mul |s|)
+  simpa using hz.add_const (s * isotropicMoment i j)
+
+end QBDMathlib.Ch12
+```
+
+#### `QBDMathlib.Ch12.L12_2_5_EFEConvergence` (`code/lean-mathlib/QBDMathlib/Ch12/L12_2_5_EFEConvergence.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch12.L12_2_4_RiemannSumApproximation
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+
+@[expose] public section
+
+open Filter MeasureTheory
+open scoped Topology
+
+namespace QBDMathlib.Ch12
+
+theorem tensorAverage_field_equation {E : Type*} [Fintype E] {d : ℕ}
+    (W : EdgeWeights E) (n : E → Fin d → ℝ) (G T : E → ℝ) (κ : ℝ)
+    (h : ∀ e, G e = κ * T e) :
+    tensorAverage W n G = κ • tensorAverage W n T := by
+  ext i j
+  simp only [tensorAverage, h, Matrix.smul_apply, smul_eq_mul, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun _ _ => by ring
+
+/-- Test with the continuous discrepancy itself on the compact comparison space. -/
+theorem pointwise_field_equation_of_weak_limits {X : Type*}
+    [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X]
+    (ν : Measure X) [IsFiniteMeasure ν] [ν.IsOpenPosMeasure]
+    (νt : ℕ → Measure X) (G T : X → ℝ) (Gt Tt : ℕ → X → ℝ) (κ : ℝ)
+    (hG : Continuous G) (hT : Continuous T)
+    (hfinite : ∀ t x, Gt t x = κ * Tt t x)
+    (hweakG : ∀ φ : X → ℝ, Continuous φ →
+      Tendsto (fun t => ∫ x, φ x * Gt t x ∂νt t) atTop (𝓝 (∫ x, φ x * G x ∂ν)))
+    (hweakT : ∀ φ : X → ℝ, Continuous φ →
+      Tendsto (fun t => ∫ x, φ x * Tt t x ∂νt t) atTop (𝓝 (∫ x, φ x * T x ∂ν))) :
+    ∀ x, G x = κ * T x := by
+  let D : X → ℝ := fun x => G x - κ * T x
+  have hD : Continuous D := hG.sub (continuous_const.mul hT)
+  have hi {f : X → ℝ} (hf : Continuous f) : Integrable f ν := by
+    simpa using hf.continuousOn.integrableOn_compact' (μ := ν) isCompact_univ MeasurableSet.univ
+  have heq : (∫ x, D x * G x ∂ν) = κ * ∫ x, D x * T x ∂ν := by
+    apply tendsto_nhds_unique (hweakG D hD)
+    convert (hweakT D hD).const_mul κ using 1
+    funext t
+    rw [← integral_const_mul]
+    refine integral_congr_ae (Eventually.of_forall fun x => ?_)
+    change D x * Gt t x = κ * (D x * Tt t x)
+    rw [hfinite]
+    ring
+  have hsq : (∫ x, D x ^ 2 ∂ν) = 0 := by
+    have hp : (fun x => D x ^ 2) = fun x => D x * G x - κ * (D x * T x) := by
+      funext x
+      unfold D
+      ring
+    have hDG : Integrable (fun x => D x * G x) ν := hi (hD.mul hG)
+    have hDT : Integrable (fun x => D x * T x) ν := hi (hD.mul hT)
+    rw [hp, integral_sub hDG (hDT.const_mul κ), integral_const_mul, heq, sub_self]
+  intro x
+  by_contra hx
+  have hne : D x ≠ 0 := sub_ne_zero.mpr hx
+  have hs : IsOpen (Function.support fun x => D x ^ 2) :=
+    isOpen_ne_fun (hD.pow 2) continuous_const
+  have hp : 0 < ν (Function.support fun x => D x ^ 2) :=
+    hs.measure_pos ν ⟨x, pow_ne_zero 2 hne⟩
+  have := (integral_pos_iff_support_of_nonneg (fun x => sq_nonneg (D x))
+    (hi (hD.pow 2))).mpr hp
+  linarith
+
+end QBDMathlib.Ch12
+```
+
+#### `QBDMathlib.Ch12.T12_2_2_TensorialContinuumLimit` (`code/lean-mathlib/QBDMathlib/Ch12/T12_2_2_TensorialContinuumLimit.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Ch12.L12_2_5_EFEConvergence
+
+@[expose] public section
+
+open MeasureTheory Filter
+open scoped Topology
+
+namespace QBDMathlib.Ch12
+
+/-- Weak limits of the same normalized local averaging map satisfy the microscopic coupling. -/
+theorem tensorial_continuum_limit {X : Type*}
+    [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X]
+    (ν : Measure X) [IsFiniteMeasure ν] [ν.IsOpenPosMeasure] (νt : ℕ → Measure X)
+    {E : ℕ → Type*} [∀ t, Fintype (E t)] {d : ℕ}
+    (W : ∀ t, X → EdgeWeights (E t)) (n : ∀ t, X → E t → Fin d → ℝ)
+    (Gt Tt : ∀ t, X → E t → ℝ) (G T : X → Matrix (Fin d) (Fin d) ℝ) (κ : ℝ)
+    (hfinite : ∀ t x e, Gt t x e = κ * Tt t x e)
+    (hG : ∀ i j, Continuous (fun x => G x i j)) (hT : ∀ i j, Continuous (fun x => T x i j))
+    (hweakG : ∀ i j (φ : X → ℝ), Continuous φ →
+      Tendsto (fun t => ∫ x, φ x * tensorAverage (W t x) (n t x) (Gt t x) i j ∂νt t)
+        atTop (𝓝 (∫ x, φ x * G x i j ∂ν)))
+    (hweakT : ∀ i j (φ : X → ℝ), Continuous φ →
+      Tendsto (fun t => ∫ x, φ x * tensorAverage (W t x) (n t x) (Tt t x) i j ∂νt t)
+        atTop (𝓝 (∫ x, φ x * T x i j ∂ν))) :
+    ∀ x, G x = κ • T x := by
+  intro x
+  ext i j
+  apply pointwise_field_equation_of_weak_limits ν νt (fun x => G x i j)
+    (fun x => T x i j) (fun t x => tensorAverage (W t x) (n t x) (Gt t x) i j)
+    (fun t x => tensorAverage (W t x) (n t x) (Tt t x) i j) κ (hG i j) (hT i j)
+    ?_ (hweakG i j) (hweakT i j) x
+  intro t y
+  rw [tensorAverage_field_equation (W t y) (n t y) (Gt t y) (Tt t y) κ (hfinite t y)]
+  rfl
+
+end QBDMathlib.Ch12
+```
+
+{/* LEAN-LIBRARY-DEPENDENCIES:END */}

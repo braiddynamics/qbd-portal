@@ -3158,7 +3158,7 @@ More generally, for a code with projector $P$, the criterion in **Minimum Weight
 
 **II. Explicit Distance-Three Benchmark**
 
-For a separate seven-edge CSS fixture based on the seven-qubit code <Cite id="A.172" label="(Steane, 1996)" />, choose $H_X=H_Z=M$ with columns $\boldsymbol e_1,\boldsymbol e_2,\boldsymbol e_1+\boldsymbol e_2,\boldsymbol e_3,\boldsymbol e_1+\boldsymbol e_3,\boldsymbol e_2+\boldsymbol e_3,\boldsymbol e_1+\boldsymbol e_2+\boldsymbol e_3$. Thus
+For a separate seven-edge CSS fixture based on the seven-qubit code <Cite id="A.173" label="(Steane, 1996)" />, choose $H_X=H_Z=M$ with columns $\boldsymbol e_1,\boldsymbol e_2,\boldsymbol e_1+\boldsymbol e_2,\boldsymbol e_3,\boldsymbol e_1+\boldsymbol e_3,\boldsymbol e_2+\boldsymbol e_3,\boldsymbol e_1+\boldsymbol e_2+\boldsymbol e_3$. Thus
 
 $$
 M=\begin{pmatrix}
@@ -8306,7 +8306,19 @@ Section 10.9.4.3 formalizes the properties of the QBD type-theoretic regarding v
 
 ---
 
-### 10.9.5.1 Calculation: Shor's Algorithm {#10.9.5.1}
+### 10.9.5 Corollary: Shor's Algorithm Realization {#10.9.5}
+
+:::info[**Polynomial-Depth Factoring via Universal Topological Rewrite Sequences**]
+:::
+
+By **Group Closure** <Ref id="10.9.1" label="§10.9.1" />, the elementary topological rewrite set $\{\mathcal{R}_H, \mathcal{R}_{CZ}, \mathcal{R}_T\}$ acting on fault-tolerant braid registers compiles Shor's integer-factoring circuit for any $m$-bit composite integer $N$ to target accuracy $\epsilon > 0$ in polynomial depth. Every stage of the algorithm (uniform superposition via parallel $\mathcal{R}_H$, reversible modular exponentiation, Quantum Fourier Transform controlled phases $C\text{-}R_k$, and color-charge $Z_L$ readout) reduces strictly to $\mathcal{O}(m^3 \log^c(m^3/\epsilon))$ ($c < 4$) local, distance-$3$ protected graph rewrites (**Solovay-Kitaev Density** <Ref id="10.9.3" label="§10.9.3" />).
+
+**In Plain English:**  
+Section 10.9.5 formalizes the properties of the QBD corollary regarding shor's algorithm realization.
+
+---
+
+### 10.9.5.2 Calculation: Shor's Algorithm {#10.9.5.2}
 
 :::note[**Realization of Factoring via Topological Rewrite Sequences**]
 :::
@@ -8318,7 +8330,7 @@ Demonstration of the computational power and fault tolerance established in the 
 3.  **Gate-Noise Sweep:** Inject stochastic Pauli depolarizing faults after every one- and two-qubit gate on the $13$-qubit $N = 21$ circuit across $p_{\mathrm{gate}} \in \{0, 3 \times 10^{-5}, 10^{-4}, 3 \times 10^{-4}, 10^{-3}\}$ to measure harmonic peak lock, single-shot recovery, and two-shot LCM recovery.
 
 ```python
-# §10.9.5.1 — Gate-compiled Beauregard Shor factoring across N=15, 21, 35
+# §10.9.5.2 — Gate-compiled Beauregard Shor factoring across N=15, 21, 35
 
 import math
 from fractions import Fraction
@@ -8671,6 +8683,6 @@ p_gate   | shots | peak_lock | single_P | lcm2_P
 Executing the gate-compiled Beauregard architecture strictly with one- and two-qubit operations recovers the true periods and factors across all three benchmarks ($15 = 3 \times 5$ with $r = 4$ over $10{,}321$ gates; $21 = 3 \times 7$ with non-dyadic $r = 6$ over $18{,}287$ gates; and $35 = 5 \times 7$ with $r = 12$ over $32{,}881$ gates), with two-shot LCM pairing lifting noiseless recovery on $N = 21$ from $0.57$ to $0.85$ and reaching $1.00$ on the $N = 35$ pairs. Under per-gate depolarizing trajectories on $N = 21$, harmonic peak lock drops from $0.90$ at $p = 0$ to $0.67$ at $p = 3 \times 10^{-5}$, $0.39$ at $p = 10^{-4}$, and $0.06$ at $p = 10^{-3}$, demonstrating quantitatively why unencoded gate sequences of depth $\sim 1.8 \times 10^4$ require sub-$10^{-4}$ logical error rates supplied by fault-tolerant encoding.
 
 **In Plain English:**  
-Section 10.9.5.1 formalizes the properties of the QBD calculation regarding shor's algorithm.
+Section 10.9.5.2 formalizes the properties of the QBD calculation regarding shor's algorithm.
 
 ---

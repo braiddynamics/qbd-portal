@@ -55,15 +55,17 @@ const part3Chapters: ChapterInfo[] = [
 const part4Chapters: ChapterInfo[] = [
     { num: 19, shortName: "Inflation", title: "Chapter 19: Big Kindling (Inflation)", description: "Establishes exponential spatial expansion and scale-invariant fluctuations from autocatalytic ribbon network branching.", linkUrl: "/monograph/output/inflation/19.1" },
     { num: 20, shortName: "Nucleosynthesis", title: "Chapter 20: Hot Universe (Nucleosynthesis)", description: "Models primordial nuclear freeze-out and cosmological light element abundances from discrete trivalent fusion kinetics.", linkUrl: "/monograph/output/nucleosynthesis/20.1" },
-    { num: 21, shortName: "Web", title: "Chapter 21: Structured Universe (Cosmic Web)", description: "Derives cosmic filamentation, void formation, and baryonic acoustic oscillation harmonics on expanding graph topologies.", linkUrl: "/monograph/output/web/21.1" },
-    { num: 22, shortName: "Relics", title: "Chapter 22: Dark Sector (Relics)", description: "Identifies cold dark matter candidates and cosmic coincidences as uncharged topological ribbon knot invariants.", linkUrl: "/monograph/output/relics/22.1" },
-    { num: 23, shortName: "Extremes", title: "Chapter 23: Singularities & Condensates (Extremes)", description: "Resolves black hole singularities into saturated graph condensates with unitary horizon evaporation and topological superconductivity.", linkUrl: "/monograph/output/extremes/23.1" }
+    { num: 21, shortName: "Relics", title: "Chapter 21: Dark Sector (Relics)", description: "Identifies cold dark matter candidates and cosmic coincidences as uncharged topological ribbon knot invariants.", linkUrl: "/monograph/output/relics/21.1" },
+    { num: 22, shortName: "Cosmology", title: "Chapter 22: Linear Cosmology and the Matter Spectrum", description: "Tracks photon decoupling, acoustic oscillations and linear density growth through to the smoothed matter spectrum.", linkUrl: "/monograph/output/web/22.1" },
+    { num: 23, shortName: "Structure", title: "Chapter 23: Nonlinear Structure and the Cosmic Web", description: "Examines anisotropic collapse, transport after shell crossing, void evolution and possible sources of high-energy relics.", linkUrl: "/monograph/output/structure/23.1" },
+    { num: 24, shortName: "Extremes", title: "Chapter 24: Gravitational Extremes", description: "Studies radial stability, core density, horizons and radiation recovery.", linkUrl: "/monograph/output/extremes/24.1" },
+    { num: 25, shortName: "Condensates", title: "Chapter 25: Quantum Condensates", description: "Examines magnetic field penetration, fluxoid quantization and transport in charged condensates.", linkUrl: "/monograph/output/condensates/25.1" }
 ];
 
 const part5Chapters: ChapterInfo[] = [
-    { num: 24, shortName: "Universality", title: "Chapter 24: Operational Verification (Universality)", description: "Formulates laboratory test protocols across Rydberg simulators, quantum processor benchmarks, and optomechanical bounds.", linkUrl: "/monograph/conclusion/universality/24.1" },
-    { num: 25, shortName: "Derivations", title: "Chapter 25: Non-Perturbative Foundations & The Mass Gap (Derivations)", description: "Non-perturbative derivation of the Yang-Mills mass gap, dimensional transmutation, and tripartite color confinement.", linkUrl: "/monograph/conclusion/derivations/25.1" },
-    { num: 26, shortName: "Synthesis", title: "Chapter 26: Architectural Synthesis (Synthesis)", description: "Architectural synthesis of the cosmos as a closed, self-correcting causal network with comonadic measurement and conformal renewal.", linkUrl: "/monograph/conclusion/synthesis/26.1" }
+    { num: 26, shortName: "Universality", title: "Chapter 26: Operational Verification (Universality)", description: "Formulates laboratory test protocols across Rydberg simulators, quantum processor benchmarks, and optomechanical bounds.", linkUrl: "/monograph/conclusion/universality/26.1" },
+    { num: 27, shortName: "Derivations", title: "Chapter 27: Non-Perturbative Foundations & The Mass Gap (Derivations)", description: "Non-perturbative derivation of the Yang-Mills mass gap, dimensional transmutation, and tripartite color confinement.", linkUrl: "/monograph/conclusion/derivations/27.1" },
+    { num: 28, shortName: "Synthesis", title: "Chapter 28: Architectural Synthesis (Synthesis)", description: "Architectural synthesis of the cosmos as a closed, self-correcting causal network with comonadic measurement and conformal renewal.", linkUrl: "/monograph/conclusion/synthesis/28.1" }
 ];
 
 const part6Chapters: ChapterInfo[] = [

@@ -1,78 +1,68 @@
-# §20.1.3.2 — Topological Defect Nucleation Rate
-
+# §20.1.3.2 — Coupled Friedmann Reheating Integration
 import numpy as np
-import pandas as pd
-from scipy.integrate import solve_ivp, trapezoid
+from scipy.integrate import solve_ivp
+from scipy.optimize import brentq
 
-def run_defect_nucleation_simulation():
-    # Pre-geometric model parameters
-    rho_star = 0.037061    # Homeostatic density attractor fixed point
-    rho_0 = 0.150          # Post-inflationary initial edge density
-    mu = 1.20              # Steric friction coefficient
-    omega_0 = 1.0e16       # Comonad annotation map frequency (Hz)
+c_fric = 6.0 / np.sqrt(2.0 * np.pi)
+lam = np.e - 1.0
+g_star = 106.75
+M_P = 2.435e18  # Reduced Planck mass [GeV]
 
-    # Master equation rate constants
-    rate_coeff = 9.0 * mu * np.exp(-6.0 * mu * rho_star)
-    gamma_rh = 9.0 * mu * omega_0 * np.exp(-6.0 * mu * rho_star)
+def F_master(rho):
+    return (1.0 / 64.0 + 9.0 * rho**2) * np.exp(-c_fric * rho) - 0.5 * rho - 3.0 * lam * rho**2
 
-    def drho_dt(t, y):
-        rho = y[0]
-        return -rate_coeff * ((rho - rho_star) ** 2)
+rho_star = brentq(F_master, 0.01, 0.1, xtol=1e-15)
+r2_min = 5.09972647565036
+eta0 = 1e-7
+gamma0 = r2_min * (1.0 - eta0)
 
-    def defect_nucleation_rate(rho):
-        return gamma_rh * ((rho - rho_star) ** 2)
+def G_quad(rho):
+    return gamma0 * np.maximum(0.0, rho - rho_star)**2 * np.exp(-c_fric * rho)
 
-    # Time integration across relaxation window
-    t_span = (0.0, 1.0e-15)
-    t_eval = np.linspace(0.0, 1.0e-15, 100)
+def H_tri_s(rho):
+    return (F_master(rho) + G_quad(rho)) / (3.0 * rho)
 
-    sol = solve_ivp(drho_dt, t_span, [rho_0], t_eval=t_eval, method='RK45', rtol=1e-8, atol=1e-10)
+# Locked Ch. 19 triangle-volume exit inputs at N = 55 pivot
+N_L = 6844.85935168729
+omega0 = M_P / N_L
+rho_exit = 0.14071695937745
+rho_m = 0.137404208590165
+h_exit = H_tri_s(rho_exit)
+h_m = H_tri_s(rho_m)
+H_exit = h_exit * omega0
+H_m = h_m * omega0
+rho_end = 3.0 * M_P**2 * H_exit**2
 
-    # Instantaneous defect creation rate history R_N(t)
-    r_n = defect_nucleation_rate(sol.y[0])
+def rhs(s, y):
+    rho, u_rad, ne = y
+    dr = F_master(rho)
+    u_ex = max(0.0, (rho - rho_star) / (rho_exit - rho_star))
+    du_ex = dr / (rho_exit - rho_star)
+    hs = h_exit * np.sqrt(max(0.0, u_ex + u_rad))
+    du_rad = -4.0 * hs * u_rad - du_ex
+    return [dr, du_rad, hs]
 
-    # Numerical integration for net defect density n_N = int R_N(t) dt
-    n_N_numerical = trapezoid(r_n, sol.t)
+sol9 = solve_ivp(rhs, (0.0, 40.0), [rho_exit, 0.0, 0.0], method="Radau", rtol=1e-9, atol=1e-12, dense_output=True)
+sol11 = solve_ivp(rhs, (0.0, 40.0), [rho_exit, 0.0, 0.0], method="Radau", rtol=1e-11, atol=1e-14, dense_output=True)
+assert sol9.success and sol11.success
 
-    # Analytical closed-form integral check
-    delta_rho_0 = rho_0 - rho_star
-    t_end = sol.t[-1]
-    n_N_analytical = (gamma_rh / rate_coeff) * (delta_rho_0 - (sol.y[0][-1] - rho_star))
+s_grid = np.linspace(0.0, 40.0, 4001)
+y11 = sol11.sol(s_grid)
+assert float(np.max(np.abs(sol9.sol(s_grid)[1] - y11[1]))) < 1e-8
 
-    summary = []
-    t_indices = [0, 20, 40, 60, 80, 99]
-    for idx in t_indices:
-        t_val = sol.t[idx]
-        rho_val = sol.y[0][idx]
-        rate_val = r_n[idx]
-        summary.append({
-            "Time t (s)": f"{t_val:.3e}",
-            "Edge Density rho": f"{rho_val:.6f}",
-            "Deviation (rho - rho*)": f"{(rho_val - rho_star):.6f}",
-            "Nucleation Rate R_N (s^-1)": f"{rate_val:.4e}"
-        })
+i_pk = int(np.argmax(y11[1]))
+u_pk = float(y11[1, i_pk])
+s_pk = float(s_grid[i_pk])
+dN_pk = float(y11[2, i_pk])
+T_rh_ode = (30.0 * (u_pk * rho_end) / (np.pi**2 * g_star))**0.25
+T_rh_join = (90.0 / (np.pi**2 * g_star))**0.25 * np.sqrt(M_P * H_m)
+rel_diff = abs(T_rh_ode - T_rh_join) / T_rh_join
+assert rel_diff < 0.035
 
-    df_summary = pd.DataFrame(summary)
-
-    output_lines = [
-        "-" * 72,
-        "§20.1.3.2 Topological Defect Nucleation Rate",
-        "-" * 72,
-        f"Comonad Frequency Scale omega_0: {omega_0:.4e} Hz",
-        f"Reheating Transition Constant Gamma_RH: {gamma_rh:.4e} s^-1",
-        f"Integrated Defect Density n_N (Numerical): {n_N_numerical:.6e}",
-        f"Integrated Defect Density n_N (Analytical): {n_N_analytical:.6e}",
-        f"Relative Integration Match Error: {abs(n_N_numerical - n_N_analytical) / n_N_analytical * 100.0:.4e}%",
-        "-" * 72,
-        df_summary.to_markdown(index=False, tablefmt="github"),
-        "-" * 72,
-        "status: pass",
-        "-" * 72
-    ]
-    output_str = "\n".join(output_lines)
-    print(output_str)
-    with open("code/repo/python/outputs/19.1.3.2.txt", "w", encoding="utf-8") as f:
-        f.write(output_str + "\n")
-
-if __name__ == "__main__":
-    run_defect_nucleation_simulation()
+print(f"omega0 = {omega0:.6e} GeV   H_exit = {H_exit:.6e} GeV   H_m = {H_m:.6e} GeV")
+print(f"peak: s = {s_pk:.2f}   dN = {dN_pk:.5f}   u_rad = {u_pk:.5f}   rho = {y11[0, i_pk]:.6f}")
+print(f"T_RH (coupled ODE) = {T_rh_ode:.6e} GeV")
+print(f"T_RH (eps1=2 join) = {T_rh_join:.6e} GeV   rel_diff = {100.0 * rel_diff:.2f}%")
+for s_val in (0.0, 2.0, 5.0, 7.68, 15.0, 30.0):
+    rv, uv, nv = sol11.sol(s_val)
+    print(f"s={s_val:5.2f}  rho={rv:.6f}  u_ex={(rv-rho_star)/(rho_exit-rho_star):.5f}  u_rad={uv:.5f}  dN={nv:.5f}")

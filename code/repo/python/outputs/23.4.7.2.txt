@@ -1,0 +1,9 @@
+§23.4.7.2 Periodic Cancellation and Relativistic LTB Backreaction
+inner radius | mean theta | variance term | shear term | Q
+0 | 0 | 8/7 | 8/7 | 0
+1/2 | -9/28 | 73/98 | 127/98 | -27/49
+T3_3D: 2/3Var=4.0133333333 2<sigma^2>=4.0133333333 Q_T3=-8.882e-16 s=1.000000000000000
+LTB n= 401: min_k=-3.0913e-05 max|W-1|=1.5456e-05 H_D/H0=1.02204176 Q_LTB/H0^2=+9.015483e-08 Omega_Q=+1.438469e-08 lead=+1.438465e-08
+LTB n=1265: min_k=-3.0913e-05 max|W-1|=1.5456e-05 H_D/H0=1.02204176 Q_LTB/H0^2=+9.015483e-08 Omega_Q=+1.438469e-08 lead=+1.438465e-08
+two_region_algebra: H/H0=1 bare/H0^2=24/25 df/dt/H0=12/25 (s=1 => Omega_Q=0)
+status: pass

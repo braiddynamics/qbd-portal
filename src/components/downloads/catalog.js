@@ -160,7 +160,7 @@ lake --offline build</code></pre></section>`;
     const lookup=`<div class="lookup"><h2>Parts & chapters</h2><div class="searchline">${input('needle','Search chapters or parts')}</div></div>
       <div id="hits" role="status"></div><div id="archive"></div>
       <div class="tokenNote">*Token size is approximate based on the markdown version</div>`;
-    const ends=[0,5,10,18,23,26,26];
+    const ends=[0,5,10,18,25,28,28];
     function parts(q){
       const match=s=>s.toLowerCase().includes(q);
       const results=db.chapters.filter(m=>match(m.name)||q===pad(m.chapter_number));

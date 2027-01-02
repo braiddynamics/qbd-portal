@@ -295,16 +295,6 @@
     },
     {
       "folder": "repo/python",
-      "name": "10.9.5.1.py",
-      "url": "/downloads/code/repo/python/10.9.5.1.py",
-      "size": 12131,
-      "estimated_tokens": 4487,
-      "title": "Shor's Algorithm",
-      "output": "/downloads/code/repo/python/outputs/10.9.5.1.txt",
-      "description": "Shor's Algorithm"
-    },
-    {
-      "folder": "repo/python",
       "name": "12.1.3.2.py",
       "url": "/downloads/code/repo/python/12.1.3.2.py",
       "size": 2398,
@@ -525,116 +515,6 @@
     },
     {
       "folder": "repo/python",
-      "name": "19.1.7.py",
-      "url": "/downloads/code/repo/python/19.1.7.py",
-      "size": 6258,
-      "estimated_tokens": 2248,
-      "title": "Loop Nucleation Current",
-      "output": "/downloads/code/repo/python/outputs/19.1.7.txt",
-      "description": "Loop Nucleation Current"
-    },
-    {
-      "folder": "repo/python",
-      "name": "19.1.9.py",
-      "url": "/downloads/code/repo/python/19.1.9.py",
-      "size": 5557,
-      "estimated_tokens": 1999,
-      "title": "Bipartite Parity Phase Transition",
-      "output": "/downloads/code/repo/python/outputs/19.1.9.txt",
-      "description": "Bipartite Parity Phase Transition"
-    },
-    {
-      "folder": "repo/python",
-      "name": "19.2.6.py",
-      "url": "/downloads/code/repo/python/19.2.6.py",
-      "size": 4144,
-      "estimated_tokens": 1490,
-      "title": "Scale Factor Expansion",
-      "output": "/downloads/code/repo/python/outputs/19.2.6.txt",
-      "description": "Scale Factor Expansion"
-    },
-    {
-      "folder": "repo/python",
-      "name": "19.3.10.py",
-      "url": "/downloads/code/repo/python/19.3.10.py",
-      "size": 2603,
-      "estimated_tokens": 934,
-      "title": "de Sitter Scale Factor Growth",
-      "output": "/downloads/code/repo/python/outputs/19.3.10.txt",
-      "description": "de Sitter Scale Factor Growth"
-    },
-    {
-      "folder": "repo/python",
-      "name": "19.3.12.py",
-      "url": "/downloads/code/repo/python/19.3.12.py",
-      "size": 3042,
-      "estimated_tokens": 1093,
-      "title": "Hausdorff Dimension Flow",
-      "output": "/downloads/code/repo/python/outputs/19.3.12.txt",
-      "description": "Hausdorff Dimension Flow"
-    },
-    {
-      "folder": "repo/python",
-      "name": "19.3.14.py",
-      "url": "/downloads/code/repo/python/19.3.14.py",
-      "size": 3582,
-      "estimated_tokens": 1286,
-      "title": "Heat Kernel Spectral Walks",
-      "output": "/downloads/code/repo/python/outputs/19.3.14.txt",
-      "description": "Heat Kernel Spectral Walks"
-    },
-    {
-      "folder": "repo/python",
-      "name": "19.3.8.2.py",
-      "url": "/downloads/code/repo/python/19.3.8.2.py",
-      "size": 3174,
-      "estimated_tokens": 1144,
-      "title": "Relativistic Degrees of Freedom Counting",
-      "output": "/downloads/code/repo/python/outputs/19.3.8.2.txt",
-      "description": "Relativistic Degrees of Freedom Counting"
-    },
-    {
-      "folder": "repo/python",
-      "name": "19.4.6.py",
-      "url": "/downloads/code/repo/python/19.4.6.py",
-      "size": 3486,
-      "estimated_tokens": 1254,
-      "title": "Power Spectrum Numerical Integration",
-      "output": "/downloads/code/repo/python/outputs/19.4.6.txt",
-      "description": "Power Spectrum Numerical Integration"
-    },
-    {
-      "folder": "repo/python",
-      "name": "19.4.8.py",
-      "url": "/downloads/code/repo/python/19.4.8.py",
-      "size": 3509,
-      "estimated_tokens": 1258,
-      "title": "Langevin Slow-Roll Parameter Audit",
-      "output": "/downloads/code/repo/python/outputs/19.4.8.txt",
-      "description": "Langevin Slow-Roll Parameter Audit"
-    },
-    {
-      "folder": "repo/python",
-      "name": "19.5.10.py",
-      "url": "/downloads/code/repo/python/19.5.10.py",
-      "size": 4359,
-      "estimated_tokens": 1568,
-      "title": "Propagator Covariance Decay",
-      "output": "/downloads/code/repo/python/outputs/19.5.10.txt",
-      "description": "Propagator Covariance Decay"
-    },
-    {
-      "folder": "repo/python",
-      "name": "19.5.8.py",
-      "url": "/downloads/code/repo/python/19.5.8.py",
-      "size": 2426,
-      "estimated_tokens": 871,
-      "title": "Jacobian Eigenvalue Verification",
-      "output": "/downloads/code/repo/python/outputs/19.5.8.txt",
-      "description": "Jacobian Eigenvalue Verification"
-    },
-    {
-      "folder": "repo/python",
       "name": "2.3.4.4.py",
       "url": "/downloads/code/repo/python/2.3.4.4.py",
       "size": 693,
@@ -654,30 +534,20 @@
     },
     {
       "folder": "repo/python",
-      "name": "20.1.2.2.py",
-      "url": "/downloads/code/repo/python/20.1.2.2.py",
-      "size": 2742,
-      "estimated_tokens": 986,
-      "title": "Steric Density Relaxation Kinetics",
-      "output": "/downloads/code/repo/python/outputs/20.1.2.2.txt",
-      "description": "Steric Density Relaxation Kinetics"
-    },
-    {
-      "folder": "repo/python",
       "name": "20.1.3.2.py",
       "url": "/downloads/code/repo/python/20.1.3.2.py",
-      "size": 2909,
-      "estimated_tokens": 1046,
-      "title": "Topological Defect Nucleation Rate",
+      "size": 2544,
+      "estimated_tokens": 915,
+      "title": "Coupled Friedmann Reheating Integration",
       "output": "/downloads/code/repo/python/outputs/20.1.3.2.txt",
-      "description": "Topological Defect Nucleation Rate"
+      "description": "Coupled Friedmann Reheating Integration"
     },
     {
       "folder": "repo/python",
       "name": "20.2.2.2.py",
       "url": "/downloads/code/repo/python/20.2.2.2.py",
-      "size": 2617,
-      "estimated_tokens": 942,
+      "size": 797,
+      "estimated_tokens": 287,
       "title": "Topological CP Phase Integration",
       "output": "/downloads/code/repo/python/outputs/20.2.2.2.txt",
       "description": "Topological CP Phase Integration"
@@ -686,351 +556,21 @@
       "folder": "repo/python",
       "name": "20.2.4.2.py",
       "url": "/downloads/code/repo/python/20.2.4.2.py",
-      "size": 2727,
-      "estimated_tokens": 981,
+      "size": 1041,
+      "estimated_tokens": 373,
       "title": "Electroweak Sphaleron Chemical Equilibrium",
       "output": "/downloads/code/repo/python/outputs/20.2.4.2.txt",
       "description": "Electroweak Sphaleron Chemical Equilibrium"
     },
     {
       "folder": "repo/python",
-      "name": "20.3.5.1.py",
-      "url": "/downloads/code/repo/python/20.3.5.1.py",
-      "size": 3413,
-      "estimated_tokens": 1230,
-      "title": "Hadron Mass Splitting Kinetics",
-      "output": "/downloads/code/repo/python/outputs/20.3.5.1.txt",
-      "description": "Hadron Mass Splitting Kinetics"
-    },
-    {
-      "folder": "repo/python",
-      "name": "20.4.2.2.py",
-      "url": "/downloads/code/repo/python/20.4.2.2.py",
-      "size": 3012,
-      "estimated_tokens": 1084,
-      "title": "Weak Interaction Decoupling Scale",
-      "output": "/downloads/code/repo/python/outputs/20.4.2.2.txt",
-      "description": "Weak Interaction Decoupling Scale"
-    },
-    {
-      "folder": "repo/python",
-      "name": "20.4.3.2.py",
-      "url": "/downloads/code/repo/python/20.4.3.2.py",
-      "size": 2047,
-      "estimated_tokens": 737,
-      "title": "Freeze-Out Abundance Ratio",
-      "output": "/downloads/code/repo/python/outputs/20.4.3.2.txt",
-      "description": "Freeze-Out Abundance Ratio"
-    },
-    {
-      "folder": "repo/python",
-      "name": "20.4.4.2.py",
-      "url": "/downloads/code/repo/python/20.4.4.2.py",
-      "size": 2438,
-      "estimated_tokens": 877,
-      "title": "Deuterium Bottleneck Thermodynamics",
-      "output": "/downloads/code/repo/python/outputs/20.4.4.2.txt",
-      "description": "Deuterium Bottleneck Thermodynamics"
-    },
-    {
-      "folder": "repo/python",
-      "name": "20.4.5.2.py",
-      "url": "/downloads/code/repo/python/20.4.5.2.py",
-      "size": 2415,
-      "estimated_tokens": 870,
-      "title": "Free Neutron Survival Fraction",
-      "output": "/downloads/code/repo/python/outputs/20.4.5.2.txt",
-      "description": "Free Neutron Survival Fraction"
-    },
-    {
-      "folder": "repo/python",
-      "name": "20.4.6.2.py",
-      "url": "/downloads/code/repo/python/20.4.6.2.py",
-      "size": 2608,
-      "estimated_tokens": 939,
-      "title": "Weak Rate Normalization Operator",
-      "output": "/downloads/code/repo/python/outputs/20.4.6.2.txt",
-      "description": "Weak Rate Normalization Operator"
-    },
-    {
-      "folder": "repo/python",
-      "name": "20.4.7.1.py",
-      "url": "/downloads/code/repo/python/20.4.7.1.py",
-      "size": 3139,
-      "estimated_tokens": 1128,
-      "title": "Helium Abundance Prediction",
-      "output": "/downloads/code/repo/python/outputs/20.4.7.1.txt",
-      "description": "Helium Abundance Prediction"
-    },
-    {
-      "folder": "repo/python",
-      "name": "21.1.3.2.py",
-      "url": "/downloads/code/repo/python/21.1.3.2.py",
-      "size": 7225,
-      "estimated_tokens": 2605,
-      "title": "Ionization Fraction Evolution",
-      "output": "/downloads/code/repo/python/outputs/21.1.3.2.txt",
-      "description": "Ionization Fraction Evolution"
-    },
-    {
-      "folder": "repo/python",
-      "name": "21.1.5.2.py",
-      "url": "/downloads/code/repo/python/21.1.5.2.py",
-      "size": 6822,
-      "estimated_tokens": 2458,
-      "title": "Visibility Function Profile",
-      "output": "/downloads/code/repo/python/outputs/21.1.5.2.txt",
-      "description": "Visibility Function Profile"
-    },
-    {
-      "folder": "repo/python",
-      "name": "21.2.3.2.py",
-      "url": "/downloads/code/repo/python/21.2.3.2.py",
-      "size": 5725,
-      "estimated_tokens": 2065,
-      "title": "Sound Horizon Scale Integration",
-      "output": "/downloads/code/repo/python/outputs/21.2.3.2.txt",
-      "description": "Sound Horizon Scale Integration"
-    },
-    {
-      "folder": "repo/python",
-      "name": "21.2.6.2.py",
-      "url": "/downloads/code/repo/python/21.2.6.2.py",
-      "size": 4454,
-      "estimated_tokens": 1605,
-      "title": "Acoustic Peak Harmonic Extraction",
-      "output": "/downloads/code/repo/python/outputs/21.2.6.2.txt",
-      "description": "Acoustic Peak Harmonic Extraction"
-    },
-    {
-      "folder": "repo/python",
-      "name": "21.3.3.2.py",
-      "url": "/downloads/code/repo/python/21.3.3.2.py",
-      "size": 5211,
-      "estimated_tokens": 1880,
-      "title": "Mészáros Growth ODE Integration",
-      "output": "/downloads/code/repo/python/outputs/21.3.3.2.txt",
-      "description": "Mészáros Growth ODE Integration"
-    },
-    {
-      "folder": "repo/python",
-      "name": "21.3.5.2.py",
-      "url": "/downloads/code/repo/python/21.3.5.2.py",
-      "size": 4654,
-      "estimated_tokens": 1672,
-      "title": "Two-Fluid Baryon Infall ODE",
-      "output": "/downloads/code/repo/python/outputs/21.3.5.2.txt",
-      "description": "Two-Fluid Baryon Infall ODE"
-    },
-    {
-      "folder": "repo/python",
-      "name": "21.4.3.2.py",
-      "url": "/downloads/code/repo/python/21.4.3.2.py",
-      "size": 6350,
-      "estimated_tokens": 2301,
-      "title": "Doroshkevich Eigenvalue Monte Carlo",
-      "output": "/downloads/code/repo/python/outputs/21.4.3.2.txt",
-      "description": "Doroshkevich Eigenvalue Monte Carlo"
-    },
-    {
-      "folder": "repo/python",
-      "name": "21.5.3.2.py",
-      "url": "/downloads/code/repo/python/21.5.3.2.py",
-      "size": 4982,
-      "estimated_tokens": 1799,
-      "title": "Void Attractor Relaxation and Backreaction",
-      "output": "/downloads/code/repo/python/outputs/21.5.3.2.txt",
-      "description": "Void Attractor Relaxation and Backreaction"
-    },
-    {
-      "folder": "repo/python",
-      "name": "21.5.5.2.py",
-      "url": "/downloads/code/repo/python/21.5.5.2.py",
-      "size": 4825,
-      "estimated_tokens": 1740,
-      "title": "Spherical Cosmic Void Evacuation",
-      "output": "/downloads/code/repo/python/outputs/21.5.5.2.txt",
-      "description": "Spherical Cosmic Void Evacuation"
-    },
-    {
-      "folder": "repo/python",
-      "name": "21.6.3.2.py",
-      "url": "/downloads/code/repo/python/21.6.3.2.py",
-      "size": 7949,
-      "estimated_tokens": 2869,
-      "title": "Matter Power Spectrum and BAO",
-      "output": "/downloads/code/repo/python/outputs/21.6.3.2.txt",
-      "description": "Matter Power Spectrum and BAO"
-    },
-    {
-      "folder": "repo/python",
-      "name": "22.1.6.2.py",
-      "url": "/downloads/code/repo/python/22.1.6.2.py",
-      "size": 3858,
-      "estimated_tokens": 1385,
-      "title": "Relic Abundance Scaling",
-      "output": "/downloads/code/repo/python/outputs/22.1.6.2.txt",
-      "description": "Relic Abundance Scaling"
-    },
-    {
-      "folder": "repo/python",
-      "name": "22.2.5.2.py",
-      "url": "/downloads/code/repo/python/22.2.5.2.py",
-      "size": 3915,
-      "estimated_tokens": 1410,
-      "title": "Vacuum Creation Pressure",
-      "output": "/downloads/code/repo/python/outputs/22.2.5.2.txt",
-      "description": "Vacuum Creation Pressure"
-    },
-    {
-      "folder": "repo/python",
       "name": "22.3.5.2.py",
       "url": "/downloads/code/repo/python/22.3.5.2.py",
-      "size": 3812,
-      "estimated_tokens": 1369,
-      "title": "Super-GZK Relic Propagation Profile",
+      "size": 1785,
+      "estimated_tokens": 659,
+      "title": "Physical Jeans Scales",
       "output": "/downloads/code/repo/python/outputs/22.3.5.2.txt",
-      "description": "Super-GZK Relic Propagation Profile"
-    },
-    {
-      "folder": "repo/python",
-      "name": "22.4.4.2.py",
-      "url": "/downloads/code/repo/python/22.4.4.2.py",
-      "size": 3988,
-      "estimated_tokens": 1434,
-      "title": "Coincidence Phase Portrait Integration",
-      "output": "/downloads/code/repo/python/outputs/22.4.4.2.txt",
-      "description": "Coincidence Phase Portrait Integration"
-    },
-    {
-      "folder": "repo/python",
-      "name": "23.1.9.1.py",
-      "url": "/downloads/code/repo/python/23.1.9.1.py",
-      "size": 4683,
-      "estimated_tokens": 1685,
-      "title": "Collapse Trajectory and Core Saturation Dynamics",
-      "output": "/downloads/code/repo/python/outputs/23.1.9.1.txt",
-      "description": "Collapse Trajectory and Core Saturation Dynamics"
-    },
-    {
-      "folder": "repo/python",
-      "name": "23.2.7.1.py",
-      "url": "/downloads/code/repo/python/23.2.7.1.py",
-      "size": 3412,
-      "estimated_tokens": 1223,
-      "title": "Horizon Syndrome Latency Dynamics",
-      "output": "/downloads/code/repo/python/outputs/23.2.7.1.txt",
-      "description": "Horizon Syndrome Latency Dynamics"
-    },
-    {
-      "folder": "repo/python",
-      "name": "23.3.7.1.py",
-      "url": "/downloads/code/repo/python/23.3.7.1.py",
-      "size": 3216,
-      "estimated_tokens": 1158,
-      "title": "Page Curve Integration Dynamics",
-      "output": "/downloads/code/repo/python/outputs/23.3.7.1.txt",
-      "description": "Page Curve Integration Dynamics"
-    },
-    {
-      "folder": "repo/python",
-      "name": "23.4.7.1.py",
-      "url": "/downloads/code/repo/python/23.4.7.1.py",
-      "size": 4765,
-      "estimated_tokens": 1714,
-      "title": "Discrete TOV Integration Dynamics",
-      "output": "/downloads/code/repo/python/outputs/23.4.7.1.txt",
-      "description": "Discrete TOV Integration Dynamics"
-    },
-    {
-      "folder": "repo/python",
-      "name": "23.5.8.1.py",
-      "url": "/downloads/code/repo/python/23.5.8.1.py",
-      "size": 4833,
-      "estimated_tokens": 1743,
-      "title": "Stabilizer Error Suppression Dynamics",
-      "output": "/downloads/code/repo/python/outputs/23.5.8.1.txt",
-      "description": "Stabilizer Error Suppression Dynamics"
-    },
-    {
-      "folder": "repo/python",
-      "name": "23.6.6.1.py",
-      "url": "/downloads/code/repo/python/23.6.6.1.py",
-      "size": 4120,
-      "estimated_tokens": 1481,
-      "title": "London Penetration Depth Dynamics",
-      "output": "/downloads/code/repo/python/outputs/23.6.6.1.txt",
-      "description": "London Penetration Depth Dynamics"
-    },
-    {
-      "folder": "repo/python",
-      "name": "24.1.7.1.py",
-      "url": "/downloads/code/repo/python/24.1.7.1.py",
-      "size": 3255,
-      "estimated_tokens": 1173,
-      "title": "Rydberg Vacuum Emulation Simulation",
-      "output": "/downloads/code/repo/python/outputs/24.1.7.1.txt",
-      "description": "Rydberg Vacuum Emulation Simulation"
-    },
-    {
-      "folder": "repo/python",
-      "name": "24.2.7.1.py",
-      "url": "/downloads/code/repo/python/24.2.7.1.py",
-      "size": 3383,
-      "estimated_tokens": 1216,
-      "title": "Trivalent Stabilizer MWPM Threshold Simulation",
-      "output": "/downloads/code/repo/python/outputs/24.2.7.1.txt",
-      "description": "Trivalent Stabilizer MWPM Threshold Simulation"
-    },
-    {
-      "folder": "repo/python",
-      "name": "24.3.7.1.py",
-      "url": "/downloads/code/repo/python/24.3.7.1.py",
-      "size": 3190,
-      "estimated_tokens": 1148,
-      "title": "Interferometric Phase Jitter Spectral Density",
-      "output": "/downloads/code/repo/python/outputs/24.3.7.1.txt",
-      "description": "Interferometric Phase Jitter Spectral Density"
-    },
-    {
-      "folder": "repo/python",
-      "name": "24.4.7.1.py",
-      "url": "/downloads/code/repo/python/24.4.7.1.py",
-      "size": 4134,
-      "estimated_tokens": 1492,
-      "title": "Gravitational Desynchronization Decoherence Rate",
-      "output": "/downloads/code/repo/python/outputs/24.4.7.1.txt",
-      "description": "Gravitational Desynchronization Decoherence Rate"
-    },
-    {
-      "folder": "repo/python",
-      "name": "25.2.6.1.py",
-      "url": "/downloads/code/repo/python/25.2.6.1.py",
-      "size": 2535,
-      "estimated_tokens": 910,
-      "title": "Transfer Matrix Gap and Trefoil Minimality",
-      "output": "/downloads/code/repo/python/outputs/25.2.6.1.txt",
-      "description": "Transfer Matrix Gap and Trefoil Minimality"
-    },
-    {
-      "folder": "repo/python",
-      "name": "25.3.5.1.py",
-      "url": "/downloads/code/repo/python/25.3.5.1.py",
-      "size": 2403,
-      "estimated_tokens": 865,
-      "title": "Poset Decimation Flow and Scale Transmutation",
-      "output": "/downloads/code/repo/python/outputs/25.3.5.1.txt",
-      "description": "Poset Decimation Flow and Scale Transmutation"
-    },
-    {
-      "folder": "repo/python",
-      "name": "25.4.7.1.py",
-      "url": "/downloads/code/repo/python/25.4.7.1.py",
-      "size": 3005,
-      "estimated_tokens": 1080,
-      "title": "Wilson Loop Area Law and String Breaking",
-      "output": "/downloads/code/repo/python/outputs/25.4.7.1.txt",
-      "description": "Wilson Loop Area Law and String Breaking"
+      "description": "Physical Jeans Scales"
     },
     {
       "folder": "repo/python",
@@ -1173,9 +713,9 @@
     }
   ],
   "headings": {
+    "3.1.6": "Lemma: Exclusion of Reflexivity and Reciprocity",
     "3.2.5": "Lemma: Exclusion of Disconnected States",
     "3.5.4": "Lemma: Hard Constraint Validity",
-    "3.5.5": "Lemma: Syndrome Classification for Triplets",
     "3.5.7": "Lemma: Codespace Non-Triviality",
     "4.1.4": "Lemma: Trajectory Monotonicity under Edge Excision",
     "4.1.5": "Lemma: Timestamp Preservation under Kinematic Excision",
@@ -1187,7 +727,6 @@
     "4.2.6": "Lemma: Associativity for $\\mathbf{Hist}$",
     "4.2.7": "Lemma: Topological Injectivity",
     "4.2.8": "Lemma: Effective Influence Encoding",
-    "4.2.9": "Lemma: Partial Order Property",
     "4.3.6": "Lemma: Functoriality of Awareness",
     "4.3.7": "Lemma: Naturality of Transformations",
     "4.3.8": "Lemma: Axiom Satisfaction",
@@ -1248,7 +787,6 @@
     "8.4.2": "Theorem: Chiral Symmetry and Parity Violation",
     "8.5.1": "Theorem: Topological Weinberg Angle",
     "8.7.2": "Theorem: Emergent Mass Generation",
-    "9.2.7": "Lemma: Diagonal Encoded Action",
     "9.2.8": "Lemma: Diagonal Sector Preservation",
     "9.2.9": "Lemma: Constraint Compatibility",
     "9.6.3": "Lemma: Neutrality Verification",
@@ -1264,7 +802,6 @@
     "9.6.7": "Lemma: Critical Complexity Balance",
     "9.6.8": "Lemma: Planck Anchor",
     "9.5.1": "Theorem: Proton Stability",
-    "9.6.2": "Theorem: Neutrino Mass Mechanism",
     "10.2.3": "Lemma: Geometric Commutation",
     "10.2.4": "Lemma: Bit-Flip Localization",
     "10.2.5": "Lemma: Ribbon Integrity Commutation",
@@ -1289,7 +826,6 @@
     "10.7.1": "Theorem: Controlled-Z Gate",
     "11.2.4": "Lemma: Measure Validity",
     "11.2.6": "Lemma: Metric Necessity",
-    "11.2.5": "Lemma: Entropy Maximization",
     "11.2.3": "Theorem: Causal Geometry Construction",
     "12.1.5": "Lemma: Smoothness via Elliptic Regularity",
     "12.1.4": "Lemma: Heat Kernel Asymptotics",
@@ -1420,13 +956,7 @@
     "18.4.7": "Lemma: Left-Moving Oscillator T-Cancellation",
     "18.5.4": "Lemma: Discrete Wilson-Line Symmetry Breaking",
     "18.1.2": "Theorem: Action Equivalence (Nambu-Goto)",
-    "18.3.1": "Theorem: Chiral Critical Dimensions",
-    "2.4.3": "Lemma: Chordlessness of Isolated Cycles",
-    "3.1.5": "Lemma: Exclusion of Cyclic Paths",
-    "3.1.6": "Lemma: Exclusion of Reflexivity and Reciprocity",
-    "3.1.7": "Lemma: Global Connectivity",
-    "3.1.8": "Lemma: Path Uniqueness and Sparsity",
-    "3.1.9": "Lemma: Global Acyclicity"
+    "18.3.1": "Theorem: Chiral Critical Dimensions"
   },
   "leanBundle": {
     "filename": "/downloads/code/QBD.zip",
@@ -1434,7 +964,7 @@
   },
   "pythonBundle": {
     "filename": "/downloads/code/qbd-python.zip",
-    "size": 205923
+    "size": 123902
   },
   "pythonBundles": {
     "engine": {
@@ -1443,7 +973,7 @@
     },
     "sections": {
       "filename": "/downloads/code/qbd-python-sections.zip",
-      "size": 144659
+      "size": 62638
     }
   }
 }

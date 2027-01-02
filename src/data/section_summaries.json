@@ -612,52 +612,62 @@
   "19.1": {
     "id": "19.1",
     "title": "Primordial Ignition",
-    "summary": "Models the ignition of inflation as an autocatalytic branching process of poset nodes driven by comonadic write feedback."
+    "summary": "Counts first-rewrite triangles and derives the probability of a causal circuit after a single tunneling closure."
   },
   "19.2": {
     "id": "19.2",
     "title": "Scaling Relation",
-    "summary": "Derives the inflationary scaling relation, showing that early information growth satisfies holographic bounds."
+    "summary": "Relates volume to cycle count, bounds shortcut effects on separation and compares speeds over calibrated proper intervals."
   },
   "19.3": {
     "id": "19.3",
-    "title": "Autocatalytic Growth",
-    "summary": "Simulates the de Sitter phase, demonstrating that rapid parallel updates yield an emergent de Sitter metric."
+    "title": "Dimensional Emergence",
+    "summary": "Derives conditional metric and spectral dimensions and tests the spatial growth hypothesis on the first slice."
   },
   "19.4": {
     "id": "19.4",
-    "title": "Primordial Fluctuations",
-    "summary": "Derives primordial stress fluctuations, matching CMB observations without needing quantum inflaton fields."
+    "title": "Evolution after Nucleation",
+    "summary": "Derives the second-rewrite density, bounds causal survival through the third batch and tests for constant fractional growth."
   },
   "19.5": {
     "id": "19.5",
-    "title": "Cosmic Equilibrium",
-    "summary": "Analyzes the transition to cosmic equilibrium, showing how the inflationary phase decelerates as update rates stabilize."
+    "title": "Causal History and Regional Uniformity",
+    "summary": "Compares regional triangle counts after two rewrites and tests transport across the root."
   },
   "19.6": {
     "id": "19.6",
+    "title": "Overdense Bottleneck Inflation and Spectral Red Tilt",
+    "summary": "Couples Master Equation rewrites to excess-stress fresh-vertex nucleation on the overdense branch, deriving a parameter-free bottleneck, graceful exit, and Starobinsky-class tilt."
+  },
+  "19.7": {
+    "id": "19.7",
+    "title": "Flatness, Post-Exit Relaxation, and Radiation-Era Handoff",
+    "summary": "Quantifies nonlinear curvature dilution across the bottleneck, local attractor stability, and the exact radiation-era continuation into Chapter 20."
+  },
+  "19.8": {
+    "id": "19.8",
     "title": "Formal Synthesis",
-    "summary": "Synthesizes primordial ignition, inflationary scaling, autocatalytic de Sitter growth, and stabilization into a flat 4D manifold."
+    "summary": "Collects the relations between ignition, expansion, fluctuations and relaxation."
   },
   "20.1": {
     "id": "20.1",
-    "title": "Reheating Phase",
-    "summary": "Simulates the reheating phase, showing how pre-geometric kinetic energy is released as topological heat during deceleration."
+    "title": "Reheating",
+    "summary": "Integrates coupled Friedmann-Master Equation relaxation from Chapter 19's exit clock, yielding T_RH ≈ 1.61 × 10¹⁵ GeV within 3% of the exact ε₁ = 2 radiation join."
   },
   "20.2": {
     "id": "20.2",
     "title": "Baryogenesis",
-    "summary": "Derives baryogenesis directly from the chirality bias of local braid swap transitions during geometerogenesis."
+    "summary": "Solves strong-washout two-flavor Boltzmann ODEs with Z₃ phase δ = 2π/3, rank-5 sphaleron equilibrium (28/79), and three-generation ordering under Chapter 9's friction ceiling."
   },
   "20.3": {
     "id": "20.3",
     "title": "Hadron Mass Splitting",
-    "summary": "Calculates hadron mass splitting from the topological complexity differences of tripartite braid generations."
+    "summary": "Proves the isospin no-go and pair-credit counterexample on Ξ⁻ − Ξ⁰, then derives all three octet isodoublets via RG-matched constituent splitting and color-hyperfine interactions."
   },
   "20.4": {
     "id": "20.4",
     "title": "Primordial Nucleosynthesis",
-    "summary": "Derives primordial nucleosynthesis abundances, matching observational bounds strictly from topological decay ratios."
+    "summary": "Integrates a knob-free six-species kinetic BBN network with conserved baryon dilution η(T) and analytic Jacobian, yielding Born-level Y_p = 0.24184 and D/H = 3.364 × 10⁻⁵."
   },
   "20.5": {
     "id": "20.5",
@@ -666,171 +676,201 @@
   },
   "21.1": {
     "id": "21.1",
-    "title": "Primordial Plasma",
-    "summary": "Models the primordial plasma, showing how high-temperature networks behave like a fluid of decoupled event clusters."
+    "title": "Dark Matter",
+    "summary": "Selects the 4-strand closure D_4 via its prime tripartite core T(3,4), derives m_B4 = (16/3)m_p = 5.0041 GeV, contrasts sphaleron portals against cogenesis, and verifies Bullet Cluster compliance."
   },
   "21.2": {
     "id": "21.2",
-    "title": "Acoustic Oscillations and Angular Power Spectrum",
-    "summary": "Simulates acoustic oscillations, proving that stress-erasure cycles generate density waves matching baryon acoustic oscillations."
+    "title": "Dark Energy",
+    "summary": "Proves null-cone UV sequestering of local vacuum stress, fixes w = -1 via global unimodular gravity, and maps rho_Lambda to de Sitter binary-plaquette capacity N_f^max = 4.77e122."
   },
   "21.3": {
     "id": "21.3",
-    "title": "Dark Matter Scaffolding and Baryonic Catch-Up",
-    "summary": "Derives linear matter density growth and baryonic infall into cold dark matter potential wells."
+    "title": "Cosmic Coincidence",
+    "summary": "Derives the exact flat-LambdaCDM matter-dark-energy crossover age and 18.19 Gyr coexistence plateau from the dynamical phase flow."
   },
   "21.4": {
     "id": "21.4",
-    "title": "Non-Linear Collapse and The Cosmic Web",
-    "summary": "Formulates anisotropic caustic collapse and sequential dimensional reduction of large-scale structures."
-  },
-  "21.5": {
-    "id": "21.5",
-    "title": "Void Dynamics and Vacuum Relaxation",
-    "summary": "Analyzes cosmic void expansion, unpinned 3-cycle creation currents, and vacuum attractor relaxation."
-  },
-  "21.6": {
-    "id": "21.6",
-    "title": "Matter Power Spectrum and Observational Tests",
-    "summary": "Evolves the non-linear matter power spectrum, matching BAO standard ruler and Lyman-alpha forest constraints."
-  },
-  "21.7": {
-    "id": "21.7",
     "title": "Formal Synthesis",
-    "summary": "Synthesizes cosmological structure formation and cosmic web dynamics into a unified closing ledger and symbol table."
+    "summary": "Synthesizes 4-strand dark relics, null-cone UV sequestering, unimodular horizon capacity, and cosmic coincidence before handing off to Linear Cosmology."
   },
   "22.1": {
     "id": "22.1",
-    "title": "Dark Matter",
-    "summary": "Identifies dark matter as stable, non-braided topological relics ('ash') left behind during geometerogenesis."
+    "title": "Primordial Plasma",
+    "summary": "Computes Peebles hydrogen recombination kinetics, optical depth, and photon visibility in redshift and conformal time."
   },
   "22.2": {
     "id": "22.2",
-    "title": "Dark Energy",
-    "summary": "Models dark energy as a vacuum relic defect pressure, matching cosmological constant expansion rates."
+    "title": "Acoustic Oscillations and Angular Projection",
+    "summary": "Derives visibility-averaged Silk damping (ell_D,eff = 1636.9, alpha_eff = 1.410) and Nyquist-resolved line-of-sight CMB peaks (220, 530, 810) directly from Einstein-Boltzmann ODEs."
   },
   "22.3": {
     "id": "22.3",
-    "title": "GZK Anomaly Resolution",
-    "summary": "Resolves the GZK anomaly, showing that discrete lattice constraints naturally modify high-energy dispersion relations."
+    "title": "Dark Matter Scaffolding and Baryonic Catch-Up",
+    "summary": "Unites collisionless B_4 decoupling, Meszaros equality growth, Jeans collapse, and baryonic catch-up inside the coupled transfer hierarchy."
   },
   "22.4": {
     "id": "22.4",
-    "title": "Cosmic Coincidence",
-    "summary": "Explains the cosmic coincidence problem, deriving dark sector energy densities from network age constraints."
+    "title": "Matter Power Spectrum and Observational Tests",
+    "summary": "Predicts P_m(k), sigma_8, and the real-space BAO peak directly from Chapter 19's A_s without Eisenstein-Hu fits, alongside Lyman-alpha projection and the smoothed tidal Hessian."
   },
   "22.5": {
     "id": "22.5",
     "title": "Formal Synthesis",
-    "summary": "Synthesizes homological stability of 4-strand dark relics, vacuum relic pressure, GZK dispersion, and cosmic coincidence."
+    "summary": "Synthesizes first-principles linear cosmology and hands off the smoothed tidal covariance to nonlinear collapse in Chapter 23."
   },
   "23.1": {
     "id": "23.1",
-    "title": "Saturated Core States",
-    "summary": "Proves that steric exponential damping of graph rewrite rates enforces a critical density fixed point, eliminating infinite-density gravitational singularities."
+    "title": "Deformation and Anisotropic Caustic Collapse",
+    "summary": "Derives the isotropic 1/15 tidal covariance, normalized Doroshkevich eigenvalue spectrum, and finite-time reachable caustic counts."
   },
   "23.2": {
     "id": "23.2",
-    "title": "Desynchronization Horizons",
-    "summary": "Derives the Bekenstein-Hawking area-entropy equivalence from boundary-crossing causal links and holographic plaquette cycle projection."
+    "title": "Multistream Transport and Graph Regularization",
+    "summary": "Proves weak multistream momentum balance, positive velocity-dispersion stress, 1D Vlasov-Poisson pancake binding, Hall cell-capacity feasibility, and the 115-decade caustic-to-Planck gap."
   },
   "23.3": {
     "id": "23.3",
-    "title": "Unitary Evaporation",
-    "summary": "Demonstrates unitary black hole evaporation via discrete path-sum instantons and Ryu-Takayanagi island min-cut transition, recovering a pure state."
+    "title": "Void Dynamics and Vacuum Relaxation",
+    "summary": "Proves adiabatic void cycle locking (|rho_void - rho*| <= 4.37e-56) under the locked drift clock alongside 1265-shell spherical void evacuation."
   },
   "23.4": {
     "id": "23.4",
-    "title": "Relativistic Degenerate Matter",
-    "summary": "Calculates the relativistic TOV collapse threshold and discrete hydrostatic equilibrium from tripartite ribbon repulsion."
+    "title": "Spatial Averaging and Kinematic Backreaction",
+    "summary": "Proves exact 3D periodic cosmic-web cancellation (s = 1) and consistent-IBP GR curved-volume LTB backreaction converging to Omega_Q = +1.4385e-8."
   },
   "23.5": {
     "id": "23.5",
-    "title": "Macroscopic Braid Condensates",
-    "summary": "Formulates fault-tolerant zero-resistance transport in macroscopic braid condensates through comonadic error-filtering projections."
+    "title": "Energetic Relic Production and Propagation",
+    "summary": "Establishes the B5 -> B4 + B3 strand-count obstruction, locked m_B4 = (16/3) m_p recoil, gravitational P4 proxy (~6.5e-66), 998.7x Milky Way halo dominance, and Auger bound tau_5/f_5 >= 3.27e30 s."
   },
   "23.6": {
     "id": "23.6",
-    "title": "Topological Meissner Effect",
-    "summary": "Derives London constitutive equations, exponential magnetic screening, and homological fluxoid quantization on discrete graph ribbons."
-  },
-  "23.7": {
-    "id": "23.7",
     "title": "Formal Synthesis",
-    "summary": "Synthesizes singularity resolution, unitary horizon evaporation, degenerate matter thresholds, and macroscopic superconductivity into a unified symbol ledger."
+    "summary": "Consolidates nonlinear cosmic-web collapse, void locking, relativistic averaging, and halo relic bounds ahead of Chapter 24."
   },
   "24.1": {
     "id": "24.1",
-    "title": "Driven-Dissipative Rydberg Quantum Simulators",
-    "summary": "Formulates the analog emulation of the non-equilibrium vacuum phase transition on programmable neutral-atom arrays via Rydberg blockade mechanisms."
+    "title": "Degenerate Matter and Certified Radial Stability",
+    "summary": "Bounds the lowest squared radial frequency at two central densities and locates a numerical mass maximum separately."
   },
   "24.2": {
     "id": "24.2",
-    "title": "Quantum Processor Stabilizer Benchmarks",
-    "summary": "Develops the digital compilation and fault-tolerant stabilizer error-correction benchmarks for non-Abelian braid excitations on superconducting and trapped-ion processors."
+    "title": "Relativistic Core Arrest and Discrete Curvature",
+    "summary": "Bounds discrete curvature and derives a finite-radius bounce for homogeneous dust under a squared-reciprocal gravitational coupling."
   },
   "24.3": {
     "id": "24.3",
-    "title": "Interferometric Discreteness & Phase Noise",
-    "summary": "Derives the holographic phase jitter bound for optical cavities, proving that comonadic stabilizer filtering reconciles discrete spacetime with empirical null bounds."
+    "title": "Matched Exterior, Horizons, and Entropy Capacity",
+    "summary": "Matches the moving core to a spherical exterior, classifies its horizons and bounds the entropy of calibrated binary faces."
   },
   "24.4": {
     "id": "24.4",
-    "title": "Macroscopic Superposition Decoherence",
-    "summary": "Calculates the objective gravitational decoherence rate for macroscopic spatial superpositions arising from discrete lapse desynchronization."
+    "title": "Near-Extremal Evaporation and Horizon Entropy Crossing",
+    "summary": "Derives the inverse-time decay of excess mass and determines when two proposed entropy branches cross before the limiting area is reached."
   },
   "24.5": {
     "id": "24.5",
+    "title": "Flagged External-Memory Recovery on the Moving Cut",
+    "summary": "Tracks a routed qubit through two ticks and proves when external memory preserves its correlations with a reference."
+  },
+  "24.6": {
+    "id": "24.6",
     "title": "Formal Synthesis",
-    "summary": "Synthesizes the operational laboratory protocols and experimental bounds of Quantum Braid Dynamics into a unified closing symbol ledger."
+    "summary": "Indexes the notation for stellar stability, core collapse, horizon geometry, evaporation and quantum recovery."
   },
   "25.1": {
     "id": "25.1",
-    "title": "Braid Gauge Hilbert Space & Vacuum Isolation",
-    "summary": "Constructs the non-perturbative gauge Hilbert space and proves unique vacuum isolation via Perron-Frobenius transfer matrix positivity, inheriting axiomatic Wightman compliance from Section 14.3."
+    "title": "Charged Pair Stiffness, Discrete Screening, and Fluxoid Quantization",
+    "summary": "Derives the discrete London profile and distinguishes magnetic flux from the integer fluxoid of a charged condensate."
   },
   "25.2": {
     "id": "25.2",
-    "title": "Trefoil Minimality & The Yang-Mills Mass Gap",
-    "summary": "Proves crossing minimality for topological knots, bounds crossing Casimir strain and multi-crossing binding, and derives the planar plaquette flux gap, establishing Delta_YM > 0."
+    "title": "Integer Curls and Relative Gibbs Weights",
+    "summary": "Integrates the gauge field and bounds the probability of a large connected vortex component at a specified vertex."
   },
   "25.3": {
     "id": "25.3",
-    "title": "Causal Poset Renormalization & Dimensional Transmutation",
-    "summary": "Formulates real-space block-spin cluster decimation and derives the one-loop negative beta function from 3-cycle non-Abelian character recursions, transmuting the Planck cutoff to Lambda_YM approx 1.7 GeV."
+    "title": "Local Vortex Slip Dynamics and Linear Resistivity",
+    "summary": "Bounds the slip contribution to linear resistivity as the smaller transverse dimension grows."
   },
   "25.4": {
     "id": "25.4",
-    "title": "Tripartite Ribbon Geometry & Color Confinement",
-    "summary": "Derives the strong-coupling character area law, center vortex projection bounds, physical string tension scaling, ribbon bisection rewrite matrix elements, and meson saturation at Rc approx 1.22 fm."
-  },
-  "25.5": {
-    "id": "25.5",
-    "title": "Osterwalder-Schrader Continuum Reconstruction",
-    "summary": "Establishes causal antichain observable algebras, algebraic wedge reflection involutions, and transfer operator factorization, proving Osterwalder-Schrader reflection positivity and Wightman QFT reconstruction."
-  },
-  "25.6": {
-    "id": "25.6",
-    "title": "Boundary Analysis & Epistemic Audit",
-    "summary": "Conducts a rigorous epistemic classification stratifying machine-checked Lean 4 kinematics (Tier 1), Python simulations of the spectral gap, area law, and decimation flow (Tier 2), and universal continuum scaling trajectories (Tier 3 and 4)."
-  },
-  "25.7": {
-    "id": "25.7",
     "title": "Formal Synthesis",
-    "summary": "Synthesizes the non-perturbative mass gap derivation, scale transmutation, confinement theorems, and formal audit into a unified closing symbol ledger."
+    "summary": "Indexes the notation for magnetic screening, integer vortex weights and the linear response of the phase-slip channel."
   },
   "26.1": {
     "id": "26.1",
-    "title": "Master Deductive Architecture & Foundational Resolutions",
-    "summary": "Synthesizes the complete multi-scale deductive hierarchy of the monograph and resolves the foundational crises of quantum measurement, relational background independence, and cosmic singularities."
+    "title": "Driven-Dissipative Rydberg Quantum Simulators",
+    "summary": "Formulates the analog emulation of the non-equilibrium vacuum phase transition on programmable neutral-atom arrays via Rydberg blockade mechanisms."
   },
   "26.2": {
     "id": "26.2",
-    "title": "Critical Assessment, Empirical Horizon & Falsifiability Matrix",
-    "summary": "Audits theoretical results against rival frameworks, demonstrates empirical concordance across 2025–2026 experimental frontiers, presents five operational experimental protocols with cost and timeline feasibility, and establishes ten definitive Popperian falsification criteria."
+    "title": "Quantum Processor Stabilizer Benchmarks",
+    "summary": "Develops the digital compilation and fault-tolerant stabilizer error-correction benchmarks for non-Abelian braid excitations on superconducting and trapped-ion processors."
   },
   "26.3": {
     "id": "26.3",
+    "title": "Interferometric Discreteness & Phase Noise",
+    "summary": "Derives the holographic phase jitter bound for optical cavities, proving that comonadic stabilizer filtering reconciles discrete spacetime with empirical null bounds."
+  },
+  "26.4": {
+    "id": "26.4",
+    "title": "Macroscopic Superposition Decoherence",
+    "summary": "Calculates the objective gravitational decoherence rate for macroscopic spatial superpositions arising from discrete lapse desynchronization."
+  },
+  "26.5": {
+    "id": "26.5",
+    "title": "Formal Synthesis",
+    "summary": "Synthesizes the operational laboratory protocols and experimental bounds of Quantum Braid Dynamics into a unified closing symbol ledger."
+  },
+  "27.1": {
+    "id": "27.1",
+    "title": "Braid Gauge Hilbert Space & Vacuum Isolation",
+    "summary": "Constructs the non-perturbative gauge Hilbert space and proves unique vacuum isolation via Perron-Frobenius transfer matrix positivity, inheriting axiomatic Wightman compliance from Section 14.3."
+  },
+  "27.2": {
+    "id": "27.2",
+    "title": "Trefoil Minimality & The Yang-Mills Mass Gap",
+    "summary": "Proves crossing minimality for topological knots, bounds crossing Casimir strain and multi-crossing binding, and derives the planar plaquette flux gap, establishing Delta_YM > 0."
+  },
+  "27.3": {
+    "id": "27.3",
+    "title": "Causal Poset Renormalization & Dimensional Transmutation",
+    "summary": "Formulates real-space block-spin cluster decimation and derives the one-loop negative beta function from 3-cycle non-Abelian character recursions, transmuting the Planck cutoff to Lambda_YM approx 1.7 GeV."
+  },
+  "27.4": {
+    "id": "27.4",
+    "title": "Tripartite Ribbon Geometry & Color Confinement",
+    "summary": "Derives the strong-coupling character area law, center vortex projection bounds, physical string tension scaling, ribbon bisection rewrite matrix elements, and meson saturation at Rc approx 1.22 fm."
+  },
+  "27.5": {
+    "id": "27.5",
+    "title": "Osterwalder-Schrader Continuum Reconstruction",
+    "summary": "Establishes causal antichain observable algebras, algebraic wedge reflection involutions, and transfer operator factorization, proving Osterwalder-Schrader reflection positivity and Wightman QFT reconstruction."
+  },
+  "27.6": {
+    "id": "27.6",
+    "title": "Boundary Analysis & Epistemic Audit",
+    "summary": "Conducts a rigorous epistemic classification stratifying machine-checked Lean 4 kinematics (Tier 1), Python simulations of the spectral gap, area law, and decimation flow (Tier 2), and universal continuum scaling trajectories (Tier 3 and 4)."
+  },
+  "27.7": {
+    "id": "27.7",
+    "title": "Formal Synthesis",
+    "summary": "Synthesizes the non-perturbative mass gap derivation, scale transmutation, confinement theorems, and formal audit into a unified closing symbol ledger."
+  },
+  "28.1": {
+    "id": "28.1",
+    "title": "Master Deductive Architecture & Foundational Resolutions",
+    "summary": "Synthesizes the complete multi-scale deductive hierarchy of the monograph and resolves the foundational crises of quantum measurement, relational background independence, and cosmic singularities."
+  },
+  "28.2": {
+    "id": "28.2",
+    "title": "Critical Assessment, Empirical Horizon & Falsifiability Matrix",
+    "summary": "Audits theoretical results against rival frameworks, demonstrates empirical concordance across 2025–2026 experimental frontiers, presents five operational experimental protocols with cost and timeline feasibility, and establishes ten definitive Popperian falsification criteria."
+  },
+  "28.3": {
+    "id": "28.3",
     "title": "Formal Synthesis",
     "summary": "Delivers the definitive architectural closure, the literary epilogue on the woven observer and participatory cosmos, and the master symbol ledger."
   }

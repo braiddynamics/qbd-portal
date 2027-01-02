@@ -151,8 +151,9 @@ The proof proceeds via Direct Construction, evaluating candidate subgraphs again
 │   └── 10.1.6.3 Commentary: Color Readout
 │
 └── 10.1.7 Proof: Qubit Optimality
-    ├── 10.1.7.1 Validation: Lean 4 and Mathlib
-    └── 10.1.7.2 Diagram: Color Measurement
+    ├── 10.1.7.1 Example: Two Readouts at Fixed Charge
+    ├── 10.1.7.2 Validation: Lean 4 and Mathlib
+    └── 10.1.7.3 Diagram: Color Measurement
 ```
 
 ---
@@ -763,6 +764,7 @@ Type-theoretic certification of the full $\mathfrak{su}(2)$ Lie-algebra generati
 ```lean
 module
 
+public import QBDMathlib.Core.QuantumGates
 public import QBDMathlib.Ch10.Defs
 
 @[expose] public section
@@ -773,11 +775,11 @@ noncomputable section
 
 open Matrix
 open Complex
+open QBDMathlib.Core.QuantumGates
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 def iX : LogicalMatrix := I • σX
-def iY : LogicalMatrix := I • σY
 def iZ : LogicalMatrix := I • σZ
 
 theorem iX_mem_su2 : iX ∈ su2 := by
@@ -791,8 +793,8 @@ theorem iY_mem_su2 : iY ∈ su2 := by
   rw [mem_su2]
   constructor
   · ext i j
-    fin_cases i <;> fin_cases j <;> simp [iY, σY, I_mul_I]
-  · simp [iY, σY, Matrix.trace, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [iY]
+  · simp [iY, Matrix.trace, Fin.sum_univ_two]
 
 theorem iZ_mem_su2 : iZ ∈ su2 := by
   rw [mem_su2]
@@ -829,14 +831,14 @@ theorem su2_reconstruct (a : LogicalMatrix) (ha : a ∈ su2) :
   have h10i := him 0 1
   ext i j
   fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
-    simp [su2Synth, su2Coord, iX, iY, iZ, σX, σY, σZ, Complex.I_mul_I,
-      Complex.real_smul, Complex.mul_re, Complex.mul_im] <;> linarith
+    simp [su2Synth, su2Coord, iX, iY, iZ, σX, σZ, Complex.real_smul,
+      Complex.mul_re, Complex.mul_im] <;> linarith
 
 theorem su2_coords_synth (v : Fin 3 → ℝ) : su2Coord (su2Synth v) = v := by
   ext i
   fin_cases i <;>
-    simp [su2Synth, su2Coord, iX, iY, iZ, σX, σY, σZ, Complex.I_mul_I,
-      Complex.real_smul, Complex.mul_re, Complex.mul_im]
+    simp [su2Synth, su2Coord, iX, iY, iZ, σX, σZ, Complex.real_smul,
+      Complex.mul_re, Complex.mul_im]
 
 def su2Coordinates : su2 ≃ₗ[ℝ] (Fin 3 → ℝ) where
   toFun a := su2Coord a.val
@@ -907,7 +909,8 @@ theorem encoded_control_preserves_code_and_writhe [Fintype N] [DecidableEq N]
     T * (encodedControl W A * W) = (-3 : ℂ) • (encodedControl W A * W) := by
   rw [encoded_control_restriction W hW]
   constructor
-  · rw [Matrix.sub_mul, Matrix.one_mul, Matrix.mul_assoc, ← Matrix.mul_assoc W.conjTranspose, hW, Matrix.one_mul, sub_self]
+  · rw [Matrix.sub_mul, Matrix.one_mul, Matrix.mul_assoc, ← Matrix.mul_assoc W.conjTranspose,
+      hW, Matrix.one_mul, sub_self]
   · rw [← Matrix.mul_assoc, hT, Matrix.smul_mul]
 
 end
@@ -1146,7 +1149,37 @@ Measuring the pointer gives probabilities $|\alpha|^2$ and $|\beta|^2$. Since $P
 
 Q.E.D.
 
-### 10.1.7.1 Type-Theoretic Validation via Lean 4 and Mathlib {#10.1.7.1}
+### 10.1.7.1 Example: Two Readouts at Fixed Charge {#10.1.7.1}
+
+:::tip[**A Pointer Distinguishes States with the Same Total Writhe**]
+:::
+
+**I. A Biased Logical Superposition**
+
+Use the logical labels $(-1,-1,-1)$ and $(-2,-1,0)$ for $|0_L\rangle$ and $|1_L\rangle$. Both give total writhe $-3$ and charge $-1$. Prepare the normalized state $|\psi\rangle=(3|0_L\rangle+4|1_L\rangle)/5$. A charge measurement on this state returns the same value with certainty as on either basis state (**Logical Basis** <Ref id="10.1.1" label="§10.1.1" />).
+
+**II. A Calibrated Pointer**
+
+Take Casimir eigenvalues $0,\lambda_c$ with $\lambda_c>0$. Start the pointer in zero and choose the pulse angle $\theta=gt\lambda_c=\pi/2$. The conditional rotation gives (**Qubit Optimality** <Ref id="10.1.7" label="§10.1.7" />)
+
+$$
+|\psi\rangle|0\rangle_A\longmapsto
+\tfrac35|0_L\rangle|0\rangle_A-\tfrac{4i}{5}|1_L\rangle|1\rangle_A.
+$$
+
+The pointer probabilities are $9/25$ and $16/25$. Conditional on outcome zero, the logical state is $|0_L\rangle$. Repeating the calibrated pulse with a fresh pointer returns zero with certainty.
+
+**III. Halving the Pulse Duration**
+
+At $\theta=\pi/4$ the second logical branch flips the pointer with probability $1/2$. The probability of a zero reading rises to
+
+$$
+\Pr(0_A)=\tfrac9{25}+\tfrac{16}{25}\cos^2(\pi/4)=\tfrac{17}{25}.
+$$
+
+The second branch contributes eight of those seventeen parts. A subsequent full pulse therefore reads one with conditional probability $8/17$. The shorter pulse preserves the charge yet loses the certainty of repeated readout.
+
+### 10.1.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.1.7.2}
 
 :::note[**Lean 4 Encoding of Qubit Optimality**]
 :::
@@ -1239,7 +1272,7 @@ end QBDMathlib.Ch10
 
 The Lean 4 kernel with Mathlib assembles the four preceding lemmas into a single machine-checked certificate for the topological qubit architecture. It additionally verifies ambient-isotopy separation and Hilbert-space orthogonality on square-summable configuration amplitudes supported on distinct permutation orbits. Every component depends strictly on standard Lean and Mathlib foundations. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Qubit Optimality** <Ref id="10.1.2" label="§10.1.2" />.
 
-### 10.1.7.2 Diagram: Color Measurement {#10.1.7.2}
+### 10.1.7.3 Diagram: Color Measurement {#10.1.7.3}
 
 :::note[**Schematic of State-Dependent Interaction by Gauge Fields**]
 :::
@@ -1335,6 +1368,443 @@ The preceding chapters concern local defects and the controls that act on them. 
 | $\mathcal{G}_{phys}$ | Candidate physical gate set with conditional logical universality | [§10.8.8](/monograph/players/computation/10.8/#10.8.8) |
 | $\hat{D}_L, B_L$ | Encoded full-twist and half-twist logical operators ($B_L^2 = \hat{D}_L$) | [§10.8.9](/monograph/players/computation/10.8/#10.8.9) |
 
+{/* LEAN-LIBRARY-DEPENDENCIES:START */}
+
+---
+
+### Lean Library Dependencies
+
+The following `QBD` and `QBDMathlib` modules are transitively imported by this chapter's Lean 4 formalizations and are not already printed in full in earlier subsections of this chapter.
+
+#### `QBD.Ch03.BinaryPauli` (`code/lean/QBD/Ch03/BinaryPauli.lean`)
+
+```lean
+module
+
+@[expose] public section
+
+namespace QBD.Ch03
+
+/--
+A Pauli operator on n qubits is represented in the binary symplectic framework
+by a pair of binary vectors (x, z) ∈ F₂ⁿ × F₂ⁿ (quotiented by global phases U(1)).
+x specifies bit-flip (X) locations and z specifies phase-flip (Z) locations.
+-/
+@[ext]
+structure PauliOp (n : Nat) where
+  x : Fin n → Bool
+  z : Fin n → Bool
+
+/--
+Binary XOR addition on Pauli operators representing operator multiplication in 𝒫_n / U(1).
+-/
+def pauli_mul {n : Nat} (p1 p2 : PauliOp n) : PauliOp n where
+  x := fun i => xor (p1.x i) (p2.x i)
+  z := fun i => xor (p1.z i) (p2.z i)
+
+/--
+Identity Pauli operator (all X and Z components false).
+-/
+def pauli_id (n : Nat) : PauliOp n where
+  x := fun _ => false
+  z := fun _ => false
+
+/--
+Coordinate-wise symplectic inner product contribution at qubit index i:
+  ω_i(p1, p2) = (x1_i ∧ z2_i) ⊕ (z1_i ∧ x2_i)
+-/
+def symplectic_term (p1 p2 : PauliOp n) (i : Fin n) : Bool :=
+  xor (p1.x i && p2.z i) (p1.z i && p2.x i)
+
+/--
+Global symplectic inner product ω(p1, p2) = ⨁_{i=0}^{n-1} ω_i(p1, p2).
+Computed recursively over Fin n represented as a list of indices.
+-/
+def symplectic_inner_aux {n : Nat} (p1 p2 : PauliOp n) : List (Fin n) → Bool
+  | [] => false
+  | i :: is => xor (symplectic_term p1 p2 i) (symplectic_inner_aux p1 p2 is)
+
+def symplectic_inner {n : Nat} (p1 p2 : PauliOp n) : Bool :=
+  symplectic_inner_aux p1 p2 (List.finRange n)
+
+/--
+Two Pauli operators commute if and only if their binary symplectic inner product vanishes.
+-/
+def Commutes {n : Nat} (p1 p2 : PauliOp n) : Prop :=
+  symplectic_inner p1 p2 = false
+
+/--
+Anti-commutation holds when the symplectic inner product is unity.
+-/
+def AntiCommutes {n : Nat} (p1 p2 : PauliOp n) : Prop :=
+  symplectic_inner p1 p2 = true
+
+/--
+Lemma: The symplectic term is bilinear (distributes over XOR on the first argument).
+-/
+theorem symplectic_term_add_left {n : Nat} (p1 p2 q : PauliOp n) (i : Fin n) :
+    symplectic_term (pauli_mul p1 p2) q i =
+    xor (symplectic_term p1 q i) (symplectic_term p2 q i) := by
+  dsimp [symplectic_term, pauli_mul]
+  cases (p1.x i) <;> cases (p1.z i) <;>
+  cases (p2.x i) <;> cases (p2.z i) <;>
+  cases (q.x i) <;> cases (q.z i) <;> rfl
+
+/--
+Lemma: Symplectic inner product auxiliary distributes over XOR addition.
+-/
+theorem symplectic_inner_aux_add_left {n : Nat} (p1 p2 q : PauliOp n) (l : List (Fin n)) :
+    symplectic_inner_aux (pauli_mul p1 p2) q l =
+    xor (symplectic_inner_aux p1 q l) (symplectic_inner_aux p2 q l) := by
+  induction l with
+  | nil => rfl
+  | cons i is ih =>
+    dsimp [symplectic_inner_aux]
+    rw [symplectic_term_add_left]
+    rw [ih]
+    cases (symplectic_term p1 q i) <;>
+    cases (symplectic_term p2 q i) <;>
+    cases (symplectic_inner_aux p1 q is) <;>
+    cases (symplectic_inner_aux p2 q is) <;> rfl
+
+/--
+THEOREM 3.5.1: Bilinear Additivity of the Symplectic Form
+Formally proves that the binary symplectic inner product is bilinear over operator products:
+  ω(P₁ · P₂, Q) = ω(P₁, Q) ⊕ ω(P₂, Q).
+-/
+theorem symplectic_inner_add_left {n : Nat} (p1 p2 q : PauliOp n) :
+    symplectic_inner (pauli_mul p1 p2) q =
+    xor (symplectic_inner p1 q) (symplectic_inner p2 q) := by
+  dsimp [symplectic_inner]
+  exact symplectic_inner_aux_add_left p1 p2 q (List.finRange n)
+
+/--
+THEOREM 3.5.2: Closure of the Stabilizer Group Space
+Formally proves that if two stabilizer generators P₁ and P₂ both commute with a test operator Q
+(in particular, with all other generators of the stabilizer code), their operator product
+P₁ · P₂ also commutes with Q.
+-/
+theorem stabilizer_group_closure {n : Nat} (p1 p2 q : PauliOp n)
+    (h1 : Commutes p1 q) (h2 : Commutes p2 q) :
+    Commutes (pauli_mul p1 p2) q := by
+  dsimp [Commutes] at h1 h2 ⊢
+  rw [symplectic_inner_add_left]
+  rw [h1, h2]
+  rfl
+
+/--
+A finite list of mutually commuting binary symplectic labels, with global phases omitted.
+-/
+structure StabilizerCode (n : Nat) where
+  generators : List (PauliOp n)
+  mutually_commuting : ∀ g1 g2, g1 ∈ generators → g2 ∈ generators → Commutes g1 g2
+
+/--
+Syndrome Extraction:
+Measures an arbitrary physical Pauli error E against each stabilizer generator.
+The resulting syndrome is a list of boolean parity checks (0 = no error detected, 1 = syndrome violation).
+-/
+def extract_syndrome {n : Nat} (code : StabilizerCode n) (error : PauliOp n) : List Bool :=
+  code.generators.map (fun g => symplectic_inner g error)
+
+/--
+THEOREM 3.5.3: Symplectic Symmetry (Self-Orthogonality)
+The symplectic inner product of any Pauli operator with itself is identically zero: ω(P, P) = 0.
+Every Pauli operator commutes with itself.
+-/
+theorem symplectic_term_self {n : Nat} (p : PauliOp n) (i : Fin n) :
+    symplectic_term p p i = false := by
+  dsimp [symplectic_term]
+  cases (p.x i) <;> cases (p.z i) <;> rfl
+
+theorem symplectic_inner_self {n : Nat} (p : PauliOp n) :
+    symplectic_inner p p = false := by
+  dsimp [symplectic_inner]
+  have h_all : ∀ l : List (Fin n), symplectic_inner_aux p p l = false := by
+    intro l
+    induction l with
+    | nil => rfl
+    | cons i is ih =>
+      dsimp [symplectic_inner_aux]
+      rw [symplectic_term_self, ih]
+      rfl
+  exact h_all (List.finRange n)
+
+/--
+THEOREM 3.5.4: Stabilizer Generator Transparency
+Formally proves that any stabilizer generator g ∈ S has zero syndrome when measured
+against its own generator set: extract_syndrome(g) is entirely false.
+This is a phase-free commutation certificate for membership in the generator set.
+-/
+theorem stabilizer_generator_zero_syndrome {n : Nat} (code : StabilizerCode n)
+    (g : PauliOp n) (hg : g ∈ code.generators) :
+    ∀ s ∈ extract_syndrome code g, s = false := by
+  intro s hs
+  dsimp [extract_syndrome] at hs
+  rcases List.mem_map.mp hs with ⟨g_i, hgi_mem, rfl⟩
+  have h_comm := code.mutually_commuting g_i g hgi_mem hg
+  exact h_comm
+
+/--
+THEOREM 3.5.5: Homomorphism of Error Syndromes
+Formally proves that the syndrome map is a linear group homomorphism on error chains:
+  s(E₁ · E₂) = s(E₁) ⊕ s(E₂).
+Composite error syndromes are the direct bitwise XOR of individual error syndromes.
+-/
+theorem extract_syndrome_homomorphism {n : Nat} (code : StabilizerCode n) (e1 e2 : PauliOp n) :
+    extract_syndrome code (pauli_mul e1 e2) =
+    List.zipWith xor (extract_syndrome code e1) (extract_syndrome code e2) := by
+  dsimp [extract_syndrome]
+  induction code.generators with
+  | nil => rfl
+  | cons g gs ih =>
+    dsimp [List.map, List.zipWith]
+    have h_bilin : symplectic_inner g (pauli_mul e1 e2) =
+                   xor (symplectic_inner g e1) (symplectic_inner g e2) := by
+      dsimp [symplectic_inner]
+      have h_term_right : ∀ i : Fin n,
+          symplectic_term g (pauli_mul e1 e2) i =
+          xor (symplectic_term g e1 i) (symplectic_term g e2 i) := by
+        intro i
+        dsimp [symplectic_term, pauli_mul]
+        cases (g.x i) <;> cases (g.z i) <;>
+        cases (e1.x i) <;> cases (e1.z i) <;>
+        cases (e2.x i) <;> cases (e2.z i) <;> rfl
+      have h_aux_right : ∀ l : List (Fin n),
+          symplectic_inner_aux g (pauli_mul e1 e2) l =
+          xor (symplectic_inner_aux g e1 l) (symplectic_inner_aux g e2 l) := by
+        intro l
+        induction l with
+        | nil => rfl
+        | cons j js ih_j =>
+          dsimp [symplectic_inner_aux]
+          rw [h_term_right j, ih_j]
+          cases (symplectic_term g e1 j) <;>
+          cases (symplectic_term g e2 j) <;>
+          cases (symplectic_inner_aux g e1 js) <;>
+          cases (symplectic_inner_aux g e2 js) <;> rfl
+      exact h_aux_right (List.finRange n)
+    rw [h_bilin, ih]
+
+end QBD.Ch03
+```
+
+#### `QBD.Ch10.Defs` (`code/lean/QBD/Ch10/Defs.lean`)
+
+```lean
+module
+
+public import QBD.Ch03.BinaryPauli
+public import Std
+
+@[expose] public section
+
+namespace QBD.Ch10
+
+abbrev WritheTriple := Int × Int × Int
+def wZero : WritheTriple := (-1, -1, -1)
+def wOne : WritheTriple := (-2, -1, 0)
+def totalWrithe (w : WritheTriple) : Int := w.1 + w.2.1 + w.2.2
+def electricCharge (w : WritheTriple) : Rat := (totalWrithe w : Rat) / 3
+
+def writheAt (w : WritheTriple) (i : Fin 3) : Int :=
+  if i = 0 then w.1 else if i = 1 then w.2.1 else w.2.2
+
+/-- A permutation of the three ribbon positions, with its inverse. -/
+structure RibbonPerm where
+  toFun : Fin 3 → Fin 3
+  invFun : Fin 3 → Fin 3
+  left_inv : ∀ i, invFun (toFun i) = i
+  right_inv : ∀ i, toFun (invFun i) = i
+
+def RibbonPerm.act (p : RibbonPerm) (w : WritheTriple) : WritheTriple :=
+  (writheAt w (p.invFun 0), writheAt w (p.invFun 1), writheAt w (p.invFun 2))
+
+abbrev Support (n : Nat) := Fin n → Bool
+abbrev PauliOp (n : Nat) := Ch03.PauliOp n
+abbrev CycleIncidence (m n : Nat) := Fin m → Support n
+
+def pureX (x : Support n) : PauliOp n := ⟨x, fun _ => false⟩
+def pureZ (z : Support n) : PauliOp n := ⟨fun _ => false, z⟩
+def single (e : Fin n) : Support n := fun f => decide (f = e)
+def singleX (e : Fin n) : PauliOp n := pureX (single e)
+def singleZ (e : Fin n) : PauliOp n := pureZ (single e)
+def singleY (e : Fin n) : PauliOp n := ⟨single e, single e⟩
+def pauliWeight (a : PauliOp n) : Nat :=
+  ((List.finRange n).filter (fun e => a.x e || a.z e)).length
+
+/-- Parity of the number of marked positions. -/
+def parityOn (p : α → Bool) : List α → Bool
+  | [] => false
+  | e :: es => Bool.xor (p e) (parityOn p es)
+
+def symplecticInner (a b : PauliOp n) : Bool :=
+  parityOn (fun e => Bool.xor (a.x e && b.z e) (a.z e && b.x e)) (List.finRange n)
+
+def pauliCommutes (a b : PauliOp n) : Prop := symplecticInner a b = false
+
+def overlapSize (a b : Support n) : Nat :=
+  ((List.finRange n).filter (fun e => a e && b e)).length
+
+/-- Enumerated undirected simple graph. Edge slots have distinct unordered endpoints. -/
+structure SimpleGraph (V : Type) (n : Nat) where
+  src : Fin n → V
+  dst : Fin n → V
+  loopless : ∀ e, src e ≠ dst e
+  simple : ∀ e f, (src e = src f ∧ dst e = dst f) ∨
+    (src e = dst f ∧ dst e = src f) → e = f
+
+def SimpleGraph.Adj (G : SimpleGraph V n) (u v : V) : Prop :=
+  ∃ e, (G.src e = u ∧ G.dst e = v) ∨ (G.src e = v ∧ G.dst e = u)
+
+theorem SimpleGraph.adj_irrefl (G : SimpleGraph V n) (v : V) : ¬ G.Adj v v := by
+  rintro ⟨e, h | h⟩
+  all_goals exact G.loopless e (h.1.trans h.2.symm)
+
+theorem SimpleGraph.adj_symm (G : SimpleGraph V n) : G.Adj u v → G.Adj v u := by
+  rintro ⟨e, h⟩
+  exact ⟨e, h.symm⟩
+
+def SimpleGraph.star [DecidableEq V] (G : SimpleGraph V n) (v : V) : Support n :=
+  fun e => decide (v = G.src e ∨ v = G.dst e)
+
+def SimpleGraph.vertexCheck [DecidableEq V] (G : SimpleGraph V n) (v : V) :
+    PauliOp n := pureX (G.star v)
+
+/-- Closed plaquette boundary, specified by its local degrees. -/
+structure RibbonPlaquette [DecidableEq V] (G : SimpleGraph V n) where
+  edges : Support n
+  degree : ∀ v, overlapSize edges (G.star v) = 0 ∨ overlapSize edges (G.star v) = 2
+
+/-- Zero-based internal rungs use plaquettes i and i+1. -/
+structure RibbonStrip (k n : Nat) where
+  incidence : CycleIncidence (k + 1) n
+  rung : Fin k → Fin n
+  adjacent : ∀ i j, incidence j (rung i) = decide (j = i.castSucc ∨ j = i.succ)
+
+end QBD.Ch10
+```
+
+#### `QBDMathlib.Ch10.Defs` (`code/lean-mathlib/QBDMathlib/Ch10/Defs.lean`)
+
+```lean
+module
+
+public import Mathlib.Tactic
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Algebra.Lie.Matrix
+public import Mathlib.Algebra.Lie.Subalgebra
+public import Mathlib.LinearAlgebra.Complex.Module
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Matrix.Trace
+
+@[expose] public section
+
+namespace QBDMathlib.Ch10
+
+noncomputable section
+
+open Matrix
+open Complex
+
+abbrev LogicalMatrix := Matrix (Fin 2) (Fin 2) ℂ
+
+def σX : LogicalMatrix := !![0, 1; 1, 0]
+def σY : LogicalMatrix := !![0, -I; I, 0]
+def σZ : LogicalMatrix := !![1, 0; 0, -1]
+def ket0 : Fin 2 → ℂ := ![1, 0]
+def ket1 : Fin 2 → ℂ := ![0, 1]
+
+attribute [local instance 100] LieRing.ofAssociativeRing
+
+def su2 : LieSubalgebra ℝ LogicalMatrix where
+  carrier := {a | a.conjTranspose = -a ∧ a.trace = 0}
+  zero_mem' := by simp
+  add_mem' := by
+    intro a b ha hb
+    exact ⟨by simp [Matrix.conjTranspose_add, ha.1, hb.1, add_comm], by simp [Matrix.trace_add, ha.2, hb.2]⟩
+  smul_mem' := by
+    intro r a ha
+    exact ⟨by simp [Matrix.conjTranspose_smul, ha.1], by simp [Matrix.trace_smul, ha.2]⟩
+  lie_mem' := by
+    intro a b ha hb
+    constructor
+    · change (a * b - b * a).conjTranspose = -(a * b - b * a)
+      simp [Matrix.conjTranspose_sub, Matrix.conjTranspose_mul, ha.1, hb.1]
+    · change (a * b - b * a).trace = 0
+      rw [Matrix.trace_sub, Matrix.trace_mul_comm a b, sub_self]
+
+theorem mem_su2 (a : LogicalMatrix) :
+    a ∈ su2 ↔ a.conjTranspose = -a ∧ a.trace = 0 := Iff.rfl
+
+end
+
+end QBDMathlib.Ch10
+```
+
+#### `QBDMathlib.Core.QuantumGates` (`code/lean-mathlib/QBDMathlib/Core/QuantumGates.lean`)
+
+```lean
+module
+
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Analysis.Complex.Basic
+
+@[expose] public section
+
+namespace QBDMathlib.Core.QuantumGates
+
+/-- Pauli `X`: the bit-flip gate on a logical qubit. -/
+def pauliX : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]
+
+/-- Pauli `Z`: the phase-flip gate on a logical qubit. -/
+def pauliZ : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1]
+
+/-- The Hadamard gate on a logical qubit. -/
+noncomputable def hadamard : Matrix (Fin 2) (Fin 2) ℂ :=
+  ((Real.sqrt 2 : ℂ)⁻¹) • !![1, 1; 1, -1]
+
+/-- The `|+⟩` qubit state. -/
+noncomputable def ketPlus : Fin 2 → ℂ :=
+  ![((Real.sqrt 2 : ℂ)⁻¹), ((Real.sqrt 2 : ℂ)⁻¹)]
+
+/-- `i` times the Pauli `Y` matrix on a logical qubit. -/
+def iY : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; -1, 0]
+
+end QBDMathlib.Core.QuantumGates
+```
+
+#### `QBDMathlib.Core.Matrix` (`code/lean-mathlib/QBDMathlib/Core/Matrix.lean`)
+
+```lean
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+
+@[expose] public section
+
+namespace QBDMathlib
+
+abbrev Op (I : Type*) := Matrix I I ℂ
+
+end QBDMathlib
+
+namespace QBDMathlib.Core.Matrix
+
+abbrev tensor {m n p q : Type*} (A : _root_.Matrix m n ℂ) (B : _root_.Matrix p q ℂ) :
+    _root_.Matrix (m × p) (n × q) ℂ := _root_.Matrix.kroneckerMap (· * ·) A B
+
+scoped infixr:70 " ⊗ₘ " => tensor
+
+end QBDMathlib.Core.Matrix
+```
+
+{/* LEAN-LIBRARY-DEPENDENCIES:END */}
+
 ---
 
 ## 10.2 Braid Code Consistency {#10.2}
@@ -1409,7 +1879,7 @@ def braidChecks [DecidableEq V] (G : SimpleGraph V n) (H : CycleIncidence m n)
 :::info[**Definition of Topological Integrity Rules**]
 :::
 
-The **Stabilizer Group** <Ref id="10.2.1" label="§10.2.1" /> introduces the "Stabilizer Group" for the braid code. In quantum error correction, stabilizers are operators that check for errors without destroying the quantum state. Here, these operators are not arbitrary matrices; they are geometric checks on the graph. This framework directly applies the stabilizer formalism pioneered by <Cite id="A.57" label="(Gottesman, 1997)" />, which generalizes the idea of parity checks to the quantum domain. Just as Gottesman's stabilizers define a codespace as the +1 eigenspace of a group of Pauli operators, the geometric stabilizers define the physical vacuum as the subspace satisfying all topological consistency conditions.
+The **Stabilizer Group** <Ref id="10.2.1" label="§10.2.1" /> introduces the "Stabilizer Group" for the braid code. In quantum error correction, stabilizers are operators that check for errors without destroying the quantum state. Here, these operators are not arbitrary matrices; they are geometric checks on the graph. This framework directly applies the stabilizer formalism pioneered by <Cite id="A.74" label="(Gottesman, 1997)" />, which generalizes the idea of parity checks to the quantum domain. Just as Gottesman's stabilizers define a codespace as the +1 eigenspace of a group of Pauli operators, the geometric stabilizers define the physical vacuum as the subspace satisfying all topological consistency conditions.
 
 * **Geometric Checks:** These verify that every 3-cycle is closed. A broken cycle signals a "bit-flip" error.
 * **Ribbon Integrity:** These ensure the ribbons are not frayed or cut.
@@ -1467,7 +1937,7 @@ The proof proceeds via Direct Construction, establishing a mutually commuting se
 │   └── 10.2.8.3 Commentary: Phase Flip Discovery
 │
 └── 10.2.9 Proof: Braid Code Consistency
-    ├── 10.2.9.1 Calculation: Stabilizer Commutativity Verification
+    ├── 10.2.9.1 Example: Three Commuting Checks with One Sign Constraint
     └── 10.2.9.2 Validation: Lean 4 Core
 ```
 
@@ -1598,7 +2068,7 @@ theorem symplectic_symm (a b : PauliOp n) : symplecticInner a b = symplecticInne
   unfold symplecticInner
   congr 1
   funext e
-  cases a.1 e <;> cases a.2 e <;> cases b.1 e <;> cases b.2 e <;> decide
+  cases a.x e <;> cases a.z e <;> cases b.x e <;> cases b.z e <;> decide
 
 theorem geometric_commute (c d : Support n) : pauliCommutes (pureZ c) (pureZ d) := by
   simp [pauliCommutes, symplecticInner, pureZ]
@@ -2284,80 +2754,36 @@ The shared check cancels. Equal columns on any two edges instead give a zero two
 
 Q.E.D.
 
-### 10.2.9.1 Calculation: Stabilizer Commutativity Verification {#10.2.9.1}
+### 10.2.9.1 Example: Three Commuting Checks with One Sign Constraint {#10.2.9.1}
 
-:::note[**Computational Verification through Stabilizer Commutation Relations**]
+:::tip[**A Redundant Check Can Remove the Entire Code Space**]
 :::
 
-Verification of the abelian structure of the stabilizer group established in the **Braid Code Consistency** <Ref id="10.2.9" label="§10.2.9" /> is based on the following protocols:
+**I. Three Binary Slots**
 
-1.  **Operator Construction:** The algorithm constructs tensor product operators representing geometric stabilizers (Z-type cycles), ribbon integrity checks (Z-type segments), and vertex stabilizers (X-type stars) on a 6-qubit system.
-2.  **Overlap Definition:** The protocol defines specific test cases for disjoint supports, even overlaps (sharing 2 edges), and odd overlaps (sharing 1 edge) to test the commutation logic.
-3.  **Commutator Metric:** The simulation computes the norm of the commutator $[A, B]$ for each pair. A norm of zero confirms commutation, while a non-zero norm indicates anticommutation. This verifies the result established in  **Braid Code Consistency** <Ref id="10.2.9" label="§10.2.9" />.
+Take three qubits and write $Z_j$ for the Pauli phase on slot $j$. Use the signed checks $S_1=-Z_1Z_2$, $S_2=-Z_2Z_3$ and $S_3=Z_1Z_3$. A basis string $abc$ acquires the sign $(-1)^{a+b}$ under $Z_1Z_2$. All three checks are diagonal, so their measurement order leaves the joint eigenspaces unchanged.
 
-```python
-import qutip as qt
-import numpy as np
+**II. Solving the Positive Checks**
 
-# Define Pauli matrices
-I = qt.qeye(2)
-X = qt.sigmax()
-Z = qt.sigmaz()
+The first two conditions require unequal neighboring bits. The third requires equal endpoints. Exactly the strings $010$ and $101$ satisfy all three. The relation between the checks explains why the third condition costs no further dimension (**Braid Code Consistency** <Ref id="10.2.9" label="§10.2.9" />).
 
-# Assume a 6-qubit system for demonstration
+$$
+S_1S_2=Z_1Z_2^2Z_3=S_3,\qquad
+P=\tfrac14(I+S_1+S_2+S_3),\qquad
+\operatorname{Tr}P=8/4=2.
+$$
 
-# Case 1: Disjoint geometric stabilizers on qubits 0-2 and 3-5
-S_geom1 = qt.tensor(Z, Z, Z, I, I, I)
-S_geom2 = qt.tensor(I, I, I, Z, Z, Z)
-comm1 = (S_geom1 * S_geom2 - S_geom2 * S_geom1).norm()
-print("Disjoint geometric commutator norm: ", comm1)
+Only the identity contributes to the trace. The projector count agrees with the direct enumeration.
 
-# Case 2: Overlapping geometric on qubits 0-2 and 2-4 (share qubit 2)
-S_geom_overlap1 = qt.tensor(Z, Z, Z, I, I, I)
-S_geom_overlap2 = qt.tensor(I, I, Z, Z, Z, I)
-comm2 = (S_geom_overlap1 * S_geom_overlap2 - S_geom_overlap2 * S_geom_overlap1).norm()
-print("Overlapping geometric commutator norm: ", comm2)
+**III. Reversing the Redundant Sign**
 
-# Case 3: Ribbon stabilizer on qubits 0-3: Z0 Z1 Z2 Z3, geom on 1,2,4 (even overlap on 1,2)
-S_ribbon = qt.tensor(Z, Z, Z, Z, I, I)
-S_geom_r = qt.tensor(I, Z, Z, I, Z, I)
-comm3 = (S_ribbon * S_geom_r - S_geom_r * S_ribbon).norm()
-print("Ribbon-geom commutator norm (even overlap): ", comm3)
+Keep the first two checks and replace $S_3$ by $-S_3$. The supports and all commutation relations stay fixed. The product of the three signed checks now gives
 
-# Case 4: Vertex X stabilizers, v1 incident to 0,1: X0 X1, v2 to 1,2: X1 X2
-S_v1 = qt.tensor(X, X, I, I, I, I)
-S_v2 = qt.tensor(I, X, X, I, I, I)
-comm4 = (S_v1 * S_v2 - S_v2 * S_v1).norm()
-print("Vertex X commutator norm: ", comm4)
+$$
+S_1S_2(-S_3)=-I.
+$$
 
-# Case 5: Vertex X and geom Z with even overlap (share two edges: 0,1)
-S_v_even = qt.tensor(X, X, I, I, I, I)
-S_geom_even = qt.tensor(Z, Z, Z, Z, I, I)
-comm5 = (S_v_even * S_geom_even - S_geom_even * S_v_even).norm()
-print("Vertex-geom even overlap commutator norm: ", comm5)
-
-# Odd overlap contrast (share one: qubit 0)
-S_geom_odd = qt.tensor(Z, I, Z, I, I, I)
-comm6 = (S_v_even * S_geom_odd - S_geom_odd * S_v_even).norm()
-print("Odd overlap (should not commute): ", comm6)
-
-print("Commutators near 0 confirm commutation where designed.")
-```
-
-**Simulation Results:**
-
-```text
-Disjoint geometric commutator norm:  0.0
-Overlapping geometric commutator norm:  0.0
-Ribbon-geom commutator norm (even overlap):  0.0
-Vertex X commutator norm:  0.0
-Vertex-geom even overlap commutator norm:  0.0
-Odd overlap (should not commute):  128.0
-Commutators near 0 confirm commutation where designed.
-```
-
-**Conclusion:**
-The simulation confirms that all designed stabilizer pairs (disjoint and even-overlap) yield a commutator norm of exactly 0.0. Specifically, the vertex-geometric interaction with an even overlap (sharing 2 edges) commutes, validating the topological intersection rule. In contrast, the control case with an odd overlap yields a non-zero norm (128.0), confirming that the code correctly distinguishes valid topological intersections from errors. These results validate the consistency of the stabilizer group structure.
+A common positive eigenvector would equal its own negative. Both previously allowed strings therefore disappear. This three-slot test isolates the sign consistency condition. It makes no assumption that these three checks realize an entire braid geometry.
 
 ### 10.2.9.2 Type-Theoretic Validation via Lean 4 Core {#10.2.9.2}
 
@@ -2383,7 +2809,7 @@ public import QBD.Ch10.L10_2_8_PhaseErrorDetection
 namespace QBD.Ch10
 
 def pauliAdd (a b : PauliOp n) : PauliOp n :=
-  (fun e => Bool.xor (a.1 e) (b.1 e), fun e => Bool.xor (a.2 e) (b.2 e))
+  ⟨fun e => Bool.xor (a.x e) (b.x e), fun e => Bool.xor (a.z e) (b.z e)⟩
 
 def pauliIdentity : PauliOp n := pureX (fun _ => false)
 
@@ -2403,10 +2829,10 @@ theorem symplectic_add_right (a b c : PauliOp n) :
   rw [← parityOn_xor]
   congr 1
   funext e
-  change Bool.xor (a.1 e && Bool.xor (b.2 e) (c.2 e))
-    (a.2 e && Bool.xor (b.1 e) (c.1 e)) = _
-  cases a.1 e <;> cases a.2 e <;> cases b.1 e <;> cases b.2 e <;>
-    cases c.1 e <;> cases c.2 e <;> decide
+  change Bool.xor (a.x e && Bool.xor (b.z e) (c.z e))
+    (a.z e && Bool.xor (b.x e) (c.x e)) = _
+  cases a.x e <;> cases a.z e <;> cases b.x e <;> cases b.z e <;>
+    cases c.x e <;> cases c.z e <;> decide
 
 /-- Binary supports of products of the registered checks, with phases omitted. -/
 inductive GeneratedChecks (checks : J → PauliOp n) : PauliOp n → Prop
@@ -2444,7 +2870,7 @@ theorem generated_checks_commute {checks : J → PauliOp n}
   phase : Bool
 
 def crossingPhase (a b : PauliOp n) : Bool :=
-  parityOn (fun e => a.2 e && b.1 e) (List.finRange n)
+  parityOn (fun e => a.z e && b.x e) (List.finRange n)
 
 def SignedPauli.mul (a b : SignedPauli n) : SignedPauli n :=
   ⟨pauliAdd a.support b.support, Bool.xor (Bool.xor a.phase b.phase)
@@ -2457,10 +2883,10 @@ def SignedPauli.inv (a : SignedPauli n) : SignedPauli n :=
 
 private theorem pauliAdd_assoc (a b c : PauliOp n) :
     pauliAdd (pauliAdd a b) c = pauliAdd a (pauliAdd b c) := by
-  apply Prod.ext <;> funext e <;> exact Bool.xor_assoc _ _ _
+  apply Ch03.PauliOp.ext <;> funext e <;> exact Bool.xor_assoc _ _ _
 
 private theorem pauliAdd_comm (a b : PauliOp n) : pauliAdd a b = pauliAdd b a := by
-  apply Prod.ext <;> funext e <;> exact Bool.xor_comm _ _
+  apply Ch03.PauliOp.ext <;> funext e <;> exact Bool.xor_comm _ _
 
 private theorem crossing_add_left (a b c : PauliOp n) :
     crossingPhase (pauliAdd a b) c = Bool.xor (crossingPhase a c) (crossingPhase b c) := by
@@ -2468,8 +2894,8 @@ private theorem crossing_add_left (a b c : PauliOp n) :
   rw [← parityOn_xor]
   congr 1
   funext e
-  change (Bool.xor (a.2 e) (b.2 e) && c.1 e) = _
-  cases a.2 e <;> cases b.2 e <;> cases c.1 e <;> decide
+  change (Bool.xor (a.z e) (b.z e) && c.x e) = _
+  cases a.z e <;> cases b.z e <;> cases c.x e <;> decide
 
 private theorem crossing_add_right (a b c : PauliOp n) :
     crossingPhase a (pauliAdd b c) = Bool.xor (crossingPhase a b) (crossingPhase a c) := by
@@ -2477,8 +2903,8 @@ private theorem crossing_add_right (a b c : PauliOp n) :
   rw [← parityOn_xor]
   congr 1
   funext e
-  change (a.2 e && Bool.xor (b.1 e) (c.1 e)) = _
-  cases a.2 e <;> cases b.1 e <;> cases c.1 e <;> decide
+  change (a.z e && Bool.xor (b.x e) (c.x e)) = _
+  cases a.z e <;> cases b.x e <;> cases c.x e <;> decide
 
 theorem SignedPauli.mul_assoc (a b c : SignedPauli n) :
     (a.mul b).mul c = a.mul (b.mul c) := by
@@ -2489,24 +2915,24 @@ theorem SignedPauli.mul_assoc (a b c : SignedPauli n) :
 
 theorem SignedPauli.one_mul (a : SignedPauli n) : one.mul a = a := by
   apply SignedPauli.ext
-  · apply Prod.ext <;> funext e <;> simp [one, mul, pauliAdd, pauliIdentity, pureX]
+  · apply Ch03.PauliOp.ext <;> funext e <;> simp [one, mul, pauliAdd, pauliIdentity, pureX]
   · simp [one, mul, crossingPhase, pauliIdentity, pureX]
 
 theorem SignedPauli.mul_one (a : SignedPauli n) : a.mul one = a := by
   apply SignedPauli.ext
-  · apply Prod.ext <;> funext e <;> simp [one, mul, pauliAdd, pauliIdentity, pureX]
+  · apply Ch03.PauliOp.ext <;> funext e <;> simp [one, mul, pauliAdd, pauliIdentity, pureX]
   · simp [one, mul, crossingPhase, pauliIdentity, pureX]
 
 theorem SignedPauli.inv_mul (a : SignedPauli n) : a.inv.mul a = one := by
   apply SignedPauli.ext
-  · apply Prod.ext <;> funext e <;> simp [inv, one, mul, pauliAdd, pauliIdentity, pureX]
+  · apply Ch03.PauliOp.ext <;> funext e <;> simp [inv, one, mul, pauliAdd, pauliIdentity, pureX]
   · change Bool.xor (Bool.xor (Bool.xor a.phase (crossingPhase a.support a.support)) a.phase)
       (crossingPhase a.support a.support) = false
     cases a.phase <;> cases crossingPhase a.support a.support <;> decide
 
 theorem SignedPauli.mul_inv (a : SignedPauli n) : a.mul a.inv = one := by
   apply SignedPauli.ext
-  · apply Prod.ext <;> funext e <;> simp [inv, one, mul, pauliAdd, pauliIdentity, pureX]
+  · apply Ch03.PauliOp.ext <;> funext e <;> simp [inv, one, mul, pauliAdd, pauliIdentity, pureX]
   · change Bool.xor (Bool.xor a.phase (Bool.xor a.phase (crossingPhase a.support a.support)))
       (crossingPhase a.support a.support) = false
     cases a.phase <;> cases crossingPhase a.support a.support <;> decide
@@ -2598,8 +3024,8 @@ theorem braid_stabilizer_phase_false [DecidableEq V] (G : SimpleGraph V n)
     | product _ _ ha hb => simp [crossing_add_left, ha, hb]
   have invariant {p : SignedPauli n}
       (hp : GeneratedSignedChecks (fun j => ⟨braidChecks G H plaquette j, false⟩) p) :
-      GeneratedChecks xChecks (pureX p.support.1) ∧
-        GeneratedChecks zChecks (pureZ p.support.2) ∧ p.phase = false := by
+      GeneratedChecks xChecks (pureX p.support.x) ∧
+        GeneratedChecks zChecks (pureZ p.support.z) ∧ p.phase = false := by
     induction hp with
     | identity => exact ⟨.identity, .identity, rfl⟩
     | generator j =>
@@ -2769,9 +3195,8 @@ The proof proceeds via Direct Construction, utilizing topological distance and t
 │
 ├── 10.3.5 Lemma: Thermodynamic Correction
 │   ├── 10.3.5.1 Proof: Thermodynamic Correction
-│   ├── 10.3.5.2 Calculation: Code Distance Verification
-│   ├── 10.3.5.3 Validation: Lean 4 and Mathlib
-│   └── 10.3.5.4 Commentary: Thermodynamic Correction
+│   ├── 10.3.5.2 Validation: Lean 4 and Mathlib
+│   └── 10.3.5.3 Commentary: Thermodynamic Correction
 │
 ├── 10.3.6 Lemma: Vertex Fock Space Formalization
 │   ├── 10.3.6.1 Proof: Vertex Fock Space Formalization
@@ -2779,7 +3204,8 @@ The proof proceeds via Direct Construction, utilizing topological distance and t
 │   └── 10.3.6.3 Commentary: Vertex Fock Space Formalization
 │
 └── 10.3.7 Proof: Topological Fault Tolerance
-    └── 10.3.7.1 Validation: Lean 4 and Mathlib
+    ├── 10.3.7.1 Example: Two Flips That Imitate a Third
+    └── 10.3.7.2 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -2874,6 +3300,41 @@ theorem single_edge_detected (checks : J → PauliOp n) (e : Fin n)
     rw [h, singleX_bit, hz]
   · simp [relativeSyndrome, hcheckx, hx]
 
+-- The full support on three qubits, used for the check `Z0 Z1 Z2`.
+def threeQubitSupport : Support 3 := fun _ => true
+
+-- The single three-qubit stabilizer check `Z0 Z1 Z2`.
+def threeQubitCheck : PauliOp 3 := pureZ threeQubitSupport
+
+-- The identity error on three qubits.
+def errorI : PauliOp 3 := Ch03.pauli_id 3
+
+-- The single-qubit `X` error on qubit 0.
+def errorX0 : PauliOp 3 := singleX 0
+
+-- The single-qubit `X` error on qubit 1.
+def errorX1 : PauliOp 3 := singleX 1
+
+-- The single-qubit `Z` error on qubit 0.
+def errorZ0 : PauliOp 3 := singleZ 0
+
+-- The two-qubit error `X0 X1`.
+def errorX0X1 : PauliOp 3 := Ch03.pauli_mul (singleX 0) (singleX 1)
+
+-- Relative syndrome bit of the single check `Z0 Z1 Z2` on a three-qubit error.
+def singleCheckSyndrome (e : PauliOp 3) : Bool :=
+  relativeSyndrome (fun _ : Unit => threeQubitCheck) e ()
+
+/-- With the single check `Z0 Z1 Z2`, errors `X0` and `X1` both flip the syndrome
+while `I`, `Z0`, and `X0 X1` leave it unchanged. -/
+theorem single_check_syndrome_witness :
+    singleCheckSyndrome errorI = false ∧
+    singleCheckSyndrome errorX0 = true ∧
+    singleCheckSyndrome errorX1 = true ∧
+    singleCheckSyndrome errorZ0 = false ∧
+    singleCheckSyndrome errorX0X1 = false := by
+  decide
+
 /-- Signed check action and inner-product identities needed for the sector argument.
 The commutation sign is defined by the binary Pauli supports. -/
 structure SyndromeModel (checks : J → PauliOp n) (State : Type) where
@@ -2902,6 +3363,8 @@ theorem flipped_syndrome_orthogonal {checks : J → PauliOp n}
   exact Rat.num_eq_zero.mp (by omega)
 
 end QBD.Ch10
+
+#print axioms QBD.Ch10.single_check_syndrome_witness
 ```
 
 **Verification Summary:**
@@ -2965,7 +3428,7 @@ If both check matrices have nonzero, pairwise distinct columns, each kernel excl
 
 **III. Single-check diagnostic example**
 
-For the three-edge fixture of **Code Distance Verification** <Ref id="10.3.5.2" label="§10.3.5.2" />, the valid geometric sign is $-1$ for $Z_1Z_2Z_3$. With that check alone,
+For the three-edge single-check fixture (**Type-Theoretic Validation via Lean 4 Core** <Ref id="10.3.3.2" label="§10.3.3.2" />), the valid geometric sign is $-1$ for $Z_1Z_2Z_3$. With that check alone,
 
 $$
 (Z_1Z_2Z_3)X_1X_2=X_1X_2(Z_1Z_2Z_3),\qquad
@@ -3052,7 +3515,7 @@ The Lean 4 Core kernel certifies that the minimum weight of a nontrivial zero-sy
 :::info[**Interpretation of code distance via a full stabilizer test**]
 :::
 
-The code-distance criterion in **Minimum Weight** <Ref id="10.3.4" label="§10.3.4" /> distinguishes detected errors, harmless zero-syndrome operators, and logical errors <Cite id="A.57" label="(Gottesman, 1997)" />. A physical triangle is a support pattern. Its role in a distance calculation depends on all its check overlaps and on its action within the code. To establish exact distance three requires both the low-weight exclusion and a weight-three logical witness.
+The code-distance criterion in **Minimum Weight** <Ref id="10.3.4" label="§10.3.4" /> distinguishes detected errors, harmless zero-syndrome operators, and logical errors <Cite id="A.74" label="(Gottesman, 1997)" />. A physical triangle is a support pattern. Its role in a distance calculation depends on all its check overlaps and on its action within the code. To establish exact distance three requires both the low-weight exclusion and a weight-three logical witness.
 
 A distance-three code can correct a single Pauli when its recovery implements the appropriate inverse classes. A two-error event may be detected and still be miscorrected by a decoder intended for single errors. Thus the probability of failure after a recovery round can be quadratic in independent physical error probabilities. The one-check fixture illustrates syndrome arithmetic without certifying the complete code.
 
@@ -3116,56 +3579,7 @@ All other branches return $\rho$. For a pure input $|\psi\rangle$, their contrib
 
 Q.E.D.
 
-### 10.3.5.2 Calculation: Code Distance Verification {#10.3.5.2}
-
-:::note[**Evaluation of Syndrome Collisions via a Single Geometric Check**]
-:::
-
-The fixture uses the relative syndrome rule of **Syndrome Flipping** <Ref id="10.3.3.1" label="§10.3.3.1" /> and illustrates why the low-weight criterion in **Minimum Weight** <Ref id="10.3.4" label="§10.3.4" /> needs the full check family. This numerical verification is based on the following protocols:
-
-1.  **State Initialization:** Use $|111\rangle$ with baseline sign $-1$ for the unsigned geometric check $Z_0Z_1Z_2$.
-2.  **Error Application:** Apply each listed Pauli independently to that same initial state.
-3.  **Syndrome Comparison:** Compare each measured sign with the baseline to identify collisions and undetected errors.
-
-```python
-import qutip as qt
-
-
-identity = qt.qeye(2)
-x = qt.sigmax()
-z = qt.sigmaz()
-check = qt.tensor(z, z, z)
-state = qt.tensor(qt.basis(2, 1), qt.basis(2, 1), qt.basis(2, 1))
-
-errors = {
-    "I": qt.tensor(identity, identity, identity),
-    "X0": qt.tensor(x, identity, identity),
-    "X1": qt.tensor(identity, x, identity),
-    "Z0": qt.tensor(z, identity, identity),
-    "X0 X1": qt.tensor(x, x, identity),
-}
-
-print("One-check syndrome example (check = Z0 Z1 Z2)")
-for name, error in errors.items():
-    output = error * state
-    print(f"{name:5} check sign: {qt.expect(check, output):+.0f}")
-```
-
-**Simulation Results:**
-
-```text
-One-check syndrome example (check = Z0 Z1 Z2)
-I     check sign: -1
-X0    check sign: +1
-X1    check sign: +1
-Z0    check sign: -1
-X0 X1 check sign: -1
-```
-
-**Conclusion:**
-Both $X_0$ and $X_1$ flip the check to $+1$, so the check detects them but cannot distinguish them. The identity, $Z_0$, and $X_0X_1$ all give the baseline sign $-1$. This tests one check. The distance of a specified physical code depends on its full check family and the action of its low-weight zero-syndrome errors. The numerical results validate the derivation in the Proof.
-
-### 10.3.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#10.3.5.3}
+### 10.3.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.3.5.2}
 
 :::note[**Lean 4 Encoding of Thermodynamic Correction**]
 :::
@@ -3180,6 +3594,7 @@ Type-theoretic certification of the trace-preserving recovery, exact single-erro
 module
 
 public import QBDMathlib.Ch10.Defs
+public import QBDMathlib.Core.Matrix
 public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Probability.Distributions.Binomial
@@ -3193,23 +3608,21 @@ noncomputable section
 open Matrix
 open scoped BigOperators
 
-abbrev Operator (N : Type*) := Matrix N N ℂ
-
 variable {N S : Type*} [Fintype N] [DecidableEq N] [Fintype S]
 
 structure Recovery (N S : Type*) [Fintype N] [DecidableEq N] [Fintype S] where
-  projector : S → Operator N
-  inverse : S → Operator N
+  projector : S → Op N
+  inverse : S → Op N
   hermitian : ∀ s, (projector s).conjTranspose = projector s
   idempotent : ∀ s, projector s * projector s = projector s
   orthogonal : ∀ s t, s ≠ t → projector s * projector t = 0
   complete : ∑ s, projector s = 1
   inverse_unitary : ∀ s, (inverse s).conjTranspose * inverse s = 1
 
-def Recovery.kraus (R : Recovery N S) (s : S) : Operator N :=
+def Recovery.kraus (R : Recovery N S) (s : S) : Op N :=
   R.inverse s * R.projector s
 
-def Recovery.channel (R : Recovery N S) (ρ : Operator N) : Operator N :=
+def Recovery.channel (R : Recovery N S) (ρ : Op N) : Op N :=
   ∑ s, R.kraus s * ρ * (R.kraus s).conjTranspose
 
 theorem recovery_trace_preservation (R : Recovery N S) :
@@ -3223,7 +3636,7 @@ theorem recovery_trace_preservation (R : Recovery N S) :
         Matrix.mul_one, R.idempotent]
     _ = 1 := R.complete
 
-theorem recovery_exact (R : Recovery N S) (code E ρ : Operator N) (s : S)
+theorem recovery_exact (R : Recovery N S) (code E ρ : Op N) (s : S)
     (hcode : code.conjTranspose = code) (hρ : code * ρ * code = ρ)
     (isolated : ∀ t, t ≠ s → R.projector t * E * code = 0)
     (selected : R.projector s * E * code = E * code)
@@ -3299,7 +3712,7 @@ theorem pure_state_fidelity_bound {History : Type*} [Fintype History]
     _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun h _ _ =>
       mul_nonneg (nonnegProb h) (nonnegOverlap h)
 
-theorem recovery_preserves_trace (R : Recovery N S) (ρ : Operator N) :
+theorem recovery_preserves_trace (R : Recovery N S) (ρ : Op N) :
     (R.channel ρ).trace = ρ.trace := by
   calc
     _ = ∑ s, Matrix.trace ((R.kraus s).conjTranspose * R.kraus s * ρ) := by
@@ -3314,17 +3727,17 @@ theorem recovery_preserves_trace (R : Recovery N S) (ρ : Operator N) :
 open scoped ComplexOrder unitInterval
 open MeasureTheory
 
-theorem recovery_positive (R : Recovery N S) {ρ : Operator N} (hρ : ρ.PosSemidef) :
+theorem recovery_positive (R : Recovery N S) {ρ : Op N} (hρ : ρ.PosSemidef) :
     (R.channel ρ).PosSemidef :=
   Matrix.posSemidef_sum _ fun s _ => hρ.mul_mul_conjTranspose_same (R.kraus s)
 
-def pureDensity (ψ : N → ℂ) : Operator N := Matrix.vecMulVec ψ (star ψ)
+def pureDensity (ψ : N → ℂ) : Op N := Matrix.vecMulVec ψ (star ψ)
 
-def pureOverlap (ψ : N → ℂ) (ρ : Operator N) : ℝ :=
+def pureOverlap (ψ : N → ℂ) (ρ : Op N) : ℝ :=
   (star ψ ⬝ᵥ ρ *ᵥ ψ).re
 
 omit [DecidableEq N] in
-theorem pure_overlap_nonnegative (ψ : N → ℂ) {ρ : Operator N} (hρ : ρ.PosSemidef) :
+theorem pure_overlap_nonnegative (ψ : N → ℂ) {ρ : Op N} (hρ : ρ.PosSemidef) :
     0 ≤ pureOverlap ψ ρ :=
   (Complex.nonneg_iff.mp (hρ.dotProduct_mulVec_nonneg ψ)).1
 
@@ -3334,13 +3747,13 @@ theorem normalized_pure_overlap (ψ : N → ℂ) (hψ : star ψ ⬝ᵥ ψ = 1) :
   simp [pureOverlap, pureDensity, Matrix.vecMulVec_mulVec, hψ]
 
 /-- Aggregate the recovered output over the independent error-count distribution. -/
-def iidRecoveredState (n : ℕ) (p : I) (output : ℕ → Operator N) : Operator N :=
+def iidRecoveredState (n : ℕ) (p : I) (output : ℕ → Op N) : Op N :=
   ∑ k ∈ Finset.range (n + 1),
     ((ProbabilityTheory.binomial n p).real {k} : ℂ) • output k
 
 omit [DecidableEq N] in
 theorem iid_pure_state_fidelity_bound (n : ℕ) (p : I) (ψ : N → ℂ)
-    (hψ : star ψ ⬝ᵥ ψ = 1) (output : ℕ → Operator N)
+    (hψ : star ψ ⬝ᵥ ψ = 1) (output : ℕ → Op N)
     (positive : ∀ k, (output k).PosSemidef)
     (corrected : ∀ k ≤ 1, output k = pureDensity ψ) :
     1 - (n.choose 2 : ℝ) * (p : ℝ)^2 ≤ pureOverlap ψ (iidRecoveredState n p output) := by
@@ -3380,12 +3793,12 @@ end QBDMathlib.Ch10
 
 The Lean 4 kernel with Mathlib verifies trace preservation, positivity, and exact codespace restoration for syndrome-directed Kraus recovery channels. It also proves the elementary binomial inequality bounding the zero- and one-error probability mass from below by $1 - \binom{n}{2}p^2$, transferring this bound directly to pure-state recovery fidelity. All steps are checked symbolically with zero placeholders. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Thermodynamic Correction** <Ref id="10.3.5" label="§10.3.5" />.
 
-### 10.3.5.4 Commentary: Thermodynamic Correction {#10.3.5.4}
+### 10.3.5.3 Commentary: Thermodynamic Correction {#10.3.5.3}
 
 :::info[**Interpretation of vacuum repair via a specified recovery channel**]
 :::
 
-The channel in **Thermodynamic Correction** <Ref id="10.3.5" label="§10.3.5" /> preserves a logical superposition because each successful inverse acts as the identity on that logical input up to an overall phase. Restoring the stabilizer signs after a deletion is weaker than exact recovery of the encoded state <Cite id="A.75" label="(Knill & Laflamme, 1997)" />. A thermodynamic mechanism must implement the correct inverse class and control what the environment learns about the encoded state.
+The channel in **Thermodynamic Correction** <Ref id="10.3.5" label="§10.3.5" /> preserves a logical superposition because each successful inverse acts as the identity on that logical input up to an overall phase. Restoring the stabilizer signs after a deletion is weaker than exact recovery of the encoded state <Cite id="A.101" label="(Knill & Laflamme, 1997)" />. A thermodynamic mechanism must implement the correct inverse class and control what the environment learns about the encoded state.
 
 The quadratic bound applies to one ideal recovery round under independent edge errors. The original half-rate deletion benchmark describes one possible acceptance probability. Connecting that probability to the recovery channel requires a model of repeated attempts, competing updates, and the effect of a failed attempt. Faults in syndrome extraction and repeated rounds would need additional analysis before a threshold or a self-correction lifetime could be inferred.
 
@@ -3546,7 +3959,7 @@ More generally, for a code with projector $P$, the criterion in **Minimum Weight
 
 **II. Explicit Distance-Three Benchmark**
 
-For a separate seven-edge CSS fixture based on the seven-qubit code <Cite id="A.127" label="(Steane, 1996)" />, choose $H_X=H_Z=M$ with columns $\boldsymbol e_1,\boldsymbol e_2,\boldsymbol e_1+\boldsymbol e_2,\boldsymbol e_3,\boldsymbol e_1+\boldsymbol e_3,\boldsymbol e_2+\boldsymbol e_3,\boldsymbol e_1+\boldsymbol e_2+\boldsymbol e_3$. Thus
+For a separate seven-edge CSS fixture based on the seven-qubit code <Cite id="A.173" label="(Steane, 1996)" />, choose $H_X=H_Z=M$ with columns $\boldsymbol e_1,\boldsymbol e_2,\boldsymbol e_1+\boldsymbol e_2,\boldsymbol e_3,\boldsymbol e_1+\boldsymbol e_3,\boldsymbol e_2+\boldsymbol e_3,\boldsymbol e_1+\boldsymbol e_2+\boldsymbol e_3$. Thus
 
 $$
 M=\begin{pmatrix}
@@ -3582,7 +3995,34 @@ For a fixed legal insertion with isometry $J$ on its eligible sector, $J^\dagger
 
 Q.E.D.
 
-### 10.3.7.1 Type-Theoretic Validation via Lean 4 and Mathlib {#10.3.7.1}
+### 10.3.7.1 Example: Two Flips That Imitate a Third {#10.3.7.1}
+
+:::tip[**A Single-Error Recovery Leaves a Weight-Three Logical Operator**]
+:::
+
+**I. Three Columns of the Seven-Edge Code**
+
+Take the seven-edge benchmark with identical binary check matrices $H_X=H_Z=M$. In edge order the columns are $100,010,110,001,101,011,111$. For an $X$ error the affected columns add modulo two to give the relative syndrome of the $Z$ checks. The $X$ checks retain their original signs (**Syndrome Flipping** <Ref id="10.3.3" label="§10.3.3" />).
+
+**II. A Correct Single-Edge Decision**
+
+Suppose the measured syndrome is $110$. Among single flips only edge three carries this column. The decoder applies $X_3$. On an actual error $X_3$ the combined action is $X_3^2=I$, so every encoded superposition returns to its initial state.
+
+**III. The Same Record from Two Edges**
+
+Now let edges one and two flip together. The syndrome and resulting recovery are
+
+$$
+100\oplus010=110,\qquad
+X_3X_1X_2=X_1X_2X_3,\qquad
+110\oplus100\oplus010=000.
+$$
+
+The residual operator passes every check. Each nonzero combination of the rows of $M$ has weight four, since each nonzero binary linear functional takes value one on four of the seven columns. The weight-three residual therefore lies outside the $X$ stabilizer group (**Topological Fault Tolerance** <Ref id="10.3.7" label="§10.3.7" />).
+
+This pair of flips is detectable before recovery. The ambiguity arises when the decoder interprets the record under its single-error assumption.
+
+### 10.3.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.3.7.2}
 
 :::note[**Lean 4 Encoding of Topological Fault Tolerance**]
 :::
@@ -3673,7 +4113,7 @@ theorem topological_fault_tolerance [DecidableEq V] [Fintype N] [DecidableEq N] 
       (∀ t, t ≠ s → R.projector t * E * code = 0) →
       R.projector s * E * code = E * code → R.inverse s * E * code = code →
       R.channel (E * ρ * E.conjTranspose) = ρ) ∧
-    (∀ p : I, ∀ ψ : N → ℂ, dotProduct (star ψ) ψ = 1 → ∀ output : ℕ → Operator N,
+    (∀ p : I, ∀ ψ : N → ℂ, dotProduct (star ψ) ψ = 1 → ∀ output : ℕ → Op N,
       (∀ j, (output j).PosSemidef) → (∀ j ≤ 1, output j = pureDensity ψ) →
       1 - (n.choose 2 : ℝ) * (p : ℝ)^2 ≤ pureOverlap ψ (iidRecoveredState n p output)) ∧
     (∀ p : ℝ, 0 ≤ p → p ≤ 1 → 1 - (n.choose 2 : ℝ) * p^2 ≤ successfulMass n p) ∧
@@ -3810,7 +4250,8 @@ The proof proceeds via Direct Construction, executing a charge-conserving rewrit
 │   └── 10.4.4.3 Commentary: Conservation Permission
 │
 └── 10.4.5 Proof: Logical X Gate
-    └── 10.4.5.1 Validation: Lean 4 and Mathlib
+    ├── 10.4.5.1 Example: A Charge-Preserving Shift outside the Code
+    └── 10.4.5.2 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -4151,7 +4592,36 @@ Thus an exact global color conservation law would need a matched model of the co
 
 Q.E.D.
 
-### 10.4.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#10.4.5.1}
+### 10.4.5.1 Example: A Charge-Preserving Shift outside the Code {#10.4.5.1}
+
+:::tip[**Projected Exchange and Leakage at the Same Total Writhe**]
+:::
+
+**I. Two Encoded Labels**
+
+Let $|0_L\rangle$ and $|1_L\rangle$ have writhe labels $(-1,-1,-1)$ and $(-2,-1,0)$. Let $P$ project onto their span. The forward transfer $\hat T_{31}$ subtracts one from the first coordinate and adds one to the third. Its reverse is $\hat T_{13}$. Each transfer preserves the coordinate sum and hence the charge $Q=-1$ (**Writhe Conservation** <Ref id="10.4.3" label="§10.4.3" />).
+
+**II. A Calibrated Exchange**
+
+Prepare $|\psi\rangle=(3|0_L\rangle+4i|1_L\rangle)/5$. The admitted Hamiltonian restricts to $gX_L$ with $X_L=P(\hat T_{31}+\hat T_{13})P$. At $gt=\pi/2$ the pulse gives (**Logical X Gate** <Ref id="10.4.5" label="§10.4.5" />)
+
+$$
+-iX_L|\psi\rangle=\tfrac45|0_L\rangle-\tfrac{3i}5|1_L\rangle .
+$$
+
+The probabilities exchange places from $(9/25,16/25)$ to $(16/25,9/25)$. A second identical pulse gives $-|\psi\rangle$, restoring the initial ray.
+
+**III. Applying Only the Forward Shift**
+
+Apply the bare label shift to both input components instead. The first reaches the second logical label, while the second reaches $(-3,-1,1)$. Assuming orthogonal label states, the surviving code weight is
+
+$$
+\|P\hat T_{31}|\psi\rangle\|^2=\left\|\tfrac35|1_L\rangle\right\|^2=\tfrac9{25}.
+$$
+
+The missing $16/25$ lies in the same charge sector as the input. Charge conservation alone therefore cannot certify that a physical control preserves the logical subspace.
+
+### 10.4.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.4.5.2}
 
 :::note[**Lean 4 Encoding of Logical X Gate**]
 :::
@@ -4267,7 +4737,8 @@ The proof proceeds via Direct Construction, exploiting state-dependent gauge int
 │   └── 10.5.3.3 Commentary: Phase Imprint
 │
 └── 10.5.4 Proof: Logical Z Gate
-    └── 10.5.4.1 Validation: Lean 4 and Mathlib
+    ├── 10.5.4.1 Example: A Phase Flip with a Partial Record
+    └── 10.5.4.2 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -4554,7 +5025,7 @@ The Lean 4 kernel with Mathlib verifies unitarity and basis action of the diagon
 :::info[**Interpretation of the phase imprint via a calibrated color path**]
 :::
 
-The holonomy in **Color Phase** <Ref id="10.5.3" label="§10.5.3" /> is a matrix on the color representation, as in non-Abelian adiabatic transport <Cite id="A.142" label="(Wilczek & Zee, 1984)" />. It gives a scalar phase on a specified eigenline. The commuting example gives the required angle once the integrated connection has been set, while a general non-Abelian path may rotate the state into other color directions. A Casimir eigenvalue alone does not determine the holonomy.
+The holonomy in **Color Phase** <Ref id="10.5.3" label="§10.5.3" /> is a matrix on the color representation, as in non-Abelian adiabatic transport <Cite id="A.188" label="(Wilczek & Zee, 1984)" />. It gives a scalar phase on a specified eigenline. The commuting example gives the required angle once the integrated connection has been set, while a general non-Abelian path may rotate the state into other color directions. A Casimir eigenvalue alone does not determine the holonomy.
 
 A physical phase gate needs a path that realizes the eigenline action and returns any auxiliary degrees of freedom coherently. Applying the construction as an adiabatic geometric phase additionally needs an adiabatic transport regime. The algebra alone supplies no bound on colored-state lifetime or on losses from coupling to other graph or probe sectors. Those bounds would have to be checked for the pulse used in the physical device.
 
@@ -4609,7 +5080,32 @@ For a recorded projective measurement, tracing out orthogonal records instead yi
 
 Q.E.D.
 
-### 10.5.4.1 Type-Theoretic Validation via Lean 4 and Mathlib {#10.5.4.1}
+### 10.5.4.1 Example: A Phase Flip with a Partial Record {#10.5.4.1}
+
+:::tip[**Auxiliary Overlap Determines the Interference Contrast**]
+:::
+
+**I. A Calibrated Color Line**
+
+Take the singlet $|0_L\rangle$ and a color state $|1_L\rangle$ on the first coordinate line of the commuting connection $A(s)=a(s)\operatorname{diag}(1,-1,0)$. Choose $\int_0^1a(s)\,\mathrm ds=\pi$. The singlet retains phase one and the color line acquires $e^{i\pi}=-1$ (**Color Phase** <Ref id="10.5.3" label="§10.5.3" />).
+
+**II. Reading the Relative Sign**
+
+Prepare $|+\rangle=(|0_L\rangle+|1_L\rangle)/\sqrt2$. With a common final auxiliary state the output is $|-\rangle=(|0_L\rangle-|1_L\rangle)/\sqrt2$. The logical basis probabilities remain equal. Measurement in the plus and minus basis instead returns minus with certainty (**Logical Z Gate** <Ref id="10.5.4" label="§10.5.4" />).
+
+**III. Distinguishable Auxiliary States**
+
+Keep the phases fixed but let the two branches leave normalized records $|a\rangle=|0\rangle$ and $|b\rangle=(|0\rangle+\sqrt3|1\rangle)/2$. Projecting the joint output onto the minus state adds the two record vectors.
+
+$$
+\Pr(-)=\left\|\frac{|a\rangle+|b\rangle}{2}\right\|^2
+=\frac{2+2\operatorname{Re}\langle a|b\rangle}{4}
+=\frac34 .
+$$
+
+The plus outcome now has probability $1/4$. Orthogonal records reduce the minus probability further to $1/2$. The logical basis populations remain equal in all three cases, so those populations alone cannot distinguish a coherent phase gate from a gate that leaves a record.
+
+### 10.5.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.5.4.2}
 
 :::note[**Lean 4 Encoding of Logical Z Gate**]
 :::
@@ -4703,8 +5199,9 @@ The proof proceeds via Direct Construction, using thermal mixing and rapid quenc
 │   └── 10.6.3.3 Commentary: Unbiased Mixing
 │
 └── 10.6.4 Proof: Hadamard Gate
-    ├── 10.6.4.1 Calculation: Hadamard Quench Verification
-    └── 10.6.4.2 Validation: Lean 4 and Mathlib
+    ├── 10.6.4.1 Example: Equal Populations from Pulses and Mixing
+    ├── 10.6.4.2 Calculation: Hadamard Quench Verification
+    └── 10.6.4.3 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -5033,7 +5530,38 @@ When the logarithm is positive this gives $T\le \Delta/[k_B\ln(10^4\Gamma_0t_g)]
 
 Q.E.D.
 
-### 10.6.4.1 Calculation: Hadamard Quench Verification {#10.6.4.1}
+### 10.6.4.1 Example: Equal Populations from Pulses and Mixing {#10.6.4.1}
+
+:::tip[**A Second Hadamard Pulse Reveals the Missing Coherence**]
+:::
+
+**I. Two Preparations**
+
+Take the logical basis $|0_L\rangle,|1_L\rangle$ and write $B=(X_L+Z_L)/\sqrt2$. A coherent drive $\hbar\Omega B/2$ acts for time $\pi/\Omega$ on $|0_L\rangle$. Compare its output with the stationary equal mixture of the degenerate two-state thermal model (**Hadamard Gate** <Ref id="10.6.4" label="§10.6.4" />).
+
+**II. Equal Diagonals**
+
+The pulse acts as $-iB$. Its common phase disappears from the density matrix, giving the following two preparations in the logical basis.
+
+$$
+\rho_{\mathrm{pulse}}=\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix},
+\qquad
+\rho_{\mathrm{mix}}=\tfrac12\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+$$
+
+Either preparation produces zero or one with equal probability. A second pulse returns the coherent preparation to zero with certainty because $B^2=I_L$. The mixture remains unchanged because $BI_LB^\dagger=I_L$.
+
+**III. A Finite Waiting Interval**
+
+Insert an undriven interval between the pulses with integrated coherence damping $\int\gamma(t)\,\mathrm dt=\ln2$. Equal populations remain stationary while each off-diagonal entry falls from $1/2$ to $1/4$. The first row of $B$ gives the final zero probability
+
+$$
+\Pr(0_L)=\tfrac12\left(\tfrac12+\tfrac14+\tfrac14+\tfrac12\right)=\tfrac34.
+$$
+
+The return probability now lies halfway between the coherent and fully mixed values. The damping acts during the wait. This calculation assumes ideal pulses and supplies no estimate of noise during the drive.
+
+### 10.6.4.2 Calculation: Hadamard Quench Verification {#10.6.4.2}
 
 :::note[**Evaluation of Driven Populations and Coherence via a Two-Level Model**]
 :::
@@ -5086,7 +5614,7 @@ Verification: High Ω low Γ for ~0.5 coherence.
 **Conclusion:**
 The final populations are about $0.296$ and $0.704$. The real coherence is about $0.441$ and the imaginary coherence is zero. The nonzero coherence occurs in the model with an explicit drive. For this input the overlap with $|+\rangle$ is $\langle+|\rho|+\rangle=1/2+\operatorname{Re}\rho_{01}\simeq0.941$. The output evaluates one driven state trajectory. Certifying a Hadamard channel requires its action on the full operator space.
 
-### 10.6.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.6.4.2}
+### 10.6.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#10.6.4.3}
 
 :::note[**Lean 4 Encoding of Hadamard Gate**]
 :::
@@ -5100,6 +5628,7 @@ Type-theoretic certification of the Hadamard matrix unitarity, basis action, Pau
 ```lean
 module
 
+public import QBDMathlib.Core.QuantumGates
 public import QBDMathlib.Ch10.L10_6_3_TopologicalDegeneracy
 public import QBDMathlib.Ch10.L10_5_3_ColorPhase
 public import Mathlib.Analysis.Real.Sqrt
@@ -5109,6 +5638,7 @@ public import Mathlib.Analysis.Real.Sqrt
 namespace QBDMathlib.Ch10
 
 open Matrix Filter
+open QBDMathlib.Core.QuantumGates
 open scoped Topology
 noncomputable section
 
@@ -5118,25 +5648,30 @@ theorem invSqrtTwo_square : invSqrtTwo ^ 2 = (1 : ℂ) / 2 := by
   have h : (Real.sqrt 2)^2 = 2 := Real.sq_sqrt (by norm_num)
   have h' : ((Real.sqrt 2)⁻¹)^2 = (2 : ℝ)⁻¹ := by rw [inv_pow, h]
   rw [invSqrtTwo, ← Complex.ofReal_pow, h', Complex.ofReal_inv, Complex.ofReal_ofNat, one_div]
-def hadamard : LogicalMatrix := invSqrtTwo • !![1, 1; 1, -1]
-def ketPlus : Fin 2 → ℂ := invSqrtTwo • (ket0 + ket1)
+
+theorem hadamard_unfold : hadamard = invSqrtTwo • !![1, 1; 1, -1] := by
+  rw [hadamard, invSqrtTwo, ← Complex.ofReal_inv]
+
+theorem ketPlus_unfold : ketPlus = invSqrtTwo • (ket0 + ket1) := by
+  ext i
+  fin_cases i <;> simp [ketPlus, ket0, ket1, invSqrtTwo, Complex.ofReal_inv]
 
 theorem hadamard_hermitian : hadamard.conjTranspose = hadamard := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [hadamard, invSqrtTwo]
+  fin_cases i <;> fin_cases j <;> simp [hadamard_unfold, invSqrtTwo]
 
 theorem hadamard_square : hadamard * hadamard = 1 := by
-  rw [hadamard, Matrix.smul_mul, Matrix.mul_smul, smul_smul, ← pow_two, invSqrtTwo_square]
+  rw [hadamard_unfold, Matrix.smul_mul, Matrix.mul_smul, smul_smul, ← pow_two, invSqrtTwo_square]
   ext i j
   fin_cases i <;> fin_cases j <;> norm_num [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem hadamard_basis :
     hadamard *ᵥ ket0 = ketPlus ∧ hadamard *ᵥ ket1 = invSqrtTwo • (ket0 - ket1) := by
   constructor <;> funext i <;> fin_cases i <;>
-    simp [hadamard, ketPlus, ket0, ket1, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    simp [hadamard_unfold, ketPlus_unfold, ket0, ket1, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
 
 theorem hadamard_conjugates_x : hadamard * σX * hadamard = σZ := by
-  rw [hadamard, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
+  rw [hadamard_unfold, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
     ← pow_two, invSqrtTwo_square]
   ext i j
   fin_cases i <;> fin_cases j <;> norm_num [σX, σZ, Matrix.mul_apply, Fin.sum_univ_two]
@@ -5232,7 +5767,8 @@ The proof proceeds via Direct Construction, linking qubit environments to implem
 │   └── 10.7.3.3 Commentary: Entanglement Switch
 │
 └── 10.7.4 Proof: Controlled-Z Gate
-    └── 10.7.4.1 Validation: Lean 4 and Mathlib
+    ├── 10.7.4.1 Example: Entanglement at Three Pulse Durations
+    └── 10.7.4.2 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -5313,6 +5849,8 @@ public import QBDMathlib.Ch10.T10_6_1_HadamardGate
 @[expose] public section
 
 namespace QBDMathlib.Ch10
+
+open QBDMathlib.Core.QuantumGates
 
 open Matrix Complex
 open scoped Kronecker Matrix.Norms.Operator
@@ -5413,7 +5951,7 @@ theorem syndrome_pointers_orthogonal :
   rw [dotProduct, Fin.sum_univ_two]
   simp only [syndromePointer, Real.cos_pi_div_four, Real.sin_pi_div_four, Matrix.sub_mulVec,
     Matrix.smul_mulVec, Matrix.one_mulVec, Pi.star_apply, Pi.sub_apply, Pi.smul_apply,
-    Matrix.mulVec, dotProduct, Fin.sum_univ_two, σZ, ketPlus, ket0, ket1]
+    Matrix.mulVec, dotProduct, Fin.sum_univ_two, σZ, ketPlus_unfold, ket0, ket1]
   push_cast
   change _ = (0 : ℂ)
   simp [← show a = (Real.sqrt 2 : ℂ) / 2 by simp [a], ha, hs, Complex.conj_I]
@@ -5567,7 +6105,7 @@ The Lean 4 kernel with Mathlib establishes the exact exponential formula for any
 
 The coherent pulse in **Control Dynamics** <Ref id="10.7.3" label="§10.7.3" /> is specified on all logical inputs, so it acts on relative amplitudes as well as basis states. A catalytic acceptance law can favor execution on one branch. With a retained branch record, even an ideal basis-state probability table can erase coherence between the control alternatives.
 
-A graph implementation must supply a conditional phase with the stated restricted Hamiltonian or an equivalent coherent unitary, together with restoration of any auxiliary state. Returning the auxiliary system to a common state across both branches prevents it from retaining which-branch information. The continuous jump example isolates one way a record can damp an off-diagonal term <Cite id="A.85" label="(Lindblad, 1976)" />. A feedback claim would require its own controller and noise model to bound that damping over the gate interval.
+A graph implementation must supply a conditional phase with the stated restricted Hamiltonian or an equivalent coherent unitary, together with restoration of any auxiliary state. Returning the auxiliary system to a common state across both branches prevents it from retaining which-branch information. The continuous jump example isolates one way a record can damp an off-diagonal term <Cite id="A.115" label="(Lindblad, 1976)" />. A feedback claim would require its own controller and noise model to bound that damping over the gate interval.
 
 ---
 
@@ -5621,7 +6159,38 @@ For $m$ cycles the union bound gives $m(\gamma\tau_{\mathrm{cycle}})^2/2$. The s
 
 Q.E.D.
 
-### 10.7.4.1 Type-Theoretic Validation via Lean 4 and Mathlib {#10.7.4.1}
+### 10.7.4.1 Example: Entanglement at Three Pulse Durations {#10.7.4.1}
+
+:::tip[**A Conditional Sign Changes Entanglement without Moving Population**]
+:::
+
+**I. Four Equal Input Amplitudes**
+
+Use two logical qubits and abbreviate their basis labels by zero and one. Start in $|+\rangle|+\rangle$ with $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$. Take the interaction $J|11\rangle\langle11|$ in units with $\hbar=1$, and assume every branch leaves the same auxiliary state. Write $\theta=Jt$ (**Control Dynamics** <Ref id="10.7.3" label="§10.7.3" />).
+
+**II. One Conditional Sign**
+
+The coefficient matrix has the first qubit as its row index and the second as its column index. The phase enters only the lower right corner (**Controlled-Z Gate** <Ref id="10.7.4" label="§10.7.4" />).
+
+$$
+M(\theta)=\tfrac12\begin{pmatrix}1&1\\1&e^{-i\theta}\end{pmatrix},
+\qquad
+\det M(\theta)=\frac{e^{-i\theta}-1}{4}.
+$$
+
+At $\theta=\pi$ the determinant is $-1/2$. The rows are orthogonal and each has squared norm $1/2$, so the first qubit has reduced state $MM^\dagger=I/2$. The joint pure state is maximally entangled.
+
+**III. Half and Double Duration**
+
+At half the calibrated duration the two rows overlap. Their inner product has magnitude $|1+i|/4=\sqrt2/4$, giving reduced purity
+
+$$
+\operatorname{Tr}[(MM^\dagger)^2]=2(1/2)^2+2(\sqrt2/4)^2=3/4.
+$$
+
+At double duration the conditional phase returns to one. The rows coincide and the original product state returns. Every computational basis outcome has probability $1/4$ at all three durations. Those four probabilities alone cannot certify entanglement.
+
+### 10.7.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.7.4.2}
 
 :::note[**Lean 4 Encoding of Controlled-Z Gate**]
 :::
@@ -5641,6 +6210,8 @@ public import QBDMathlib.Ch10.L10_7_3_ControlDynamics
 @[expose] public section
 
 namespace QBDMathlib.Ch10
+
+open QBDMathlib.Core.QuantumGates
 
 open Matrix
 open scoped Kronecker
@@ -5685,7 +6256,7 @@ theorem cz_plus_entries (p : PointerIndex) :
   rw [cz_diagonal, Matrix.mulVec_diagonal]
   obtain ⟨a,b⟩ := p
   fin_cases a <;> fin_cases b <;>
-    simp [tensorKet, ketPlus, ket0, ket1, ← pow_two, invSqrtTwo_square, neg_div]
+    simp [tensorKet, ketPlus_unfold, ket0, ket1, ← pow_two, invSqrtTwo_square, neg_div]
 
 theorem cz_entangles :
     ¬ ∃ u v : Fin 2 → ℂ, CZ *ᵥ tensorKet ketPlus ketPlus = tensorKet u v := by
@@ -5848,7 +6419,7 @@ The proof proceeds via Direct Construction, utilizing ribbon category Twist stru
 │   └── 10.8.8.3 Commentary: Set Completeness
 │
 └── 10.8.9 Proof: T-Gate
-    ├── 10.8.9.1 Calculation: T-Gate Phase Verification
+    ├── 10.8.9.1 Example: Two Half-Twists with the Same Square
     └── 10.8.9.2 Validation: Lean 4 and Mathlib
 ```
 
@@ -6222,7 +6793,7 @@ The Lean 4 Core kernel verifies boundary consistency for all elementary ribbon g
 :::info[**Interpretation of the diagram category via admissible physical lifts**]
 :::
 
-The objects of **Ribbon Category** <Ref id="10.8.3" label="§10.8.3" /> record oriented interfaces, and the morphisms record whole framed tangles between them. Collars separate the operation of stacking from the choice of where the intermediate interface is placed. The quotient identifies tangles by an isotopy of the entire framed diagram fixing its boundary <Cite id="A.122" label="(Shum, 1994)" />. Equal endpoint configurations alone supply no such isotopy.
+The objects of **Ribbon Category** <Ref id="10.8.3" label="§10.8.3" /> record oriented interfaces, and the morphisms record whole framed tangles between them. Collars separate the operation of stacking from the choice of where the intermediate interface is placed. The quotient identifies tangles by an isotopy of the entire framed diagram fixing its boundary <Cite id="A.168" label="(Shum, 1994)" />. Equal endpoint configurations alone supply no such isotopy.
 
 The diagram model provides relations for any proposed physical representation. Realizing them on causal graphs requires admitting lifts of the relevant diagrams, preserving the interface labels and showing that the encoded amplitudes agree under the specified relations. In particular, a graph rewrite clock and a diagram's stacking coordinate have different roles. A physical representation must account for that distinction at diagrams with cups and caps.
 
@@ -7072,7 +7643,9 @@ theorem gate_t_not_clifford :
 def normalizedT : LogicalMatrix :=
   Complex.exp (-(((Real.pi / 8 : ℝ) : ℂ) * I)) • gateT
 
-def htRotation : LogicalMatrix := normalizedT * hadamard * normalizedT * hadamard
+def htRotation : LogicalMatrix :=
+  normalizedT * QBDMathlib.Core.QuantumGates.hadamard * normalizedT *
+    QBDMathlib.Core.QuantumGates.hadamard
 
 private theorem normalized_phase_product :
     Complex.exp (-(((Real.pi / 8 : ℝ) : ℂ) * I))^2 *
@@ -7105,6 +7678,7 @@ theorem ht_rotation_trace : htRotation.trace = 1 + invSqrtTwo := by
     ring
   have hp₂ : z^2 * p^2 = p := by linear_combination p * hp
   have raw : htRotation.trace = invSqrtTwo^2 * (z^2 + 2 * (z^2 * p) + z^2 * p^2) := by
+    simp only [htRotation, hadamard_unfold]
     change ((z • phaseGate p) * (invSqrtTwo • !![1, 1; 1, -1]) *
       (z • phaseGate p) * (invSqrtTwo • !![1, 1; 1, -1])).trace = _
     simp [Matrix.trace, Fin.sum_univ_two, phaseGate]
@@ -7251,14 +7825,14 @@ private theorem diagonal_of_lowerLeft_zero (U : SU2) (h : U.1 1 0 = 0) :
     (by rw [Complex.norm_def, hn, Real.sqrt_one])⟩
   exact ⟨z, su2_ext rfl h⟩
 
-def normalizedH : LogicalMatrix := (-I) • hadamard
+def normalizedH : LogicalMatrix := (-I) • QBDMathlib.Core.QuantumGates.hadamard
 
 def su2H : SU2 := ⟨normalizedH, by
   have hs : conj invSqrtTwo = invSqrtTwo := by simp [invSqrtTwo]
   rw [Matrix.mem_specialUnitaryGroup_iff]
   have hm : normalizedH = su2Matrix (-I * invSqrtTwo) (-I * invSqrtTwo) := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [normalizedH, hadamard, su2Matrix, hs]
+    fin_cases i <;> fin_cases j <;> simp [normalizedH, hadamard_unfold, su2Matrix, hs]
   rw [← Matrix.mem_specialUnitaryGroup_iff, hm]
   apply su2Matrix_mem
   have hn : normSq invSqrtTwo = 1 / 2 := by
@@ -7545,15 +8119,16 @@ private theorem htSU2_column :
     ring
   have hcz₂ : conj z ^ 2 = invSqrtTwo * (1 + I) := by
     simpa only [map_pow, Complex.conj_conj] using congrArg (starRingEnd ℂ) hz₂
-  have hmul : htRotation = su2Matrix z 0 * hadamard * su2Matrix z 0 * hadamard := by
+  have hmul : htRotation = su2Matrix z 0 * QBDMathlib.Core.QuantumGates.hadamard *
+      su2Matrix z 0 * QBDMathlib.Core.QuantumGates.hadamard := by
     simp only [htRotation, normalizedT_matrix, z]
   have h00 : (-htRotation) 0 0 = -(invSqrtTwo ^ 2 * (z ^ 2 + z * conj z)) := by
     rw [hmul]
-    simp [su2Matrix, hadamard]
+    simp [su2Matrix, hadamard_unfold]
     ring
   have h10 : (-htRotation) 1 0 = invSqrtTwo ^ 2 * (conj z ^ 2 - z * conj z) := by
     rw [hmul]
-    simp [su2Matrix, hadamard]
+    simp [su2Matrix, hadamard_unfold]
     ring
   rw [htSU2_val, h00, h10, invSqrtTwo_square, hz, hz₂, hcz₂]
   constructor <;> ring
@@ -7688,7 +8263,7 @@ The Lean 4 kernel with Mathlib proves that $T$ is unitary, obeys the exact eight
 :::info[**Interpretation of gate universality via a common coherent encoding**]
 :::
 
-Density depends on the action of each generator on the same encoded register (**Gate Set Universality** <Ref id="10.8.8" label="§10.8.8" />). It uses the angles supplied by $H$ and $T$ and the ability of $CZ$ to couple sites. Conjugating $CZ$ by $H$ on its target gives CNOT, so the universal set of Boykin and colleagues applies <Cite id="A.25" label="(Boykin et al., 1999)" />. Names of graph processes and basis-state truth tables supply less information than these operator identities.
+Density depends on the action of each generator on the same encoded register (**Gate Set Universality** <Ref id="10.8.8" label="§10.8.8" />). It uses the angles supplied by $H$ and $T$ and the ability of $CZ$ to couple sites. Conjugating $CZ$ by $H$ on its target gives CNOT, so the universal set of Boykin and colleagues applies <Cite id="A.30" label="(Boykin et al., 1999)" />. Names of graph processes and basis-state truth tables supply less information than these operator identities.
 
 The physical premises are the coherent logical actions, the required site addressing, and the ability to compose the gates without leakage or branch records. The thermodynamic population calculation, catalytic scheduling, and framing construction each leave part of that operator matching to be established. Universality of the matched actions also leaves open the accuracy, resource cost, and noise properties of a physical implementation.
 
@@ -7744,59 +8319,42 @@ which cannot be the norm of an algebraic integer in $\mathbb Q(\sqrt2)$. Hence $
 
 Q.E.D.
 
-### 10.8.9.1 Calculation: T-Gate Phase Verification {#10.8.9.1}
+### 10.8.9.1 Example: Two Half-Twists with the Same Square {#10.8.9.1}
 
-:::note[**Evaluation of Assigned Logical Phases via Matrix Overlaps**]
+:::tip[**A Relative Branch Sign Survives Removal of the Global Phase**]
 :::
 
-The calculation supplies the diagonal matrix from the calibrated model in **T-Gate** <Ref id="10.8.9" label="§10.8.9" /> as an input. The physical framing representation for **Twist Structure** <Ref id="10.8.7" label="§10.8.7" /> is a separate premise. This numerical verification is based on the following protocols:
+**I. A Fixed Full Twist**
 
-1.  **Operator Definition:** Set $T=\operatorname{diag}(1,e^{i\pi/4})$.
-2.  **State Evolution:** Apply the supplied matrix to both basis states and to the equal superposition.
-3.  **Overlap Check:** Compute the real part of $\langle\psi|T|\psi\rangle$ for each input.
+Use the logical basis $|0_L\rangle,|1_L\rangle$ and set the common lifted phase to zero. The full twist then acts as $D=\operatorname{diag}(1,i)$. Put $\omega=e^{i\pi/4}$ and compare two line-preserving square roots of the same diagonal matrix (**T-Gate** <Ref id="10.8.9" label="§10.8.9" />).
 
-```python
-import qutip as qt
-import numpy as np
+$$
+B_+=\operatorname{diag}(1,\omega),\qquad
+B_-=\operatorname{diag}(1,-\omega),\qquad
+B_+^2=B_-^2=D.
+$$
 
-# Define logical basis: |0_L> = |0>, |1_L> = |1>
-psi0 = qt.basis(2, 0)  # |0_L>
-psi1 = qt.basis(2, 1)  # |1_L>
+**II. The Selected Lift**
 
-# T-gate unitary: diag(1, exp(i π/4))
-theta = np.pi / 4
-T = qt.Qobj(np.diag([1, np.exp(1j * theta)]))
+The lifted phases $0,\pi/2$ give $B_+$ on halving. On the equal superposition $|+\rangle=(|0_L\rangle+|1_L\rangle)/\sqrt2$, the probability of returning to the input ray after one half-twist is
 
-# Action on |0_L>: phase 0
-result0 = T * psi0
-phase0 = np.real(psi0.dag() * result0)  # Scalar for pure state; no [0,0] needed
-print(f"Phase on |0_L> (expected 0, cos(0)=1): {phase0}")
+$$
+|\langle+|B_+|+\rangle|^2
+=\tfrac14|1+\omega|^2
+=\tfrac12(1+1/\sqrt2).
+$$
 
-# Action on |1_L>: phase π/4
-result1 = T * psi1
-phase1 = np.real(psi1.dag() * result1)
-print(f"Phase on |1_L> (expected cos(π/4)≈0.707): {phase1}")
+Both basis states retain their populations. The interference term measures the relative phase between them.
 
-# Superposition: (|0_L> + |1_L>)/√2
-superpos = (psi0 + psi1).unit()
-result_super = T * superpos
-expect_super = np.real(superpos.dag() * result_super)
-print(f"Real part on superposition (mixed phases): {expect_super}")
+**III. A Different Lift on One Line**
 
-print("Verification: Phases match T-gate unitary, confirming state-dependent geometric phase.")
-```
+Increase only the second lifted phase by $2\pi$. The full twist remains unchanged, but its half angle increases by $\pi$, giving $B_-$. The return probability falls to $(1-1/\sqrt2)/2$. In fact the two resulting states are orthogonal.
 
-**Simulation Results:**
+$$
+\langle+|B_+^\dagger B_-|+\rangle=(1-|\omega|^2)/2=0.
+$$
 
-```text
-Phase on |0_L> (expected 0, cos(0)=1): 1.0
-Phase on |1_L> (expected cos(π/4)≈0.707): 0.7071067811865476
-Real part on superposition (mixed phases): 0.8535533905932736
-Verification: Phases match T-gate unitary, confirming state-dependent geometric phase.
-```
-
-**Conclusion:**
-For the assigned matrix the real overlaps are $1$, $\cos(\pi/4)\simeq0.7071$, and $(1+\cos(\pi/4))/2\simeq0.8536$. These real overlaps would be the same for the opposite phase. The program checks the assigned matrix and leaves the sign and physical realization of the geometric phase to the representation calibration. The numerical results validate the derivation in the Proof.
+Changing both signs together gives only a common phase. The single-line change instead alters an observable probability. A check of the squared operation alone leaves the physical half-twist branch undetermined.
 
 ### 10.8.9.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.8.9.2}
 
@@ -7909,14 +8467,16 @@ The proof proceeds via Direct Construction, utilizing Solovay-Kitaev approximati
 │   └── 10.9.3.3 Commentary: Dense Approximation
 │
 ├── 10.9.4 Proof: Group Closure
-│   ├── 10.9.4.1 Calculation: Solovay-Kitaev Verification
-│   └── 10.9.4.2 Validation: Lean 4 and Mathlib
+│   ├── 10.9.4.1 Example: Entanglement without Universality
+│   ├── 10.9.4.2 Calculation: Solovay-Kitaev Verification
+│   └── 10.9.4.3 Validation: Lean 4 and Mathlib
 │
-└── 10.9.5 Example: Shor's Algorithm Implementation
-    ├── 10.9.5.1 Calculation: Shor's Algorithm
-    ├── 10.9.5.2 Diagram: Circuit Schematic
-    ├── 10.9.5.3 Diagram: Braid Circuit
-    └── 10.9.5.4 Commentary: Simulation Implications
+└── 10.9.5 Corollary: Shor's Algorithm Realization
+    ├── 10.9.5.1 Example: Shor's Algorithm Implementation
+    ├── 10.9.5.2 Calculation: Shor's Algorithm
+    ├── 10.9.5.3 Diagram: Circuit Schematic
+    ├── 10.9.5.4 Diagram: Braid Circuit
+    └── 10.9.5.5 Commentary: Simulation Implications
 ```
 
 ---
@@ -8177,7 +8737,8 @@ theorem cz_projector_blocks : CZ = P₀ ⊗ₖ (1 : LogicalMatrix) + P₁ ⊗ₖ
     simp [P₀, P₁, σZ]
 
 theorem controlled_z_to_cnot :
-    ((1 : LogicalMatrix) ⊗ₖ hadamard) * CZ * ((1 : LogicalMatrix) ⊗ₖ hadamard) = CNOT := by
+    ((1 : LogicalMatrix) ⊗ₖ QBDMathlib.Core.QuantumGates.hadamard) * CZ *
+      ((1 : LogicalMatrix) ⊗ₖ QBDMathlib.Core.QuantumGates.hadamard) = CNOT := by
   rw [cz_projector_blocks, Matrix.mul_add, Matrix.add_mul]
   simp only [← Matrix.mul_kronecker_mul, Matrix.one_mul, Matrix.mul_one, hadamard_square,
     hadamard_conjugates_z, CNOT, pointerUnitary]
@@ -8191,8 +8752,9 @@ theorem cnot_basis (a b : Fin 2) :
     norm_num [CNOT, pointerUnitary, twoBasis, cnotTarget, P₀, P₁, σX, Matrix.mulVec,
       dotProduct, Fintype.sum_prod_type, Fin.sum_univ_two, Matrix.one_apply]
 
-theorem hadamard_conjugates_y : hadamard * σY * hadamard = -σY := by
-  rw [hadamard, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
+theorem hadamard_conjugates_y :
+    QBDMathlib.Core.QuantumGates.hadamard * σY * QBDMathlib.Core.QuantumGates.hadamard = -σY := by
+  rw [hadamard_unfold, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
     ← pow_two, invSqrtTwo_square]
   ext i j
   fin_cases i <;> fin_cases j <;> norm_num [σY, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
@@ -8300,9 +8862,11 @@ theorem block_schur {m : ℕ} (W : Matrix (Fin 2 × Fin m) (Fin 2 × Fin m) ℂ)
   · exact x01.symm
 
 theorem clifford_generation :
-    gateT ^ 2 = gateS ∧ gateS ^ 2 = σZ ∧ hadamard * σZ * hadamard = σX ∧
+    gateT ^ 2 = gateS ∧ gateS ^ 2 = σZ ∧
+      QBDMathlib.Core.QuantumGates.hadamard * σZ * QBDMathlib.Core.QuantumGates.hadamard = σX ∧
     gateS * σX * gateS.conjTranspose = σY ∧ gateS.conjTranspose = gateS ^ 3 ∧
-    ((1 : LogicalMatrix) ⊗ₖ hadamard) * CZ * ((1 : LogicalMatrix) ⊗ₖ hadamard) = CNOT ∧
+    ((1 : LogicalMatrix) ⊗ₖ QBDMathlib.Core.QuantumGates.hadamard) * CZ *
+      ((1 : LogicalMatrix) ⊗ₖ QBDMathlib.Core.QuantumGates.hadamard) = CNOT ∧
     (∀ a b, CNOT *ᵥ twoBasis a b = twoBasis a (cnotTarget a b)) :=
   ⟨gate_t_square, gate_s_square, hadamard_conjugates_z, gate_s_conjugates_x,
     gate_s_adjoint, controlled_z_to_cnot, cnot_basis⟩
@@ -8344,7 +8908,7 @@ Let a finite inverse-closed instruction set generate a dense subgroup of $SU(2^n
 
 **I. Dense Instruction Set and Refinement**
 
-Let the finite gate set be inverse closed and dense in the stated sense (**Solovay-Kitaev Density** <Ref id="10.9.3" label="§10.9.3" />). This is the instruction-set hypothesis for the approximation argument, separate from the construction of Clifford operations (**Clifford Generation** <Ref id="10.9.2" label="§10.9.2" />). Compactness and density give a finite net at a fixed base error $\epsilon_0$. The balanced-commutator refinement has the error and length bounds $\epsilon_{j+1}\le C\epsilon_j^{3/2}$ and $L_{j+1}\le5L_j$ for some fixed $C>0$. The factor five counts the previous approximation and the four factors of the correction commutator <Cite id="A.36" label="(Dawson & Nielsen, 2006)" />.
+Let the finite gate set be inverse closed and dense in the stated sense (**Solovay-Kitaev Density** <Ref id="10.9.3" label="§10.9.3" />). This is the instruction-set hypothesis for the approximation argument, separate from the construction of Clifford operations (**Clifford Generation** <Ref id="10.9.2" label="§10.9.2" />). Compactness and density give a finite net at a fixed base error $\epsilon_0$. The balanced-commutator refinement has the error and length bounds $\epsilon_{j+1}\le C\epsilon_j^{3/2}$ and $L_{j+1}\le5L_j$ for some fixed $C>0$. The factor five counts the previous approximation and the four factors of the correction commutator <Cite id="A.48" label="(Dawson & Nielsen, 2006)" />.
 
 **II. Solving the Error and Length Bounds**
 
@@ -8539,7 +9103,7 @@ T^2=\operatorname{diag}(1,i)=S,\qquad
 =P_0\otimes I+P_1\otimes X=\operatorname{CNOT},
 $$
 
-where $P_a=|a\rangle\langle a|$ on the control. Together with $H$ these generate the logical Clifford group modulo overall phase <Cite id="A.57" label="(Gottesman, 1997)" />.
+where $P_a=|a\rangle\langle a|$ on the control. Together with $H$ these generate the logical Clifford group modulo overall phase <Cite id="A.74" label="(Gottesman, 1997)" />.
 
 **II. Density of the Admitted Gate Set**
 
@@ -8565,7 +9129,7 @@ Use the local determinant-one representatives $\widehat H=iH$, $\widehat T=e^{-i
 
 **IV. Gate Length at Fixed Register Size**
 
-For this inverse-closed dense finite instruction set, **Solovay-Kitaev Density** <Ref id="10.9.3" label="§10.9.3" /> uses $\epsilon_{j+1}\le C\epsilon_j^{3/2}$ and $L_{j+1}\le5L_j$ <Cite id="A.36" label="(Dawson & Nielsen, 2006)" />. With $\delta_0=C^2\epsilon_0<1$,
+For this inverse-closed dense finite instruction set, **Solovay-Kitaev Density** <Ref id="10.9.3" label="§10.9.3" /> uses $\epsilon_{j+1}\le C\epsilon_j^{3/2}$ and $L_{j+1}\le5L_j$ <Cite id="A.48" label="(Dawson & Nielsen, 2006)" />. With $\delta_0=C^2\epsilon_0<1$,
 
 $$
 \epsilon_j\le C^{-2}\delta_0^{(3/2)^j},\qquad L_j\le5^jL_0 .
@@ -8585,7 +9149,48 @@ The approximation is for the admitted logical gates at fixed $n$. Physical fault
 
 Q.E.D.
 
-### 10.9.4.1 Calculation: Solovay-Kitaev Verification {#10.9.4.1}
+### 10.9.4.1 Example: Entanglement without Universality {#10.9.4.1}
+
+:::tip[**A Pauli Correlation Separates a Bell State from a Phase-Rotated Target**]
+:::
+
+**I. Entanglement from Clifford Gates**
+
+Start from $|00\rangle$ and allow the single-qubit Hadamard $H$, the phase $S=\operatorname{diag}(1,\mathrm i)$ and the two-qubit gate $CZ$ that negates $|11\rangle$ alone. The word $(I\otimes H)CZ(I\otimes H)$ flips the second bit when the first is one (**Clifford Generation** <Ref id="10.9.2" label="§10.9.2" />). Applying $H$ on the first qubit and then this word gives
+
+$$
+|00\rangle\longmapsto\frac{|00\rangle+|10\rangle}{\sqrt2}
+\longmapsto|\Phi_0\rangle=\frac{|00\rangle+|11\rangle}{\sqrt2}.
+$$
+
+Either qubit alone has density $I_2/2$. The gate set therefore produces entanglement.
+
+**II. A Restriction on Every Gate Word**
+
+Measure $X\otimes X$, where $X$ flips a bit. For a word $U$ the expectation equals $\langle00|U^\dagger(X\otimes X)U|00\rangle$. Each backward conjugation preserves signed Pauli products. With $Z=\operatorname{diag}(1,-1)$ and $Y=\mathrm iXZ$, the generator rules include
+
+$$
+\begin{aligned}
+H X H&=Z,& H Z H&=X,& S^\dagger X S&=-Y,& S^\dagger Z S&=Z,\\
+CZ(X\otimes I)CZ&=X\otimes Z,&
+CZ(I\otimes X)CZ&=Z\otimes X .
+\end{aligned}
+$$
+
+The controlled phase commutes with both local $Z$ operators. These rules determine the images of products as well. On $|00\rangle$ any factor $X$ or $Y$ gives zero expectation. Products of $I$ and $Z$ give one before the overall sign. Thus every allowed word gives one of $-1,0,1$.
+
+**III. A Target beyond the Closure**
+
+Add $T=\operatorname{diag}(1,e^{\mathrm i\pi/4})$ on the first qubit of $|\Phi_0\rangle$. Writing $\phi=\pi/4$, the target is $|\Phi_\phi\rangle=(|00\rangle+e^{\mathrm i\phi}|11\rangle)/\sqrt2$. The observable exchanges the two basis strings, so
+
+$$
+\langle\Phi_\phi|X\otimes X|\Phi_\phi\rangle
+=\frac{e^{\mathrm i\phi}+e^{-\mathrm i\phi}}2=\frac1{\sqrt2}.
+$$
+
+Both Bell states give identical computational probabilities and identical single-qubit densities. Yet every Clifford word misses the target correlation by at least $1-1/\sqrt2$. Continuity excludes even a sequence of such words approaching the target. One $T$ gate reaches it exactly. Approximating arbitrary unitaries also requires control of rotations about independent axes and couplings between sites (**Group Closure** <Ref id="10.9.4" label="§10.9.4" />).
+
+### 10.9.4.2 Calculation: Solovay-Kitaev Verification {#10.9.4.2}
 
 :::note[**Computational Verification of Unitary Approximation via Gate Sequences**]
 :::
@@ -8597,7 +9202,7 @@ Verification of the universality principle established by **Clifford Generation*
 3.  **Multi-Qubit Compilation:** Compile Haar-random targets across $n = 1, 2, 3$ qubits ($SU(2)$, $SU(4)$, $SU(8)$) into primitive $\{\widehat{H}, \widehat{H}^\dagger, \widehat{T}, \widehat{T}^\dagger, CZ\}$ gate sequences via recursive Quantum Shannon Decomposition combined with depth-$4$ Solovay-Kitaev synthesis, evaluating the phase-aligned operator-norm distance $\lVert U - e^{-i\phi} U_{\mathrm{approx}} \rVert_{\mathrm{op}}$.
 
 ```python
-# §10.9.4.1  -  Solovay-Kitaev SU(2) refinement and SU(2^n) QSD synthesis
+# §10.9.4.2  -  Solovay-Kitaev SU(2) refinement and SU(2^n) QSD synthesis
 
 import numpy as np
 import qutip as qt
@@ -8866,7 +9471,7 @@ qubits | group  | CZ_gates | 1q_gates   | projective_error
 **Conclusion:**
 Using the $27{,}544$-word base net ($L_0 \le 18$) over $\{\widehat{H}, \widehat{H}^\dagger, \widehat{T}, \widehat{T}^\dagger\}$, recursive Dawson-Nielsen Solovay-Kitaev refinement reduces the operator-norm error on the seeded $SU(2)$ target from $2.883 \times 10^{-2}$ at depth $0$ to $2.944 \times 10^{-7}$ at depth $5$ (with exact gate-word agreement within $2.95 \times 10^{-13}$). Coupling the depth-$4$ single-qubit compiler with recursive Quantum Shannon Decomposition and $CZ$ entanglers compiles Haar-random targets across $n = 1, 2, 3$ qubits directly into primitive $\{\widehat{H}, \widehat{H}^\dagger, \widehat{T}, \widehat{T}^\dagger, CZ\}$ gate sequences, achieving phase-aligned operator-norm errors of $3.374 \times 10^{-5}$ for $SU(2)$, $2.497 \times 10^{-4}$ for $SU(4)$ ($6$ $CZ$ gates, $86{,}793$ single-qubit gates), and $5.907 \times 10^{-4}$ for $SU(8)$ ($36$ $CZ$ gates, $445{,}113$ single-qubit gates). These compiled sequences verify constructive Solovay-Kitaev universality for the admitted gate set modulo global phase.
 
-### 10.9.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.9.4.2}
+### 10.9.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#10.9.4.3}
 
 :::note[**Lean 4 Encoding of Group Closure**]
 :::
@@ -8938,9 +9543,11 @@ theorem group_closure_and_compilation (errors : ℕ → ℝ) (lengths : ℕ → 
     (errorStep : ∀ j, errors (j + 1) ≤ errors j ^ (3 / 2 : ℝ))
     (lengthStep : ∀ j, lengths (j + 1) ≤ 5 * lengths j)
     (ε : ℝ) (hε : 0 < ε) (hbelow : ε < errors 0) (hbase : errors 0 < 1) :
-    hadamard * hadamard = 1 ∧ CZ * CZ = 1 ∧ gateT ^ 8 = 1 ∧
+    QBDMathlib.Core.QuantumGates.hadamard * QBDMathlib.Core.QuantumGates.hadamard = 1 ∧
+    CZ * CZ = 1 ∧ gateT ^ 8 = 1 ∧
     gateT ^ 2 = gateS ∧
-    ((1 : LogicalMatrix) ⊗ₖ hadamard) * CZ * ((1 : LogicalMatrix) ⊗ₖ hadamard) = CNOT ∧
+    ((1 : LogicalMatrix) ⊗ₖ QBDMathlib.Core.QuantumGates.hadamard) * CZ *
+      ((1 : LogicalMatrix) ⊗ₖ QBDMathlib.Core.QuantumGates.hadamard) = CNOT ∧
     (∀ n : ℕ, 0 < n → htRotation ^ n ≠ 1) ∧
     errors (skDepth (errors 0) ε) ≤ ε ∧
     (lengths (skDepth (errors 0) ε) : ℝ) ≤
@@ -8959,62 +9566,75 @@ The Lean 4 kernel with Mathlib certifies the topological-group closure transfer 
 
 ---
 
-### 10.9.5 Example: Shor's Algorithm Implementation {#10.9.5}
+### 10.9.5 Corollary: Shor's Algorithm Realization {#10.9.5}
 
-:::tip[**Realization of Shor's Algorithm via Topological Rewrite Sequences**]
+:::info[**Polynomial-Depth Factoring via Universal Topological Rewrite Sequences**]
 :::
 
-Having proven that the elementary rewrite processes of the QBD framework constitute a universal, fault-tolerant set of quantum gates, a concrete demonstration of the system's computational power follows. The demonstration shows how Shor's algorithm for integer factorization; the canonical example of a quantum algorithm providing exponential speedup over the best-known classical methods; implements as a specific, physical sequence of controlled topological transformations on particle braids.
+By **Group Closure** <Ref id="10.9.1" label="§10.9.1" />, the elementary topological rewrite set $\{\mathcal{R}_H, \mathcal{R}_{CZ}, \mathcal{R}_T\}$ acting on fault-tolerant braid registers compiles Shor's integer-factoring circuit for any $m$-bit composite integer $N$ to target accuracy $\epsilon > 0$ in polynomial depth. Every stage of the algorithm (uniform superposition via parallel $\mathcal{R}_H$, reversible modular exponentiation, Quantum Fourier Transform controlled phases $C\text{-}R_k$, and color-charge $Z_L$ readout) reduces strictly to $\mathcal{O}(m^3 \log^c(m^3/\epsilon))$ ($c < 4$) local, distance-$3$ protected graph rewrites (**Solovay-Kitaev Density** <Ref id="10.9.3" label="§10.9.3" />).
 
-To factor an integer $N$, the algorithm requires two quantum registers. These registers realize physically as collections of the fundamental topological qubits from the **Topological Qubit Structure** <Ref id="10.1" label="§10.1" />.  
-- **The Input Register:** This register constructs from $n$ distinct, localized electron braids, where $n$ chooses such that $N^2 \leq 2^n < 2N^2$.  
-- **The Output Register:** This register also constructs from $n$ distinct braids.  
-The initial state of the computation constitutes a localized region of the causal graph containing **2n** braids, all prepared in the ground-state electron configuration ($w = -1,-1,-1$), the logical $|0_L\rangle$ state.
+### 10.9.5.1 Example: Shor's Algorithm Implementation {#10.9.5.1}
 
-Step 1: Superposition via Hadamard Gates
-The algorithm's power derives from processing all inputs simultaneously. This processing achieves by placing the input register into a uniform superposition:  
+:::tip[**Explicit Factoring of $N = 15$ and Controlled-Phase Synthesis on Braid Registers**]
+:::
+
+**I. Concrete Register Setup and Physical Gate Mapping**
+
+Fix the smallest non-trivial Shor instance $N = 15$ with coprime base $a = 7$. Choose $t = 8$ counting qubits so that $N^2 = 225 \le 2^8 = 256 < 450 = 2N^2$, paired with $m = 4$ work qubits initialized in $|0\dots 01\rangle$ (representing $1 \bmod 15$). Each logical qubit is realized as a localized tripartite electron braid in the ground-state singlet $|0_L\rangle = (-1,-1,-1)$ or excited charged state $|1_L\rangle = (-2,-1,0)$ (**Topological Qubit Structure** <Ref id="10.1" label="§10.1" />). The elementary rewrite dictionary implementing all circuit operations is:
+
+| Gate | Physical Rewrite Process | Basis of Operation | Fault Tolerance (QECC) |
+| :--- | :--- | :--- | :--- |
+| $X$ | $\mathcal{R}_X$ (Writhe-Shuffle) | $(-1,-1,-1) \leftrightarrow (-2,-1,0)$ | $\Delta Q = 0$, $d = 3$ protection |
+| $Z$ | $\mathcal{R}_Z$ (QND Measurement) | Singlet ($+1$) vs. Charged ($-1$) | $d = 3$ protection |
+| $H$ | $\mathcal{R}_H$ (Thermo-Quench) | $\Delta E = 0$ basis mixing | $d = 3$ protection |
+| $CZ$ | $\mathcal{R}_{CZ}$ (Catalyzed $\mathcal{R}_Z$) | Bridged catalytic control | $d = 3$ protection |
+| $T$ | $\mathcal{R}_T$ (Self-Braiding) | Non-Clifford $\pi/4$ phase | $d = 3$ protection |
+
+**II. Direct Period-Finding Evaluation and Exact $C\text{-}R_k$ Compilation**
+
+Applying parallel Hadamard rewrites $\mathcal{R}_H^{\otimes 8}$ (**Hadamard Gate** <Ref id="10.6.1" label="§10.6.1" />) prepares $\frac{1}{16}\sum_{x=0}^{255}|x\rangle|1\rangle$. Evaluating $7^x \bmod 15$ sequentially produces:
 
 $$
-H^{\otimes n} |0_L\rangle^{\otimes n} = \frac{1}{\sqrt{2^n}} \sum_{x=0}^{2^n-1} |x\rangle
+7^0 \equiv 1, \quad 7^1 \equiv 7, \quad 7^2 = 49 = 3 \cdot 15 + 4 \equiv 4, \quad 7^3 \equiv 28 = 15 + 13 \equiv 13, \quad 7^4 \equiv 91 = 6 \cdot 15 + 1 \equiv 1 \pmod{15}
 $$
 
-Physically, this corresponds to the parallel execution of the Hadamard rewrite process, $\mathcal{R}_H$, on each of the $n$ braids of the input register. This thermodynamic protocol transforms each ground-state braid ($|0_L\rangle$) into a coherent superposition of the ground-state ($|0_L\rangle$) and the excited ($|1_L\rangle$) braid, as established by the **Hadamard Gate** <Ref id="10.6.1" label="§10.6.1" />. The parallelism exploits a maximal parallel update (**Preservation of Automorphisms** <Ref id="3.3.3" label="§3.3.3" />).
-
-Step 2: Modular Exponentiation and Entanglement 
-This step encodes the problem's periodicity into the quantum state:  
+confirming exact period $r = 4$ and partitioning the $256 = 4 \cdot 64$ input indices into four disjoint cosets:
 
 $$
-\frac{1}{\sqrt{2^n}} \sum_{x=0}^{2^n-1} |x\rangle |0\rangle^{\otimes n} \to \frac{1}{\sqrt{2^n}} \sum_{x=0}^{2^n-1} |x\rangle |a^x \pmod N\rangle
+\frac{1}{16} \sum_{x=0}^{255} |x\rangle |7^x \bmod 15\rangle = \frac{1}{16} \sum_{j=0}^{63} \Big( |4j\rangle|1\rangle + |4j+1\rangle|7\rangle + |4j+2\rangle|4\rangle + |4j+3\rangle|13\rangle \Big)
 $$
 
-This encodes via a complex quantum circuit, a highly structured sequence of the universal, physical rewrite processes: $\{\mathcal{R}_H, \mathcal{R}_{CZ}, \mathcal{R}_T\}$. The classical algorithm for modular exponentiation compiles into this sequence, which entangles the input and output registers physically through bridged rewrites.
+Measuring the work register (say, obtaining $7$) collapses the counting register to the normalized comb $|\psi_1\rangle = \frac{1}{8}\sum_{j=0}^{63}|4j+1\rangle$. Applying $\mathrm{QFT}_{256}^\dagger |x\rangle = \frac{1}{16}\sum_{y=0}^{255} e^{-2\pi i xy / 256}|y\rangle$ yields:
 
-Step 3: The Quantum Fourier Transform (QFT)
-The QFT applies to the input register. This transform does not introduce a new fundamental process. It implements as a specific circuit composed of Hadamard rewrite processes ($\mathcal{R}_H$) and controlled phase rotation gates ($C-R_k$). Each $C-R_k$ gate constructs itself from the universal set.
+$$
+\mathrm{QFT}_{256}^\dagger |\psi_1\rangle = \frac{1}{128} \sum_{y=0}^{255} e^{-2\pi i y / 256} \left( \sum_{j=0}^{63} e^{-2\pi i y j / 64} \right) |y\rangle
+$$
 
-Concrete Example: Controlled Rotation $C-R_k$ in QFT
-The QFT circuit includes controlled phase rotations $C-R_k$ (phase $e^{i 2\pi / 2^k}$). A $C-R_3$ (phase $e^{i\pi/4}$) constitutes simply a controlled-T gate. This gate implements as:  
-1. Apply $\mathcal{R}_T$ to the target qubit $t$.  
-2. Apply $\mathcal{R}_{CZ}$ from control $c$ to target $t$.  
-3. Apply $\mathcal{R}_T^{-1}$ (inverse T) to the target $t$.  
-This sequence implements the $C-R_3$ gate correctly. Higher-order rotations $C-R_k$ build from sequences of $\mathcal{R}_T$ and $\mathcal{R}_{CZ}$ gates, following known universal constructions with polynomial depth.
+The inner geometric sum equals $64$ whenever $64 \mid y$ ($y = 64k$, $k \in \{0, 1, 2, 3\}$) and $\frac{1 - e^{-2\pi i y}}{1 - e^{-2\pi i y / 64}} = 0$ otherwise. Thus $\mathrm{QFT}_{256}^\dagger |\psi_1\rangle = \frac{1}{2}\sum_{k=0}^{3} e^{-i\pi k / 2} |64k\rangle$, giving exact probability $\left|\frac{1}{2}e^{-i\pi k/2}\right|^2 = \frac{1}{4}$ at each $y \in \{0, 64, 128, 192\}$. For $y = 64$ or $y = 192$, reducing $y/256 \in \{\frac{1}{4}, \frac{3}{4}\}$ recovers $r = 4$, and computing $7^{4/2} = 49$ yields both prime factors:
 
-Step 4: Measurement and Period Finding
-The final quantum step constitutes measuring the input register. As established in **Logical Z-Gate** <Ref id="10.5" label="§10.5" /> (Proof 3), this measurement realizes as a physical "color-charge interaction".  
-- For each of the $n$ braids, the $Z_L$ operator (the QND measurement from the logical z-gate section) applies.  
-- If the braid qualifies as the color-singlet ($|0_L\rangle$), it does not interact, yielding read "0".  
-- If the braid qualifies as the color-charged ($|1_L\rangle$), it interacts, yielding read "1".  
-This collapses the superposition into a classical bit string, enabling the efficient classical calculation of the period $r$, which yields the factors of $N$. The post-processing remains classical, as the measurement projects deterministically.  
+$$
+\gcd(49 - 1, 15) = \gcd(48, 15) = 3, \qquad \gcd(49 + 1, 15) = \gcd(50, 15) = 5
+$$
 
-| Gate | Phys Process | Basis of Operation | Fault-Tol (QECC) |
-|---|---|---|---|
-| X | $\mathcal{R}_X$ (Writhe-Shuffle) | $(-1,-1,-1) \leftrightarrow (-2,-1,0)$ | $\Delta Q=0$, $d=3$ protection |
-| Z | $\mathcal{R}_Z$ (QND Measurement) | Singlet (+1) versus Charged (-1) | $d=3$ protection |
-| H | $\mathcal{R}_H$ (Thermo-Quench) | $\Delta E=0$ mixing | $d=3$ protection |
-| C-Z | $\mathcal{R}_{CZ}$ (Catalyzed $\mathcal{R}_Z$) | $f(\sigma)$ (Catalysis) | $d=3$ protection |
-| T | $\mathcal{R}_T$ (Self-Braiding) | TQFT on Symmetric versus Asymmetric | $d=3$ protection |
+Inside the QFT, each controlled phase gate $C\text{-}R_k = \operatorname{diag}(1, 1, 1, e^{i\phi_k})$ ($\phi_k = 2\pi / 2^k$) compiles from $\mathrm{CNOT} = (I \otimes \mathcal{R}_H)\,\mathcal{R}_{CZ}\,(I \otimes \mathcal{R}_H)$ and $R_z(\theta) = \operatorname{diag}(e^{-i\theta/2}, e^{i\theta/2})$ via $U_k = (R_z(\phi_k/2) \otimes R_z(\phi_k/2))\,\mathrm{CNOT}\,(I \otimes R_z(-\phi_k/2))\,\mathrm{CNOT}$. Tracking all four basis states $|ab\rangle$ step by step verifies $U_k = e^{-i\phi_k/4}\,C\text{-}R_k$:
 
-### 10.9.5.1 Calculation: Shor's Algorithm {#10.9.5.1}
+| Input $\|ab\rangle$ | After $\mathrm{CNOT}$ | After $I \otimes R_z(-\phi_k/2)$ | After $\mathrm{CNOT}$ | After $R_z(\phi_k/2)^{\otimes 2}$ | Relative Phase |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| $\|00\rangle$ | $\|00\rangle$ | $e^{+i\phi_k/4}\|00\rangle$ | $e^{+i\phi_k/4}\|00\rangle$ | $e^{-i\phi_k/4}\|00\rangle$ | $1$ |
+| $\|01\rangle$ | $\|01\rangle$ | $e^{-i\phi_k/4}\|01\rangle$ | $e^{-i\phi_k/4}\|01\rangle$ | $e^{-i\phi_k/4}\|01\rangle$ | $1$ |
+| $\|10\rangle$ | $\|11\rangle$ | $e^{-i\phi_k/4}\|11\rangle$ | $e^{-i\phi_k/4}\|10\rangle$ | $e^{-i\phi_k/4}\|10\rangle$ | $1$ |
+| $\|11\rangle$ | $\|10\rangle$ | $e^{+i\phi_k/4}\|10\rangle$ | $e^{+i\phi_k/4}\|11\rangle$ | $e^{+3i\phi_k/4}\|11\rangle$ | $e^{i\phi_k}$ |
+
+For $k \ge 3$, $R_z(\pm\pi/2^k)$ is non-Clifford and compiles to accuracy $\epsilon$ in $\mathcal{O}(\log^c(1/\epsilon))$ rewrites from $\{\mathcal{R}_H, \mathcal{R}_T\}$ (**Solovay-Kitaev Density** <Ref id="10.9.3" label="§10.9.3" />). Color-charge $Z_L$ QND readout (**Logical Z-Gate** <Ref id="10.5" label="§10.5" />) projects $|0_L\rangle \mapsto 0$ and $|1_L\rangle \mapsto 1$.
+
+**III. Hypothesis Stress-Tests: Clifford Restriction and Trivial-Root Base**
+
+1. **Omitting the non-Clifford $\mathcal{R}_T$ rewrite:** Because $T = \operatorname{diag}(1, e^{i\pi/4})$ and $CZ = \operatorname{diag}(1, 1, 1, -1)$ are both diagonal, evaluating on any basis state $|ab\rangle$ gives $(I \otimes T)\,CZ\,(I \otimes T^{-1})|ab\rangle = e^{i\pi b/4}(-1)^{ab}e^{-i\pi b/4}|ab\rangle = (-1)^{ab}|ab\rangle = CZ|ab\rangle$; diagonal conjugation cannot synthesize $C\text{-}R_3$. Without $\mathrm{CNOT}$ paired with non-Clifford $R_z(\pm\pi/8)$ rotations from $\mathcal{R}_T$, the QFT is restricted to Clifford gates ($k \le 2$), losing phase resolution for all $t \ge 3$ and collapsing to classically simulable Clifford evolution (**Group Closure** <Ref id="10.9.1" label="§10.9.1" />).
+2. **Degenerate base choice $a = 14 \equiv -1 \pmod{15}$:** Computing $14^0 \equiv 1$, $14^1 \equiv 14$, and $14^2 = 196 = 13 \cdot 15 + 1 \equiv 1 \pmod{15}$ yields even period $r = 2$, but $14^{2/2} = 14 \equiv -1 \pmod{15}$ produces only trivial factors $\gcd(14 - 1, 15) = \gcd(13, 15) = 1$ and $\gcd(14 + 1, 15) = \gcd(15, 15) = 15$. Quantum period-finding therefore extracts non-trivial factors only when $r$ is even and $a^{r/2} \not\equiv -1 \pmod N$.
+
+This hand calculation isolates the dyadic case $r = 4 \mid 2^8$; non-dividing periods ($N = 21$ with $r = 6 \nmid 512$, $N = 35$ with $r = 12 \nmid 2048$) and per-gate depolarizing noise thresholds are evaluated numerically in the following calculation.
+
+### 10.9.5.2 Calculation: Shor's Algorithm {#10.9.5.2}
 
 :::note[**Realization of Factoring via Topological Rewrite Sequences**]
 :::
@@ -9026,7 +9646,7 @@ Demonstration of the computational power and fault tolerance established in the 
 3.  **Gate-Noise Sweep:** Inject stochastic Pauli depolarizing faults after every one- and two-qubit gate on the $13$-qubit $N = 21$ circuit across $p_{\mathrm{gate}} \in \{0, 3 \times 10^{-5}, 10^{-4}, 3 \times 10^{-4}, 10^{-3}\}$ to measure harmonic peak lock, single-shot recovery, and two-shot LCM recovery.
 
 ```python
-# §10.9.5.1  -  Gate-compiled Beauregard Shor factoring across N=15, 21, 35
+# §10.9.5.2  -  Gate-compiled Beauregard Shor factoring across N=15, 21, 35
 
 import math
 from fractions import Fraction
@@ -9378,7 +9998,7 @@ p_gate   | shots | peak_lock | single_P | lcm2_P
 **Conclusion:**
 Executing the gate-compiled Beauregard architecture strictly with one- and two-qubit operations recovers the true periods and factors across all three benchmarks ($15 = 3 \times 5$ with $r = 4$ over $10{,}321$ gates; $21 = 3 \times 7$ with non-dyadic $r = 6$ over $18{,}287$ gates; and $35 = 5 \times 7$ with $r = 12$ over $32{,}881$ gates), with two-shot LCM pairing lifting noiseless recovery on $N = 21$ from $0.57$ to $0.85$ and reaching $1.00$ on the $N = 35$ pairs. Under per-gate depolarizing trajectories on $N = 21$, harmonic peak lock drops from $0.90$ at $p = 0$ to $0.67$ at $p = 3 \times 10^{-5}$, $0.39$ at $p = 10^{-4}$, and $0.06$ at $p = 10^{-3}$, demonstrating quantitatively why unencoded gate sequences of depth $\sim 1.8 \times 10^4$ require sub-$10^{-4}$ logical error rates supplied by fault-tolerant encoding.
 
-### 10.9.5.2 Diagram: Circuit Schematic {#10.9.5.2}
+### 10.9.5.3 Diagram: Circuit Schematic {#10.9.5.3}
 
 :::note[**Schematic Representation of the Shor Algorithm Circuit as Circuit Schematic**]
 :::
@@ -9400,7 +10020,7 @@ Input Register (3 Qubits):
         (Superposition)     (Catalytic Control)         (Interference)
 ```
 
-### 10.9.5.3 Diagram: Braid Circuit {#10.9.5.3}
+### 10.9.5.4 Diagram: Braid Circuit {#10.9.5.4}
 
 :::note[**Visual Representation of the Algorithm as a Braid Process**]
 :::
@@ -9428,7 +10048,7 @@ LAYER 1: LOGICAL VIEW
     Substrate: [   Vacuum Graph G_0 (Temp = ln 2, d=3 Protection)   ]
 ```
 
-### 10.9.5.4 Commentary: Simulation Implications {#10.9.5.4}
+### 10.9.5.5 Commentary: Simulation Implications {#10.9.5.5}
 
 :::info[**Analysis of Computational Capabilities and Security via Shor Algorithm Emulation**]
 :::
@@ -9457,7 +10077,7 @@ The conclusion is absolute: reality is an algorithm. The particles, forces, and 
 \newpage
 # References
 
-### 25. **Boykin, P. O., Mor, T., Pulver, M., Roychowdhury, V., & Vatan, F. (1999).** {#A.25}
+### 30. **Boykin, P. O., Mor, T., Pulver, M., Roychowdhury, V., & Vatan, F. (1999).** {#A.30}
 **"On Universal and Fault-Tolerant Quantum Computing"**
 - *FOCS 1999, 486–494*
     * **Link:** [https://arxiv.org/abs/quant-ph/9906054](https://arxiv.org/abs/quant-ph/9906054)
@@ -9471,7 +10091,7 @@ Chapter 10 invokes this gate-set result once the corresponding actions are estab
 
 ---
 
-### 36. **Dawson, C. M., & Nielsen, M. A. (2006).** {#A.36}
+### 48. **Dawson, C. M., & Nielsen, M. A. (2006).** {#A.48}
 **"The Solovay-Kitaev algorithm"**
 - *Quantum Information and Computation, 6(1), 81–95*
     * **Link:** [https://doi.org/10.26421/QIC6.1-6](https://doi.org/10.26421/QIC6.1-6)
@@ -9485,7 +10105,7 @@ Chapter 10 uses the balanced-commutator refinement for its admitted logical gate
 
 ---
 
-### 57. **Gottesman, D. (1997).** {#A.57}
+### 74. **Gottesman, D. (1997).** {#A.74}
 **"Stabilizer Codes and Quantum Error Correction"**
     * **Link:** [https://arxiv.org/abs/quant-ph/9705052](https://arxiv.org/abs/quant-ph/9705052)
 
@@ -9498,7 +10118,7 @@ The stabilizer formalism is the leading tool used to protect the topological gra
 
 ---
 
-### 75. **Knill, E., & Laflamme, R. (1997).** {#A.75}
+### 101. **Knill, E., & Laflamme, R. (1997).** {#A.101}
 **"Theory of quantum error-correcting codes"**
 - *Physical Review A, 55, 900–911*
     * **Link:** [https://doi.org/10.1103/PhysRevA.55.900](https://doi.org/10.1103/PhysRevA.55.900)
@@ -9512,7 +10132,7 @@ Chapter 10 distinguishes logical recovery from restoration of stabilizer signs.
 
 ---
 
-### 85. **Lindblad, G. (1976).** {#A.85}
+### 115. **Lindblad, G. (1976).** {#A.115}
 **"On the generators of quantum dynamical semigroups"**
 - *Communications in Mathematical Physics, 48, 119–130*
     * **Link:** [https://doi.org/10.1007/BF01608499](https://doi.org/10.1007/BF01608499)
@@ -9526,7 +10146,7 @@ Chapter 10 uses this framework for its example of continuous open-system damping
 
 ---
 
-### 122. **Shum, M. C. (1994).** {#A.122}
+### 168. **Shum, M. C. (1994).** {#A.168}
 **"Tortile tensor categories"**
 - *Journal of Pure and Applied Algebra, 93, 57–110, doi:10.1016/0022-4049(92)00039-T*
     * **Link:** [https://www.sciencedirect.com/science/article/pii/002240499200039T/pdf](https://www.sciencedirect.com/science/article/pii/002240499200039T/pdf)
@@ -9540,7 +10160,7 @@ Chapter 10 uses framed-tangle isotopy as background for its ribbon-category cons
 
 ---
 
-### 127. **Steane, A. M. (1996).** {#A.127}
+### 173. **Steane, A. M. (1996).** {#A.173}
 **"Multiple-particle interference and quantum error correction"**
 - *Proceedings of the Royal Society A, 452, 2551–2577*
     * **Link:** [https://doi.org/10.1098/rspa.1996.0136](https://doi.org/10.1098/rspa.1996.0136)
@@ -9554,7 +10174,7 @@ Chapter 10 uses the seven-qubit code as the comparison for its explicit distance
 
 ---
 
-### 142. **Wilczek, F., & Zee, A. (1984).** {#A.142}
+### 188. **Wilczek, F., & Zee, A. (1984).** {#A.188}
 **"Appearance of Gauge Structure in Simple Dynamical Systems"**
 - *Physical Review Letters, 52, 2111–2114*
     * **Link:** [https://doi.org/10.1103/PhysRevLett.52.2111](https://doi.org/10.1103/PhysRevLett.52.2111)

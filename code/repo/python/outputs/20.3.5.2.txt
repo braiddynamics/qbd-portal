@@ -1,0 +1,8 @@
+Old pair-credit rule: dC(n-p)=+3, dC(Sig--Sig+)=+2, dC(Xi--Xi0)=-1 (wrong sign)
+1-loop nf=3 QCD RG: (m_d - m_u)_2GeV = 2.54 MeV -> dM(0.85 GeV) = 3.325 MeV
+Coleman-Glashow residual: 8.88e-16 MeV   (dE_strong(n-p) = +2.060 MeV)
+
+Doublet          strong(MeV)   EM(MeV)   total(MeV)   PDG(MeV)
+n - p                +2.060     -0.76       +1.300    +1.2933
+Sigma- - Sigma+      +6.793     +0.17       +6.963    +8.0790
+Xi- - Xi0            +4.732     +0.86       +5.592    +6.8500

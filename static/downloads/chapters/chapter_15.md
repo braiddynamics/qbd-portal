@@ -207,9 +207,10 @@ The proof proceeds by construction, certifying a conserved Bell stabilizer state
 │   └── 15.1.7.3 Commentary: Stability of Reconstructed Geodesics
 │
 └── 15.1.8 Proof: Distance Gap
-    ├── 15.1.8.1 Calculation: Bi-Metric Verification
-    ├── 15.1.8.2 Validation: Lean 4 Core
-    └── 15.1.8.3 Validation: Lean 4 and Mathlib
+    ├── 15.1.8.1 Example: Seven Bulk Hops and One Bridge
+    ├── 15.1.8.2 Calculation: Bi-Metric Verification
+    ├── 15.1.8.3 Validation: Lean 4 Core
+    └── 15.1.8.4 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -356,6 +357,8 @@ public import QBD.Ch15.L15_1_4_StabilizerConservationCore
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
+open QBDMathlib.Core.QuantumGates
 open Matrix
 
 theorem unitary_conjugation_iff {n : Type*} [Fintype n] [DecidableEq n]
@@ -525,6 +528,8 @@ public import QBDMathlib.Ch15.Defs
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
+open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators MatrixOrder ComplexOrder
 
@@ -1222,7 +1227,42 @@ The calibrated bulk lower bound and the admitted bridge give $d_{g'}(x,y)\ge\sqr
 
 Q.E.D.
 
-### 15.1.8.1 Calculation: Bi-Metric Verification {#15.1.8.1}
+### 15.1.8.1 Example: Seven Bulk Hops and One Bridge {#15.1.8.1}
+
+:::tip[**A Growing Hop Ratio with a Fixed Physical Separation**]
+:::
+
+**I. Two Distances on an Interval**
+
+Place vertices $0,\ldots,7$ at positions $x_j=j/7$ on the unit interval. Join consecutive vertices in the bulk and add one bridge between the endpoints in the full graph. Set $\ell_0=1/7$. The bulk distance is seven hops and the full distance is one hop. For the spatial metric $g=\mathrm dx^2$ the endpoint distance is one, so $c_0=1$ attains the bulk lower bound (**Distance Gap** <Ref id="15.1.3" label="§15.1.3" />).
+
+**II. Saturating the Metric Estimate**
+
+Keep the interval as the common curve domain. Take $g'=(9/16)g$, so $m=1$ and the coefficient perturbation is $\epsilon=7/16$. The length factor is the square root of the metric factor (**Geodesic Screening Stability** <Ref id="15.1.7" label="§15.1.7" />).
+
+$$
+d_{g'}(0,1)=\int_0^1\tfrac34\,\mathrm dx=\tfrac34,\qquad
+\frac{d_{g'}(0,1)}{\ell_0 d_{\mathrm{topo}}}
+=\frac{3/4}{1/7}=\frac{21}{4}.
+$$
+
+The lower estimate gives exactly $\sqrt{1-7/16}\cdot7=21/4$. The bridge enters the hop count only. The spatial length integral still runs through the interval.
+
+**III. Refining the Mesh and Weakening the Bound**
+
+Replace seven intervals by $n$ equal intervals and retain the endpoint bridge. At fixed $g'$ the physical distance stays $3/4$ while the ratio grows as $3n/4$.
+
+For comparison choose $g'_n=n^{-2}g$ on the same interval. Each individual metric is positive, but now
+
+$$
+\epsilon_n=1-n^{-2},\qquad
+d_{g'_n}(0,1)=1/n,\qquad
+\frac{d_{g'_n}(0,1)}{\ell_0 d_{\mathrm{topo}}}=1.
+$$
+
+The bulk hop count still diverges. The uniform margin below $\epsilon=1$ disappears, and the distance ratio loses its growth. Neither comparison requires an entangled state on the bridge.
+
+### 15.1.8.2 Calculation: Bi-Metric Verification {#15.1.8.2}
 
 :::note[**Verification of the Grid Distance Gap by Corner Paths and Effective Resistance**]
 :::
@@ -1238,8 +1278,8 @@ import networkx as nx
 import numpy as np
 
 def verify_distance_gap():
-    """§15.1.8.1: compare bulk hop distance d_bulk, topological d_topo, and weighted graph conductance G_eff."""
-    print("Grid Distance and Graph Conductance (Section 15.1.8.1)")
+    """§15.1.8.2: compare bulk hop distance d_bulk, topological d_topo, and weighted graph conductance G_eff."""
+    print("Grid Distance and Graph Conductance (Section 15.1.8.2)")
     print("=" * 80)
 
     grid_sizes = [4, 8, 12, 16, 20]
@@ -1296,7 +1336,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 
 ```text
-Grid Distance and Graph Conductance (Section 15.1.8.1)
+Grid Distance and Graph Conductance (Section 15.1.8.2)
 ================================================================================
 Grid Size (L x L)  | Spatial d_bulk  | Topological d_topo   | Bridge Edges (k) | Eff Conductance G_eff
 ----------------------------------------------------------------------------------------
@@ -1316,7 +1356,7 @@ checks:
 **Conclusion:**
 In the unweighted graph metric of **Bi-Metric Structure** <Ref id="15.1.2" label="§15.1.2" />, the unbridged paths have lengths 6, 14, 22, 30, and 38, exactly $2(L-1)$. The added bridge gives one hop in every case, and the weighted conductance increases from 1.5385 to 5.2569 across the tested sizes and bridge weights. The measured hop counts confirm the finite grid distance comparison in the proof.
 
-### 15.1.8.2 Type-Theoretic Validation via Lean 4 Core {#15.1.8.2}
+### 15.1.8.3 Type-Theoretic Validation via Lean 4 Core {#15.1.8.3}
 
 :::note[**Lean 4 Encoding of Grid Distance Gap Core via Exact Lattice Shortest-Path Ratio**]
 :::
@@ -1415,7 +1455,7 @@ end QBD.Ch15
 
 The Lean 4 Core kernel verifies exact shortest-path distances on the bridged $L \times L$ lattice, proving that the bulk-to-topological distance ratio grows linearly as $2(L - 1)$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Distance Gap** <Ref id="15.1.3" label="§15.1.3" />.
 
-### 15.1.8.3 Type-Theoretic Validation via Lean 4 and Mathlib {#15.1.8.3}
+### 15.1.8.4 Type-Theoretic Validation via Lean 4 and Mathlib {#15.1.8.4}
 
 :::note[**Lean 4 Encoding of Distance Gap via Screened Geodesic Divergence and Conserved Bell Bridge**]
 :::
@@ -1607,8 +1647,9 @@ The proof proceeds by construction, contrasting Euclidean bridge-path dominance 
 │   └── 15.2.5.3 Commentary: Finite Correlation from Finite Connectivity
 │
 └── 15.2.6 Proof: Violation of Metric Locality (Bell's Theorem)
-    ├── 15.2.6.1 Calculation: CHSH Score Verification
-    └── 15.2.6.2 Validation: Lean 4 and Mathlib
+    ├── 15.2.6.1 Example: A Bell Pair with an Unrecorded Phase Flip
+    ├── 15.2.6.2 Calculation: CHSH Score Verification
+    └── 15.2.6.3 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -1956,6 +1997,8 @@ public import QBDMathlib.Ch15.L15_1_5_BellStabilizerCertification
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
+open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators
 
@@ -2219,7 +2262,9 @@ public import QBD.Ch15.L15_2_4_LandauIdentityCore
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
 open QBD.Ch15
+open QBDMathlib.Core.QuantumGates
 open Matrix
 
 theorem tensor_sub_left {m n p q : Type*} (A C : Matrix m n ℂ) (B : Matrix p q ℂ) :
@@ -2424,6 +2469,8 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
+open QBDMathlib.Core.QuantumGates
 open Matrix QBD.Ch15
 open scoped BigOperators
 
@@ -2659,7 +2706,48 @@ The encoded value is $(1+1+1-(-1))/\sqrt2=2\sqrt2>2$. It therefore excludes a re
 
 Q.E.D.
 
-### 15.2.6.1 Calculation: CHSH Score Verification {#15.2.6.1}
+### 15.2.6.1 Example: A Bell Pair with an Unrecorded Phase Flip {#15.2.6.1}
+
+:::tip[**Perfect Basis Agreement Can Persist below the CHSH Threshold**]
+:::
+
+**I. Two Bell Components**
+
+Prepare $|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt2$. With probability $p$ apply $Z$ to the second qubit and discard the flip record. This gives $|\Phi^-\rangle=(|00\rangle-|11\rangle)/\sqrt2$ on the flipped trials. Both components have $ZZ$ eigenvalue one. Exchanging $00$ and $11$ with $XX$ gives opposite eigenvalues on the two components (**Bell Stabilizer Certification** <Ref id="15.1.5" label="§15.1.5" />).
+
+$$
+\langle ZZ\rangle=1,\qquad
+\langle XX\rangle=(1-p)-p=1-2p,\qquad
+\langle ZX\rangle=\langle XZ\rangle=0.
+$$
+
+The crossed operators send both basis terms into the orthogonal span of $01$ and $10$.
+
+**II. Four Fixed Settings**
+
+Use $A_1=Z$, $A_2=X$ and $B_1=(Z+X)/\sqrt2$, $B_2=(Z-X)/\sqrt2$. The four correlators and their signed sum are (**Violation of Metric Locality (Bell's Theorem)** <Ref id="15.2.1" label="§15.2.1" />)
+
+$$
+(E_{ij})=\frac1{\sqrt2}
+\begin{pmatrix}1&1\\1-2p&-(1-2p)\end{pmatrix},
+\qquad
+S=E_{11}+E_{12}+E_{21}-E_{22}=2\sqrt2(1-p).
+$$
+
+At $p=1/4$ the score is $3\sqrt2/2>2$. At $p=1/3$ it is $4\sqrt2/3<2$. The threshold for these settings is $p=1-1/\sqrt2$.
+
+**III. Changing the Analyzer Angle**
+
+Keep $p=1/3$ and replace the second party's settings by $(3Z\pm X)/\sqrt{10}$. The Pauli anticommutation relation makes each squared observable the identity. The same state now gives
+
+$$
+S=\frac{6\langle ZZ\rangle+2\langle XX\rangle}{\sqrt{10}}
+=\frac{2\sqrt{10}}3>2.
+$$
+
+The first settings miss a violation that the rotated settings detect. At $p=1/2$ the two Bell components instead cancel all off-diagonal terms, leaving an equal classical mixture of $00$ and $11$. Perfect agreement in the computational basis survives all three noise levels.
+
+### 15.2.6.2 Calculation: CHSH Score Verification {#15.2.6.2}
 
 :::note[**Evaluation of the CHSH Score through Optimization of Four Local Angles**]
 :::
@@ -2675,8 +2763,8 @@ import numpy as np
 from scipy.optimize import minimize
 
 def verify_chsh_violation():
-    """§15.2.6.1: optimize CHSH parameter S vs entanglement angle phi (classical bound 2 vs Tsirelson 2*sqrt(2))."""
-    print("§15.2.6.1 CHSH Score Verification")
+    """§15.2.6.2: optimize CHSH parameter S vs entanglement angle phi (classical bound 2 vs Tsirelson 2*sqrt(2))."""
+    print("§15.2.6.2 CHSH Score Verification")
     print("=" * 80)
 
     phi_angles = [0.0, np.pi/12, np.pi/8, np.pi/6, np.pi/4]
@@ -2744,7 +2832,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 
 ```text
-§15.2.6.1 CHSH Score Verification
+§15.2.6.2 CHSH Score Verification
 ================================================================================
 Entanglement (phi)   | Entanglement S_vN    | Optimal CHSH Score (S_max)   | Status
 -------------------------------------------------------------------------------------
@@ -2764,7 +2852,7 @@ checks:
 **Conclusion:**
 The angular search starts at the Bell-attaining settings of **Tsirelson Upper Bound & Attainment** <Ref id="15.2.5.1" label="§15.2.5.1" />. The fitted score rises from 2.0000 at the product endpoint through 2.2361, 2.4495, and 2.6458 to 2.8284 at the Bell endpoint. Both endpoint scores meet the $10^{-4}$ tolerance, confirming the proof's endpoint comparison for the tested observables.
 
-### 15.2.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#15.2.6.2}
+### 15.2.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#15.2.6.3}
 
 :::note[**Lean 4 Encoding of Violation of Metric Locality via Classical CHSH Ceiling and Tsirelson Exclusion**]
 :::
@@ -2786,6 +2874,8 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
+open QBDMathlib.Core.QuantumGates
 open MeasureTheory
 
 private theorem abs_sum_sub (x y : ℝ) :
@@ -2974,7 +3064,8 @@ The proof proceeds by construction, certifying the minimal separating cut of a t
 │   └── 15.3.5.3 Commentary: Einstein-Rosen Bridge Topology
 │
 └── 15.3.6 Proof: Transport Cost Reduction (ER = EPR)
-    └── 15.3.6.1 Validation: Lean 4 and Mathlib
+    ├── 15.3.6.1 Example: Two Optimal Plans before a Shortcut
+    └── 15.3.6.2 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -3219,34 +3310,27 @@ Type-theoretic certification of the constructive first-crossing edge extraction 
 module
 
 public import QBD.Ch15.Defs
+public import QBD.Core.Walk
 
 @[expose] public section
 
 namespace QBD.Ch15
 
 /-- A walk records its edges as data, with its endpoints tracked in the type. -/
-inductive CutWalk {V : Type u} (adj : V → V → Prop) : V → V → Type u
-  | nil (v) : CutWalk adj v v
-  | cons : adj u v → CutWalk adj v w → CutWalk adj u w
+abbrev CutWalk {V : Type u} (adj : V → V → Prop) (a b : V) := Walk ⟨adj⟩ a b
 
-def CutWalk.pathEdges {adj : V → V → Prop} : CutWalk adj x y → List (V × V)
-  | .nil _ => []
-  | .cons (u := u) (v := v) _ tail => (u, v) :: tail.pathEdges
+abbrev CutWalk.pathEdges {adj : V → V → Prop} {x y : V} (P : CutWalk adj x y) :
+    List (V × V) := Walk.edges P
 
 def CutEdge (S : V → Prop) (e : V × V) : Prop := S e.1 ∧ ¬ S e.2
 
 theorem CutWalk.edge_adj {adj : V → V → Prop} (P : CutWalk adj x y)
-    {e : V × V} (he : e ∈ P.pathEdges) : adj e.1 e.2 := by
-  induction P with
-  | nil => simp [pathEdges] at he
-  | cons h _ ih =>
-    rcases List.mem_cons.mp he with rfl | ht
-    · exact h
-    · exact ih ht
+    {e : V × V} (he : e ∈ CutWalk.pathEdges P) : adj e.1 e.2 :=
+  Walk.edge_adj (G := ⟨adj⟩) P he
 
 theorem CutWalk.first_crossing {adj : V → V → Prop} (P : CutWalk adj x y)
     (S : V → Prop) (hx : S x) (hy : ¬ S y) :
-    ∃ e ∈ P.pathEdges, CutEdge S e := by
+    ∃ e ∈ CutWalk.pathEdges P, CutEdge S e := by
   classical
   induction P with
   | nil => exact False.elim (hy hx)
@@ -3260,16 +3344,16 @@ theorem crossing_assignment {V : Type u} {adj : V → V → Prop} {k : Nat}
     (S : V → Prop) (start finish : Fin k → V)
     (P : ∀ i, CutWalk adj (start i) (finish i))
     (hs : ∀ i, S (start i)) (ht : ∀ i, ¬ S (finish i))
-    (hd : ∀ i j, i ≠ j → ∀ e ∈ (P i).pathEdges, e ∉ (P j).pathEdges) :
-    ∃ f : Fin k → V × V, (∀ i, f i ∈ (P i).pathEdges ∧ CutEdge S (f i)) ∧
+    (hd : ∀ i j, i ≠ j → ∀ e ∈ CutWalk.pathEdges (P i), e ∉ CutWalk.pathEdges (P j)) :
+    ∃ f : Fin k → V × V, (∀ i, f i ∈ CutWalk.pathEdges (P i) ∧ CutEdge S (f i)) ∧
       ∀ i j, f i = f j → i = j := by
-  let f i := Classical.choose ((P i).first_crossing S (hs i) (ht i))
-  have hf i := Classical.choose_spec ((P i).first_crossing S (hs i) (ht i))
+  let f i := Classical.choose (CutWalk.first_crossing (P i) S (hs i) (ht i))
+  have hf i := Classical.choose_spec (CutWalk.first_crossing (P i) S (hs i) (ht i))
   refine ⟨f, hf, ?_⟩
   intro i j hij
   apply Classical.byContradiction
   intro h
-  have hj : f j ∈ (P j).pathEdges := (hf j).1
+  have hj : f j ∈ CutWalk.pathEdges (P j) := (hf j).1
   exact hd i j h (f i) (hf i).1 (hij.symm ▸ hj)
 
 end QBD.Ch15
@@ -3313,21 +3397,22 @@ theorem cut_capacity_lower {V : Type*} [Fintype V] {adj : V → V → Prop} {k :
     {S A B : V → Prop} (hs : Separates S A B) (start finish : Fin k → V)
     (P : ∀ i, CutWalk adj (start i) (finish i))
     (ha : ∀ i, A (start i)) (hb : ∀ i, B (finish i))
-    (hd : ∀ i j, i ≠ j → ∀ e ∈ (P i).pathEdges, e ∉ (P j).pathEdges) :
+    (hd : ∀ i j, i ≠ j → ∀ e ∈ CutWalk.pathEdges (P i), e ∉ CutWalk.pathEdges (P j)) :
     k ≤ (cutEdges adj S).card := by
   classical
   obtain ⟨f, hf, hi⟩ := crossing_assignment S start finish P
     (fun i => hs.1 _ (ha i)) (fun i => hs.2 _ (hb i)) hd
   simpa using
     (Finset.card_le_card_of_injOn f (s := Finset.univ) (t := cutEdges adj S)
-      (fun i _ => by simpa [cutEdges] using And.intro ((P i).edge_adj (hf i).1) (hf i).2)
+      (fun i _ => by
+        simpa [cutEdges] using And.intro (CutWalk.edge_adj (P i) (hf i).1) (hf i).2)
       (fun i _ j _ h => hi i j h))
 
 theorem cut_capacity_minimum {V : Type*} [Fintype V] {adj : V → V → Prop} {k : ℕ}
     {S₀ A B : V → Prop} (hs₀ : Separates S₀ A B) (hcard : (cutEdges adj S₀).card = k)
     (start finish : Fin k → V) (P : ∀ i, CutWalk adj (start i) (finish i))
     (ha : ∀ i, A (start i)) (hb : ∀ i, B (finish i))
-    (hd : ∀ i j, i ≠ j → ∀ e ∈ (P i).pathEdges, e ∉ (P j).pathEdges) :
+    (hd : ∀ i j, i ≠ j → ∀ e ∈ CutWalk.pathEdges (P i), e ∉ CutWalk.pathEdges (P j)) :
     IsLeast {n | ∃ S, Separates S A B ∧ (cutEdges adj S).card = n} k := by
   refine ⟨⟨S₀, hs₀, hcard⟩, ?_⟩
   rintro _ ⟨S, hs, rfl⟩
@@ -3855,7 +3940,42 @@ Under their respective premises the bridge lowers the optimal transport cost, an
 
 Q.E.D.
 
-### 15.3.6.1 Type-Theoretic Validation via Lean 4 and Mathlib {#15.3.6.1}
+### 15.3.6.1 Example: Two Optimal Plans before a Shortcut {#15.3.6.1}
+
+:::tip[**An Old Transport Plan Can Miss the Entire Gain from a Bridge**]
+:::
+
+**I. An Eight-Vertex Path**
+
+Take the unit path $0,1,\ldots,7$. Put source mass $1/2$ at each of $0,3$ and target mass $1/2$ at each of $4,7$. Keep these marginals fixed throughout. With rows ordered as $0,3$ and columns as $4,7$, the distance matrix and two feasible plans are
+
+$$
+D=\begin{pmatrix}4&7\\1&4\end{pmatrix},\qquad
+\pi_A=\tfrac12\begin{pmatrix}1&0\\0&1\end{pmatrix},\qquad
+\pi_B=\tfrac12\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+$$
+
+Every target lies to the right of every source. Each shipment therefore costs its destination coordinate minus its origin coordinate. The difference of the two means is $(4+7)/2-(0+3)/2=4$, so both plans are optimal.
+
+**II. Closing the Path into a Cycle**
+
+Add the unit bridge between $0$ and $7$. The new distances are the smaller of the two route lengths around the cycle. The diagonal entries stay at four, while the long shipment from $0$ to $7$ now costs one (**Transport Cost Reduction (ER = EPR)** <Ref id="15.3.1" label="§15.3.1" />).
+
+$$
+D'=\begin{pmatrix}4&1\\1&4\end{pmatrix},\qquad
+\operatorname{cost}_{D'}(\pi_A)=4,\qquad
+\operatorname{cost}_{D'}(\pi_B)=1.
+$$
+
+Disjoint supports force every unit of mass to move at least one hop. Plan $\pi_B$ attains that lower bound. Its shortened shipment saves $(7-1)/2=3$, accounting for the entire drop in optimal cost.
+
+**III. Testing the Choice of Witness**
+
+Plan $\pi_A$ places zero mass on shortened pairs. Inspecting that plan alone gives only the upper bound $W_1(D')\le4$. A single unsuccessful witness cannot exclude strict contraction when the old optimum is nonunique.
+
+For a case of actual equality, keep the same graphs but concentrate the source at $0$ and the target at $4$. The only shipment costs four on both graphs. The bridge alone therefore guarantees no strict drop for arbitrary marginals. These transport tests use no cut state or area calibration.
+
+### 15.3.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#15.3.6.2}
 
 :::note[**Lean 4 Encoding of Transport Cost Reduction via Unified Min-Cut, Isoperimetric Deficit, Wasserstein Contraction, and Throat Entropy**]
 :::
@@ -3885,7 +4005,8 @@ theorem transport_cost_reduction {V : Type*} [Fintype V] {adj : V → V → Prop
     {S A B : V → Prop} {k : ℕ} (hs : Separates S A B) (hcard : (cutEdges adj S).card = k)
     (start finish : Fin k → V) (P : ∀ i, CutWalk adj (start i) (finish i))
     (ha : ∀ i, A (start i)) (hb : ∀ i, B (finish i))
-    (hdisjoint : ∀ i j, i ≠ j → ∀ e ∈ (P i).pathEdges, e ∉ (P j).pathEdges)
+    (hdisjoint : ∀ i j, i ≠ j → ∀ e ∈ CutWalk.pathEdges (P i),
+      e ∉ CutWalk.pathEdges (P j))
     {π d d' : V → V → ℝ}
     (left right : V → ℝ) (hp : IsCoupling left right π)
     (hopt : IsLeast (couplingCosts left right d) (transportCost d π))
@@ -3973,13 +4094,15 @@ The proof proceeds by construction, building the exact Pauli-corrected teleporta
 │
 ├── 15.4.4 Lemma: Mean Braid Word Translation Length
 │   ├── 15.4.4.1 Proof: Mean Braid Word Translation Length
-│   ├── 15.4.4.2 Validation: Lean 4 Core
-│   ├── 15.4.4.3 Validation: Lean 4 and Mathlib
-│   └── 15.4.4.4 Commentary: Markov Excursions vs Circuit Complexity
+│   ├── 15.4.4.2 Example: Thirty Reduced Words of Length Two
+│   ├── 15.4.4.3 Validation: Lean 4 Core
+│   ├── 15.4.4.4 Validation: Lean 4 and Mathlib
+│   └── 15.4.4.5 Commentary: Markov Excursions vs Circuit Complexity
 │
 └── 15.4.5 Proof: Teleportation and Braid Translation Length
-    ├── 15.4.5.1 Calculation: Braid Word Translation Length
-    └── 15.4.5.2 Validation: Lean 4 and Mathlib
+    ├── 15.4.5.1 Example: Teleportation with One Outcome Bit Missing
+    ├── 15.4.5.2 Calculation: Braid Word Translation Length
+    └── 15.4.5.3 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -4061,11 +4184,12 @@ public import QBDMathlib.Ch15.Defs
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
+open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators
 
 noncomputable def ketZero : Qubit → ℂ := ![1, 0]
-noncomputable def ketPlus : Qubit → ℂ := ![bellScale, bellScale]
 noncomputable def ketMinus : Qubit → ℂ := ![bellScale, -bellScale]
 
 noncomputable def phiMinus (i : PairIndex) : ℂ :=
@@ -4244,6 +4368,8 @@ public import QBDMathlib.Ch15.L15_4_2_QuantumTeleportation
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
+open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators
 
@@ -4366,9 +4492,9 @@ $$
 \le K^2\sum_{n\ge0}(2n+1)(24/25)^{\lfloor n/2\rfloor}<\infty .
 $$
 
-Products are in word order. The return $a\to a$ contributes $M_a$ to the support with probability $1/5$. For $b$ with the other shear direction, $a\to b\to a$ contributes $M_bM_a$ with probability $1/25$. In the generated group $(M_bM_a)M_a^{-1}=M_b$. For $U^{\pm1}$ the affine coordinate $x/y$ on $y\ne0$ changes by $\pm 1$, and for $V^{\pm1}$ the coordinate $y/x$ on $x\ne0$ changes by $\mp1$. In particular, a nonempty finite invariant set would have to consist of points on both fixed lines, which are distinct. Also $\|U^n(0,1)^{\mathsf T}\|=\sqrt{1+n^2}$, so the generated group is noncompact. The logarithmic moment estimate above gives the integrability required by Furstenberg's determinant-one positivity criterion <Cite id="A.50" label="(Furstenberg, 1963)" />.
+Products are in word order. The return $a\to a$ contributes $M_a$ to the support with probability $1/5$. For $b$ with the other shear direction, $a\to b\to a$ contributes $M_bM_a$ with probability $1/25$. In the generated group $(M_bM_a)M_a^{-1}=M_b$. For $U^{\pm1}$ the affine coordinate $x/y$ on $y\ne0$ changes by $\pm 1$, and for $V^{\pm1}$ the coordinate $y/x$ on $x\ne0$ changes by $\mp1$. In particular, a nonempty finite invariant set would have to consist of points on both fixed lines, which are distinct. Also $\|U^n(0,1)^{\mathsf T}\|=\sqrt{1+n^2}$, so the generated group is noncompact. The logarithmic moment estimate above gives the integrability required by Furstenberg's determinant-one positivity criterion <Cite id="A.63" label="(Furstenberg, 1963)" />.
 
-Let $\Lambda$ denote the excursion norm exponent. The spectral-radius strong law applies to the i.i.d. invertible matrices with finite $\mathbb E(\log\max\{\|Y_1\|,\|Y_1^{-1}\|\})^2$ established above <Cite id="A.10" label="(Aoun & Sert, 2021)" />. In word order this is the right product. In the left-product formulation the transposed walk has product $Y_j^{\mathsf T}\cdots Y_1^{\mathsf T}=(Y_1\cdots Y_j)^{\mathsf T}$, which has the same spectral radius and Euclidean operator norm. Thus both $\log\rho(M_{\tau_j})/j$ and $\log\|M_{\tau_j}\|/j$ converge almost surely to $\Lambda$. The length law gives $\tau_j/j\to\mathbb E T_1\in[1,\infty)$, so dividing the former two limits by the length limit gives $\lambda_1=\Lambda/\mathbb E T_1>0$. For the norm between returns, multiplication by the unfinished block changes $\log\|M\|$ by at most $K T_{j+1}$, bounding both directions with the block and its inverse. The same tail bound at each return gives a geometrically summable series for each $\varepsilon>0$:
+Let $\Lambda$ denote the excursion norm exponent. The spectral-radius strong law applies to the i.i.d. invertible matrices with finite $\mathbb E(\log\max\{\|Y_1\|,\|Y_1^{-1}\|\})^2$ established above <Cite id="A.11" label="(Aoun & Sert, 2021)" />. In word order this is the right product. In the left-product formulation the transposed walk has product $Y_j^{\mathsf T}\cdots Y_1^{\mathsf T}=(Y_1\cdots Y_j)^{\mathsf T}$, which has the same spectral radius and Euclidean operator norm. Thus both $\log\rho(M_{\tau_j})/j$ and $\log\|M_{\tau_j}\|/j$ converge almost surely to $\Lambda$. The length law gives $\tau_j/j\to\mathbb E T_1\in[1,\infty)$, so dividing the former two limits by the length limit gives $\lambda_1=\Lambda/\mathbb E T_1>0$. For the norm between returns, multiplication by the unfinished block changes $\log\|M\|$ by at most $K T_{j+1}$, bounding both directions with the block and its inverse. The same tail bound at each return gives a geometrically summable series for each $\varepsilon>0$:
 
 $$
 \sum_{j\ge1}\mathbb P(T_{j+1}>\varepsilon j)
@@ -4446,7 +4572,46 @@ For the specified reduced-word law and two-shear representation, $\mathbb E L(M_
 
 Q.E.D.
 
-### 15.4.4.2 Type-Theoretic Validation via Lean 4 Core {#15.4.4.2}
+### 15.4.4.2 Example: Thirty Reduced Words of Length Two {#15.4.4.2}
+
+:::tip[**A Positive Mean Translation Length with Twenty-Two Zero Contributions**]
+:::
+
+**I. Six Letters and Two Shears**
+
+Use the two-shear representation with $\sigma_1,\sigma_3$ both represented by $A$ and $\sigma_2$ represented by $B$. Inverse letters act by inverse matrices.
+
+$$
+A=\begin{pmatrix}1&1\\0&1\end{pmatrix},
+\qquad
+B=\begin{pmatrix}1&0\\-1&1\end{pmatrix}.
+$$
+
+Each of the six signed letters admits five successors because only its own inverse is forbidden. Thus the uniform length-two ensemble contains thirty words (**Mean Braid Word Translation Length** <Ref id="15.4.4" label="§15.4.4" />). In particular $\sigma_1\sigma_3^{-1}$ is freely reduced even though its matrix is the identity.
+
+**II. Counting by Trace**
+
+There are four signed letters of type $A$ and two of type $B$. Starting with type $A$ leaves three successors of its own type. Starting with type $B$ leaves one of its own type. These $4\cdot3+2\cdot1=14$ products have trace two. For mixed products the signs decide the trace.
+
+$$
+AB=\begin{pmatrix}0&1\\-1&1\end{pmatrix},
+\qquad
+AB^{-1}=\begin{pmatrix}2&1\\1&1\end{pmatrix}.
+$$
+
+Reversing the order preserves the trace. Of the sixteen mixed words, eight have equal signs and trace one, and eight have opposite signs and trace three. Only the last eight have spectral radius above one.
+
+**III. Mean Length and an Exceptional Family**
+
+For trace three and determinant one, the larger eigenvalue is $(3+\sqrt5)/2$. Using $L(M)=2\ln\rho(M)$ gives the exact mean per letter
+
+$$
+\frac{\mathbb E L(M_2)}2=\frac8{30}\ln\frac{3+\sqrt5}{2}.
+$$
+
+At every positive length $C$, the reduced word $\sigma_1^C$ has upper triangular matrix with both eigenvalues one and translation length zero. A positive limiting mean therefore permits arbitrarily long individual words of zero length. The two-letter average alone supplies no asymptotic slope.
+
+### 15.4.4.3 Type-Theoretic Validation via Lean 4 Core {#15.4.4.3}
 
 :::note[**Lean 4 Encoding of Braid Shear Representation Core via SL(2, Z) Artin Relations and Non-Backtracking Graph**]
 :::
@@ -4535,7 +4700,7 @@ end QBD.Ch15
 
 The Lean 4 Core kernel verifies exact determinant-one closure, Artin braid relations, 5-regular non-backtracking degree, and two-step irreducibility for the six-letter braid shear representation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Mean Braid Word Translation Length** <Ref id="15.4.4" label="§15.4.4" />.
 
-### 15.4.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#15.4.4.3}
+### 15.4.4.4 Type-Theoretic Validation via Lean 4 and Mathlib {#15.4.4.4}
 
 :::note[**Lean 4 Encoding of Mean Braid Word Translation Length via Hyperbolic Trace Formula and Peeling Convergence**]
 :::
@@ -4751,7 +4916,7 @@ end QBDMathlib.Ch15
 
 The Lean 4 kernel with Mathlib certifies the exact $\operatorname{arcosh}$ hyperbolic translation-length formula, summable excursion tails, and $L^1$ convergence of rescaled braid translation length to its positive asymptotic drift. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Mean Braid Word Translation Length** <Ref id="15.4.4" label="§15.4.4" />.
 
-### 15.4.4.4 Commentary: Markov Excursions vs Circuit Complexity {#15.4.4.4}
+### 15.4.4.5 Commentary: Markov Excursions vs Circuit Complexity {#15.4.4.5}
 
 :::info[**Interpretation of Represented Braid Growth via Markov Returns and Conjugation**]
 :::
@@ -4795,7 +4960,44 @@ The corrected channel has unit fidelity and its pre-message receiver marginal is
 
 Q.E.D.
 
-### 15.4.5.1 Calculation: Braid Word Translation Length {#15.4.5.1}
+### 15.4.5.1 Example: Teleportation with One Outcome Bit Missing {#15.4.5.1}
+
+:::tip[**One Correction Restores the Populations while the Other Restores Coherence**]
+:::
+
+**I. A Qubit with Unequal Populations**
+
+Take $|\psi\rangle=(3|0\rangle+4i|1\rangle)/5$ and share $|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt2$. Label the four equally likely Bell outcomes by $(a,b)$ so that the receiver branch is $X^a Z^b|\psi\rangle$ up to a common phase. The input density matrix is
+
+$$
+\rho=\frac1{25}\begin{pmatrix}9&-12i\\12i&16\end{pmatrix}.
+$$
+
+The two populations distinguish an uncorrected swap, and the imaginary off-diagonal entries distinguish an uncorrected phase flip.
+
+**II. Before and after the First Bit**
+
+Before either bit arrives, averaging the two phase choices cancels the off-diagonal entries. Averaging the two swap choices then makes both diagonal entries equal (**Pre-Communication No-Signaling Marginal** <Ref id="15.4.3" label="§15.4.3" />).
+
+$$
+\rho_{\varnothing}=\tfrac14(\rho+Z\rho Z+X\rho X+XZ\rho ZX)=I/2.
+$$
+
+Suppose only $a$ arrives. Applying $X^a$ undoes the swap, while the unknown bit $b$ still leaves an equal mixture of the two phase choices.
+
+$$
+\rho_a=\tfrac12(\rho+Z\rho Z)=\tfrac1{25}\operatorname{diag}(9,16).
+$$
+
+The computational probabilities now agree with the input exactly. The overlap with the intended pure state is only $\langle\psi|\rho_a|\psi\rangle=(9^2+16^2)/25^2=337/625$.
+
+**III. Completing the Correction**
+
+When $b$ arrives, the receiver applies $Z^b$ to the corresponding stored qubit. On every branch $Z^bX^aX^aZ^b=I$, so the overlap returns to one (**Quantum Teleportation Recovery** <Ref id="15.4.2" label="§15.4.2" />).
+
+For the basis input $|1\rangle$ alone, the unknown phase contributes only a scalar sign after the swap correction. That restricted input passes a one-bit recovery test. The superposition exposes the missing coherence.
+
+### 15.4.5.2 Calculation: Braid Word Translation Length {#15.4.5.2}
 
 :::note[**Estimation of the Mean Translation Length via Sampling Integer Braid Products**]
 :::
@@ -4810,8 +5012,8 @@ Verification of the sampled matrix translation lengths in **Teleportation and Br
 import numpy as np
 
 def sample_braid_translation_lengths():
-    """§15.4.5.1: Measure translation lengths of sampled freely reduced braid words."""
-    print("Braid Word Translation Length (Section 15.4.5.1)")
+    """§15.4.5.2: Measure translation lengths of sampled freely reduced braid words."""
+    print("Braid Word Translation Length (Section 15.4.5.2)")
     print("=" * 80)
 
     # Use the two-shear representation B_4 -> B_3 -> SL(2, Z).
@@ -4882,7 +5084,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 
 ```text
-Braid Word Translation Length (Section 15.4.5.1)
+Braid Word Translation Length (Section 15.4.5.2)
 ================================================================================
 Sampled Word Length (C) | Matrix Trace |Tr M|    | Mean Translation Length  | Mean Length / C
 ------------------------------------------------------------------------------------------
@@ -4903,7 +5105,7 @@ checks:
 **Conclusion:**
 The calculation uses the reduced-word law and trace-based length of **Mean Braid Word Translation Length** <Ref id="15.4.4.1" label="§15.4.4.1" />. The mean length increases over the tested sizes, reaching 13.8905 at word length 50 and 27.2973 at length 100. The corresponding per-letter means are 0.2778 and 0.2730. The observed growth corroborates the proof's positive mean slope on the sampled length range.
 
-### 15.4.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#15.4.5.2}
+### 15.4.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#15.4.5.3}
 
 :::note[**Lean 4 Encoding of Teleportation and Braid Translation Length via Unified Channel and Drift Synthesis**]
 :::
@@ -4924,6 +5126,7 @@ public import QBDMathlib.Ch15.L15_4_4_BraidTranslationLength
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
 open MeasureTheory Filter
 open scoped BigOperators Topology
 
@@ -5053,12 +5256,12 @@ The proof proceeds by construction, isolating the off-diagonal interference obst
 │
 ├── 15.5.5 Lemma: Sub-Ensemble Correlation Sorting
 │   ├── 15.5.5.1 Proof: Sub-Ensemble Correlation Sorting
-│   ├── 15.5.5.2 Calculation: Sub-Ensemble Correlation Sorting
-│   ├── 15.5.5.3 Validation: Lean 4 and Mathlib
-│   └── 15.5.5.4 Commentary: Correlation Sorting Significance
+│   ├── 15.5.5.2 Validation: Lean 4 and Mathlib
+│   └── 15.5.5.3 Commentary: Correlation Sorting Significance
 │
 └── 15.5.6 Proof: Conditional State Preparation & No-Signaling
-    └── 15.5.6.1 Validation: Lean 4 and Mathlib
+    ├── 15.5.6.1 Example: Unequal Idler Weights at a Balanced Detector
+    └── 15.5.6.2 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -5143,6 +5346,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators
 
@@ -5241,7 +5445,7 @@ noncomputable def plusPair (i : PairIndex) : ℂ := ketPlus i.1 * ketPlus i.2
 
 theorem plus_pair_entry (i : PairIndex) : plusPair i = 1 / 2 := by
   rcases i with ⟨i, j⟩
-  fin_cases i <;> fin_cases j <;> simp [plusPair, ketPlus, bellScale_mul_self]
+  fin_cases i <;> fin_cases j <;> simp [plusPair, ketPlus_eq_bellScale, bellScale_mul_self]
 
 theorem two_path_marginals (φ : ℝ) :
     partialTraceB (outer (psiPhi φ)) = (1 / 2 : ℂ) • 1 ∧
@@ -5429,6 +5633,8 @@ public import QBDMathlib.Ch15.L15_4_2_QuantumTeleportation
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
+open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators ComplexOrder
 
@@ -5518,9 +5724,10 @@ theorem ket_plus_projector : outer ketPlus * outer ketPlus = outer ketPlus ∧
   constructor
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      norm_num [ketPlus, outer, Matrix.mul_apply, Fin.sum_univ_two, bellScale_star,
+      norm_num [ketPlus_eq_bellScale, outer, Matrix.mul_apply, Fin.sum_univ_two, bellScale_star,
         bellScale_conj, bellScale_mul_self]
-  · norm_num [ketPlus, outer, Matrix.trace, Fin.sum_univ_two, bellScale_star, bellScale_conj, bellScale_mul_self]
+  · norm_num [ketPlus_eq_bellScale, outer, Matrix.trace, Fin.sum_univ_two, bellScale_star,
+      bellScale_conj, bellScale_mul_self]
 
 theorem ket_minus_projector : outer ketMinus * outer ketMinus = outer ketMinus ∧
     (outer ketMinus).trace = 1 := by
@@ -5621,158 +5828,7 @@ The balanced idler outcomes have equal weights and opposite unit-visibility patt
 
 Q.E.D.
 
-### 15.5.5.2 Calculation: Sub-Ensemble Correlation Sorting {#15.5.5.2}
-
-:::note[**Verification of Conditional and Aggregate Fringe Visibility through Idler Projections**]
-:::
-
-Verification of the two conditional and aggregate visibilities in **Sub-Ensemble Correlation Sorting** <Ref id="15.5.5.1" label="§15.5.5.1" /> is based on the following protocols:
-
-1.  **Marked State:** The normalized Bell ket in the signal-marker computational basis defines a joint density matrix. A partial trace gives the original signal state.
-2.  **Idler Projections:** The two balanced idler projectors select the plus and minus records. Tracing each projected joint state and dividing by its trace gives the conditioned signal matrix.
-3.  **Visibility and Recombination:** The signal coherences determine the three visibilities and the two conditional phases. The calculation checks the deviations of each visibility and the phase difference against $10^{-12}$ and bounds the largest entrywise recombination error by the same threshold.
-
-```python
-# §15.5.5.2  -  Sub-Ensemble Correlation Sorting
-
-import numpy as np
-import pandas as pd
-
-def calculate_subensemble_sorting():
-    # 1. Basis states: |A, dA> = [1,0,0,0]^T, |B, dB> = [0,0,0,1]^T
-    # Bipartite entangled state: |Psi_AB> = (1/sqrt(2)) * (|A, dA> + |B, dB>)
-    psi_AB = np.array([1.0, 0.0, 0.0, 1.0]) / np.sqrt(2.0)
-    rho_AB = np.outer(psi_AB, psi_AB.conj())
-
-    # 2. Partial trace over subsystem B (idler)
-    # rho_AB blocks of 2x2 for system A:
-    # A basis: {|A>, |B>}, B basis: {|dA>, |dB>}
-    # Index mapping: 0=(A,dA), 1=(A,dB), 2=(B,dA), 3=(B,dB)
-    rho_A = np.zeros((2, 2), dtype=complex)
-    rho_A[0, 0] = rho_AB[0, 0] + rho_AB[1, 1]  # <A|rho_A|A> = rho_00 + rho_11
-    rho_A[0, 1] = rho_AB[0, 2] + rho_AB[1, 3]  # <A|rho_A|B> = rho_02 + rho_13
-    rho_A[1, 0] = rho_AB[2, 0] + rho_AB[3, 1]  # <B|rho_A|A> = rho_20 + rho_31
-    rho_A[1, 1] = rho_AB[2, 2] + rho_AB[3, 3]  # <B|rho_A|B> = rho_22 + rho_33
-
-    # Aggregate interference visibility: V = 2 * |rho_A[0,1]| / (rho_A[0,0] + rho_A[1,1])
-    vis_agg = float(2.0 * np.abs(rho_A[0, 1]) / (np.real(rho_A[0, 0] + rho_A[1, 1])))
-
-    # 3. Eraser projectors on idler B: |+>_B = [1, 1]/sqrt(2), |->B = [1, -1]/sqrt(2)
-    plus_B = np.array([1.0, 1.0]) / np.sqrt(2.0)
-    minus_B = np.array([1.0, -1.0]) / np.sqrt(2.0)
-
-    # Projectors on full 4D space: Pi_+ = I_A (x) |+><+|_B, Pi_- = I_A (x) |-><-|_B
-    Pi_plus = np.kron(np.eye(2), np.outer(plus_B, plus_B))
-    Pi_minus = np.kron(np.eye(2), np.outer(minus_B, minus_B))
-
-    # Conditional unnormalized states: rho_cond_pm = Tr_B[Pi_pm rho_AB Pi_pm]
-    rho_pm_plus = Pi_plus @ rho_AB @ Pi_plus
-    rho_pm_minus = Pi_minus @ rho_AB @ Pi_minus
-
-    p_plus = float(np.real(np.trace(rho_pm_plus)))
-    p_minus = float(np.real(np.trace(rho_pm_minus)))
-
-    # Reduced density matrix of signal A conditioned on D1 (+) and D2 (-)
-    rho_A_plus = np.zeros((2, 2), dtype=complex)
-    rho_A_plus[0, 0] = rho_pm_plus[0, 0] + rho_pm_plus[1, 1]
-    rho_A_plus[0, 1] = rho_pm_plus[0, 2] + rho_pm_plus[1, 3]
-    rho_A_plus[1, 0] = rho_pm_plus[2, 0] + rho_pm_plus[3, 1]
-    rho_A_plus[1, 1] = rho_pm_plus[2, 2] + rho_pm_plus[3, 3]
-    rho_A_plus = rho_A_plus / p_plus
-
-    rho_A_minus = np.zeros((2, 2), dtype=complex)
-    rho_A_minus[0, 0] = rho_pm_minus[0, 0] + rho_pm_minus[1, 1]
-    rho_A_minus[0, 1] = rho_pm_minus[0, 2] + rho_pm_minus[1, 3]
-    rho_A_minus[1, 0] = rho_pm_minus[2, 0] + rho_pm_minus[3, 1]
-    rho_A_minus[1, 1] = rho_pm_minus[2, 2] + rho_pm_minus[3, 3]
-    rho_A_minus = rho_A_minus / p_minus
-
-    vis_plus = float(2.0 * np.abs(rho_A_plus[0, 1]) / (np.real(rho_A_plus[0, 0] + rho_A_plus[1, 1])))
-    vis_minus = float(2.0 * np.abs(rho_A_minus[0, 1]) / (np.real(rho_A_minus[0, 0] + rho_A_minus[1, 1])))
-    phase_plus = np.angle(rho_A_plus[0, 1]) % (2.0 * np.pi)
-    phase_minus = np.angle(rho_A_minus[0, 1]) % (2.0 * np.pi)
-    phase_difference = abs(phase_minus - phase_plus)
-
-    # Verify recombination equality: p_+ * rho_A_+ + p_- * rho_A_- == rho_A
-    rho_recomb = p_plus * rho_A_plus + p_minus * rho_A_minus
-    recomb_diff = float(np.max(np.abs(rho_recomb - rho_A)))
-
-    tolerance = 1e-12
-    assert np.isclose(vis_agg, 0.0, rtol=0.0, atol=tolerance), vis_agg
-    assert np.isclose(vis_plus, 1.0, rtol=0.0, atol=tolerance), vis_plus
-    assert np.isclose(vis_minus, 1.0, rtol=0.0, atol=tolerance), vis_minus
-    assert recomb_diff < tolerance, recomb_diff
-    assert np.isclose(phase_difference, np.pi, rtol=0.0, atol=tolerance), phase_difference
-
-    table_data = [{
-        "State Channel": "Unconditioned Marginal rho_A",
-        "Probability": "1.0000",
-        "Coherence |rho_01|": f"{np.abs(rho_A[0, 1]):.4f}",
-        "Visibility V": f"{vis_agg:.4f}",
-        "Phase Shift": "N/A"
-    }, {
-        "State Channel": "Sub-ensemble D1 (|+>_B)",
-        "Probability": f"{p_plus:.4f}",
-        "Coherence |rho_01|": f"{np.abs(rho_A_plus[0, 1]):.4f}",
-        "Visibility V": f"{vis_plus:.4f}",
-        "Phase Shift": f"{phase_plus:.4f}"
-    }, {
-        "State Channel": "Sub-ensemble D2 (|->B)",
-        "Probability": f"{p_minus:.4f}",
-        "Coherence |rho_01|": f"{np.abs(rho_A_minus[0, 1]):.4f}",
-        "Visibility V": f"{vis_minus:.4f}",
-        "Phase Shift": f"{phase_minus:.4f}"
-    }]
-
-    df = pd.DataFrame(table_data)
-
-    output_lines = [
-        "-" * 72,
-        "§15.5.5.2 Sub-Ensemble Correlation Sorting",
-        "-" * 72,
-        f"Aggregate Screen Fringe Visibility: {vis_agg:.6f}",
-        f"Eraser D1 (+) Sub-Ensemble Visibility: {vis_plus:.6f}",
-        f"Eraser D2 (-) Sub-Ensemble Visibility: {vis_minus:.6f}",
-        f"Sub-Ensemble Recombination Error: {recomb_diff:.6e}",
-        f"Conditional Phase Difference: {phase_difference:.6f}",
-        "-" * 72,
-        df.to_markdown(index=False, tablefmt="github"),
-        "-" * 72,
-        "status: pass",
-        "-" * 72
-    ]
-    print("\n".join(output_lines))
-
-if __name__ == "__main__":
-    calculate_subensemble_sorting()
-```
-
-**Simulation Results:**
-
-```text
-------------------------------------------------------------------------
-§15.5.5.2 Sub-Ensemble Correlation Sorting
-------------------------------------------------------------------------
-Aggregate Screen Fringe Visibility: 0.000000
-Eraser D1 (+) Sub-Ensemble Visibility: 1.000000
-Eraser D2 (-) Sub-Ensemble Visibility: 1.000000
-Sub-Ensemble Recombination Error: 2.220446e-16
-Conditional Phase Difference: 3.141593
-------------------------------------------------------------------------
-| State Channel                |   Probability |   Coherence |rho_01| |   Visibility V | Phase Shift   |
-|------------------------------|---------------|----------------------|----------------|---------------|
-| Unconditioned Marginal rho_A |           1   |                  0   |              0 | N/A           |
-| Sub-ensemble D1 (|+>_B)      |           0.5 |                  0.5 |              1 | 0.0000        |
-| Sub-ensemble D2 (|->B)       |           0.5 |                  0.5 |              1 | 3.1416        |
-------------------------------------------------------------------------
-status: pass
-------------------------------------------------------------------------
-```
-
-**Conclusion:**
-Each record has probability 0.5000, and the conditional normalization of the signal states gives coherence magnitude 0.5000 and visibility 1.0000 for both (**Boundary-Conditioned Joint Fixed Point** <Ref id="15.5.4.1" label="§15.5.4.1" />). The phases computed from the two coherences differ by 3.141593 radians to the reported precision. The aggregate visibility is zero and the recombined marginal agrees with the original within $10^{-12}$. These checks confirm the proof's conditional fringe and recombination identities for the prepared state.
-
-### 15.5.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#15.5.5.3}
+### 15.5.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#15.5.5.2}
 
 :::note[**Lean 4 Encoding of Sub-Ensemble Correlation Sorting via Complementary Interference Fringes and Zero Aggregate Visibility**]
 :::
@@ -5794,6 +5850,7 @@ public import QBDMathlib.Ch15.L15_1_5_BellStabilizerCertification
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators
 
@@ -5816,7 +5873,7 @@ private theorem screen_overlaps (θ : ℝ) :
     (star (ketTheta θ) ⬝ᵥ ketMinus) = (1 - star (phaseFactor θ)) / 2 := by
   have hb := bellScale_mul_self
   constructor
-  · simp [dotProduct, ketTheta, ketPlus, Fin.sum_univ_two, bellScale_conj]
+  · simp [dotProduct, ketTheta, ketPlus_eq_bellScale, Fin.sum_univ_two, bellScale_conj]
     simp only [starRingEnd_apply]
     linear_combination (1 + star (phaseFactor θ)) * hb
   · simp [dotProduct, ketTheta, ketMinus, Fin.sum_univ_two, bellScale_conj]
@@ -5877,7 +5934,7 @@ theorem balanced_matrix_recombination :
   rw [bell_partial_traceB]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    norm_num [ketPlus, ketMinus, outer, Matrix.one_apply, bellScale_star, bellScale_conj,
+    norm_num [ketPlus_eq_bellScale, ketMinus, outer, Matrix.one_apply, bellScale_star, bellScale_conj,
       bellScale_mul_self, neg_mul, mul_neg]
 
 end QBDMathlib.Ch15
@@ -5887,7 +5944,7 @@ end QBDMathlib.Ch15
 
 The Lean 4 kernel with Mathlib verifies that diagonal idler sorting isolates complementary unit-visibility interference fringes $(1 \pm \cos\theta)/2$ whose equal-weight recombination cancels identically to $1/2$ with zero aggregate visibility. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Sub-Ensemble Correlation Sorting** <Ref id="15.5.5" label="§15.5.5" />.
 
-### 15.5.5.4 Commentary: Correlation Sorting Significance {#15.5.5.4}
+### 15.5.5.3 Commentary: Correlation Sorting Significance {#15.5.5.3}
 
 :::info[**Visibility of Complementary Fringes in the Coincidence Measurement**]
 :::
@@ -5940,7 +5997,47 @@ Each selected positive-probability joint state is fixed under its normalized pro
 
 Q.E.D.
 
-### 15.5.6.1 Type-Theoretic Validation via Lean 4 and Mathlib {#15.5.6.1}
+### 15.5.6.1 Example: Unequal Idler Weights at a Balanced Detector {#15.5.6.1}
+
+:::tip[**Conditional Interference Cancels Only with the Actual Outcome Weights**]
+:::
+
+**I. A Biased Pair and a Rotated Idler Basis**
+
+Prepare the signal $A$ and idler $B$ in $|\Psi\rangle=(2|00\rangle+|11\rangle)/\sqrt5$. Measure the idler in the orthonormal basis
+
+$$
+|u\rangle=\frac{2|0\rangle+|1\rangle}{\sqrt5},
+\qquad
+|v\rangle=\frac{-|0\rangle+2|1\rangle}{\sqrt5}.
+$$
+
+Before the measurement the signal marginal is $\rho_A=\operatorname{diag}(4/5,1/5)$. The signal detector projects onto $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$, so its initial click probability is $1/2$.
+
+**II. Sorting the Signal by Idler Outcome**
+
+Taking the idler inner products gives the unnormalized signal vectors $(4|0\rangle+|1\rangle)/5$ and $(-2|0\rangle+2|1\rangle)/5$. Their squared norms give the outcome weights. Normalization then gives the conditional click probabilities (**Conditional State Preparation & No-Signaling** <Ref id="15.5.2" label="§15.5.2" />).
+
+| Outcome | Weight | Normalized signal | Click probability |
+| --- | --- | --- | --- |
+| $u$ | $17/25$ | $(4\lvert0\rangle+\lvert1\rangle)/\sqrt{17}$ | $25/34$ |
+| $v$ | $8/25$ | $(-\lvert0\rangle+\lvert1\rangle)/\sqrt2$ | $0$ |
+
+On the second branch the two amplitudes cancel at the detector. Repeating the idler measurement on this selected joint state returns $v$ with certainty.
+
+**III. Forgetting the Record**
+
+The weighted signal density matrices add to the original marginal. Their off-diagonal entries cancel even though the outcome probabilities differ.
+
+$$
+\frac1{25}\begin{pmatrix}16&4\\4&1\end{pmatrix}
++\frac1{25}\begin{pmatrix}4&-4\\-4&4\end{pmatrix}
+=\frac1{25}\begin{pmatrix}20&0\\0&5\end{pmatrix}.
+$$
+
+The unconditional click probability is $(17/25)(25/34)+(8/25)0=1/2$. Giving the two conditional samples equal weight instead yields $25/68$. That value describes a deliberately rebalanced sample whose construction requires the idler labels. It cannot be read from the unsorted signal stream.
+
+### 15.5.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#15.5.6.2}
 
 :::note[**Lean 4 Encoding of Conditional State Preparation & No-Signaling via General Idler-Measurement Invariance**]
 :::
@@ -5960,6 +6057,8 @@ public import QBDMathlib.Ch15.L15_5_5_SubEnsembleCorrelationSorting
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
+open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators
 
@@ -6051,10 +6150,556 @@ The causal network stands revealed as a dual-layered stage in which smooth bulk 
 | $\rho_{AB}$ | Input to the boundary projection | [§15.5.1](/monograph/stage/epr/15.5/#15.5.1) |
 | $\rho_{A\mid m}$ | Conditional signal state | [§15.5.4](/monograph/stage/epr/15.5/#15.5.4) |
 
+{/* LEAN-LIBRARY-DEPENDENCIES:START */}
+
+---
+
+### Lean Library Dependencies
+
+The following `QBD` and `QBDMathlib` modules are transitively imported by this chapter's Lean 4 formalizations and are not already printed in full in earlier subsections of this chapter.
+
+#### `QBD.Ch15.Defs` (`code/lean/QBD/Ch15/Defs.lean`)
+
+```lean
+module
+
+public import Init.Grind.Ring.Basic
+
+@[expose] public section
+
+namespace QBD.Ch15
+
+def listProd [Mul A] [OfNat A 1] : List A → A
+  | [] => 1
+  | a :: as => a * listProd as
+
+abbrev GridPoint (L : Nat) := Fin L × Fin L
+
+def GridStep (p q : GridPoint L) : Prop :=
+  ((p.1.val + 1 = q.1.val ∨ q.1.val + 1 = p.1.val) ∧ p.2 = q.2) ∨
+  (p.1 = q.1 ∧ (p.2.val + 1 = q.2.val ∨ q.2.val + 1 = p.2.val))
+
+theorem gridStep_symm {p q : GridPoint L} (h : GridStep p q) : GridStep q p := by
+  rcases h with ⟨h, e⟩ | ⟨e, h⟩
+  · exact Or.inl ⟨h.symm, e.symm⟩
+  · exact Or.inr ⟨e.symm, h.symm⟩
+
+inductive Path (adj : V → V → Prop) : V → V → Nat → Prop
+  | nil (p) : Path adj p p 0
+  | cons : adj p q → Path adj q r n → Path adj p r (n + 1)
+
+theorem Path.append {adj : V → V → Prop} (first : Path adj p q n)
+    (second : Path adj q r m) : Path adj p r (n + m) := by
+  induction first with
+  | nil => simpa using second
+  | cons edge _ ih => simpa [Nat.succ_add] using Path.cons edge (ih second)
+
+def Shortest (adj : V → V → Prop) (p q : V) (n : Nat) : Prop :=
+  Path adj p q n ∧ ∀ m, Path adj p q m → n ≤ m
+
+end QBD.Ch15
+```
+
+#### `QBD.Core.Graph` (`code/lean/QBD/Core/Graph.lean`)
+
+```lean
+module
+
+@[expose] public section
+
+namespace QBD
+
+universe u
+
+/-- An ordered pair of vertices. -/
+abbrev Edge (V : Type u) := V × V
+
+/-- A directed graph on the vertex type `V`. -/
+structure DiGraph (V : Type u) where
+  Adj : V → V → Prop
+
+/-- A Boolean adjacency table on a fixed finite vertex set. -/
+abbrev FinDiGraph (n : Nat) := Edge (Fin n) → Bool
+
+def FinDiGraph.toDiGraph {n : Nat} (G : FinDiGraph n) : DiGraph (Fin n) :=
+  ⟨fun u v => G (u, v) = true⟩
+
+def DiGraph.HasEdge {V : Type u} (G : DiGraph V) (e : Edge V) : Prop := G.Adj e.1 e.2
+
+def DiGraph.Bipartite {V : Type u} (G : DiGraph V) : Prop :=
+  ∃ side : V → Bool, ∀ ⦃u v⦄, G.Adj u v → side u ≠ side v
+
+def DiGraph.TwoPath {V : Type u} (G : DiGraph V) (v w u : V) : Prop :=
+  v ≠ w ∧ w ≠ u ∧ v ≠ u ∧ G.Adj v w ∧ G.Adj w u
+
+def DiGraph.TwoCycle {V : Type u} (G : DiGraph V) (u v : V) : Prop :=
+  u ≠ v ∧ G.Adj u v ∧ G.Adj v u
+
+def DiGraph.ThreeCycle {V : Type u} (G : DiGraph V) (v w u : V) : Prop :=
+  G.TwoPath v w u ∧ G.Adj u v
+
+/-- Nonempty directed reachability for an arbitrary relation. -/
+inductive Reachable {V : Type u} (adj : V → V → Prop) : V → V → Prop where
+  | single {u v} : adj u v → Reachable adj u v
+  | tail {u v w} : Reachable adj u v → adj v w → Reachable adj u w
+
+/-- No nonempty directed walk returns to its start. -/
+def DiGraph.DAG {V : Type u} (G : DiGraph V) : Prop :=
+  ∀ v, ¬ Reachable G.Adj v v
+
+/-- The active adjacency excludes self-edges and opposite orientations. -/
+def CausalAdjacency {n : Nat} (G : FinDiGraph n) : Prop :=
+  (∀ x, G (x, x) = false) ∧ (∀ u v, G (u, v) = true → G (v, u) = false)
+
+/-- The ordered pairs of different vertices. -/
+structure OffDiagonal (N : Nat) where
+  source : Fin N
+  target : Fin N
+  different : target ≠ source
+
+abbrev LoopFreeAdjacency (N : Nat) := OffDiagonal N → Bool
+
+def OffDiagonal.reverse {N : Nat} (edge : OffDiagonal N) : OffDiagonal N :=
+  ⟨edge.target, edge.source, Ne.symm edge.different⟩
+
+/-- Replace a single coordinate of a function. -/
+def updateAt {α : Type u} {β : Type v} [DecidableEq α]
+    (f : α → β) (key : α) (value : β) : α → β :=
+  fun x => if x = key then value else f x
+
+-- The incoming neighbors of a vertex in ambient vertex order.
+def inNeighbors {N : Nat} (G : FinDiGraph N) (x : Fin N) : List (Fin N) :=
+  (List.finRange N).filter (fun y => G (y, x))
+
+-- The outgoing neighbors of a vertex in ambient vertex order.
+def outNeighbors {N : Nat} (G : FinDiGraph N) (x : Fin N) : List (Fin N) :=
+  (List.finRange N).filter (fun y => G (x, y))
+
+-- Incoming degree counts the sources of present incoming edges.
+def d_in {N : Nat} (G : FinDiGraph N) (x : Fin N) : Nat := (inNeighbors G x).length
+
+-- Outgoing degree counts the targets of present outgoing edges.
+def d_out {N : Nat} (G : FinDiGraph N) (x : Fin N) : Nat := (outNeighbors G x).length
+
+-- Total incidence degree is the sum of the incoming and outgoing degrees.
+def d_tot {N : Nat} (G : FinDiGraph N) (x : Fin N) : Nat := d_in G x + d_out G x
+
+-- An active vertex has positive total incidence degree.
+def V_act {N : Nat} (G : FinDiGraph N) (x : Fin N) : Prop := 0 < d_tot G x
+
+end QBD
+```
+
+#### `QBD.Core.Walk` (`code/lean/QBD/Core/Walk.lean`)
+
+```lean
+module
+
+public import QBD.Core.Graph
+
+@[expose] public section
+
+namespace QBD
+
+universe u
+
+theorem Reachable.trans {V : Type u} {adj : V → V → Prop} {a b c : V}
+    (first : Reachable adj a b) (second : Reachable adj b c) : Reachable adj a c := by
+  induction second with
+  | single step => exact .tail first step
+  | tail _ step ih => exact .tail ih step
+
+/-- A directed walk, including the length-zero walk at any vertex. -/
+inductive Walk {V : Type u} (G : DiGraph V) : V → V → Type u where
+  | nil (v : V) : Walk G v v
+  | cons {u v w : V} : G.Adj u v → Walk G v w → Walk G u w
+
+namespace Walk
+
+variable {V : Type u} {G : DiGraph V} {u v w : V}
+
+def length : {a b : V} → Walk G a b → Nat
+  | _, _, .nil _ => 0
+  | _, _, .cons _ rest => rest.length + 1
+
+def vertices : {a b : V} → Walk G a b → List V
+  | _, _, .nil x => [x]
+  | x, _, .cons _ rest => x :: rest.vertices
+
+def edges : {a b : V} → Walk G a b → List (Edge V)
+  | _, _, .nil _ => []
+  | x, _, @cons _ _ _ y _ _ rest => (x, y) :: rest.edges
+
+theorem edge_adj (path : Walk G u v) {e : Edge V} (member : e ∈ path.edges) :
+    G.Adj e.1 e.2 := by
+  induction path with
+  | nil => simp [edges] at member
+  | cons step rest ih =>
+    rcases List.mem_cons.mp member with rfl | tail
+    · exact step
+    · exact ih tail
+
+theorem length_edges (path : Walk G u v) : path.edges.length = path.length := by
+  induction path with
+  | nil => rfl
+  | cons step rest ih => simp [edges, length, ih]
+
+def append : {a b c : V} → Walk G a b → Walk G b c → Walk G a c
+  | _, _, _, .nil _, second => second
+  | _, _, _, .cons step rest, second => .cons step (rest.append second)
+
+theorem length_append (first : Walk G u v) (second : Walk G v w) :
+    (first.append second).length = first.length + second.length := by
+  induction first with
+  | nil => simp [append, length]
+  | cons step rest ih => simp only [append, length, ih]; omega
+
+def snoc (p : Walk G u v) (step : G.Adj v w) : Walk G u w :=
+  p.append (.cons step (.nil w))
+
+@[simp] theorem length_snoc (p : Walk G u v) (step : G.Adj v w) :
+    (p.snoc step).length = p.length + 1 := by simp [snoc, length_append, length]
+
+theorem vertices_length (p : Walk G u v) : p.vertices.length = p.length + 1 := by
+  induction p with
+  | nil => rfl
+  | cons _ _ ih => simp [vertices, length, ih]
+
+theorem start_mem (p : Walk G u v) : u ∈ p.vertices := by cases p <;> exact List.mem_cons_self ..
+
+theorem end_mem (p : Walk G u v) : v ∈ p.vertices := by
+  induction p with
+  | nil => exact List.mem_cons_self ..
+  | cons _ _ ih => exact List.mem_cons_of_mem _ ih
+
+theorem exists_snoc (p : Walk G u v) :
+    (∃ eq : u = v, p = (eq ▸ Walk.nil u : Walk G u v)) ∨
+      ∃ (mid : V) (q : Walk G u mid) (step : G.Adj mid v), p = q.snoc step := by
+  induction p with
+  | nil => exact Or.inl ⟨rfl, rfl⟩
+  | cons first rest ih =>
+    rcases ih with ⟨eq, rfl⟩ | ⟨mid, q, step, rfl⟩
+    · cases eq
+      exact Or.inr ⟨_, .nil _, first, rfl⟩
+    · exact Or.inr ⟨mid, .cons first q, step, rfl⟩
+
+def map {H : DiGraph V} (includeEdge : ∀ ⦃a b⦄, G.Adj a b → H.Adj a b) :
+    {a b : V} → Walk G a b → Walk H a b
+  | _, _, .nil x => .nil x
+  | _, _, .cons step rest => .cons (includeEdge step) (map includeEdge rest)
+
+theorem length_map {H : DiGraph V} (includeEdge : ∀ ⦃a b⦄, G.Adj a b → H.Adj a b)
+    (p : Walk G u v) : (p.map includeEdge).length = p.length := by
+  induction p with
+  | nil => rfl
+  | cons _ rest ih => exact congrArg (· + 1) ih
+
+theorem vertices_map {H : DiGraph V} (includeEdge : ∀ ⦃a b⦄, G.Adj a b → H.Adj a b)
+    (p : Walk G u v) : (p.map includeEdge).vertices = p.vertices := by
+  induction p with
+  | nil => rfl
+  | cons _ rest ih => exact congrArg (_ :: ·) ih
+
+def reverse (symm : ∀ ⦃a b⦄, G.Adj a b → G.Adj b a) : {a b : V} → Walk G a b → Walk G b a
+  | _, _, .nil x => .nil x
+  | _, _, .cons step rest => (reverse symm rest).snoc (symm step)
+
+theorem predecessor (p : Walk G u v) {z : V} (visited : z ∈ p.vertices) (notStart : z ≠ u) :
+    ∃ x ∈ p.vertices, G.Adj x z := by
+  induction p with
+  | nil => exact False.elim (notStart (List.mem_singleton.mp visited))
+  | @cons a b c step rest ih =>
+    have tail := (List.mem_cons.mp visited).resolve_left notStart
+    by_cases atHead : z = b
+    · exact ⟨a, List.mem_cons_self .., atHead.symm ▸ step⟩
+    · obtain ⟨x, inside, edge⟩ := ih tail atHead
+      exact ⟨x, List.mem_cons_of_mem _ inside, edge⟩
+
+theorem vertices_snoc (p : Walk G u v) (step : G.Adj v w) :
+    (p.snoc step).vertices = p.vertices ++ [w] := by
+  induction p with
+  | nil => rfl
+  | cons _ _ ih => simp only [snoc, append, vertices, List.cons_append]; exact congrArg (_ :: ·) (ih step)
+
+theorem closed_predecessor (p : Walk G u u) (positive : 0 < p.length) {z : V}
+    (visited : z ∈ p.vertices) : ∃ x ∈ p.vertices, G.Adj x z := by
+  by_cases equal : z = u
+  · subst z
+    rcases p.exists_snoc with ⟨eq, rfl⟩ | ⟨x, q, step, rfl⟩
+    · exact False.elim (Nat.lt_irrefl 0 positive)
+    · exact ⟨x, by rw [vertices_snoc]; exact List.mem_append_left _ q.end_mem, step⟩
+  · exact p.predecessor visited equal
+
+theorem suffix (p : Walk G u v) {z : V} (visited : z ∈ p.vertices) : Nonempty (Walk G z v) := by
+  induction p with
+  | nil => obtain rfl := List.mem_singleton.mp visited; exact ⟨.nil _⟩
+  | cons step rest ih =>
+    rcases List.mem_cons.mp visited with rfl | tail
+    · exact ⟨.cons step rest⟩
+    · exact ih tail
+
+theorem simple_suffix (p : Walk G u v) (simple : p.vertices.Nodup) {z : V} (visited : z ∈ p.vertices) :
+    ∃ q : Walk G z v, q.vertices.Nodup := by
+  induction p with
+  | nil => obtain rfl := List.mem_singleton.mp visited; exact ⟨.nil _, simple⟩
+  | cons step rest ih =>
+    rcases List.mem_cons.mp visited with rfl | tail
+    · exact ⟨.cons step rest, simple⟩
+    · exact ih (List.nodup_cons.mp simple).2 tail
+
+theorem simple_prefix (p : Walk G u v) (simple : p.vertices.Nodup) {z : V} (visited : z ∈ p.vertices) :
+    ∃ q : Walk G u z, q.vertices.Nodup ∧ q.vertices ⊆ p.vertices := by
+  induction p with
+  | nil => obtain rfl := List.mem_singleton.mp visited; exact ⟨.nil _, simple, fun _ h => h⟩
+  | cons step rest ih =>
+    rcases List.mem_cons.mp visited with rfl | tail
+    · exact ⟨.nil _, by simp [vertices], fun _ h => List.mem_singleton.mp h ▸ List.mem_cons_self ..⟩
+    · obtain ⟨q, distinct, sub⟩ := ih (List.nodup_cons.mp simple).2 tail
+      refine ⟨.cons step q, List.nodup_cons.mpr ⟨fun h => (List.nodup_cons.mp simple).1 (sub h), distinct⟩, ?_⟩
+      intro a member
+      exact (List.mem_cons.mp member).elim (fun eq => List.mem_cons.mpr (Or.inl eq))
+        (fun h => List.mem_cons_of_mem _ (sub h))
+
+theorem exists_simple (p : Walk G u v) : ∃ q : Walk G u v, q.vertices.Nodup := by
+  classical
+  induction p with
+  | nil => exact ⟨.nil _, by simp [vertices]⟩
+  | @cons a b c step _ ih =>
+    obtain ⟨q, distinct⟩ := ih
+    by_cases repeated : a ∈ q.vertices
+    · exact q.simple_suffix distinct repeated
+    · exact ⟨.cons step q, List.nodup_cons.mpr ⟨repeated, distinct⟩⟩
+
+def IsSimple (path : Walk G u v) : Prop := path.vertices.Nodup
+
+/-- The endpoint is repeated once to close the walk. -/
+def IsCycle (path : Walk G u u) : Prop := 0 < path.length ∧ path.vertices.dropLast.Nodup
+
+theorem reachable_of_positive_length (path : Walk G u v) (positive : 0 < path.length) :
+    Reachable G.Adj u v := by
+  induction path with
+  | nil => exact False.elim (Nat.lt_irrefl 0 positive)
+  | cons step rest ih =>
+    cases rest with
+    | nil => exact .single step
+    | cons next tail => exact (.single step : Reachable G.Adj _ _).trans (ih (Nat.zero_lt_succ _))
+
+theorem exists_positive_walk (path : Reachable G.Adj u v) :
+    ∃ walk : Walk G u v, 0 < walk.length := by
+  induction path with
+  | single step => exact ⟨.cons step (.nil _), Nat.zero_lt_succ _⟩
+  | tail _ step ih =>
+    obtain ⟨walk, _⟩ := ih
+    refine ⟨walk.append (.cons step (.nil _)), ?_⟩
+    rw [length_append]
+    exact Nat.zero_lt_succ _
+
+theorem dag_iff_no_closed_walk : G.DAG ↔ ∀ x (walk : Walk G x x), walk.length = 0 := by
+  constructor
+  · intro dag x walk
+    by_cases zero : walk.length = 0
+    · exact zero
+    · exact False.elim (dag x (walk.reachable_of_positive_length (Nat.zero_lt_of_ne_zero zero)))
+  · intro noClosedWalk x reachable
+    obtain ⟨walk, positive⟩ := exists_positive_walk reachable
+    rw [noClosedWalk x walk] at positive
+    exact Nat.lt_irrefl 0 positive
+
+theorem no_cycle_in_dag (dag : G.DAG) (walk : Walk G u u) : ¬ walk.IsCycle :=
+  fun cycle => dag u (walk.reachable_of_positive_length cycle.1)
+
+end Walk
+
+end QBD
+```
+
+#### `QBDMathlib.Core.Matrix` (`code/lean-mathlib/QBDMathlib/Core/Matrix.lean`)
+
+```lean
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+
+@[expose] public section
+
+namespace QBDMathlib
+
+abbrev Op (I : Type*) := Matrix I I ℂ
+
+end QBDMathlib
+
+namespace QBDMathlib.Core.Matrix
+
+abbrev tensor {m n p q : Type*} (A : _root_.Matrix m n ℂ) (B : _root_.Matrix p q ℂ) :
+    _root_.Matrix (m × p) (n × q) ℂ := _root_.Matrix.kroneckerMap (· * ·) A B
+
+scoped infixr:70 " ⊗ₘ " => tensor
+
+end QBDMathlib.Core.Matrix
+```
+
+#### `QBDMathlib.Core.QuantumGates` (`code/lean-mathlib/QBDMathlib/Core/QuantumGates.lean`)
+
+```lean
+module
+
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Analysis.Complex.Basic
+
+@[expose] public section
+
+namespace QBDMathlib.Core.QuantumGates
+
+/-- Pauli `X`: the bit-flip gate on a logical qubit. -/
+def pauliX : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]
+
+/-- Pauli `Z`: the phase-flip gate on a logical qubit. -/
+def pauliZ : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1]
+
+/-- The Hadamard gate on a logical qubit. -/
+noncomputable def hadamard : Matrix (Fin 2) (Fin 2) ℂ :=
+  ((Real.sqrt 2 : ℂ)⁻¹) • !![1, 1; 1, -1]
+
+/-- The `|+⟩` qubit state. -/
+noncomputable def ketPlus : Fin 2 → ℂ :=
+  ![((Real.sqrt 2 : ℂ)⁻¹), ((Real.sqrt 2 : ℂ)⁻¹)]
+
+/-- `i` times the Pauli `Y` matrix on a logical qubit. -/
+def iY : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; -1, 0]
+
+end QBDMathlib.Core.QuantumGates
+```
+
+#### `QBDMathlib.Ch15.Defs` (`code/lean-mathlib/QBDMathlib/Ch15/Defs.lean`)
+
+```lean
+module
+
+public import QBDMathlib.Core.Matrix
+public import QBDMathlib.Core.QuantumGates
+public import Mathlib.Analysis.Matrix.Order
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+public import Mathlib.Tactic
+
+@[expose] public section
+
+namespace QBDMathlib.Ch15
+
+open QBDMathlib.Core.Matrix
+open QBDMathlib.Core.QuantumGates
+open Matrix
+open scoped BigOperators
+
+abbrev Qubit := Fin 2
+abbrev PairIndex := Qubit × Qubit
+abbrev OneQubit := Matrix Qubit Qubit ℂ
+abbrev TwoQubit := Matrix PairIndex PairIndex ℂ
+
+theorem tensor_mul {m n : Type*} [Fintype m] [Fintype n]
+    (A C : Matrix m m ℂ) (B D : Matrix n n ℂ) :
+    (A ⊗ₘ B) * (C ⊗ₘ D) = (A * C) ⊗ₘ (B * D) :=
+  (Matrix.mul_kronecker_mul A C B D).symm
+
+@[simp] theorem tensor_one {m n : Type*} [DecidableEq m] [DecidableEq n] [Fintype m] [Fintype n] :
+    (1 : Matrix m m ℂ) ⊗ₘ (1 : Matrix n n ℂ) = 1 := Matrix.one_kronecker_one
+
+theorem tensor_star {m n : Type*} [Fintype m] [Fintype n]
+    (A : Matrix m m ℂ) (B : Matrix n n ℂ) :
+    star (A ⊗ₘ B) = star A ⊗ₘ star B := by
+  ext i j
+  change star (A j.1 i.1 * B j.2 i.2) = star (A j.1 i.1) * star (B j.2 i.2)
+  rw [star_mul, mul_comm]
+
+def pauliI : OneQubit := 1
+def pauliY : OneQubit := !![0, -Complex.I; Complex.I, 0]
+
+theorem pauliX_sq : pauliX * pauliX = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [pauliX, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
+
+theorem pauliY_sq : pauliY * pauliY = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [pauliY, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Complex.I_mul_I]
+
+theorem pauliZ_sq : pauliZ * pauliZ = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [pauliZ, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
+
+theorem pauliX_mul_Z : pauliX * pauliZ = (-Complex.I) • pauliY := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [pauliX, pauliY, pauliZ, Matrix.mul_apply, Fin.sum_univ_two, Complex.I_mul_I]
+
+theorem pauliZ_mul_X : pauliZ * pauliX = -(pauliX * pauliZ) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [pauliX, pauliZ, Matrix.mul_apply, Fin.sum_univ_two]
+
+theorem pauliI_star : star pauliI = pauliI := by simp [pauliI]
+
+theorem pauliX_star : star pauliX = pauliX := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [pauliX, Matrix.star_apply]
+
+theorem pauliY_star : star pauliY = pauliY := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [pauliY, Matrix.star_apply]
+
+theorem pauliZ_star : star pauliZ = pauliZ := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [pauliZ, Matrix.star_apply]
+
+theorem pauliX_trace : pauliX.trace = 0 := by simp [pauliX, Matrix.trace, Fin.sum_univ_two]
+theorem pauliY_trace : pauliY.trace = 0 := by simp [pauliY, Matrix.trace, Fin.sum_univ_two]
+theorem pauliZ_trace : pauliZ.trace = 0 := by simp [pauliZ, Matrix.trace, Fin.sum_univ_two]
+
+noncomputable def bellScale : ℂ := ((Real.sqrt 2 : ℝ) : ℂ)⁻¹
+
+theorem bellScale_star : star bellScale = bellScale := by simp [bellScale]
+
+theorem bellScale_conj : (starRingEnd ℂ) bellScale = bellScale := bellScale_star
+
+theorem bellScale_ne_zero : bellScale ≠ 0 := by
+  unfold bellScale
+  exact inv_ne_zero (Complex.ofReal_ne_zero.mpr (Real.sqrt_pos.mpr (by norm_num)).ne')
+
+theorem bellScale_mul_self : bellScale * bellScale = (1 / 2 : ℂ) := by
+  have h : ((Real.sqrt 2 : ℝ) : ℂ) ^ 2 = 2 := by
+    exact_mod_cast Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
+  rw [bellScale, ← mul_inv, ← pow_two, h, one_div]
+
+theorem ketPlus_eq_bellScale : ketPlus = ![bellScale, bellScale] := rfl
+
+noncomputable def phiPlus (i : PairIndex) : ℂ :=
+  if i.1 = i.2 then bellScale else 0
+
+def outer {n : Type*} (u : n → ℂ) : Matrix n n ℂ :=
+  fun i j => u i * star (u j)
+
+noncomputable def rhoPhiPlus : TwoQubit := outer phiPlus
+
+def partialTraceB (ρ : TwoQubit) : OneQubit := fun i j => ∑ b, ρ (i, b) (j, b)
+def partialTraceA (ρ : TwoQubit) : OneQubit := fun i j => ∑ a, ρ (a, i) (a, j)
+
+def expectation {n : Type*} [Fintype n] (ψ : n → ℂ) (A : Matrix n n ℂ) : ℂ :=
+  star ψ ⬝ᵥ (A *ᵥ ψ)
+
+end QBDMathlib.Ch15
+```
+
+{/* LEAN-LIBRARY-DEPENDENCIES:END */}
+
 \newpage
 # References
 
-### 10. **Aoun, R., & Sert, Ç. (2021).** {#A.10}
+### 11. **Aoun, R., & Sert, Ç. (2021).** {#A.11}
 **"Law of large numbers for the spectral radius of random matrix products"**
 - *arXiv:1908.07469, version 3.*
     * **Link:** [https://arxiv.org/abs/1908.07469](https://arxiv.org/abs/1908.07469)
@@ -6068,7 +6713,7 @@ The strong law applies to the independent excursions in the reduced-word compari
 
 ---
 
-### 50. **Furstenberg, H. (1963).** {#A.50}
+### 63. **Furstenberg, H. (1963).** {#A.63}
 **"Noncommuting random products"**
 - *Transactions of the American Mathematical Society, 108, 377–428.*
     * **Link:** [https://doi.org/10.1090/S0002-9947-1963-0171311-4](https://doi.org/10.1090/S0002-9947-1963-0171311-4)

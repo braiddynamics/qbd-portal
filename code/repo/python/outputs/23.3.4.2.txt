@@ -1,0 +1,11 @@
+§23.3.4.2 Spherical Cosmic Void Evacuation
+N    min stretch   first bin    peak       radius     max pec    energy err
+80     0.321814  -0.862429   0.453146  22.115428   3.682529   2.60e-11
+159    0.319416  -0.862429   0.459628  22.150321   3.682529   2.60e-11
+317    0.318872  -0.862429   0.460706  22.167924   3.682529   2.60e-11
+633    0.318754  -0.862429   0.460755  22.176787   3.682567   2.60e-11
+1265   0.318733  -0.862429   0.460847  22.172324   3.682593   2.60e-11
+last peak change=0.0000923
+max bin change at tighter tolerance=2.88e-09
+uniform max absolute contrast=1.23e-09
+status: pass
